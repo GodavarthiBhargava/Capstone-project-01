@@ -1,0 +1,145 @@
+{
+  "total_findings": 279,
+  "priority_distribution": {
+    "CRITICAL": 12,
+    "HIGH": 93,
+    "MEDIUM": 167,
+    "LOW": 7
+  },
+  "score_statistics": {
+    "average_risk_score": 5.62,
+    "max_risk_score": 8.42,
+    "min_risk_score": 2.83,
+    "std_risk_score": 0.93
+  },
+  "feature_averages": {
+    "average_cvss_known": 6.72,
+    "average_asset_criticality": 5.0,
+    "average_network_exposure": 0.29,
+    "average_threat_intelligence": 0.38
+  },
+  "model_file": "ai_risk_engine/model/risk_model.joblib",
+  "source_file": "scans/processed/enriched-findings.json",
+  "top_10_findings": [
+    {
+      "rank": 1,
+      "finding_id": "TRV-eba99720f632e1e2",
+      "title": "@xhmikosr/decompress: Path traversal via symlink chain",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.42,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 2,
+      "finding_id": "NPM-4fcbf32185b9ad3c",
+      "title": "Decompress: Archive extraction can create files and links outside of the target directory",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.38,
+      "priority": "CRITICAL",
+      "location": "node_modules/decompress"
+    },
+    {
+      "rank": 3,
+      "finding_id": "NPM-9b9ffed390178b98",
+      "title": "@xhmikosr/decompress: Path traversal via symlink chain",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.38,
+      "priority": "CRITICAL",
+      "location": "node_modules/decompress"
+    },
+    {
+      "rank": 4,
+      "finding_id": "TRV-40c1751cd443e38c",
+      "title": "glibc: stack guard protection bypass",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "LOW",
+      "cvss_original": 9.8,
+      "ai_risk_score": 8.29,
+      "priority": "CRITICAL",
+      "location": "bhargav/juice-shop-target:day1 (debian 13.7)"
+    },
+    {
+      "rank": 5,
+      "finding_id": "TRV-1485764f1474503d",
+      "title": "nodejs-jsonwebtoken: verification step bypass with an altered token",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.8,
+      "ai_risk_score": 8.29,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 6,
+      "finding_id": "TRV-a1756c8181b9c788",
+      "title": "crypto-js: PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.14,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 7,
+      "finding_id": "TRV-0142512ae98e9f15",
+      "title": "Authorization bypass in express-jwt",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "HIGH",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.14,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 8,
+      "finding_id": "TRV-db31c441cc2b7955",
+      "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.14,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 9,
+      "finding_id": "TRV-64d64bebf37b1ae2",
+      "title": "crypto-js: crypto-js: Insufficient Entropy in Cryptographic Secret Generation via Vulnerable CryptoJS Dependency Chain",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.0,
+      "ai_risk_score": 8.1,
+      "priority": "CRITICAL",
+      "location": "Node.js"
+    },
+    {
+      "rank": 10,
+      "finding_id": "NPM-e21119324564b843",
+      "title": "crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "CRITICAL",
+      "cvss_original": 9.1,
+      "ai_risk_score": 8.07,
+      "priority": "CRITICAL",
+      "location": "node_modules/crypto-js"
+    }
+  ]
+}

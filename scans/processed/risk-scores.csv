@@ -1,0 +1,280 @@
+finding_id,scanner,finding_type,title,file,original_severity,original_cvss,feature_cvss_severity,feature_confidence,feature_asset_criticality,feature_network_exposure,feature_threat_intel,ai_risk_score,priority
+TRV-eba99720f632e1e2,trivy,vulnerability,@xhmikosr/decompress: Path traversal via symlink chain,Node.js,CRITICAL,9.1,9.1,0.95,5.0,0.3,0.8,8.42,CRITICAL
+NPM-4fcbf32185b9ad3c,npm-audit,dependency,Decompress: Archive extraction can create files and links outside of the target directory,node_modules/decompress,CRITICAL,9.1,9.1,0.9,5.0,0.3,0.8,8.38,CRITICAL
+NPM-9b9ffed390178b98,npm-audit,dependency,@xhmikosr/decompress: Path traversal via symlink chain,node_modules/decompress,CRITICAL,9.1,9.1,0.9,5.0,0.3,0.8,8.38,CRITICAL
+TRV-40c1751cd443e38c,trivy,vulnerability,glibc: stack guard protection bypass,bhargav/juice-shop-target:day1 (debian 13.7),LOW,9.8,9.8,0.95,5.0,0.3,0.6,8.29,CRITICAL
+TRV-1485764f1474503d,trivy,vulnerability,nodejs-jsonwebtoken: verification step bypass with an altered token,Node.js,CRITICAL,9.8,9.8,0.95,5.0,0.3,0.6,8.29,CRITICAL
+TRV-a1756c8181b9c788,trivy,vulnerability,"crypto-js: PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",Node.js,CRITICAL,9.1,9.1,0.95,5.0,0.3,0.6,8.14,CRITICAL
+TRV-0142512ae98e9f15,trivy,vulnerability,Authorization bypass in express-jwt,Node.js,HIGH,9.1,9.1,0.95,5.0,0.3,0.6,8.14,CRITICAL
+TRV-db31c441cc2b7955,trivy,vulnerability,nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties,Node.js,CRITICAL,9.1,9.1,0.95,5.0,0.3,0.6,8.14,CRITICAL
+TRV-64d64bebf37b1ae2,trivy,vulnerability,crypto-js: crypto-js: Insufficient Entropy in Cryptographic Secret Generation via Vulnerable CryptoJS Dependency Chain,Node.js,CRITICAL,9.0,9.0,0.95,5.0,0.3,0.6,8.1,CRITICAL
+NPM-e21119324564b843,npm-audit,dependency,"crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",node_modules/crypto-js,CRITICAL,9.1,9.1,0.9,5.0,0.3,0.6,8.07,CRITICAL
+NPM-e52709edd63a79b0,npm-audit,dependency,crypto-js: Insufficient Entropy in Cryptographic Secret Generation via Vulnerable CryptoJS Dependency Chain,node_modules/crypto-js,CRITICAL,9.0,9.0,0.9,5.0,0.3,0.6,8.07,CRITICAL
+NPM-e4f0bf214466b83d,npm-audit,dependency,Prototype Pollution in lodash,node_modules/sanitize-html/node_modules/lodash,CRITICAL,9.1,9.1,0.9,5.0,0.3,0.6,8.07,CRITICAL
+TRV-3e4313926a810a80,trivy,vulnerability,node-tar: tar: node-tar: Arbitrary file creation via path traversal bypass in hardlink security check,Node.js,HIGH,8.2,8.2,0.95,5.0,0.3,0.7,6.87,HIGH
+TRV-c327d06a20f14496,trivy,vulnerability,glibc: running ldd on malicious ELF leads to code execution because of wrong size computation,bhargav/juice-shop-target:day1 (debian 13.7),LOW,8.8,8.8,0.95,5.0,0.3,0.5,6.86,HIGH
+TRV-2d088cd52e0c8606,trivy,vulnerability,decompress: @xhmikosr/decompress: Decompress: Arbitrary file read/write via crafted archive extraction,Node.js,CRITICAL,8.1,8.1,0.95,5.0,0.3,0.7,6.86,HIGH
+TRV-1b26cbdbe9da6f22,trivy,vulnerability,Forgeable Public/Private Tokens,Node.js,HIGH,8.7,8.7,0.95,5.0,0.3,0.5,6.86,HIGH
+NPM-d12a65069eadc7a9,npm-audit,dependency,Forgeable Public/Private Tokens in jws,node_modules/jws,HIGH,8.7,8.7,0.9,5.0,0.3,0.5,6.85,HIGH
+NPM-278c5f63b76cfc77,npm-audit,dependency,node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal,node_modules/sqlite3/node_modules/tar,HIGH,8.2,8.2,0.9,5.0,0.3,0.7,6.85,HIGH
+NPM-1f53bce0e39cfe55,npm-audit,dependency,Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS,node_modules/sqlite3/node_modules/tar,HIGH,8.8,8.8,0.9,5.0,0.3,0.5,6.84,HIGH
+NPM-82d6ea46ee466407,npm-audit,dependency,Command Injection in marsdb,node_modules/marsdb,CRITICAL,,9.5,0.95,5.0,0.3,0.2,6.72,HIGH
+NPM-aeb09f6cde872c45,npm-audit,dependency,Verification Bypass in jsonwebtoken,node_modules/express-jwt/node_modules/jsonwebtoken,CRITICAL,,9.5,0.9,5.0,0.3,0.2,6.68,HIGH
+TRV-1c403b6dbd9e6c8e,trivy,vulnerability,jsonwebtoken: Insecure default algorithm in jwt.verify() could lead to signature validation bypass,Node.js,MEDIUM,7.6,7.6,0.95,5.0,0.3,0.7,6.68,HIGH
+TRV-e188a1e6b690f08c,trivy,vulnerability,decompress: Decompress: Arbitrary file write leading to remote code execution via crafted ZIP archive (Zip Slip),Node.js,MEDIUM,7.5,7.5,0.95,5.0,0.3,0.7,6.66,HIGH
+TRV-77b2f442000bf0ff,trivy,vulnerability,Moment.js: Path traversal  in moment.locale,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.7,6.66,HIGH
+TRV-75199cb25d5d1666,trivy,vulnerability,uuid: uuid: Out-of-bounds write vulnerability impacts data integrity and confidentiality,Node.js,MEDIUM,7.5,7.5,0.95,5.0,0.3,0.7,6.66,HIGH
+NPM-b221a90714193fb5,npm-audit,dependency,Path Traversal: 'dir/../../filename' in moment.locale,node_modules/express-jwt/node_modules/moment,HIGH,7.5,7.5,0.9,5.0,0.3,0.7,6.61,HIGH
+NPM-245744af97232159,npm-audit,dependency,Transitive dependency vulnerability in pdfkit via crypto-js,node_modules/pdfkit,CRITICAL,,9.5,0.85,5.0,0.3,0.2,6.61,HIGH
+NPM-292bdca95e8d1a62,npm-audit,dependency,uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided,node_modules/uuid,MEDIUM,7.5,7.5,0.9,5.0,0.3,0.7,6.61,HIGH
+TRV-5e85e0ec6fbcba8f,trivy,vulnerability,jsonwebtoken: Unrestricted key type could lead to legacy keys usagen,Node.js,HIGH,8.1,8.1,0.95,5.0,0.3,0.5,6.53,HIGH
+TRV-6a88f949dffa0627,trivy,vulnerability,nodejs-lodash: command injection via template,Node.js,HIGH,7.2,7.2,0.95,5.0,0.3,0.7,6.53,HIGH
+NPM-b6c6a9c36bb84491,npm-audit,dependency,jsonwebtoken unrestricted key type could lead to legacy keys usage ,node_modules/express-jwt/node_modules/jsonwebtoken,HIGH,8.1,8.1,0.9,5.0,0.3,0.5,6.51,HIGH
+NPM-ef19d675a3455868,npm-audit,dependency,Command Injection in lodash,node_modules/sanitize-html/node_modules/lodash,HIGH,7.2,7.2,0.9,5.0,0.3,0.7,6.5,HIGH
+TRV-edd19c6e77b0b5bc,trivy,vulnerability,node-tar: node-tar: Arbitrary file read/write via malicious archive hardlink creation,Node.js,HIGH,7.1,7.1,0.95,5.0,0.3,0.7,6.5,HIGH
+NPM-a614b787d9d0a6e5,npm-audit,dependency,Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction,node_modules/sqlite3/node_modules/tar,HIGH,7.1,7.1,0.9,5.0,0.3,0.7,6.46,HIGH
+TRV-94aa1a00f8f5b6e7,trivy,vulnerability,gcc: libstdc++ integer overflow in `new` operator,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.7,7.7,0.95,5.0,0.3,0.5,6.38,HIGH
+TRV-02590d9a8bfd946a,trivy,vulnerability,gcc: libstdc++ integer overflow in `new` operator,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.7,7.7,0.95,5.0,0.3,0.5,6.38,HIGH
+TRV-770a36d57be5a7c4,trivy,vulnerability,gcc: libstdc++ integer overflow in `new` operator,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.7,7.7,0.95,5.0,0.3,0.5,6.38,HIGH
+TRV-4840dab35e9e0f0b,trivy,vulnerability,gcc: libstdc++ integer overflow in `new` operator,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.7,7.7,0.95,5.0,0.3,0.5,6.38,HIGH
+NPM-90ba76946bee0e38,npm-audit,dependency,Authorization bypass in express-jwt,node_modules/express-jwt,HIGH,7.7,7.7,0.9,5.0,0.3,0.5,6.34,HIGH
+TRV-99c7d86bd5650318,trivy,vulnerability,glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c,bhargav/juice-shop-target:day1 (debian 13.7),LOW,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-acc755502fa307ed,trivy,vulnerability,glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c,bhargav/juice-shop-target:day1 (debian 13.7),LOW,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-3b17c76edba64c19,trivy,vulnerability,openssl: OpenSSL: Denial of Service via unenforced QUIC connection flow control,bhargav/juice-shop-target:day1 (debian 13.7),HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-2c22cfd4415b64e7,trivy,vulnerability,decode-uri-component: decode-uri-component: Denial of Service via crafted input,Node.js,MEDIUM,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-cc2896bf50e489a5,trivy,vulnerability,socket.io: engine.io: Socket.IO: Denial of Service via invalid binary POST requests,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-5ee26df448735caf,trivy,vulnerability,http-cache-semantics: Regular Expression Denial of Service (ReDoS) vulnerability,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-b902e3ccb4d0fa7d,trivy,vulnerability,http-cache-semantics: http-cache-semantics: Information Disclosure via max-stale directive,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-7c350c1816e303cd,trivy,vulnerability,node-jws: auth0/node-jws: Improper signature verification in HS256 algorithm,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-9cdd71daab4fa667,trivy,vulnerability,minimatch: minimatch: Denial of Service via specially crafted glob patterns,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-ee235035d38f1255,trivy,vulnerability,nodejs-moment: Regular expression denial of service,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-53b0b9282438dee1,trivy,vulnerability,Multer vulnerable to Denial of Service via memory leaks from unclosed streams,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-b1b8a9105561d43e,trivy,vulnerability,Multer vulnerable to Denial of Service from maliciously crafted requests,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-993e1ee68cec2b2f,trivy,vulnerability,multer: Multer: Denial of Service via dropped file upload connections,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-cd5cec0116cca9ca,trivy,vulnerability,multer: Multer: Denial of Service via malformed requests,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-b91e43a7b0dbd19d,trivy,vulnerability,multer: Multer: Denial of Service via malformed requests,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-dcc2e19446933b66,trivy,vulnerability,multer: Multer: Denial of Service via deeply nested field names in multipart form data,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-d4ba2f049268f4c6,trivy,vulnerability,multer: Multer: Denial of Service via crafted multipart field names,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-d2f8151b1bf5ad26,trivy,vulnerability,multer: Multer: Denial of Service via oversized array index in field names,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-aa948832b8c1ad81,trivy,vulnerability,sanitize-html: insecure global regular expression replacement logic may lead to ReDoS,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-a46bbcdb8b7850fd,trivy,vulnerability,socket.io: Socket.IO: Denial of Service due to excessive buffering of specially crafted packets,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-4db8f13b0c967249,trivy,vulnerability,socket.io-parser: Socket.IO: Denial of Service via memory exhaustion from crafted packets,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-97c39dc48e3389f0,trivy,vulnerability,socket.io parser is a socket.io encoder and decoder written in JavaScr ...,Node.js,MEDIUM,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-0e36e29fb8fdcb1c,trivy,vulnerability,tar: node-tar: Denial of Service via crafted gzip bomb,Node.js,CRITICAL,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-a5b90679507fbeb7,trivy,vulnerability,tar: Node-tar: Denial of Service via malformed tar archive header,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-39aef721d67625e1,trivy,vulnerability,tar: node-tar: Denial of Service via crafted long-path tar archive,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-703c545a5635ffca,trivy,vulnerability,node-tar: node-tar: Denial of Service due to incorrect PAX path handling,Node.js,MEDIUM,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-b5abc2e31fbe699c,trivy,vulnerability,ws: ws: Denial of Service via memory exhaustion from small WebSocket fragments,Node.js,HIGH,7.5,7.5,0.95,5.0,0.3,0.5,6.3,HIGH
+TRV-037c0c7a2e310d93,trivy,secret,Asymmetric Private Key,build/lib/insecurity.js,HIGH,,7.5,0.85,5.0,0.36,0.5,6.27,HIGH
+NPM-4518ee31bdcecab5,npm-audit,dependency,Socket.IO: Engine.IO Polling Transport Connection Exhaustion,node_modules/engine.io,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-7fa90d39d1f6c863,npm-audit,dependency,http-cache-semantics vulnerable to Regular Expression Denial of Service,node_modules/http-cache-semantics,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-903d5321a6fc06c2,npm-audit,dependency,http-cache-semantics max-stale handling can disclose cross-user cached responses,node_modules/http-cache-semantics,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-bbd0340f31b28f21,npm-audit,dependency,auth0/node-jws Improperly Verifies HMAC Signature,node_modules/jws,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-23d269dd04067c19,npm-audit,dependency,minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments,node_modules/replace/node_modules/minimatch,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-bc4a235a9956a61e,npm-audit,dependency,minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions,node_modules/replace/node_modules/minimatch,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-44494ae4d4678830,npm-audit,dependency,Regular Expression Denial of Service in moment,node_modules/express-jwt/node_modules/moment,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-6c409aec7f82064a,npm-audit,dependency,Sanitize-html Vulnerable To REDoS Attacks,node_modules/sanitize-html,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-ba173cc1885e68b2,npm-audit,dependency,Socket.IO: Zero-attachment Memory Exhaustion,node_modules/socket.io-parser,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-21555ca3d3d77fad,npm-audit,dependency,node-tar: Decompression/parse DoS via unlimited input,node_modules/sqlite3/node_modules/tar,CRITICAL,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-c1842229e11fe6e6,npm-audit,dependency,node-tar: Negative tar entry size causes infinite loop in archive replace,node_modules/sqlite3/node_modules/tar,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-50c87ead01572caa,npm-audit,dependency,node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection,node_modules/sqlite3/node_modules/tar,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-f12eac262fa42134,npm-audit,dependency,ws affected by a DoS when handling a request with many HTTP headers,node_modules/engine.io-client/node_modules/ws,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+NPM-da721a515f5dea84,npm-audit,dependency,ws: Memory exhaustion DoS from tiny fragments and data chunks,node_modules/engine.io-client/node_modules/ws,HIGH,7.5,7.5,0.9,5.0,0.3,0.5,6.25,HIGH
+TRV-659580d8cb20ff89,trivy,vulnerability,openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission,bhargav/juice-shop-target:day1 (debian 13.7),HIGH,7.4,7.4,0.95,5.0,0.3,0.5,6.25,HIGH
+TRV-363039056f7cd947,trivy,vulnerability,socket.io: Unhandled 'error' event,Node.js,MEDIUM,7.3,7.3,0.95,5.0,0.3,0.5,6.22,HIGH
+TRV-655790a7d117738c,trivy,secret,Asymmetric Private Key,lib/insecurity.ts,HIGH,,7.5,0.85,5.0,0.3,0.5,6.21,HIGH
+NPM-92e5f75316ebbaf7,npm-audit,dependency,socket.io has an unhandled 'error' event,node_modules/socket.io,MEDIUM,7.3,7.3,0.9,5.0,0.3,0.5,6.18,HIGH
+NPM-5a7291e2f7b05b06,npm-audit,dependency,Insufficient validation when decoding a Socket.IO packet,node_modules/socket.io-parser,MEDIUM,7.3,7.3,0.9,5.0,0.3,0.5,6.18,HIGH
+SEM-fecb0687a0cf333d,semgrep,code,Express Sequelize Injection,routes/login.ts,HIGH,,7.5,0.9,5.0,0.36,0.4,6.16,HIGH
+SEM-af5a7b97aa1e2415,semgrep,code,Express Sequelize Injection,routes/search.ts,HIGH,,7.5,0.9,5.0,0.36,0.4,6.16,HIGH
+TRV-11ea01dbe21fd780,trivy,vulnerability,gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+TRV-c434476aa987db13,trivy,vulnerability,glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+TRV-c4afd9619d0abb85,trivy,vulnerability,glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+TRV-40b7722b91f8ab4e,trivy,vulnerability,gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+TRV-34bd32349a01d04b,trivy,vulnerability,gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+TRV-0fe05fb0777274fe,trivy,vulnerability,gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,7.0,7.0,0.95,5.0,0.3,0.5,6.1,HIGH
+SEM-15c15c676b89758a,semgrep,code,Express Sequelize Injection,data/static/codefixes/dbSchemaChallenge_1.ts,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+SEM-be04a005d47b7c1b,semgrep,code,Express Sequelize Injection,data/static/codefixes/dbSchemaChallenge_3.ts,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+SEM-364276736d10d9c1,semgrep,code,Express Sequelize Injection,data/static/codefixes/unionSqlInjectionChallenge_1.ts,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+SEM-cfa3f7244fafd1bf,semgrep,code,Express Sequelize Injection,data/static/codefixes/unionSqlInjectionChallenge_3.ts,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+NPM-d3808b0466e0a937,npm-audit,dependency,@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument,node_modules/@cyclonedx/cyclonedx-npm,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+NPM-38931cc522cc2811,npm-audit,dependency,@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows,node_modules/@cyclonedx/cyclonedx-npm,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+NPM-311a09f0c4842732,npm-audit,dependency,node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization,node_modules/sqlite3/node_modules/tar,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+NPM-0e303cd05a921507,npm-audit,dependency,tar has Hardlink Path Traversal via Drive-Relative Linkpath,node_modules/sqlite3/node_modules/tar,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+NPM-1f6df5150a0c9062,npm-audit,dependency,node-tar Symlink Path Traversal via Drive-Relative Linkpath,node_modules/sqlite3/node_modules/tar,HIGH,,7.5,0.9,5.0,0.3,0.4,6.07,HIGH
+TRV-e788e305b1e59329,trivy,secret,Asymmetric Private Key,infrastructure/terraform/networking.tf,HIGH,,7.5,0.85,5.0,0.21,0.5,6.04,HIGH
+TRV-1b97a3cf34dcb2fa,trivy,secret,Asymmetric Private Key,terraform/networking.tf,HIGH,,7.5,0.85,5.0,0.21,0.5,6.04,HIGH
+TRV-e1e04ca6f61661b4,trivy,vulnerability,jsonwebtoken: Insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC,Node.js,MEDIUM,6.3,6.3,0.95,5.0,0.3,0.55,5.91,MEDIUM
+TRV-418e6604fc25b57c,trivy,vulnerability,node-tar: hardlink path traversal via drive-relative linkpath,Node.js,HIGH,6.3,6.3,0.95,5.0,0.3,0.55,5.91,MEDIUM
+NPM-9706f014b9b4fe56,npm-audit,dependency,decompress: Arbitrary File Write via Archive Extraction (Zip Slip),node_modules/decompress,MEDIUM,6.4,6.4,0.9,5.0,0.3,0.55,5.9,MEDIUM
+NPM-1a33a600c822e7a5,npm-audit,dependency,jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify(),node_modules/express-jwt/node_modules/jsonwebtoken,MEDIUM,6.4,6.4,0.9,5.0,0.3,0.55,5.9,MEDIUM
+SEM-48a3f2fca6390344,semgrep,code,Detected Generic Secret,data/static/users.yml,HIGH,,7.5,0.5,5.0,0.3,0.4,5.81,MEDIUM
+SEM-ab87fbbab31d7c14,semgrep,code,Gha Curl Pipe Shell,.github/workflows/ci.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-142bf39924c0a296,semgrep,code,Run Shell Injection,.github/workflows/update-challenges-ebook.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-73a038b5a3b42465,semgrep,code,Run Shell Injection,.github/workflows/update-challenges-www-legacy.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-134f11a201a298df,semgrep,code,Run Shell Injection,.github/workflows/update-challenges-www-legacy.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-c573c45a9339c4a3,semgrep,code,Run Shell Injection,.github/workflows/update-challenges-www.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-1c0e214dfbd02fd9,semgrep,code,Run Shell Injection,.github/workflows/update-challenges-www.yml,HIGH,,7.5,0.9,5.0,0.15,0.4,5.78,MEDIUM
+SEM-fba09e34bcf33828,semgrep,code,Code String Concat,routes/userProfile.ts,HIGH,,7.5,0.9,5.0,0.36,0.2,5.78,MEDIUM
+TRV-9e50d33c8c0afc6b,trivy,vulnerability,node-tar: tar: node-tar: Arbitrary file overwrite and symlink poisoning via unsanitized linkpaths in archives,Node.js,HIGH,6.1,6.1,0.95,5.0,0.3,0.55,5.78,MEDIUM
+TRV-fe3f0ef39a09627b,trivy,vulnerability,glibc: Buffer Overflow in strfmon right-justification padding,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,6.8,6.8,0.95,5.0,0.3,0.35,5.73,MEDIUM
+TRV-9667b1227e2e629a,trivy,vulnerability,Out-of-bounds Read,Node.js,HIGH,,7.5,0.95,5.0,0.3,0.2,5.72,MEDIUM
+TRV-587c0ead38603888,trivy,vulnerability,Verification Bypass,Node.js,HIGH,,7.5,0.95,5.0,0.3,0.2,5.72,MEDIUM
+NPM-ba206f9c82edb89a,npm-audit,dependency,Prototype Pollution in lodash,node_modules/sanitize-html/node_modules/lodash,HIGH,,7.5,0.9,5.0,0.3,0.2,5.71,MEDIUM
+NPM-f23eec18b11593eb,npm-audit,dependency,minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern,node_modules/replace/node_modules/minimatch,HIGH,,7.5,0.9,5.0,0.3,0.2,5.71,MEDIUM
+NPM-429c539bfc3395f4,npm-audit,dependency,socket.io allows an unbounded number of binary attachments,node_modules/socket.io-parser,HIGH,,7.5,0.9,5.0,0.3,0.2,5.71,MEDIUM
+TRV-def024a4a6b28ce9,trivy,vulnerability,glibc: glibc: Out-of-bounds write via TSIG record processing,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.55,5.71,MEDIUM
+TRV-9930c327a51bb9ff,trivy,vulnerability,openssl: openssl: Denial of Service via out-of-bounds write during TLS context switch,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.55,5.71,MEDIUM
+NPM-263d581d69d81d04,npm-audit,dependency,Transitive dependency vulnerability in cacache via tar,node_modules/sqlite3/node_modules/cacache,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-0ab792773861f160,npm-audit,dependency,"Transitive dependency vulnerability in cacheable-request via http-cache-semantics, normalize-url",node_modules/cacheable-request,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-ae9d4356eecb74a9,npm-audit,dependency,"Transitive dependency vulnerability in engine.io-client via parseuri, ws",node_modules/engine.io-client,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-6584d272d14336c7,npm-audit,dependency,"Transitive dependency vulnerability in make-fetch-happen via cacache, http-proxy-agent",node_modules/sqlite3/node_modules/make-fetch-happen,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-d0bf805a0ee76019,npm-audit,dependency,"Transitive dependency vulnerability in node-gyp via make-fetch-happen, tar",node_modules/sqlite3/node_modules/node-gyp,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-e822ecc83e352237,npm-audit,dependency,Transitive dependency vulnerability in replace via minimatch,node_modules/replace,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-2f4a374aafbd1d22,npm-audit,dependency,"Transitive dependency vulnerability in socket.io-client via engine.io-client, parseuri, socket.io-parser",node_modules/socket.io-client,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+NPM-38539593e386de6e,npm-audit,dependency,"Transitive dependency vulnerability in sqlite3 via node-gyp, tar",node_modules/sqlite3,HIGH,,7.5,0.85,5.0,0.3,0.2,5.66,MEDIUM
+TRV-10a86e8c1daaead3,trivy,vulnerability,glibc: glibc: Application crash or uninitialized memory read via crafted DNS response,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+TRV-9f806032cdd01ae5,trivy,vulnerability,engine.io: Specially crafted HTTP request can trigger an uncaught exception,Node.js,MEDIUM,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+TRV-c3a6dcc5aa39ac86,trivy,vulnerability,lodash: Prototype pollution in utilities function,Node.js,LOW,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+TRV-6ee33509d06a7d1f,trivy,vulnerability,minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions,Node.js,HIGH,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+TRV-4566ef07c3a82603,trivy,vulnerability,moment.js: regular expression denial of service,Node.js,MEDIUM,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+TRV-705d27cc702e1de2,trivy,vulnerability,Sandbox escape in notevil and argencoders-notevil,Node.js,MEDIUM,6.5,6.5,0.95,5.0,0.3,0.35,5.63,MEDIUM
+NPM-45d1c920ddba105d,npm-audit,dependency,Uncaught exception in engine.io,node_modules/engine.io,MEDIUM,6.5,6.5,0.9,5.0,0.3,0.35,5.58,MEDIUM
+NPM-f6f2d52e4414c7d8,npm-audit,dependency,Prototype Pollution in lodash,node_modules/sanitize-html/node_modules/lodash,MEDIUM,6.5,6.5,0.9,5.0,0.3,0.35,5.58,MEDIUM
+NPM-34c3244d5a028703,npm-audit,dependency,lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`,node_modules/sanitize-html/node_modules/lodash,MEDIUM,6.5,6.5,0.9,5.0,0.3,0.35,5.58,MEDIUM
+NPM-3212fed3f69f0b56,npm-audit,dependency,Regular Expression Denial of Service in moment,node_modules/express-jwt/node_modules/moment,MEDIUM,6.5,6.5,0.9,5.0,0.3,0.35,5.58,MEDIUM
+NPM-f22b2ee1a6d1d306,npm-audit,dependency,Sandbox escape in notevil and argencoders-notevil,node_modules/notevil,MEDIUM,6.5,6.5,0.9,5.0,0.3,0.35,5.58,MEDIUM
+TRV-ae1a4a9f282d5a3b,trivy,vulnerability,tar: tar: File overwrite via drive-relative symlink traversal,Node.js,HIGH,5.5,5.5,0.95,5.0,0.3,0.55,5.49,MEDIUM
+TRV-4340a12b4e3d8afd,trivy,vulnerability,decompress: Decompress: File disclosure and corruption via arbitrary hardlink creation,Node.js,MEDIUM,6.1,6.1,0.95,5.0,0.3,0.35,5.47,MEDIUM
+TRV-ae84269d89877448,trivy,vulnerability,XSS - Sanitization not applied recursively,Node.js,MEDIUM,6.1,6.1,0.95,5.0,0.3,0.35,5.47,MEDIUM
+TRV-4a26f2e7979ac1b8,trivy,vulnerability,Cross-Site Scripting in sanitize-html,Node.js,MEDIUM,6.1,6.1,0.95,5.0,0.3,0.35,5.47,MEDIUM
+TRV-f4d545e2fb560276,trivy,vulnerability,sanitize-html: sanitize-html cross site scripting,Node.js,MEDIUM,6.1,6.1,0.95,5.0,0.3,0.35,5.47,MEDIUM
+TRV-8fc781b6e6de3bff,trivy,vulnerability,ApostropheCMS: Mutation-XSS / allowedTags bypass via literal `</textarea/>` solidus close,Node.js,MEDIUM,6.1,6.1,0.95,5.0,0.3,0.35,5.47,MEDIUM
+NPM-af4013c4ccbb2d60,npm-audit,dependency,Cross-Site Scripting in sanitize-html,node_modules/sanitize-html,MEDIUM,6.1,6.1,0.9,5.0,0.3,0.35,5.42,MEDIUM
+NPM-0b24a3c5fe6f2991,npm-audit,dependency,sanitize-html is vulnerable to XSS through incomprehensive sanitization,node_modules/sanitize-html,MEDIUM,6.1,6.1,0.9,5.0,0.3,0.35,5.42,MEDIUM
+NPM-16ec746b00d42f07,npm-audit,dependency,ApostropheCMS: Mutation-XSS / allowedTags bypass via literal `</textarea/>` solidus close,node_modules/sanitize-html,MEDIUM,6.1,6.1,0.9,5.0,0.3,0.35,5.42,MEDIUM
+TRV-fb0ce23f211d51a7,trivy,vulnerability,glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-5883b3b3f76f4d8d,trivy,vulnerability,glibc: Non-progress DoS in SHIFT_JISX0213 -&gt,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-3a9f1e15d5d6ac17,trivy,vulnerability,glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-4a771fbe47dcf732,trivy,vulnerability,openssl: OpenSSL: Private key recovery via timing side-channel in generic elliptic curve operations,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-a551c217bb41e6a3,trivy,vulnerability,openssl: openssl: Denial of Service via crafted CMP certificate revocation response,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-d342e1f0cba5e84d,trivy,vulnerability,openssl: OpenSSL: Private key recovery via SM2 timing side-channel,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-a48f0f8630865fbe,trivy,vulnerability,minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns,Node.js,HIGH,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-74ffe6939c52ea77,trivy,vulnerability,node-tar: tar: node-tar: Arbitrary file overwrite via Unicode path collision race condition,Node.js,HIGH,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+TRV-26b2a918c6ccaa95,trivy,vulnerability,nodejs-ws: denial of service when handling a request with many HTTP headers,Node.js,HIGH,5.9,5.9,0.95,5.0,0.3,0.35,5.39,MEDIUM
+SEM-8c1452b918928761,semgrep,code,Remote Property Injection,routes/currentUser.ts,HIGH,,7.5,0.5,5.0,0.36,0.2,5.38,MEDIUM
+SEM-eb75b6481189d717,semgrep,code,Detected Jwt Token,frontend/src/app/app.guard.spec.ts,HIGH,,7.5,0.5,5.0,0.3,0.2,5.37,MEDIUM
+SEM-2bfbb32bfc2ece1d,semgrep,code,Detected Jwt Token,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,HIGH,,7.5,0.5,5.0,0.3,0.2,5.37,MEDIUM
+SEM-0bfaaf2b5c17bc22,semgrep,code,Detected Jwt Token,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,HIGH,,7.5,0.5,5.0,0.3,0.2,5.37,MEDIUM
+TRV-f59ea5dbbfafa991,trivy,vulnerability,glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,4.9,4.9,0.95,5.0,0.3,0.55,5.34,MEDIUM
+NPM-2a0b7b53b4c8114b,npm-audit,dependency,jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC,node_modules/express-jwt/node_modules/jsonwebtoken,MEDIUM,5.0,5.0,0.9,5.0,0.3,0.55,5.32,MEDIUM
+TRV-3187a3d13d183d3c,trivy,secret,JWT token,frontend/src/app/app.guard.spec.ts,MEDIUM,,5.5,0.85,5.0,0.3,0.5,5.31,MEDIUM
+TRV-fdabacc8d6be0da7,trivy,secret,JWT token,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,MEDIUM,,5.5,0.85,5.0,0.3,0.5,5.31,MEDIUM
+TRV-87c94ed19d824388,trivy,vulnerability,zlib versions 1.3.1.2 through 1.3.2 contain a heap buffer overflow vul ...,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,,5.5,0.95,5.0,0.3,0.4,5.28,MEDIUM
+TRV-9074478ca4b05885,trivy,vulnerability,lodash: Prototype pollution in utilities function,Node.js,HIGH,5.6,5.6,0.95,5.0,0.3,0.35,5.26,MEDIUM
+SEM-572a6486bdfa8a2b,semgrep,code,Hardcoded Jwt Secret,lib/insecurity.ts,MEDIUM,,5.5,0.9,5.0,0.3,0.4,5.25,MEDIUM
+TRV-fd2e521a5db1faee,trivy,vulnerability,glibc: glibc: Process abort due to invalid memory in wordexp,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.5,5.5,0.95,5.0,0.3,0.35,5.23,MEDIUM
+TRV-8f6280e1a5d3fb48,trivy,vulnerability,zlib: zlib: Denial of Service via infinite loop in CRC32 combine functions,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.5,5.5,0.95,5.0,0.3,0.35,5.23,MEDIUM
+TRV-8e9a86ad5f1ae999,trivy,vulnerability,node-tar: node-tar: File smuggling due to inconsistent tar archive parsing,Node.js,MEDIUM,5.5,5.5,0.95,5.0,0.3,0.35,5.23,MEDIUM
+NPM-028818a69e4f8f39,npm-audit,dependency,decompress allows arbitrary hardlink creation during archive extraction,node_modules/decompress,MEDIUM,5.5,5.5,0.9,5.0,0.3,0.35,5.21,MEDIUM
+TRV-d4b88c5810d15a91,trivy,vulnerability,glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-28857b847b3785c0,trivy,vulnerability,glibc: ASLR bypass using cache of thread stack and heap,bhargav/juice-shop-target:day1 (debian 13.7),LOW,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-264cca6dc96ab563,trivy,vulnerability,glibc: information disclosure of heap addresses of pthread_created thread,bhargav/juice-shop-target:day1 (debian 13.7),LOW,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-9d4b337344c7455d,trivy,vulnerability,openssl: openssl: Denial of Service via inefficient QUIC stream reassembly,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-fd70e8d0ef76468b,trivy,vulnerability,openssl: openssl: Denial of Service via excessive QUIC packet buffer retention,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-5455e786bc55651d,trivy,vulnerability,openssl: OpenSSL: Denial of Service via undersized DTLS record,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-75d795869615f0fa,trivy,vulnerability,openssl: OpenSSL: Denial of Service via unbounded QUIC connection identifier backlog,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-4a45c6de7fa02403,trivy,vulnerability,file-type: file-type: Denial of Service due to infinite loop in ASF file parsing,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-6e238f992bc2faa1,trivy,vulnerability,nodejs-got: missing verification of requested URLs allows redirects to UNIX sockets,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-20a33c5e93cf28ad,trivy,vulnerability,lodash: Lodash: Prototype pollution allows deletion of built-in prototype properties via array path bypass,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-c75c7a3dc20e704a,trivy,vulnerability,multer: Multer vulnerable to Denial of Service via unhandled exception,Node.js,HIGH,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-227965c1a1ab1c46,trivy,vulnerability,multer: Multer Denial of Service,Node.js,HIGH,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-a8793eb6c0193066,trivy,vulnerability,sanitize-html: improper handling of internationalized domain name (IDN) can lead to bypass hostname whitelist validation,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-ed71b1ef2bc6f2d6,trivy,vulnerability,"sanitize-html: improper validation of hostnames set by the ""allowedIframeHostnames"" option can lead to bypass hostname whitelist for iframe element",Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-3ad76017d3d0df09,trivy,vulnerability,sanitize-html: Information Exposure when used on the backend,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-817c3f4b2bfa78d9,trivy,vulnerability,node-tar: node-tar: Denial of Service via crafted archive with NUL bytes in metadata,Node.js,MEDIUM,5.3,5.3,0.95,5.0,0.3,0.35,5.15,MEDIUM
+TRV-5fdb7a56203659fe,trivy,vulnerability,glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions,bhargav/juice-shop-target:day1 (debian 13.7),LOW,4.0,4.0,0.95,5.0,0.3,0.65,5.14,MEDIUM
+NPM-9e0641f067eec434,npm-audit,dependency,file-type affected by infinite loop in ASF parser on malformed input with zero-size sub-header,node_modules/file-type,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-67d77bbe742b1a52,npm-audit,dependency,Got allows a redirect to a UNIX socket,node_modules/got,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-8f8bb3c5b59dd389,npm-audit,dependency,Improper Input Validation in sanitize-html,node_modules/sanitize-html,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-426fff4928b93bfd,npm-audit,dependency,Improper Input Validation in sanitize-html,node_modules/sanitize-html,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-4b1ae92c5e834e01,npm-audit,dependency,sanitize-html Information Exposure vulnerability,node_modules/sanitize-html,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-550d5bc95f331757,npm-audit,dependency,node-tar: Process crash via PAX numeric path type confusion,node_modules/sqlite3/node_modules/tar,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+NPM-873e2b8cf092f3ef,npm-audit,dependency,node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records,node_modules/sqlite3/node_modules/tar,MEDIUM,5.3,5.3,0.9,5.0,0.3,0.35,5.1,MEDIUM
+TRV-09fe4ef2526c9512,trivy,vulnerability,glibc: nscd stack overflow leads to degraded DNS resolution,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,4.2,4.2,0.95,5.0,0.3,0.55,5.09,MEDIUM
+TRF-41027396cc4d5252,trufflehog,secret,Exposed JWT Secret,test/api/user.test.ts,MEDIUM,,5.5,0.8,5.0,0.15,0.5,5.09,MEDIUM
+TRF-033785c7f9cd2345,trufflehog,secret,Exposed JWT Secret,test/cypress/e2e/forgedJwt.spec.ts,MEDIUM,,5.5,0.8,5.0,0.15,0.5,5.09,MEDIUM
+TRF-f79c6b2677300416,trufflehog,secret,Exposed JWT Secret,test/server/currentUser.unit.test.ts,MEDIUM,,5.5,0.8,5.0,0.15,0.5,5.09,MEDIUM
+TRV-2df545ddfff5d6a4,trivy,vulnerability,openssl: openssl: information disclosure via non-constant-time SM2 scalar multiplication on ARM64 and RISC-V,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,4.7,4.7,0.95,5.0,0.3,0.35,4.99,MEDIUM
+SEM-dd679c2035970373,semgrep,code,Express Open Redirect,routes/redirect.ts,MEDIUM,,5.5,0.9,5.0,0.36,0.2,4.97,MEDIUM
+NPM-676b811e3fbe7b12,npm-audit,dependency,Out-of-bounds Read in base64url,node_modules/base64url,MEDIUM,,5.5,0.95,5.0,0.3,0.2,4.94,MEDIUM
+TRV-afa7b21ec8e62e21,trivy,vulnerability,Cross Site Scripting,Node.js,MEDIUM,,5.5,0.95,5.0,0.3,0.2,4.94,MEDIUM
+NPM-be92ac4eb0d1490c,npm-audit,dependency,decode-uri-component: Denial of service via exponential decoding of malformed percent-encoded input,node_modules/decode-uri-component,MEDIUM,,5.5,0.9,5.0,0.3,0.2,4.91,MEDIUM
+NPM-dff274a47cfa73b6,npm-audit,dependency,parse-uri Regular expression Denial of Service (ReDoS),node_modules/parseuri,MEDIUM,,5.5,0.9,5.0,0.3,0.2,4.91,MEDIUM
+NPM-5261d48d5faaa847,npm-audit,dependency,Cross-Site Scripting in sanitize-html,node_modules/sanitize-html,MEDIUM,,5.5,0.9,5.0,0.3,0.2,4.91,MEDIUM
+NPM-86f93d61cbcb760b,npm-audit,dependency,"node-tar applies PAX size override to intermediary GNU long-name/long-link headers, causing tar parser interpretation differential (file smuggling)",node_modules/sqlite3/node_modules/tar,MEDIUM,,5.5,0.9,5.0,0.3,0.2,4.91,MEDIUM
+TRV-eb744ea56a3302a6,trivy,vulnerability,@tootallnate/once: @tootallnate/once: Denial of Service due to incorrect control flow scoping with AbortSignal,Node.js,LOW,4.0,4.0,0.95,5.0,0.3,0.35,4.9,MEDIUM
+SEM-475f2ae9651b5eb0,semgrep,code,Path Join Resolve Traversal,lib/antiCheat.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.4,4.88,MEDIUM
+SEM-324e3337890179b5,semgrep,code,Hardcoded Hmac Key,lib/insecurity.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.4,4.88,MEDIUM
+SEM-d9d94527f806b11c,semgrep,code,Hardcoded Hmac Key,lib/insecurity.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.4,4.88,MEDIUM
+NPM-1217ea2092285975,npm-audit,dependency,"Transitive dependency vulnerability in download via decompress, got",node_modules/download,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-0194e8e02a7cd1a5,npm-audit,dependency,Transitive dependency vulnerability in istanbul-lib-processinfo via uuid,node_modules/istanbul-lib-processinfo,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-13e1ad70ebb39304,npm-audit,dependency,Transitive dependency vulnerability in jwa via base64url,node_modules/jwa,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-41528d6cb0aece8e,npm-audit,dependency,Transitive dependency vulnerability in normalize-url via query-string,node_modules/normalize-url,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-6633410e2fce0340,npm-audit,dependency,Transitive dependency vulnerability in nyc via istanbul-lib-processinfo,node_modules/nyc,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-f1d62668ae452e2b,npm-audit,dependency,Transitive dependency vulnerability in query-string via decode-uri-component,node_modules/query-string,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+NPM-e059d36537ac3c59,npm-audit,dependency,Transitive dependency vulnerability in sequelize via uuid,node_modules/sequelize,MEDIUM,,5.5,0.85,5.0,0.3,0.2,4.86,MEDIUM
+TRV-6187223fa2a4ad69,trivy,vulnerability,glibc: Fix out-of-bounds array write in tdelete,bhargav/juice-shop-target:day1 (debian 13.7),MEDIUM,4.2,4.2,0.95,5.0,0.3,0.35,4.86,MEDIUM
+SEM-a465e3d52d70fa38,semgrep,code,Express Res Sendfile,routes/fileServer.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-25bf1c9547119a4b,semgrep,code,Express Res Sendfile,routes/keyServer.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-1d2cfeb7f6bde635,semgrep,code,Express Res Sendfile,routes/logfileServer.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-9b4dfbd874e8a55e,semgrep,code,Express Res Sendfile,routes/quarantineServer.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-e96d0eb4f67f206c,semgrep,code,Express Check Directory Listing,server.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-8b9578bfb8fe2e2b,semgrep,code,Express Check Directory Listing,server.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-e909f97e1a2e8840,semgrep,code,Express Check Directory Listing,server.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-417df79d60fa8707,semgrep,code,Express Check Directory Listing,server.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-cdd381ea5689d0e8,semgrep,code,Express Check Directory Listing,server.ts,MEDIUM,,5.5,0.7,5.0,0.36,0.2,4.81,MEDIUM
+SEM-eefe8a9c1228ccbb,semgrep,code,Aws Subnet Has Public Ip Address,data/static/codefixes/iacLeakedKeyChallenge_1.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-18e36eaca39bcbee,semgrep,code,Insecure Load Balancer Tls Version,data/static/codefixes/iacLeakedKeyChallenge_1.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-a404282d03be2390,semgrep,code,Aws Subnet Has Public Ip Address,data/static/codefixes/iacLeakedKeyChallenge_2.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-0bc936d249183610,semgrep,code,Insecure Load Balancer Tls Version,data/static/codefixes/iacLeakedKeyChallenge_2.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-ff8cc0c645987bf3,semgrep,code,Aws Subnet Has Public Ip Address,data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-c4a885ee690af74e,semgrep,code,Insecure Load Balancer Tls Version,data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf,MEDIUM,,5.5,0.7,5.0,0.3,0.2,4.71,MEDIUM
+SEM-e42e9ff05916d185,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/ci.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-183c8a4b47d7f598,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/codeql-analysis.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-4da1cb4f841ef317,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/codeql-analysis.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-b0d564b133df450e,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/codeql-analysis.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-833c3856cf442fc6,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/image_actions.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-f26814be43954ef4,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/image_actions.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-0a76755250a80e9b,semgrep,code,Github Actions Mutable Action Tag,.github/workflows/image_actions.yml,MEDIUM,,5.5,0.9,5.0,0.15,0.2,4.66,MEDIUM
+SEM-29dc6b023c8ce581,semgrep,code,Eval Detected,routes/captcha.ts,MEDIUM,,5.5,0.5,5.0,0.36,0.2,4.6,MEDIUM
+SEM-36c34f78ef64a8ef,semgrep,code,Eval Detected,routes/userProfile.ts,MEDIUM,,5.5,0.5,5.0,0.36,0.2,4.6,MEDIUM
+SEM-293b3b3c39a06b62,semgrep,code,Unknown Value With Script Tag,routes/videoHandler.ts,MEDIUM,,5.5,0.5,5.0,0.36,0.2,4.6,MEDIUM
+SEM-77e74e7057f26b73,semgrep,code,Aws Subnet Has Public Ip Address,infrastructure/terraform/networking.tf,MEDIUM,,5.5,0.7,5.0,0.21,0.2,4.56,MEDIUM
+SEM-93f979f327adda75,semgrep,code,Insecure Load Balancer Tls Version,infrastructure/terraform/networking.tf,MEDIUM,,5.5,0.7,5.0,0.21,0.2,4.56,MEDIUM
+SEM-9549d0a0c799465e,semgrep,code,Aws Subnet Has Public Ip Address,terraform/networking.tf,MEDIUM,,5.5,0.7,5.0,0.21,0.2,4.56,MEDIUM
+SEM-694b4c82c6ccb339,semgrep,code,Insecure Load Balancer Tls Version,terraform/networking.tf,MEDIUM,,5.5,0.7,5.0,0.21,0.2,4.56,MEDIUM
+SEM-455b295942da07aa,semgrep,code,Aws Elb Access Logs Not Enabled,data/static/codefixes/iacLeakedKeyChallenge_1.tf,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-dfb8e36e1a05a6cf,semgrep,code,Aws Elb Access Logs Not Enabled,data/static/codefixes/iacLeakedKeyChallenge_2.tf,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-16f4ed3ee754ae9f,semgrep,code,Aws Elb Access Logs Not Enabled,data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-52bd0a7e5fc44a13,semgrep,code,Prototype Pollution Loop,frontend/src/hacking-instructor/helpers/helpers.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-72fc807f1939df0c,semgrep,code,Detect Non Literal Regexp,lib/codingChallenges.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-49cca436c81b81e0,semgrep,code,Detect Non Literal Regexp,lib/codingChallenges.ts,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-e7ed48c392451056,semgrep,code,Template Explicit Unescape,views/promotionVideo.pug,MEDIUM,,5.5,0.5,5.0,0.3,0.2,4.51,MEDIUM
+SEM-93fc59b6df5882df,semgrep,code,Aws Cloudwatch Log Group Unencrypted,infrastructure/terraform/main.tf,MEDIUM,,5.5,0.5,5.0,0.21,0.2,4.36,MEDIUM
+SEM-15b32b6ebf58c7e8,semgrep,code,Aws Elb Access Logs Not Enabled,infrastructure/terraform/networking.tf,MEDIUM,,5.5,0.5,5.0,0.21,0.2,4.36,MEDIUM
+SEM-19f264486524f83f,semgrep,code,Aws Cloudwatch Log Group Unencrypted,terraform/main.tf,MEDIUM,,5.5,0.5,5.0,0.21,0.2,4.36,MEDIUM
+SEM-442863b6ddf79620,semgrep,code,Aws Elb Access Logs Not Enabled,terraform/networking.tf,MEDIUM,,5.5,0.5,5.0,0.21,0.2,4.36,MEDIUM
+TRV-2764cdf63ee90381,trivy,vulnerability,glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp,bhargav/juice-shop-target:day1 (debian 13.7),LOW,3.7,3.7,0.95,5.0,0.3,0.2,4.24,MEDIUM
+TRV-86dadbc368aada57,trivy,vulnerability,openssl: openssl: Denial of Service via excessive memory allocation in CRL distribution point processing,bhargav/juice-shop-target:day1 (debian 13.7),LOW,3.7,3.7,0.95,5.0,0.3,0.2,4.24,MEDIUM
+TRV-ae52fc8d9917ae83,trivy,vulnerability,openssl: openssl: Traffic amplification Denial of Service via QUIC packet over-accounting,bhargav/juice-shop-target:day1 (debian 13.7),LOW,3.7,3.7,0.95,5.0,0.3,0.2,4.24,MEDIUM
+TRV-784e97a50eaa00e1,trivy,vulnerability,"cookie: cookie accepts cookie name, path, and domain with out of bounds characters",Node.js,LOW,3.7,3.7,0.95,5.0,0.3,0.2,4.24,MEDIUM
+TRV-9fbd5ad7e78da0c8,trivy,vulnerability,multer: Multer: File size limit bypass via asynchronous file filter race condition,Node.js,LOW,3.7,3.7,0.95,5.0,0.3,0.2,4.24,MEDIUM
+NPM-f2b227fe4168f629,npm-audit,dependency,@tootallnate/once vulnerable to Incorrect Control Flow Scoping,node_modules/@tootallnate/once,LOW,3.3,3.3,0.9,5.0,0.3,0.2,4.08,MEDIUM
+TRV-c0c68ca091a4c9be,trivy,vulnerability,messageformat has a prototype pollution vulnerability,Node.js,LOW,,2.5,0.95,5.0,0.3,0.2,3.68,LOW
+NPM-1457883220ad01d8,npm-audit,dependency,"cookie accepts cookie name, path, and domain with out of bounds characters",node_modules/engine.io/node_modules/cookie,LOW,,2.5,0.9,5.0,0.3,0.2,3.62,LOW
+NPM-5f458437676bbf13,npm-audit,dependency,Transitive dependency vulnerability in http-proxy-agent via @tootallnate/once,node_modules/sqlite3/node_modules/http-proxy-agent,LOW,,2.5,0.85,5.0,0.3,0.2,3.62,LOW
+SEM-99c5236b574b72af,semgrep,code,Detect Replaceall Sanitization,data/static/codefixes/restfulXssChallenge_2.ts,LOW,,2.5,0.5,5.0,0.3,0.2,3.6,LOW
+SEM-d45b365340761878,semgrep,code,Unsafe Formatstring,server.ts,LOW,,2.5,0.5,5.0,0.36,0.2,3.55,LOW
+SEM-1d7ebe23d2b9ce67,semgrep,code,Npm Missing Minimum Release Age,.npmrc,INFO,,0.0,0.9,5.0,0.3,0.2,2.83,LOW
+SEM-1a6db0ede6c68aed,semgrep,code,Npm Missing Minimum Release Age,frontend/.npmrc,INFO,,0.0,0.9,5.0,0.3,0.2,2.83,LOW
