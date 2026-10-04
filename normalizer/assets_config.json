@@ -1,0 +1,23 @@
+{
+  "default_asset": {
+    "name": "juice-shop",
+    "type": "container",
+    "environment": "development",
+    "asset_criticality": 0.6,
+    "network_exposure": 0.5
+  },
+  "environments": {
+    "development": {
+      "asset_criticality": 0.5,
+      "network_exposure": 0.3
+    },
+    "staging": {
+      "asset_criticality": 0.7,
+      "network_exposure": 0.5
+    },
+    "production": {
+      "asset_criticality": 0.9,
+      "network_exposure": 0.9
+    }
+  }
+}
