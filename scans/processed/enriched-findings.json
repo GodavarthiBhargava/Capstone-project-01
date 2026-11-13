@@ -31,8 +31,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -73,8 +73,8 @@
       "https://sg.run/GR8K1"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -115,8 +115,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -157,8 +157,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -199,8 +199,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -241,8 +241,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -283,8 +283,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -325,8 +325,8 @@
       "https://sg.run/2LgAL"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -367,8 +367,8 @@
       "https://sg.run/pkzk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -409,8 +409,8 @@
       "https://sg.run/pkzk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -451,8 +451,8 @@
       "https://sg.run/pkzk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -493,8 +493,8 @@
       "https://sg.run/pkzk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -535,8 +535,8 @@
       "https://sg.run/pkzk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -577,8 +577,8 @@
       "https://sg.run/GRo1z"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -618,8 +618,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -659,8 +659,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -702,8 +702,8 @@
       "https://sg.run/XJZw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -743,8 +743,8 @@
       "https://sg.run/Yrye"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -784,8 +784,8 @@
       "https://sg.run/187G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -827,8 +827,8 @@
       "https://sg.run/XJZw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -868,8 +868,8 @@
       "https://sg.run/Yrye"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -909,8 +909,8 @@
       "https://sg.run/187G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -952,8 +952,8 @@
       "https://sg.run/XJZw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -993,8 +993,8 @@
       "https://sg.run/Yrye"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1034,8 +1034,8 @@
       "https://sg.run/187G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1076,8 +1076,8 @@
       "https://sg.run/AzoB"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1117,8 +1117,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1158,8 +1158,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1199,8 +1199,8 @@
       "https://sg.run/l2o5"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1241,8 +1241,8 @@
       "https://sg.run/GRo1z"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1282,8 +1282,8 @@
       "https://sg.run/05N5"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1323,8 +1323,8 @@
       "https://sg.run/05N5"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1364,8 +1364,8 @@
       "https://sg.run/05N5"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1405,8 +1405,8 @@
       "https://sg.run/w1DB"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1446,8 +1446,8 @@
       "https://sg.run/Pg6Y"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1489,8 +1489,8 @@
       "https://sg.run/XJZw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1530,8 +1530,8 @@
       "https://sg.run/Yrye"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1571,8 +1571,8 @@
       "https://sg.run/187G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1612,8 +1612,8 @@
       "https://sg.run/OPqk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1653,8 +1653,8 @@
       "https://sg.run/gr65"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1694,8 +1694,8 @@
       "https://sg.run/gr65"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1736,8 +1736,8 @@
       "https://sg.run/K9bn"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1777,8 +1777,8 @@
       "https://sg.run/4xN9"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1819,8 +1819,8 @@
       "https://sg.run/K9bn"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -1860,8 +1860,8 @@
       "https://sg.run/7ope"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1901,8 +1901,8 @@
       "https://sg.run/Z4gn"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1942,8 +1942,8 @@
       "https://sg.run/7DJk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -1983,8 +1983,8 @@
       "https://sg.run/7DJk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2024,8 +2024,8 @@
       "https://sg.run/7DJk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2065,8 +2065,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -2106,8 +2106,8 @@
       "https://sg.run/7DJk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2147,8 +2147,8 @@
       "https://sg.run/EpoP"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2188,8 +2188,8 @@
       "https://sg.run/gjoe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -2229,8 +2229,8 @@
       "https://sg.run/7ope"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2273,8 +2273,8 @@
       "https://sg.run/96Yk"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2315,8 +2315,8 @@
       "https://sg.run/1Zy1"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2356,8 +2356,8 @@
       "https://sg.run/7Y5R"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2398,8 +2398,8 @@
       "https://sg.run/DX2G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2440,8 +2440,8 @@
       "https://sg.run/DX2G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2482,8 +2482,8 @@
       "https://sg.run/DX2G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2524,8 +2524,8 @@
       "https://sg.run/DX2G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2566,8 +2566,8 @@
       "https://sg.run/DX2G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2607,8 +2607,8 @@
       "https://sg.run/Pg6Y"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2650,8 +2650,8 @@
       "https://sg.run/XJZw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2691,8 +2691,8 @@
       "https://sg.run/Yrye"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2732,8 +2732,8 @@
       "https://sg.run/187G"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2774,8 +2774,8 @@
       "https://sg.run/3xbe"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2814,8 +2814,8 @@
       "https://github.com/advisories/GHSA-v75r-vx73-82pj"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -2854,8 +2854,8 @@
       "https://github.com/advisories/GHSA-q69g-4hcv-6jg4"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -2894,8 +2894,8 @@
       "https://github.com/advisories/GHSA-vpq2-c234-7xj6"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2938,8 +2938,8 @@
       "https://hackerone.com/reports/321687"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -2974,8 +2974,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3010,8 +3010,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3050,8 +3050,8 @@
       "https://github.com/advisories/GHSA-pxg6-pf52-xh8x"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3092,8 +3092,8 @@
       "https://github.com/advisories/GHSA-xwcq-pm8m-c4vf"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -3134,8 +3134,8 @@
       "https://github.com/advisories/GHSA-rg76-677x-56q9"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -3177,8 +3177,8 @@
       "https://github.com/advisories/GHSA-vcc3-ghjq-m6fr"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3219,8 +3219,8 @@
       "https://github.com/advisories/GHSA-mp2f-45pm-3cg9"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.8
     },
     "status": "open",
@@ -3260,8 +3260,8 @@
       "https://github.com/advisories/GHSA-h39j-r5qq-r9mm"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -3300,8 +3300,8 @@
       "https://github.com/advisories/GHSA-jwp9-9v96-94mx"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -3341,8 +3341,8 @@
       "https://github.com/advisories/GHSA-hrh2-vp3x-79xf"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.8
     },
     "status": "open",
@@ -3377,8 +3377,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3417,8 +3417,8 @@
       "https://github.com/advisories/GHSA-r7qp-cfhv-p84w"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -3457,8 +3457,8 @@
       "https://github.com/advisories/GHSA-r635-g3xr-vw7x"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -3493,8 +3493,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3534,8 +3534,8 @@
       "https://github.com/advisories/GHSA-6g6m-m6h5-w9gf"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -3574,8 +3574,8 @@
       "https://github.com/advisories/GHSA-5v7r-6r5c-r473"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -3612,8 +3612,8 @@
       "https://github.com/advisories/GHSA-pfrx-2q88-qq97"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -3652,8 +3652,8 @@
       "https://github.com/advisories/GHSA-rc47-6667-2j5j"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -3692,8 +3692,8 @@
       "https://github.com/advisories/GHSA-ch52-4w7c-c8xp"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -3728,8 +3728,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3764,8 +3764,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3804,8 +3804,8 @@
       "https://github.com/advisories/GHSA-c7hr-j4mj-j2w6"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -3844,8 +3844,8 @@
       "https://github.com/advisories/GHSA-8cf7-32gw-wr33"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -3885,8 +3885,8 @@
       "https://github.com/advisories/GHSA-hjrf-2m68-5959"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -3927,8 +3927,8 @@
       "https://github.com/advisories/GHSA-qwph-4952-7xr6"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -3963,8 +3963,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4001,8 +4001,8 @@
       "https://github.com/advisories/GHSA-gjcw-v447-2w7q"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -4041,8 +4041,8 @@
       "https://github.com/advisories/GHSA-869p-cjfg-cm3x"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -4082,8 +4082,8 @@
       "https://github.com/advisories/GHSA-fvqr-27wr-82fm"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4123,8 +4123,8 @@
       "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -4163,8 +4163,8 @@
       "https://github.com/advisories/GHSA-4xc9-xhrj-v574"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4204,8 +4204,8 @@
       "https://github.com/advisories/GHSA-jf85-cpcp-j695"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -4244,8 +4244,8 @@
       "https://github.com/advisories/GHSA-f23m-r3pf-42rh"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4280,8 +4280,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4322,8 +4322,8 @@
       "https://www.npmjs.com/advisories/1122"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4362,8 +4362,8 @@
       "https://github.com/advisories/GHSA-3ppc-4f35-3m26"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4402,8 +4402,8 @@
       "https://github.com/advisories/GHSA-7r86-cg39-jmmj"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -4442,8 +4442,8 @@
       "https://github.com/advisories/GHSA-23c5-xmqv-rm74"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -4482,8 +4482,8 @@
       "https://github.com/advisories/GHSA-87vv-r9j6-g5qv"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4522,8 +4522,8 @@
       "https://github.com/advisories/GHSA-446m-mv8f-q348"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -4563,8 +4563,8 @@
       "https://github.com/advisories/GHSA-8hfj-j24r-96c4"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -4599,8 +4599,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4635,8 +4635,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4675,8 +4675,8 @@
       "https://github.com/advisories/GHSA-8g4m-cjm2-96wq"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4711,8 +4711,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4752,8 +4752,8 @@
       "https://github.com/advisories/GHSA-6fx8-h7jm-663j"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4788,8 +4788,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4824,8 +4824,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4860,8 +4860,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -4900,8 +4900,8 @@
       "https://github.com/advisories/GHSA-mjxr-4v3x-q3m4"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4940,8 +4940,8 @@
       "https://github.com/advisories/GHSA-3j7m-hmh3-9jmp"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -4980,8 +4980,8 @@
       "https://github.com/advisories/GHSA-rjqq-98f6-6j3r"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5020,8 +5020,8 @@
       "https://github.com/advisories/GHSA-xc6g-ggrc-qq4r"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5060,8 +5060,8 @@
       "https://github.com/advisories/GHSA-cgfm-xwp7-2cvr"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5100,8 +5100,8 @@
       "https://github.com/advisories/GHSA-qhxp-v273-g94h"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5141,8 +5141,8 @@
       "https://github.com/advisories/GHSA-rm97-x556-q36h"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5181,8 +5181,8 @@
       "https://github.com/advisories/GHSA-jxwj-j7wr-gfrw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5217,8 +5217,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5258,8 +5258,8 @@
       "https://github.com/advisories/GHSA-25hc-qcg6-38wj"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5294,8 +5294,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5335,8 +5335,8 @@
       "https://github.com/advisories/GHSA-cqmj-92xf-r6r9"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5375,8 +5375,8 @@
       "https://github.com/advisories/GHSA-677m-j7p3-52f9"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5416,8 +5416,8 @@
       "https://github.com/advisories/GHSA-2m8v-j782-fhvr"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5452,8 +5452,8 @@
     "cwe": [],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5493,8 +5493,8 @@
       "https://github.com/advisories/GHSA-34x7-hfp2-rc4v"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -5533,8 +5533,8 @@
       "https://github.com/advisories/GHSA-8qq5-rm4j-mr97"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -5573,8 +5573,8 @@
       "https://github.com/advisories/GHSA-83g3-92jg-28cx"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -5614,8 +5614,8 @@
       "https://github.com/advisories/GHSA-qffp-2rhf-9h96"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -5654,8 +5654,8 @@
       "https://github.com/advisories/GHSA-9ppj-qmqm-q256"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -5695,8 +5695,8 @@
       "https://github.com/advisories/GHSA-r6q2-hw4h-h46w"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5735,8 +5735,8 @@
       "https://github.com/advisories/GHSA-vmf3-w455-68vh"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -5775,8 +5775,8 @@
       "https://github.com/advisories/GHSA-w8wr-v893-vjvp"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5815,8 +5815,8 @@
       "https://github.com/advisories/GHSA-23hp-3jrh-7fpw"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5855,8 +5855,8 @@
       "https://github.com/advisories/GHSA-8x88-c5mf-7j5w"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5895,8 +5895,8 @@
       "https://github.com/advisories/GHSA-gvwx-54wh-qm9j"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -5936,8 +5936,8 @@
       "https://github.com/advisories/GHSA-r292-9mhp-454m"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -5977,8 +5977,8 @@
       "https://github.com/advisories/GHSA-w5hq-g745-h8pq"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -6017,8 +6017,8 @@
       "https://github.com/advisories/GHSA-3h5v-q93c-6h6q"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6059,8 +6059,8 @@
       "https://github.com/advisories/GHSA-96hv-2xvq-fx4p"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6105,8 +6105,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-102010"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6152,8 +6152,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-95619"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6199,8 +6199,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-18374"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -6246,8 +6246,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-19499"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6293,8 +6293,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-19542"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6357,8 +6357,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-5435"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -6421,8 +6421,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-6238"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6469,8 +6469,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-6368"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6516,8 +6516,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-6791"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6563,8 +6563,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-77117"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6610,8 +6610,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-80489"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6658,8 +6658,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-8674"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -6703,8 +6703,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-86805"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6750,8 +6750,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-89092"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -6795,8 +6795,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-95818"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6844,8 +6844,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2010-4756"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.65
     },
     "status": "open",
@@ -6892,8 +6892,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2018-20796"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -6939,8 +6939,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-1010022"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -6985,8 +6985,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-1010023"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7034,8 +7034,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-1010024"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7082,8 +7082,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-1010025"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7127,8 +7127,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-9192"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7173,8 +7173,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-97399"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -7219,8 +7219,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-102010"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7266,8 +7266,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-95619"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7312,8 +7312,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-102010"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7359,8 +7359,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-95619"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7408,8 +7408,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-75804"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7459,8 +7459,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-84782"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -7508,8 +7508,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-42772"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7558,8 +7558,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-54872"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7607,8 +7607,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-54873"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7656,8 +7656,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-54875"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7705,8 +7705,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-72897"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -7754,8 +7754,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-75805"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7803,8 +7803,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-75806"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7853,8 +7853,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-77696"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7902,8 +7902,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-84784"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -7952,8 +7952,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-35189"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -8000,8 +8000,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-35191"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -8046,8 +8046,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-102010"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -8093,8 +8093,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-95619"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -8145,8 +8145,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-27171"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -8190,8 +8190,8 @@
       "https://www.vulncheck.com/advisories/zlib-1.3.1.2-through-1.3.2-heap-buffer-overflow-via-gz-vacate"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.4
     },
     "status": "open",
@@ -8238,8 +8238,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-3449"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -8277,8 +8277,8 @@
       "https://hackerone.com/reports/321687"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -8324,8 +8324,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2024-47764"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -8374,8 +8374,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2023-46233"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -8423,8 +8423,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-71851"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -8473,8 +8473,8 @@
       "https://www.npmjs.com/package/decode-uri-component"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -8521,8 +8521,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2026-101894"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.8
     },
     "status": "open",
@@ -8577,8 +8577,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-53486"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -8627,8 +8627,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-10732"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -8673,8 +8673,8 @@
       "https://www.npmjs.com/package/decompress"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -8720,8 +8720,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-59725"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -8767,8 +8767,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-41940"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -8811,8 +8811,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2020-15084"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -8857,8 +8857,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-31808"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -8942,8 +8942,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-33987"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9017,8 +9017,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-25881"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9065,8 +9065,8 @@
       "https://www.vulncheck.com/advisories/http-cache-semantics-through-4.2.0-cross-user-cache-disclosure-via-max-stale"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9116,8 +9116,8 @@
       "https://www.timmclean.net/2015/02/25/jwt-alg-none.html"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -9164,8 +9164,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-23539"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9204,8 +9204,8 @@
       "https://www.timmclean.net/2015/02/25/jwt-alg-none.html"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -9253,8 +9253,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-23540"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -9303,8 +9303,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-23541"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -9348,8 +9348,8 @@
       "https://www.npmjs.com/advisories/88"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9397,8 +9397,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2025-65945"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9453,8 +9453,8 @@
       "https://www.oracle.com/security-alerts/cpuoct2020.html"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.6
     },
     "status": "open",
@@ -9503,8 +9503,8 @@
       "https://www.npmjs.com/advisories/782"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9567,8 +9567,8 @@
       "https://www.oracle.com/security-alerts/cpuoct2021.html"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -9614,8 +9614,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-2950"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9666,8 +9666,8 @@
       "https://www.npmjs.com/advisories/577"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9709,8 +9709,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2025-57349"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -9773,8 +9773,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-26996"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9819,8 +9819,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-27903"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9883,8 +9883,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-27904"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -9935,8 +9935,8 @@
       "https://www.tenable.com/security/tns-2019-02"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -9993,8 +9993,8 @@
       "https://www.tenable.com/security/tns-2022-09"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -10050,8 +10050,8 @@
       "https://www.tenable.com/security/tns-2019-02"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10095,8 +10095,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2025-47935"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10140,8 +10140,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2025-47944"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10188,8 +10188,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2025-48997"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10235,8 +10235,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2025-7338"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10286,8 +10286,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-2359"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10337,8 +10337,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-3304"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10389,8 +10389,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-3520"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10435,8 +10435,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-5079"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10483,8 +10483,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-77078"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10532,8 +10532,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-82333"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10580,8 +10580,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-77063"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -10624,8 +10624,8 @@
       "https://snyk.io/vuln/SNYK-JS-NOTEVIL-2385946"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10672,8 +10672,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2022-25887"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -10719,8 +10719,8 @@
       "https://www.npmjs.com/advisories/135"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10767,8 +10767,8 @@
       "https://www.npmjs.com/advisories/154"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10815,8 +10815,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2019-25225"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10861,8 +10861,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2021-26539"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10905,8 +10905,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2021-26540"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -10960,8 +10960,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2024-21501"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -11005,8 +11005,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2026-63670"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -11044,8 +11044,8 @@
       "https://github.com/punkave/sanitize-html/issues/100"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.2
     },
     "status": "open",
@@ -11093,8 +11093,8 @@
       "https://www.vicarius.io/vsociety/posts/unhandled-exception-in-socketio-cve-2024-38355"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11142,8 +11142,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-33151"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11191,8 +11191,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-69185"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11240,8 +11240,8 @@
       "https://nvd.nist.gov/vuln/detail/CVE-2023-32695"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11302,8 +11302,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-59873"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11378,8 +11378,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-23745"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -11452,8 +11452,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-23950"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -11526,8 +11526,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-24842"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -11573,8 +11573,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-26960"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -11622,8 +11622,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-29786"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -11668,8 +11668,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-31802"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.55
     },
     "status": "open",
@@ -11730,8 +11730,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-59874"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11778,8 +11778,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-73566"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11823,8 +11823,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-53655"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -11870,8 +11870,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-59871"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -11917,8 +11917,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-59875"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -11971,8 +11971,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-41907"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.7
     },
     "status": "open",
@@ -12023,8 +12023,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2024-37890"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.35
     },
     "status": "open",
@@ -12102,8 +12102,8 @@
       "https://www.cve.org/CVERecord?id=CVE-2026-48779"
     ],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12140,8 +12140,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.36,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.6,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12178,8 +12178,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12216,8 +12216,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12254,8 +12254,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12292,8 +12292,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.3,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12330,8 +12330,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.21,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.35,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12368,8 +12368,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12406,8 +12406,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.5
     },
     "status": "open",
@@ -12444,8 +12444,8 @@
     ],
     "references": [],
     "context": {
-      "asset_criticality": 0.5,
-      "network_exposure": 0.15,
+      "asset_criticality": 0.6,
+      "network_exposure": 0.25,
       "threat_intelligence": 0.5
     },
     "status": "open",

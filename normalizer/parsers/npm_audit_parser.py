@@ -32,7 +32,11 @@ def _map_npm_severity(severity_str: Optional[str]) -> str:
     return "INFO"
 
 
-def parse_npm_audit(filepath: str) -> List[Finding]:
+def parse_npm_audit(
+    filepath: str,
+    asset_name: str = "juice-shop",
+    asset_version: str = "20.2.0",
+) -> List[Finding]:
     """Parse raw npm audit JSON report into normalized Finding objects."""
     with open(filepath, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
@@ -92,9 +96,9 @@ def parse_npm_audit(filepath: str) -> List[Finding]:
                     title=adv_title,
                     description=f"{adv_title} affecting {pkg_name} ({range_spec}). Vulnerable path: {primary_file}",
                     asset=AssetInfo(
-                        name="juice-shop",
+                        name=asset_name,
                         type="application",
-                        version="20.2.0",
+                        version=asset_version,
                     ),
                     location=LocationInfo(
                         file=primary_file,
@@ -132,9 +136,9 @@ def parse_npm_audit(filepath: str) -> List[Finding]:
                 title=f"Transitive dependency vulnerability in {pkg_name} via {dep_chain}",
                 description=f"Package {pkg_name} ({range_spec}) is transitively vulnerable via {dep_chain}.",
                 asset=AssetInfo(
-                    name="juice-shop",
+                    name=asset_name,
                     type="application",
-                    version="20.2.0",
+                    version=asset_version,
                 ),
                 location=LocationInfo(
                     file=primary_file,

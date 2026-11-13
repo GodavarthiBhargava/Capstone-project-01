@@ -149,8 +149,40 @@ def score_findings(
     with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
+    # Export CSV
+    import csv
+    csv_path = output_path.replace("risk-scored-findings.json", "risk-scores.csv")
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "finding_id", "scanner", "finding_type", "title", "file",
+            "original_severity", "original_cvss", "feature_cvss_severity",
+            "feature_confidence", "feature_asset_criticality", "feature_network_exposure",
+            "feature_threat_intel", "ai_risk_score", "priority"
+        ])
+        for sf in scored_findings:
+            loc = sf.get("location") or {}
+            rf = sf.get("risk_features") or {}
+            writer.writerow([
+                sf.get("finding_id"),
+                sf.get("scanner"),
+                sf.get("finding_type"),
+                sf.get("title"),
+                loc.get("file"),
+                sf.get("severity"),
+                sf.get("cvss"),
+                rf.get("severity_cvss"),
+                rf.get("scanner_confidence"),
+                rf.get("asset_criticality"),
+                rf.get("network_exposure"),
+                rf.get("threat_intelligence"),
+                sf.get("ai_risk_score"),
+                sf.get("priority")
+            ])
+
     print(f"\n[+] Scored findings saved to : {output_path}")
     print(f"[+] Risk summary saved to    : {summary_path}")
+    print(f"[+] Risk CSV exported to     : {csv_path}")
 
     # 7. Print Console Summary
     print("\n" + "-" * 65)

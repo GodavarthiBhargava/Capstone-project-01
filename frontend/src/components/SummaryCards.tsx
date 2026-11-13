@@ -1,152 +1,150 @@
 import React from 'react';
-import { Shield, AlertTriangle, AlertOctagon, Info, Flame, TrendingUp } from 'lucide-react';
+import { Shield, Flame, AlertTriangle, AlertOctagon, Info } from 'lucide-react';
 import { SummaryResponse } from '../types/vulnerability';
+import { Meter, SEV_COLORS, hexBlock } from './ui/Hud';
 
 interface SummaryCardsProps {
   summary: SummaryResponse | null;
   onFilterPriority?: (priority: string) => void;
   selectedPriority?: string;
+  /** Project these metrics belong to, rendered on the cards. */
+  assetLabel?: string;
 }
 
+/**
+ * Priority readout for ONE analysis target. The numbers always describe the
+ * currently selected project, never a silent portfolio aggregate.
+ */
 export const SummaryCards: React.FC<SummaryCardsProps> = ({
   summary,
   onFilterPriority,
   selectedPriority,
+  assetLabel = 'ALL_TARGETS',
 }) => {
   if (!summary) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="h-28 rounded-xl bg-surface-card animate-pulse border border-surface-border" />
+          <div key={i} className="h-[104px] hud animate-pulse" />
         ))}
       </div>
     );
   }
 
+  const total = Math.max(1, summary.total);
+
   const cards = [
     {
-      id: 'TOTAL',
+      id: 'ALL',
       label: 'Total Findings',
       value: summary.total,
-      subtext: `Avg AI Risk: ${summary.average_ai_risk_score} / 10`,
+      pct: 100,
+      color: '#00ff88',
       icon: Shield,
-      color: 'text-slate-200',
-      bgGlow: 'hover:border-slate-500',
-      badgeBg: 'bg-slate-800 text-slate-300',
-      accent: 'border-l-4 border-l-slate-400',
+      note: `AVG RISK ${summary.average_ai_risk_score.toFixed(2)}/10`,
     },
     {
       id: 'CRITICAL',
-      label: 'Critical Priority',
+      label: 'Critical',
       value: summary.critical,
-      subtext: `${summary.critical_percentage}% of total findings`,
+      pct: (summary.critical / total) * 100,
+      color: SEV_COLORS.CRITICAL,
       icon: Flame,
-      color: 'text-red-400',
-      bgGlow: 'hover:border-red-500/60 glow-critical',
-      badgeBg: 'bg-red-950/80 text-red-400 border border-red-800/50',
-      accent: 'border-l-4 border-l-red-500',
+      note: 'IMMEDIATE ACTION',
     },
     {
       id: 'HIGH',
-      label: 'High Priority',
+      label: 'High',
       value: summary.high,
-      subtext: `${summary.high_percentage}% of total findings`,
+      pct: (summary.high / total) * 100,
+      color: SEV_COLORS.HIGH,
       icon: AlertOctagon,
-      color: 'text-amber-400',
-      bgGlow: 'hover:border-amber-500/60 glow-high',
-      badgeBg: 'bg-amber-950/80 text-amber-400 border border-amber-800/50',
-      accent: 'border-l-4 border-l-amber-500',
+      note: 'SPRINT QUEUE',
     },
     {
       id: 'MEDIUM',
-      label: 'Medium Priority',
+      label: 'Medium',
       value: summary.medium,
-      subtext: `${((summary.medium / (summary.total || 1)) * 100).toFixed(1)}% of total findings`,
+      pct: (summary.medium / total) * 100,
+      color: SEV_COLORS.MEDIUM,
       icon: AlertTriangle,
-      color: 'text-blue-400',
-      bgGlow: 'hover:border-blue-500/60 glow-medium',
-      badgeBg: 'bg-blue-950/80 text-blue-400 border border-blue-800/50',
-      accent: 'border-l-4 border-l-blue-500',
+      note: 'BACKLOG',
     },
     {
       id: 'LOW',
-      label: 'Low Priority',
+      label: 'Low',
       value: summary.low,
-      subtext: `${((summary.low / (summary.total || 1)) * 100).toFixed(1)}% of total findings`,
+      pct: (summary.low / total) * 100,
+      color: SEV_COLORS.LOW,
       icon: Info,
-      color: 'text-emerald-400',
-      bgGlow: 'hover:border-emerald-500/60 glow-low',
-      badgeBg: 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/50',
-      accent: 'border-l-4 border-l-emerald-500',
+      note: 'MONITOR',
     },
   ];
 
   return (
-    <div className="space-y-4">
-      {/* 5 Main Metric Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          const isSelected = selectedPriority === card.id || (card.id === 'TOTAL' && selectedPriority === 'ALL');
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+      {cards.map((card, index) => {
+        const Icon = card.icon;
+        const active =
+          (selectedPriority || 'ALL') === card.id ||
+          (card.id === 'ALL' && (!selectedPriority || selectedPriority === 'ALL'));
 
-          return (
-            <div
-              key={card.id}
-              onClick={() => onFilterPriority && onFilterPriority(card.id === 'TOTAL' ? 'ALL' : card.id)}
-              className={`p-4 rounded-xl bg-surface-card border transition-all duration-200 cursor-pointer ${
-                card.accent
-              } ${
-                isSelected
-                  ? 'border-white/50 ring-2 ring-cyber-blue/40 shadow-xl'
-                  : 'border-surface-border ' + card.bgGlow
-              }`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        return (
+          <button
+            key={card.id}
+            onClick={() => onFilterPriority?.(card.id)}
+            aria-pressed={active}
+            className={[
+              'hud text-left p-3 transition-all group',
+              active ? 'shadow-phos' : 'hover:shadow-phos',
+            ].join(' ')}
+            style={active ? { borderColor: `${card.color}99` } : undefined}
+          >
+            <span className="hud-corners" aria-hidden="true" />
+
+            <div className="flex items-start justify-between">
+              <div className="min-w-0">
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600">
                   {card.label}
-                </span>
-                <div className={`p-1.5 rounded-lg ${card.badgeBg}`}>
-                  <Icon className="w-4 h-4" />
-                </div>
+                </p>
+                <p className="text-[8px] text-phos-700 mt-0.5 truncate font-mono">
+                  {assetLabel}
+                </p>
               </div>
-              <div className="flex items-baseline gap-2">
-                <span className={`text-2xl sm:text-3xl font-bold font-mono ${card.color}`}>
-                  {card.value}
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-1 truncate">
-                {card.subtext}
-              </p>
+              <Icon className="w-4 h-4 shrink-0" style={{ color: card.color }} />
             </div>
-          );
-        })}
-      </div>
 
-      {/* Auxiliary Context Metrics Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-surface-card/60 border border-surface-border rounded-xl p-3">
-        <div className="flex items-center justify-between px-3 py-1 border-r border-surface-border/50">
-          <span className="text-slate-400 flex items-center gap-1.5">
-            <TrendingUp className="w-3.5 h-3.5 text-cyber-cyan" /> Average AI Risk Score:
-          </span>
-          <span className="font-mono font-bold text-cyber-cyan text-sm">
-            {summary.average_ai_risk_score} / 10.0
-          </span>
-        </div>
-        <div className="flex items-center justify-between px-3 py-1 border-r border-surface-border/50">
-          <span className="text-slate-400 flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-cyber-blue" /> Average Baseline CVSS:
-          </span>
-          <span className="font-mono font-bold text-cyber-blue text-sm">
-            {summary.average_cvss} / 10.0
-          </span>
-        </div>
-        <div className="flex items-center justify-between px-3 py-1">
-          <span className="text-slate-400">Scanner Tools Aggregated:</span>
-          <span className="font-mono text-slate-200">
-            {Object.keys(summary.scanners_count).join(', ')} ({summary.total} total)
-          </span>
-        </div>
-      </div>
+            <div className="flex items-baseline gap-1.5 mt-2">
+              <span
+                className="text-3xl font-bold leading-none tabular-nums"
+                style={{ color: card.color, textShadow: `0 0 12px ${card.color}66` }}
+              >
+                {card.value}
+              </span>
+              {card.id !== 'ALL' && (
+                <span className="text-[10px] font-bold text-phos-600">
+                  {card.pct.toFixed(1)}%
+                </span>
+              )}
+            </div>
+
+            <Meter
+              value={card.pct}
+              color={card.color}
+              className="mt-2"
+            />
+
+            <div className="flex items-center justify-between mt-1.5">
+              <span className="text-[8.5px] uppercase tracking-wider text-phos-700">
+                {card.note}
+              </span>
+              <span className="text-[8px] font-mono text-phos-800/80 group-hover:text-phos-700">
+                {hexBlock(index + card.value, 4)}
+              </span>
+            </div>
+          </button>
+        );
+      })}
     </div>
   );
 };

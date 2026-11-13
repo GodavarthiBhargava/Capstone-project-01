@@ -1,0 +1,145 @@
+{
+  "total_findings": 113,
+  "priority_distribution": {
+    "CRITICAL": 3,
+    "HIGH": 48,
+    "MEDIUM": 61,
+    "LOW": 1
+  },
+  "score_statistics": {
+    "average_risk_score": 5.76,
+    "max_risk_score": 8.25,
+    "min_risk_score": 3.57,
+    "std_risk_score": 0.78
+  },
+  "feature_averages": {
+    "average_cvss_known": 6.73,
+    "average_asset_criticality": 8.0,
+    "average_network_exposure": 0.71,
+    "average_threat_intelligence": 0.41
+  },
+  "model_file": "E:\\AI-DEVSECOPS\\ai_risk_engine\\model\\risk_model.joblib",
+  "source_file": "E:\\AI-DEVSECOPS\\scans\\crowd-funding\\processed\\enriched-findings.json",
+  "top_10_findings": [
+    {
+      "rank": 1,
+      "finding_id": "TRF-ed6a28c27334f4bd",
+      "title": "Exposed DatabaseCredentials Secret (Verified)",
+      "scanner": "trufflehog",
+      "finding_type": "secret",
+      "severity_original": "CRITICAL",
+      "cvss_original": null,
+      "ai_risk_score": 8.25,
+      "priority": "CRITICAL",
+      "location": "target-app/CROWD-FUNDING/BACKEND/src/main/resources/application.properties"
+    },
+    {
+      "rank": 2,
+      "finding_id": "TRF-0b37b5e46a1ddadb",
+      "title": "Exposed DatabaseCredentials Secret (Verified)",
+      "scanner": "trufflehog",
+      "finding_type": "secret",
+      "severity_original": "CRITICAL",
+      "cvss_original": null,
+      "ai_risk_score": 8.25,
+      "priority": "CRITICAL",
+      "location": "target-app/CROWD-FUNDING/BACKEND/target/classes/application.properties"
+    },
+    {
+      "rank": 3,
+      "finding_id": "TRV-b454f67bec76210b",
+      "title": "Hardcoded MySQL Database Password in application.properties",
+      "scanner": "trivy",
+      "finding_type": "secret",
+      "severity_original": "CRITICAL",
+      "cvss_original": null,
+      "ai_risk_score": 8.16,
+      "priority": "CRITICAL",
+      "location": "target-app/CROWD-FUNDING/BACKEND/pom.xml"
+    },
+    {
+      "rank": 4,
+      "finding_id": "TRV-907c13073ccc6b38",
+      "title": "Spring Framework Path Traversal in WebMvc.fn",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "HIGH",
+      "cvss_original": 8.1,
+      "ai_risk_score": 6.86,
+      "priority": "HIGH",
+      "location": "target-app/CROWD-FUNDING/BACKEND/pom.xml"
+    },
+    {
+      "rank": 5,
+      "finding_id": "NPM-0685f39d988c1fb9",
+      "title": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "HIGH",
+      "cvss_original": 8.7,
+      "ai_risk_score": 6.85,
+      "priority": "HIGH",
+      "location": "node_modules/axios"
+    },
+    {
+      "rank": 6,
+      "finding_id": "TRV-48d874113723e20c",
+      "title": "vite: server.fs.deny bypass on Windows alternate data streams",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "HIGH",
+      "cvss_original": 7.5,
+      "ai_risk_score": 6.66,
+      "priority": "HIGH",
+      "location": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json"
+    },
+    {
+      "rank": 7,
+      "finding_id": "TRV-5d2d6b76ff6e00c8",
+      "title": "Rollup Arbitrary File Write via Path Traversal in Output Chunks",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "HIGH",
+      "cvss_original": 7.5,
+      "ai_risk_score": 6.66,
+      "priority": "HIGH",
+      "location": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json"
+    },
+    {
+      "rank": 8,
+      "finding_id": "TRV-beccc17b3386f334",
+      "title": "Spring Framework Path Traversal via Functional Web Framework",
+      "scanner": "trivy",
+      "finding_type": "vulnerability",
+      "severity_original": "HIGH",
+      "cvss_original": 7.5,
+      "ai_risk_score": 6.66,
+      "priority": "HIGH",
+      "location": "target-app/CROWD-FUNDING/BACKEND/pom.xml"
+    },
+    {
+      "rank": 9,
+      "finding_id": "NPM-0171ecdd235bde68",
+      "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "HIGH",
+      "cvss_original": 7.5,
+      "ai_risk_score": 6.61,
+      "priority": "HIGH",
+      "location": "node_modules/postcss"
+    },
+    {
+      "rank": 10,
+      "finding_id": "NPM-48500a6e118620fd",
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "scanner": "npm-audit",
+      "finding_type": "dependency",
+      "severity_original": "HIGH",
+      "cvss_original": 7.5,
+      "ai_risk_score": 6.61,
+      "priority": "HIGH",
+      "location": "node_modules/postcss"
+    }
+  ]
+}

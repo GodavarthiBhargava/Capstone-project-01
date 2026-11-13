@@ -5,6 +5,7 @@ from alembic import context
 from backend.app.config import settings
 from backend.app.database import Base
 import backend.app.models.vulnerability  # Ensure all models are registered
+import backend.app.models.scan  # Scan job tracking table
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

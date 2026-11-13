@@ -30,6 +30,7 @@ def list_findings(
     priority: Optional[str] = Query(None, description="Filter by priority: CRITICAL, HIGH, MEDIUM, LOW"),
     severity: Optional[str] = Query(None, description="Filter by scanner severity"),
     scanner: Optional[str] = Query(None, description="Filter by scanner tool (trivy, npm-audit, semgrep, trufflehog)"),
+    asset: Optional[str] = Query(None, description="Filter by target asset (e.g. juice-shop, crowd-funding)"),
     search: Optional[str] = Query(None, description="Search term for ID, title, package, or description"),
     sort_by: str = Query("ai_risk_score", description="Column to sort by (e.g. ai_risk_score, cvss, created_at, severity)"),
     sort_order: str = Query("desc", description="Sort order: 'asc' or 'desc'"),
@@ -67,6 +68,7 @@ def list_findings(
         priority=priority,
         severity=severity,
         scanner=scanner,
+        asset=asset,
         search=search,
         sort_by=sort_by,
         sort_order=sort_order,
@@ -89,9 +91,10 @@ def list_findings(
 )
 def get_top_findings(
     limit: int = Query(10, ge=1, le=50, description="Number of top vulnerabilities to return"),
+    asset: Optional[str] = Query(None, description="Filter by target asset"),
     db: Session = Depends(get_db),
 ):
-    items = VulnerabilityService.get_top_findings(db=db, limit=limit)
+    items = VulnerabilityService.get_top_findings(db=db, limit=limit, asset=asset)
     return [FindingResponse.model_validate(item) for item in items]
 
 
@@ -103,9 +106,13 @@ def get_top_findings(
 )
 def get_finding_by_id(
     finding_id: str,
+    asset: Optional[str] = Query(
+        None,
+        description="Scope the lookup to one asset. The same scanner finding ID can occur in several repositories.",
+    ),
     db: Session = Depends(get_db),
 ):
-    finding = VulnerabilityService.get_by_finding_id(db=db, finding_id=finding_id)
+    finding = VulnerabilityService.get_by_finding_id(db=db, finding_id=finding_id, asset=asset)
     if not finding:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

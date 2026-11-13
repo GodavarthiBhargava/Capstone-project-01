@@ -1,88 +1,160 @@
-import React from 'react';
-import { ShieldAlert, Database, Cpu, RefreshCw, Activity } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Terminal, Database, Cpu, RefreshCw, Crosshair, ScanLine, LayoutGrid } from 'lucide-react';
 import { HealthResponse } from '../types/vulnerability';
+import { Pulse } from './ui/Hud';
+
+export type AppView = 'scan' | 'dashboard';
 
 interface HeaderProps {
   health: HealthResponse | null;
   onRefresh: () => void;
   loading: boolean;
+  view: AppView;
+  onViewChange: (view: AppView) => void;
+  /** Currently selected project. */
+  activeAsset?: string;
+  /** Finding count for the selected project only. */
+  findingsInScope?: number;
+  scanRunning?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ health, onRefresh, loading }) => {
+const TABS: Array<{ key: AppView; label: string; icon: React.ElementType }> = [
+  { key: 'scan', label: 'SCAN_CONSOLE', icon: ScanLine },
+  { key: 'dashboard', label: 'RISK_DASHBOARD', icon: LayoutGrid },
+];
+
+const useClock = (): string => {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return now.toISOString().slice(11, 19);
+};
+
+export const Header: React.FC<HeaderProps> = ({
+  health,
+  onRefresh,
+  loading,
+  view,
+  onViewChange,
+  activeAsset = 'ALL',
+  findingsInScope,
+  scanRunning = false,
+}) => {
+  const clock = useClock();
   const isHealthy = health?.status === 'ok' && health?.database === 'connected';
+  const target = activeAsset && activeAsset !== 'ALL' ? activeAsset : 'ALL_TARGETS';
 
   return (
-    <header className="border-b border-surface-border bg-surface/90 backdrop-blur-md sticky top-0 z-40 px-6 py-4 shadow-lg">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        {/* Left: Branding */}
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-cyber-red/20 via-cyber-amber/10 to-transparent border border-cyber-red/30 text-cyber-red shadow-inner">
-            <ShieldAlert className="w-7 h-7" />
+    <header className="sticky top-0 z-40 border-b border-phos-700/60 bg-[#000503]/95 backdrop-blur-sm">
+      {/* ---------------------------------------------------- top status bar */}
+      <div className="border-b border-phos-700/40 px-4 py-1 flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-phos-600 overflow-x-auto">
+        <span className="flex items-center gap-1.5 text-phos-glow shrink-0">
+          <Pulse ok={isHealthy} />
+          {isHealthy ? 'LINK_ESTABLISHED' : 'LINK_DEGRADED'}
+        </span>
+        <span className="text-phos-700">│</span>
+        <span className="shrink-0">NODE: LOCALHOST:8000</span>
+        <span className="text-phos-700">│</span>
+        <span className="shrink-0">ENGINE: RF_REGRESSOR R²=0.9956</span>
+        <span className="text-phos-700 hidden md:inline">│</span>
+        <span className="hidden md:inline shrink-0">PROTO: HTTPS/GIT</span>
+        <span className="ml-auto shrink-0 font-bold text-phos-400">UTC {clock}</span>
+      </div>
+
+      {/* --------------------------------------------------------- identity */}
+      <div className="px-4 py-3 flex flex-col lg:flex-row lg:items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="relative p-2 border border-phos-500/50 text-phos-glow shadow-phos animate-flicker">
+            <Terminal className="w-5 h-5" />
+            <span className="absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-phos-glow" />
+            <span className="absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-phos-glow" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                AI-DevSecOps
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/30 uppercase tracking-wider">
-                  Posture Dashboard
-                </span>
-              </h1>
-            </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Intelligent Vulnerability Prioritization & Context-Aware Risk Scoring Engine
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-[0.18em] text-phos-glow glow whitespace-nowrap">
+              AI-DEVSECOPS
+              <span className="ml-2 text-[9px] tracking-[0.2em] text-phos-500 border border-phos-700 px-1.5 py-0.5">
+                v2.0 // AUTOMATED THREAT SURFACE SCANNER
+              </span>
+            </h1>
+            <p className="text-[10.5px] text-phos-600 mt-0.5 truncate">
+              &gt; clone · scan · normalize · ai_score · prioritize
+              <span className="caret" />
             </p>
           </div>
         </div>
 
-        {/* Right: Operational Status Badges & Refresh */}
-        <div className="flex items-center flex-wrap gap-2.5">
-          {/* DB Health Status */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-surface-border text-xs">
-            <span className="relative flex h-2 w-2">
-              <span
-                className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  isHealthy ? 'bg-emerald-400' : 'bg-red-400'
-                }`}
-              />
-              <span
-                className={`relative inline-flex rounded-full h-2 w-2 ${
-                  isHealthy ? 'bg-emerald-500' : 'bg-red-500'
-                }`}
-              />
+        {/* ------------------------------------------------- telemetry chips */}
+        <div className="flex items-center flex-wrap gap-2 lg:ml-auto">
+          <Chip icon={Database} label="DB">
+            <span className={isHealthy ? 'text-phos-glow' : 'text-sev-critical'}>
+              {(health?.database || 'INIT').toUpperCase()}
             </span>
-            <Database className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-300 font-medium">PostgreSQL:</span>
-            <span className={isHealthy ? 'text-emerald-400 font-semibold' : 'text-red-400 font-semibold'}>
-              {health?.database?.toUpperCase() || 'CONNECTING...'}
+          </Chip>
+
+          <Chip icon={Crosshair} label="TARGET">
+            <span className="text-phos-glow">
+              {target}
+              {typeof findingsInScope === 'number' ? `[${findingsInScope}]` : ''}
             </span>
-          </div>
+          </Chip>
 
-          {/* Model Status */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-surface-border text-xs text-slate-300">
-            <Cpu className="w-3.5 h-3.5 text-cyber-purple" />
-            <span>RF Model:</span>
-            <span className="text-cyber-purple font-mono font-semibold">R²=0.9956</span>
-          </div>
+          <Chip icon={Cpu} label="MODEL">
+            <span className="text-phos-300">RF/5-FEAT</span>
+          </Chip>
 
-          {/* Tracked Findings Count */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-surface-border text-xs text-slate-300">
-            <Activity className="w-3.5 h-3.5 text-cyber-cyan" />
-            <span>Target:</span>
-            <span className="text-cyber-cyan font-mono font-semibold">juice-shop (279)</span>
-          </div>
-
-          {/* Refresh Action */}
           <button
             onClick={onRefresh}
             disabled={loading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200 transition-colors disabled:opacity-50"
-            title="Refresh posture data"
+            title="Re-query the findings database"
+            className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-500/50 text-[10px] font-bold uppercase tracking-[0.14em] text-phos-300 hover:bg-phos-glow/10 hover:text-phos-glow hover:shadow-phos transition-all disabled:opacity-40"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-cyber-cyan' : ''}`} />
-            <span>Sync</span>
+            <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin text-phos-glow' : ''}`} />
+            SYNC
           </button>
         </div>
       </div>
+
+      {/* ------------------------------------------------------------- tabs */}
+      <nav className="px-4 flex items-end gap-0" aria-label="Primary">
+        {TABS.map((tab) => {
+          const Icon = tab.icon;
+          const active = view === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => onViewChange(tab.key)}
+              aria-current={active ? 'page' : undefined}
+              className={[
+                'relative flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] border border-b-0 transition-all',
+                active
+                  ? 'border-phos-500/60 bg-phos-glow/10 text-phos-glow glow-soft -mb-px'
+                  : 'border-transparent text-phos-600 hover:text-phos-300 hover:bg-phos-glow/5',
+              ].join(' ')}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              {tab.label}
+              {tab.key === 'scan' && scanRunning && (
+                <Pulse className="ml-0.5" />
+              )}
+            </button>
+          );
+        })}
+        <span className="flex-1 border-b border-phos-700/60 h-full" />
+      </nav>
     </header>
   );
 };
+
+const Chip: React.FC<{
+  icon: React.ElementType;
+  label: string;
+  children: React.ReactNode;
+}> = ({ icon: Icon, label, children }) => (
+  <div className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-700/70 bg-phos-900/50 text-[10px] uppercase tracking-[0.12em]">
+    <Icon className="w-3 h-3 text-phos-500" />
+    <span className="text-phos-600">{label}:</span>
+    <span className="font-bold">{children}</span>
+  </div>
+);

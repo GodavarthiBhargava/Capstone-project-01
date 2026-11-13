@@ -7,209 +7,845 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF.svg)](https://vitejs.dev/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Random--Forest-F7931E.svg)](https://scikit-learn.org/)
-[![Tests](https://img.shields.io/badge/Tests-36%2F36%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-Passed-brightgreen.svg)]()
 
 ---
 
-## 📌 Project Overview
+## 📌 Executive Summary
 
-Traditional DevSecOps pipelines overwhelm engineering teams with hundreds of uncontextualized scanner alerts. Standard CVSS scores only evaluate theoretical severity in isolation, ignoring whether vulnerable code is network-exposed, deployed in critical production assets, or actively weaponized.
+Traditional DevSecOps pipelines overwhelm software engineering and security teams with hundreds of uncontextualized scanner alerts. Standard CVSS (Common Vulnerability Scoring System) scores evaluate theoretical severity in isolation, ignoring whether the vulnerable code is network-exposed, deployed on a critical asset, or actively weaponized.
 
-This Capstone Project implements an **end-to-end AI-Driven DevSecOps Framework** that:
-1. **Aggregates Multi-Modal Scans:** Combines SAST (Semgrep), SCA (npm audit), Container Security (Trivy), and Secret Scanning (TruffleHog).
-2. **Normalizes & Deduplicates:** Standardizes raw scanner findings into a common schema and deduplicates overlapping reports.
-3. **Contextual Enrichment:** Enriches each finding with operational dimensions:
-   - $S$: Scanner Confidence (0.0 – 1.0)
-   - $C$: Asset Criticality (0.0 – 10.0)
-   - $E$: Network Exposure (0.0 – 1.0)
-   - $T$: Threat Intelligence & Exploitability (0.0 – 1.0)
-4. **Machine Learning Risk Engine:** Evaluates operational exploitability using a trained **Random Forest Regressor ($R^2 = 0.9956$)**, scoring vulnerabilities on a calibrated 0.0–10.0 scale and categorizing them into CRITICAL, HIGH, MEDIUM, and LOW priorities.
-5. **Production Backend & Database:** Persists findings in PostgreSQL with automated Alembic migrations and serves high-performance REST APIs via FastAPI.
-6. **Cybersecurity SOC Dashboard:** Modern dark-mode React + TypeScript + Vite frontend featuring interactive summary metrics, Recharts visual analytics, search/filtering, and finding inspection.
+This repository implements a **production-grade, multi-target, AI-Driven DevSecOps Framework** that:
+1. **Aggregates Multi-Modal Scans:** Integrates SAST (Semgrep), SCA (npm audit), Secret Scanning (TruffleHog), and Container/Vulnerability Scanning (Trivy).
+2. **Normalizes & Deduplicates:** Ingests heterogeneous scan files into a unified Pydantic schema and deduplicates overlapping reports.
+3. **Contextual Operational Enrichment:** Enriches each finding with operational vectors: Scanner Confidence ($S$), Asset Criticality ($C$), Network Exposure ($E$), and Threat Intelligence ($T$).
+4. **Machine Learning Risk Engine:** Uses a calibrated **Random Forest Regressor ($R^2 = 0.9956$)** to predict a realistic, continuous AI Risk Score ($0.0 - 10.0$) and categorizes vulnerabilities into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` priority tiers.
+5. **Zero-Command Automation:** Paste any Git repository URL into the dashboard — the platform clones it, runs every available scanner, normalizes, enriches, risk-scores and publishes the results with live progress, no terminal commands required. (A CLI pipeline remains available for CI.)
+6. **Persistence & Presentation:** Stores enriched findings in PostgreSQL 16 (relational schema with 10 B-tree indexes), serves REST APIs via FastAPI, and visualizes security posture in a modern React + TypeScript + Tailwind CSS SOC Dashboard.
 
 ---
 
-## 🏗️ Pipeline Architecture
+## 🤖 Context Card for AI Models & Agents
 
-```text
-  +-----------------------------------------------------------------+
-  | Day 1: Multi-Modal Security Scanners                           |
-  |  - Semgrep (SAST)         - npm audit (SCA)                     |
-  |  - Trivy (Container)      - TruffleHog (Secrets)                |
-  +-----------------------------------------------------------------+
-                                  │
-                                  ▼
-  +-----------------------------------------------------------------+
-  | Day 2: Normalization & Context Enrichment Layer                 |
-  |  - Schema Standardization & Deduplication                       |
-  |  - Operational Context Vectors (Confidence, Asset, Network, TI) |
-  +-----------------------------------------------------------------+
-                                  │
-                                  ▼
-  +-----------------------------------------------------------------+
-  | Day 3: AI Vulnerability Risk Scoring Engine                     |
-  |  - Random Forest Regressor (R² = 0.9956, MAE = 0.0264)          |
-  |  - Calibrated AI Risk Score (0.0 - 10.0) & Priority Assignment  |
-  +-----------------------------------------------------------------+
-                                  │
-                                  ▼
-  +-----------------------------------------------------------------+
-  | Day 4: Persistence, API & Presentation Layer                    |
-  |  - PostgreSQL 16 (Relational Persistence with 10 Indexes)       |
-  |  - FastAPI Backend (Filtering, Search, Sorting, Summary API)    |
-  |  - React + TypeScript + Vite Posture Dashboard                  |
-  +-----------------------------------------------------------------+
-```
-
----
-
-## 📊 Dataset & AI Scoring Highlights
-
-- **Target Benchmark:** OWASP Juice Shop (`juice-shop:day1`)
-- **Total Unique Findings Tracked:** `279`
-- **Priority Distribution:**
-  - 🔴 **CRITICAL:** `12` findings (4.30%) — Immediate remediation
-  - 🟠 **HIGH:** `93` findings (33.33%) — Next deployment cycle
-  - 🔵 **MEDIUM:** `167` findings (59.86%) — Monitored backlog
-  - 🟢 **LOW:** `7` findings (2.51%) — Informational
-- **Average AI Risk Score:** `5.62 / 10.0` (vs. Baseline CVSS `6.72`)
+> [!NOTE]
+> **Copy-paste this block into any LLM or AI assistant** to give it instant, full architectural and operational context of this repository:
+>
+> ```text
+> PROJECT CONTEXT:
+> - Repository: AI-DevSecOps Framework (Intelligent Vulnerability Prioritization).
+> - Target Applications:
+>     1) "juice-shop" (target-app/juice-shop): Node.js/Express/Angular application.
+>     2) "crowd-funding" (target-app/CROWD-FUNDING): Multi-tier Spring Boot 3.5.6 (Java 21) backend + React 19 / Vite frontend.
+> - Multi-Modal Scanners:
+>     - SAST: Semgrep (rules: standard auto or custom target-app/CROWD-FUNDING/semgrep-rules.yml)
+>     - SCA: npm audit (package.json / package-lock.json)
+>     - Secrets: TruffleHog (filesystem / git credential scanner)
+>     - Container/CVE: Trivy (Docker container images and filesystem packages)
+> - Storage Paths:
+>     - Raw Scans: scans/raw/*.json (juice-shop) and scans/crowd-funding/raw/*.json (crowd-funding)
+>     - Processed Scans: scans/processed/ and scans/crowd-funding/processed/
+> - Pipeline Steps:
+>     1) Normalizer (normalizer/main.py): Parses raw JSONs via dedicated parsers in normalizer/parsers/,
+>        deduplicates overlapping findings (normalizer/deduplicator.py), and enriches with operational
+>        vectors [Confidence, Criticality, Exposure, Threat Intel] (normalizer/enricher.py).
+>     2) AI Risk Engine (ai_risk_engine/score_findings.py): Uses trained Random Forest Regressor
+>        (ai_risk_engine/model/risk_model.joblib) on 5 features [CVSS, S, C, E, T] to calculate continuous
+>        ai_risk_score (0.0-10.0) and assigns priority (CRITICAL >= 8.0, HIGH 6.0-7.9, MEDIUM 4.0-5.9, LOW < 4.0).
+>     3) Ingestion (scripts/ingest_findings.py): Idempotent upsert into PostgreSQL database table `vulnerabilities`.
+>     4) Backend & Frontend: FastAPI app on port 8000 (backend/app/main.py), React/Vite dashboard on port 5173 (frontend/).
+> - Automated UI Scan Engine (primary entry point):
+>     Start with start_app.ps1, open http://localhost:5173, paste a Git URL, press "Clone & Start Scanning".
+>     Backend: backend/app/routers/scans.py + services/{repo_service,scanner_runner,scan_orchestrator}.py
+>     Pipeline: clone -> scanners (native CLI, else official Docker image) -> normalize/dedupe/enrich
+>               -> Random Forest scoring -> DB ingestion, tracked in the scan_jobs table and polled by the UI.
+>     Per-scan artifacts: workspace/<scan_id>/{repo,raw,processed} (git-ignored).
+> - Single Command CLI Automation (bundled target apps / CI):
+>     python scripts/run_pipeline.py --asset all
+> ```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Zero-Command Mode: Scan Any Repository from the UI
 
-### 1. Prerequisites
-- Python 3.11+
-- Node.js 18+ & npm
-- Docker Desktop
+> **This is the primary way to use the framework.** Nothing is typed into a terminal after startup —
+> you paste a Git URL into the dashboard and the platform clones, scans, scores and publishes on its own.
 
-### 2. Setup Python Virtual Environment
+### Prerequisites
+
+| Requirement | Why it is needed | Required? |
+| :--- | :--- | :--- |
+| **Python 3.11+** | Backend API, normalizer and AI risk engine | Yes |
+| **Node.js 18+** | Dashboard UI, and the `npm audit` engine | Yes |
+| **Git** | Cloning the repositories you want to scan | Yes |
+| **Docker Desktop** | Runs Semgrep, Trivy and TruffleHog as containers | Strongly recommended |
+
+Without Docker the platform still runs, but only `npm audit` will execute — the UI will say
+**PARTIAL COVERAGE** and name the engines that are offline. Start Docker Desktop and press **SYNC**
+to pick them up; no restart is needed.
+
+PostgreSQL is optional. If it is not reachable the backend automatically falls back to a local
+SQLite file (`devsecops.db`), which is fine for development and demos.
+
+### First-time setup (once)
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+
+```bash
+.venv\Scripts\activate
+```
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Start PostgreSQL Database
+```bash
+cd frontend && npm install && cd ..
+```
+
+### Start the platform
+
+Make sure **Docker Desktop is running**, then from the repository root:
+
+```powershell
+.\start_app.ps1
+```
+
+That single command checks your toolchain, installs frontend dependencies if they are missing, and
+opens two windows:
+
+| Service | URL | Purpose |
+| :--- | :--- | :--- |
+| Backend API | **http://localhost:8000** | Scan engine + findings API ([docs](http://localhost:8000/docs)) |
+| Dashboard UI | **http://localhost:5173** | Where you actually work |
+
+`start_app.bat` does the same thing if you prefer `cmd`.
+
+<details>
+<summary><b>Prefer to start the two services yourself?</b></summary>
+
+Run each in its own terminal, from the repository root:
+
+```bash
+.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+```bash
+cd frontend && npm run dev
+```
+
+</details>
+
+### Stopping it
+
+Close the two windows, or press `Ctrl+C` in each.
+
+### Then, entirely in the browser
+
+| Step | What you do | What the platform does |
+| :--- | :--- | :--- |
+| 1 | Open **http://localhost:5173** → **SCAN_CONSOLE** tab | Reports which scan engines are available on this host |
+| 2 | Paste a Git HTTPS URL (optionally a branch) | Validates the URL and rejects unsafe remotes |
+| 3 | Press **CLONE & START SCANNING** | Shallow-clones the repository into an isolated workspace |
+| 4 | Watch the live progress panel | Runs Semgrep, npm audit, Trivy and TruffleHog, streaming per-engine status, raw counts, durations and a live pipeline log |
+| 5 | — | Normalizes to the unified schema, deduplicates across scanners, enriches with the C/A/E/T context vectors |
+| 6 | — | Scores every finding with the Random Forest engine and assigns a priority tier |
+| 7 | — | Persists the findings and shows the result rollup (total / critical / high / medium / low / average risk) |
+| 8 | Press **OPEN RISK DASHBOARD** | Opens that project's own dashboard, scoped to the repository you just scanned |
+
+Re-scanning a repository replaces its previous snapshot, so the dashboard always reflects the latest
+state of that asset. Past runs stay in the **Scan History** table, where each can be reopened,
+re-run or deleted.
+
+> **In short:** start the platform → open http://localhost:5173 → paste your GitHub URL →
+> press **CLONE & START SCANNING**. Everything after that is automatic.
+
+### Per-project risk dashboards
+
+Every scanned repository is its own analysis target. The dashboard opens on a single project —
+the most recently scanned one — and a **target selector** at the top lists each project with its
+own card: total findings, the CRITICAL / HIGH / MEDIUM / LOW split, and its own average AI risk
+score. Selecting a project rescopes everything below it: the priority cards, all three charts, the
+query filters and the finding register.
+
+`ALL_TARGETS` remains available as an explicit, opt-in portfolio view, so a combined number is
+never shown unless you ask for it.
+
+`GET /api/assets/breakdown` returns the whole per-project rollup in one query and backs the selector.
+
+### Interface
+
+The console uses a phosphor-green terminal theme: black ground, engineering grid, CRT scanlines,
+corner-bracketed HUD panels, segmented bar meters and monospace throughout. Chrome is strictly
+green-on-black; the four severity accents (critical red, high amber, medium cyan, low green) appear
+only on severity-bearing elements, so priority stays readable at a glance.
+
+### Scan engine availability
+
+The backend runs each scanner natively when its CLI is installed, and otherwise falls back to the
+official container image. On a typical Windows host with Docker Desktop running:
+
+| Engine | Purpose | How it runs |
+| :--- | :--- | :--- |
+| Semgrep | SAST — insecure code patterns | Docker (`semgrep/semgrep`), ruleset `p/default` |
+| npm audit | SCA — vulnerable dependencies | Native `npm` (resolves a lockfile first if the repo has none, with install scripts disabled) |
+| Trivy | Dependencies, IaC and misconfiguration | Docker (`aquasec/trivy`), with a cached vulnerability DB volume |
+| TruffleHog | Hard-coded secrets and keys | Docker (`trufflesecurity/trufflehog`) |
+
+An engine that can run neither way is reported as **unavailable** in the UI and the scan continues
+with the remaining engines, so you always get a dashboard. Start Docker Desktop to restore full
+coverage.
+
+### Scan API
+
+The UI is a thin client over these endpoints (full schema at **http://localhost:8000/docs**):
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/scans/tooling` | Which engines this host can execute, and how |
+| `GET` | `/api/assets/breakdown` | Per-project risk rollup powering the target selector |
+| `POST` | `/api/scans` | Clone a repository and start the pipeline (returns `202` with a `scan_id`) |
+| `GET` | `/api/scans/{scan_id}` | Live status, stage, percentage, per-engine state and log |
+| `GET` | `/api/scans` | Scan history |
+| `POST` | `/api/scans/{scan_id}/rerun` | Re-scan the same repository and branch |
+| `DELETE` | `/api/scans/{scan_id}` | Delete a scan, its workspace and (optionally) its findings |
+
+### Safety notes
+
+Cloning and scanning third-party code is treated as untrusted input:
+
+- Only `http`/`https` remotes are accepted. `file://`, `ext::`, `ssh://` and `git@host:path` URLs are
+  rejected, and git runs with remote-helper protocols disabled and credential prompts suppressed.
+- Credentials embedded in a URL are stripped before the URL is stored.
+- Clones are shallow, land in `workspace/<scan_id>/repo` (git-ignored), and deletion is confined to
+  that managed workspace.
+- `npm install --package-lock-only --ignore-scripts` is used for lockfile resolution, so no code from
+  the scanned repository is executed.
+- Semgrep uses the pinned `p/default` ruleset rather than `auto`, which would require enabling
+  Semgrep telemetry.
+
+### Where this leaves the old CLI pipeline
+
+`scripts/run_pipeline.py` and `run_all.ps1` still work unchanged for the two bundled target
+applications and for CI use. The UI path is the automated equivalent for arbitrary repositories: it
+reuses exactly the same normalizer, enricher, AI risk engine and ingestion code.
+
+> [!NOTE]
+> A brand-new database now starts **empty** so the first thing you see reflects your own scans.
+> Set `SEED_DEMO_DATA=true` in `.env` to pre-load the bundled juice-shop and crowd-funding results.
+
+---
+
+## 📂 Repository File Structure
+
+Here is the complete layout of where code, target applications, scans, ML models, and APIs live:
+
+```text
+AI-DevSecOps/
+├── .env.example                       # Environment configuration template (DB credentials, host, ports)
+├── alembic.ini                        # Alembic database migration configuration
+├── docker-compose.yml                 # Multi-container orchestration (PostgreSQL 16 + FastAPI backend)
+├── pytest.ini                         # Pytest configuration file
+├── requirements.txt                   # Pinned Python dependencies (FastAPI, Scikit-Learn, Pydantic, etc.)
+├── run_all.bat                        # Windows 1-click batch runner script
+├── run_all.ps1                        # PowerShell 1-click automation script
+│
+├── target-app/                        # 🎯 WHERE TARGET APPLICATIONS ARE KEPT
+│   ├── juice-shop/                    # Target 1: OWASP Juice Shop (Node.js, Express, Angular, SQLite)
+│   │   ├── package.json               # Root dependencies scanned by npm audit
+│   │   ├── routes/                    # Server endpoints scanned by Semgrep
+│   │   └── Dockerfile                 # Container packaging scanned by Trivy
+│   └── CROWD-FUNDING/                 # Target 2: Multi-tier Enterprise Web Application
+│       ├── BACKEND/                   # Spring Boot 3.5.6 (Java 21) REST API
+│       │   ├── pom.xml                # Maven project descriptor
+│       │   └── src/main/              # Java controllers, models, and services
+│       ├── FRONTEND/                  # React 19 + Vite client
+│       │   └── package.json           # Frontend dependencies scanned by npm audit
+│       └── semgrep-rules.yml          # Custom Semgrep SAST rules for Java & Spring Boot
+│
+├── scans/                             # 🔍 WHERE SCANNING DATA & OUTPUTS ARE STORED
+│   ├── raw/                           # Raw scanner output files for Juice Shop
+│   │   ├── npm-audit.json             # Raw SCA findings (npm audit --json)
+│   │   ├── semgrep.json               # Raw SAST findings (semgrep scan --json)
+│   │   ├── trivy.json                 # Raw container/OS findings (trivy image --format json)
+│   │   └── trufflehog.json            # Raw secret scan findings (trufflehog filesystem --json)
+│   ├── processed/                     # Normalized, enriched, and scored findings for Juice Shop
+│   │   ├── normalized-findings.json   # Unified schema findings after deduplication
+│   │   ├── enriched-findings.json     # Findings with context vectors (C, A, E, T)
+│   │   ├── risk-scored-findings.json  # Final output with AI Risk Score & Priority (JSON)
+│   │   ├── risk-scores.csv            # Final tabular output for analyst export (CSV)
+│   │   └── risk-summary.json          # Portfolio statistics and score distributions
+│   └── crowd-funding/                 # Crowd Funding Application Pipeline Artifacts
+│       ├── raw/                       # Raw scanner output files for Crowd Funding
+│       │   ├── npm-audit.json         # Raw frontend SCA findings
+│       │   ├── semgrep.json           # Raw Spring Boot SAST findings
+│       │   ├── trivy.json             # Raw container & package findings
+│       │   └── trufflehog.json        # Raw credential & token findings
+│       └── processed/                 # Scored findings for Crowd Funding
+│           ├── normalized-findings.json
+│           ├── enriched-findings.json
+│           ├── risk-scored-findings.json
+│           ├── risk-scores.csv
+│           └── risk-summary.json
+│
+├── normalizer/                        # 🔄 WHERE DATA NORMALIZATION & ENRICHMENT HAPPENS
+│   ├── assets_config.json             # Environmental asset definitions (Criticality, Exposure)
+│   ├── deduplicator.py                # Cross-scanner deduplication logic (fingerprint matching)
+│   ├── enricher.py                    # Contextual operational enricher (S, C, E, T vectors)
+│   ├── main.py                        # CLI entry point to normalize raw scans into unified schema
+│   ├── schema.py                      # Pydantic data contract (Finding, Asset, Location, Context)
+│   └── parsers/                       # Individual scanner parsers
+│       ├── npm_audit_parser.py        # Parser for npm audit v2 JSON
+│       ├── semgrep_parser.py          # Parser for Semgrep SAST JSON
+│       ├── trivy_parser.py            # Parser for Trivy container & package JSON
+│       └── trufflehog_parser.py       # Parser for TruffleHog stream JSON
+│
+├── ai_risk_engine/                    # 🧠 WHERE AI RISK SCORING HAPPENS
+│   ├── model/
+│   │   └── risk_model.joblib          # Trained Random Forest Regressor serialized model
+│   ├── baseline_target.py             # Ground-truth continuous risk formulation
+│   ├── feature_engineering.py         # Feature vector extraction X = [CVSS, S, C, E, T]
+│   ├── priority.py                    # Deterministic priority categorization rules
+│   ├── score_findings.py              # Batch scoring script (computes AI Risk Score 0-10)
+│   ├── train_model.py                 # Synthetic corpus generator & training pipeline
+│   └── validation.py                  # Evaluation metrics (R², MAE, RMSE, Pearson r)
+│
+├── scripts/                           # ⚡ AUTOMATION & INGESTION SCRIPTS
+│   ├── run_pipeline.py                # Single-command unified pipeline orchestrator
+│   └── ingest_findings.py             # PostgreSQL database loader (idempotent upsert)
+│
+├── backend/                           # 🌐 DAY 4 FASTAPI BACKEND SERVICE
+│   ├── Dockerfile                     # Production container definition for backend API
+│   └── app/
+│       ├── main.py                    # FastAPI application initialization & middleware
+│       ├── config.py                  # Pydantic BaseSettings for database & server
+│       ├── database.py                # SQLAlchemy engine, session maker, health checks
+│       ├── models/vulnerability.py    # SQLAlchemy ORM model (vulnerabilities table)
+│       ├── schemas/vulnerability.py   # Request/response validation schemas
+│       ├── routers/                   # API route handlers
+│       │   ├── findings.py            # /api/findings pagination, search, filter, detail
+│       │   ├── health.py              # /api/health database & service status
+│       │   └── summary.py             # /api/summary & /api/statistics endpoints
+│       └── services/                  # Business logic
+│           ├── ingestion.py           # Database persistence & batch upsert logic
+│           └── vulnerability_service.py # Filtering, search, and aggregation queries
+│
+├── frontend/                          # 💻 DAY 4 REACT + TYPESCRIPT SOC DASHBOARD
+│   ├── index.html                     # HTML root entry
+│   ├── vite.config.ts                 # Vite bundler configuration & proxy
+│   ├── tailwind.config.js             # Tailwind CSS dark theme design system
+│   └── src/
+│       ├── App.tsx                    # Main security posture dashboard page
+│       ├── api/vulnerabilities.ts     # Axios client communicating with FastAPI backend
+│       ├── components/                # UI components (SummaryCards, AnalyticsGrid,
+│       │                              # FindingsTable, FindingDetailModal, etc.)
+│       └── types/vulnerability.ts     # TypeScript interfaces mirroring backend schema
+│
+├── alembic/                           # 🗃️ DATABASE MIGRATION SYSTEM
+│   ├── env.py                         # Alembic migration environment
+│   └── versions/                      # Versioned schema revision scripts
+│
+└── tests/                             # 🧪 AUTOMATED TEST SUITE (36+ TESTS)
+    ├── test_ai_risk_engine.py         # Model accuracy, priority boundaries, feature integrity
+    ├── test_backend_api.py            # FastAPI REST endpoints & query filters
+    ├── test_crowd_funding_pipeline.py # End-to-end multi-tier pipeline validation
+    ├── test_deduplication.py          # Cross-scanner duplicate merging tests
+    ├── test_enricher.py               # Operational context vector scoring tests
+    ├── test_normalization.py          # Unified schema compliance tests
+    ├── test_npm_parser.py             # npm audit parser tests
+    ├── test_semgrep_parser.py         # Semgrep SAST parser tests
+    ├── test_trivy_parser.py           # Trivy container parser tests
+    └── test_trufflehog_parser.py      # TruffleHog secrets parser tests
+```
+
+---
+
+## 🎯 Target Applications Explained
+
+All target applications are located in `target-app/`:
+
+### 1. OWASP Juice Shop (`target-app/juice-shop`)
+* **Technology Stack:** Node.js, Express, Angular, SQLite / Sequelize.
+* **Architecture:** Monolithic single-container application.
+* **Vulnerability Profile:** A deliberately insecure web application showcasing OWASP Top 10 vulnerabilities (SQL Injection, Broken Authentication, Cross-Site Scripting, Sensitive Data Exposure, and Outdated Packages).
+* **Scan Target:** Filesystem, root dependencies, and container image (`bhargav/juice-shop-target:day1`).
+
+### 2. Crowd Funding Application (`target-app/CROWD-FUNDING`)
+* **Technology Stack:**
+  * **Backend:** Java 21, Spring Boot 3.5.6, Spring Data JPA, Hibernate, Maven (`BACKEND/`).
+  * **Frontend:** React 19, TypeScript, Vite, Tailwind CSS (`FRONTEND/`).
+* **Architecture:** Enterprise Multi-Tier Portfolio Application.
+* **Custom SAST Rules (`target-app/CROWD-FUNDING/semgrep-rules.yml`):**
+  1. `spring-boot-permissive-cors-wildcard`: Detects dangerous `@CrossOrigin("*")` endpoints.
+  2. `spring-boot-unrestricted-multipart-upload`: Detects arbitrary file uploads without mime-type checks.
+  3. `spring-boot-plaintext-password-authentication`: Identifies unhashed password comparisons.
+  4. `spring-boot-missing-authorization-check`: Identifies unprotected administrative deletion endpoints.
+  5. `hardcoded-database-credentials-properties`: Identifies plaintext database passwords in properties files.
+
+---
+
+## 🔍 Security Scanning Modalities & Where Data Scanning Happens
+
+Data scanning operates on the source code, container images, and dependencies of each target application. The raw outputs are stored in `scans/raw/` (Juice Shop) and `scans/crowd-funding/raw/` (Crowd Funding).
+
+| Scanner Tool | Security Modality | Target Scanned | What it Discovers | Output File |
+|:---|:---|:---|:---|:---|
+| **Semgrep** | SAST (Static Analysis) | Application source code (`.ts`, `.java`, `.js`, `.yml`) | Code-level flaws, SQLi, XSS, permissive CORS, missing auth checks | `semgrep.json` |
+| **npm audit** | SCA (Software Composition Analysis) | `package.json` & `package-lock.json` | Known CVEs in third-party JavaScript / TypeScript packages | `npm-audit.json` |
+| **TruffleHog** | Secret Detection | Git repository, filesystem, configuration files | Leaked private keys, JWT tokens, AWS keys, API credentials | `trufflehog.json` |
+| **Trivy** | Container & OS Security | Packaged container images and filesystem libraries | Operating system packages (Debian/Alpine) and package CVEs | `trivy.json` |
+
+---
+
+## 💻 All Manual Commands Used in Scanning
+
+If you are running the scans manually, here are the **exact commands used for each scanner and target application**, including both **Native CLI** and **Docker Containerized** options:
+
+### 1. Semgrep (SAST)
+
+Semgrep parses the source code against security rule sets and produces a detailed JSON AST findings report.
+
+#### For OWASP Juice Shop:
+* **Native CLI:**
+  ```bash
+  semgrep scan --config auto --json -o scans/raw/semgrep.json target-app/juice-shop
+  ```
+* **Docker Containerized (no local install required):**
+  ```bash
+  docker run --rm -v "${PWD}/target-app/juice-shop:/src" returntocorp/semgrep semgrep scan --config auto --json -o /src/semgrep.json
+  # Move output:
+  mv target-app/juice-shop/semgrep.json scans/raw/semgrep.json
+  ```
+
+#### For Crowd Funding (Spring Boot + React):
+* **Native CLI (Using Custom Java Rules + Auto Rules):**
+  ```bash
+  semgrep scan --config target-app/CROWD-FUNDING/semgrep-rules.yml --config auto --json -o scans/crowd-funding/raw/semgrep.json target-app/CROWD-FUNDING
+  ```
+* **Docker Containerized:**
+  ```bash
+  docker run --rm -v "${PWD}/target-app/CROWD-FUNDING:/src" returntocorp/semgrep semgrep scan --config /src/semgrep-rules.yml --json -o /src/semgrep.json
+  # Move output:
+  mv target-app/CROWD-FUNDING/semgrep.json scans/crowd-funding/raw/semgrep.json
+  ```
+
+* **Command Flags Breakdown:**
+  * `--config auto`: Pulls curated, up-to-date OWASP security rules from Semgrep Registry.
+  * `--config <path>`: Loads target-specific rules (e.g., Spring Boot CORS, unhashed passwords).
+  * `--json`: Emits findings in structured JSON format.
+  * `-o <path>`: Specifies output file destination.
+
+---
+
+### 2. npm audit (SCA)
+
+`npm audit` checks dependencies in `package-lock.json` against the GitHub Advisory Database.
+
+#### For OWASP Juice Shop:
+```bash
+# Navigate to Juice Shop and run npm audit
+cd target-app/juice-shop
+npm audit --json > ../../scans/raw/npm-audit.json
+cd ../..
+```
+
+#### For Crowd Funding (React 19 Frontend):
+```bash
+# Navigate to Crowd Funding Frontend and run npm audit
+cd target-app/CROWD-FUNDING/FRONTEND
+npm audit --json > ../../../scans/crowd-funding/raw/npm-audit.json
+cd ../../..
+```
+
+* **Command Flags Breakdown:**
+  * `--json`: Formats the vulnerability graph and advisory details as a machine-readable JSON v2 object.
+
+---
+
+### 3. TruffleHog (Secret Detection)
+
+TruffleHog scans directories using deep entropy analysis and verified secret detector regexes to find exposed keys, JWT tokens, and credentials.
+
+#### For OWASP Juice Shop:
+* **Native CLI:**
+  ```bash
+  trufflehog filesystem target-app/juice-shop --json > scans/raw/trufflehog.json
+  ```
+* **Docker Containerized:**
+  ```bash
+  docker run --rm -v "${PWD}/target-app/juice-shop:/repo" trufflesecurity/trufflehog:latest filesystem /repo --json > scans/raw/trufflehog.json
+  ```
+
+#### For Crowd Funding:
+* **Native CLI:**
+  ```bash
+  trufflehog filesystem target-app/CROWD-FUNDING --json > scans/crowd-funding/raw/trufflehog.json
+  ```
+* **Docker Containerized:**
+  ```bash
+  docker run --rm -v "${PWD}/target-app/CROWD-FUNDING:/repo" trufflesecurity/trufflehog:latest filesystem /repo --json > scans/crowd-funding/raw/trufflehog.json
+  ```
+
+* **Command Flags Breakdown:**
+  * `filesystem <path>`: Directs TruffleHog to inspect local directories and source trees rather than remote git URLs.
+  * `--json`: Outputs line-delimited JSON for every secret detected (including detector name, raw snippet, and file/line metadata).
+
+---
+
+### 4. Trivy (Container & Vulnerability Scanning)
+
+Trivy scans container images and OS packages for known CVEs.
+
+#### For OWASP Juice Shop:
+* **Container Image Scan:**
+  ```bash
+  trivy image --format json -o scans/raw/trivy.json bhargav/juice-shop-target:day1
+  ```
+* **Alternative Filesystem Scan (if container not built):**
+  ```bash
+  trivy fs --format json -o scans/raw/trivy.json target-app/juice-shop
+  ```
+
+#### For Crowd Funding:
+* **Container Image Scan:**
+  ```bash
+  trivy image --format json -o scans/crowd-funding/raw/trivy.json bhargav/crowd-funding-target:day1
+  ```
+* **Alternative Filesystem Scan:**
+  ```bash
+  trivy fs --format json -o scans/crowd-funding/raw/trivy.json target-app/CROWD-FUNDING
+  ```
+
+* **Command Flags Breakdown:**
+  * `image <image:tag>`: Instructs Trivy to scan layers of the container image.
+  * `fs <path>`: Instructs Trivy to scan local files and dependencies.
+  * `--format json`: Emits comprehensive JSON output with vulnerability metadata, CVSS scores, and fixed versions.
+  * `-o <path>`: Specifies output file path.
+
+---
+
+## ⚡ The "Single Command" Automated Pipeline
+
+Instead of running each scanner, normalizer, and scoring engine manually, **a single automated script handles the entire lifecycle end-to-end**:
+
+```bash
+python scripts/run_pipeline.py --asset all
+```
+
+Or use the Windows 1-click scripts:
+```cmd
+:: On Windows CMD:
+run_all.bat
+
+:: On Windows PowerShell:
+.\run_all.ps1
+```
+
+### Supported CLI Flags for Automation:
+```bash
+# 1. Process all target applications (Juice Shop + Crowd Funding)
+python scripts/run_pipeline.py --asset all
+
+# 2. Process only a specific target application
+python scripts/run_pipeline.py --asset juice-shop
+python scripts/run_pipeline.py --asset crowd-funding
+
+# 3. Trigger live scanners first, then normalize and score
+python scripts/run_pipeline.py --asset all --live-scans
+
+# 4. Run pipeline and automatically ingest findings into PostgreSQL
+python scripts/run_pipeline.py --asset all --ingest
+```
+
+### What Happens Automatically Under the Hood:
+```text
+  [1. Live Scanners (Optional)] ──► Semgrep + npm audit + TruffleHog + Trivy
+                                           │
+                                           ▼ (Writes to scans/raw/)
+  [2. Normalization Engine]     ──► Parsers load raw reports, map into unified Finding schema
+                                           │
+                                           ▼
+  [3. Deduplication Layer]      ──► Groups identical findings across scanners & removes duplicates
+                                           │
+                                           ▼ (Writes normalized-findings.json)
+  [4. Context Enrichment Layer] ──► Applies operational vectors (Confidence, Asset, Exposure, Threat)
+                                           │
+                                           ▼ (Writes enriched-findings.json)
+  [5. AI Risk Scoring Engine]   ──► Random Forest Regressor scores findings (0.0 - 10.0) & assigns Priority
+                                           │
+                                           ▼ (Writes risk-scored-findings.json & risk-summary.json)
+  [6. PostgreSQL Ingestion]     ──► Idempotent upsert into database (ready for API & UI)
+```
+
+---
+
+## 🔄 Normalization, Deduplication & Context Enrichment Layer
+
+This layer is implemented in `normalizer/`:
+
+### 1. Unified Pydantic Data Contract (`normalizer/schema.py`)
+All raw findings are translated into a standardized `Finding` schema:
+* `finding_id`: Stable identifier (e.g., `SEM-...`, `NPM-...`, `TRV-...`, `TRF-...`).
+* `title`: Human-readable summary of the vulnerability.
+* `description`: Comprehensive explanation of the defect.
+* `severity`: Normalized scanner severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`).
+* `cvss`: Base CVSS score (0.0 – 10.0).
+* `scanner`: Identifying scanner (`semgrep`, `npm-audit`, `trivy`, `trufflehog`).
+* `finding_type`: Modality category (`code`, `dependency`, `secret`, `vulnerability`).
+* `location`: File path, line number, column, and code snippet.
+* `package`: Package name, installed version, and fixed version (if applicable).
+* `context`: Operational vectors ($S, C, E, T$).
+
+### 2. Cross-Scanner Deduplication (`normalizer/deduplicator.py`)
+When multiple tools flag the same underlying issue (e.g., both Trivy and npm audit flagging CVE-2023-45133 in `@babel/traverse`), the deduplicator creates a canonical fingerprint:
+$$\text{Fingerprint} = \text{SHA256}(\text{asset} + \text{package/file} + \text{cve/rule})$$
+Duplicate findings are merged, taking the highest scanner confidence and retaining cross-scanner references.
+
+### 3. Contextual Enrichment Vectors (`normalizer/enricher.py`)
+Standard CVSS is static. Our enricher attaches four operational context dimensions based on `normalizer/assets_config.json`:
+* **$S$ (Scanner Confidence, 0.0 – 1.0):** Tool certainty. Verified secrets = 1.0, Trivy CVE = 0.9, Semgrep heuristic = 0.7.
+* **$C$ (Asset Criticality, 0.0 – 1.0):** Mission value of target app (`crowd-funding` = 0.8, `juice-shop` = 0.6).
+* **$E$ (Network Exposure, 0.0 – 1.0):** Attack surface reachability. Public internet-facing = 0.9, internal dev = 0.3.
+* **$T$ (Threat Intelligence & Exploitability, 0.0 – 1.0):** Presence of known exploits (CISA KEV, public PoCs, active weaponization).
+
+---
+
+## 🧠 AI Risk Engine & Machine Learning Scoring
+
+The AI Risk Engine is located in `ai_risk_engine/`:
+
+### 1. Feature Vector Representation
+For every enriched finding, a 5-dimensional numerical feature vector $\mathbf{x}$ is extracted:
+$$\mathbf{x} = \begin{bmatrix} \text{CVSS}_{\text{norm}} & S & C & E & T \end{bmatrix}$$
+
+### 2. Trained Random Forest Regressor
+A non-linear ensemble model (`RandomForestRegressor(n_estimators=100, max_depth=8)`) was trained and validated:
+* **$R^2$ Score:** `0.9956` (Explains 99.56% of contextual risk variance)
+* **Mean Absolute Error (MAE):** `0.0264`
+* **Root Mean Squared Error (RMSE):** `0.0381`
+* **Pearson Correlation ($r$):** `0.9978`
+
+### 3. Continuous AI Risk Score & Priority Mapping
+The model predicts a continuous score clipped to $[0.0, 10.0]$, which is mapped deterministically into priority tiers:
+
+$$\text{Priority} = \begin{cases} 
+\text{CRITICAL} & \text{if } \text{AI Risk Score} \ge 8.0 \\
+\text{HIGH} & \text{if } 6.0 \le \text{AI Risk Score} < 8.0 \\
+\text{MEDIUM} & \text{if } 4.0 \le \text{AI Risk Score} < 6.0 \\
+\text{LOW} & \text{if } \text{AI Risk Score} < 4.0 
+\end{cases}$$
+
+### 4. Why AI Risk Score Outperforms CVSS
+* **Eliminates Alert Fatigue:** A CVSS 9.8 flaw in an internal test tool with no network access ($E=0.2$) is downgraded from a false emergency to `MEDIUM`.
+* **Surfaces Stealth Attacks:** A CVSS 6.5 flaw with active threat intelligence ($T=1.0$) on an internet-facing production server ($E=0.9, C=0.9$) is upgraded to `HIGH` / `CRITICAL`.
+
+---
+
+## 📊 How the Final Output is Generated & Formatted
+
+When the pipeline runs, the final output is generated in two formats:
+
+### 1. Structured JSON (`risk-scored-findings.json`)
+Each finding in the final output file contains the complete vulnerability intelligence:
+
+```json
+{
+  "finding_id": "TRV-b56e6d1b",
+  "title": "CVE-2023-45133 in @babel/traverse",
+  "description": "Babel vulnerable to arbitrary code execution through Babel plugins using user-controlled properties.",
+  "severity": "CRITICAL",
+  "cvss": 9.3,
+  "scanner": "trivy",
+  "finding_type": "dependency",
+  "asset": {
+    "name": "juice-shop",
+    "version": "20.2.0",
+    "environment": "development"
+  },
+  "location": {
+    "file": "package-lock.json",
+    "line": 1420
+  },
+  "package": {
+    "name": "@babel/traverse",
+    "version": "7.20.1",
+    "fixed_version": "7.23.2"
+  },
+  "context": {
+    "scanner_confidence": 0.9,
+    "asset_criticality": 0.6,
+    "network_exposure": 0.5,
+    "threat_intel": 0.8
+  },
+  "ai_risk_score": 8.42,
+  "priority": "CRITICAL",
+  "risk_features": {
+    "severity_cvss": 9.3,
+    "scanner_confidence": 0.9,
+    "asset_criticality": 0.6,
+    "network_exposure": 0.5,
+    "threat_intelligence": 0.8
+  }
+}
+```
+
+### 2. Portfolio Risk Summary (`risk-summary.json`)
+Summarizes portfolio metrics, score distributions, and top high-risk vulnerabilities:
+
+```json
+{
+  "total_findings": 392,
+  "priority_distribution": {
+    "CRITICAL": 15,
+    "HIGH": 147,
+    "MEDIUM": 222,
+    "LOW": 8
+  },
+  "score_statistics": {
+    "average_risk_score": 5.83,
+    "max_risk_score": 8.42,
+    "min_risk_score": 2.84
+  }
+}
+```
+
+---
+
+## 🚀 Step-by-Step Execution Guide
+
+> The short version lives in [Zero-Command Mode](#-zero-command-mode-scan-any-repository-from-the-ui)
+> above. This section covers the full setup, the optional PostgreSQL path, the CLI pipeline and
+> troubleshooting.
+
+### Step 1 — Clone and install
+
+```bash
+git clone <repo-url>
+```
+
+```bash
+cd AI-DEVSECOPS
+```
+
+```bash
+python -m venv .venv
+```
+
+```bash
+.venv\Scripts\activate
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+cd frontend && npm install && cd ..
+```
+
+On Linux/macOS activate the virtual environment with `source .venv/bin/activate` instead.
+
+### Step 2 — Start Docker Desktop
+
+Semgrep, Trivy and TruffleHog run as official container images, so the daemon must be up before you
+scan. Verify with:
+
+```bash
+docker info --format "{{.ServerVersion}}"
+```
+
+Skip this only if you accept npm-audit-only coverage.
+
+### Step 3 — Launch the platform
+
+```powershell
+.\start_app.ps1
+```
+
+Wait until the backend window prints `Application startup complete`, then open
+**http://localhost:5173**.
+
+### Step 4 — Scan a repository from the UI
+
+1. Stay on the **SCAN_CONSOLE** tab.
+2. Paste a Git HTTPS URL, for example `https://github.com/OWASP/NodeGoat`.
+3. *(Optional)* open **SHOW SCAN OPTIONS** to pick a branch or disable individual engines.
+4. Press **CLONE & START SCANNING**.
+5. Watch the pipeline panel: five stages, per-engine status and a live log. A medium repository
+   takes roughly 2–4 minutes; the very first run is slower because Docker pulls the images.
+6. When it reports **COMPLETE**, press **OPEN RISK DASHBOARD**.
+
+### Step 5 — Read the risk dashboard
+
+The **RISK_DASHBOARD** tab opens scoped to one project. Use the **SELECT ANALYSIS TARGET** strip at
+the top to switch between scanned projects — each card shows that project's own total findings,
+CRITICAL/HIGH/MEDIUM/LOW split and average AI risk score. Selecting a project rescopes the priority
+cards, every chart, the filters and the finding register beneath it. `ALL_TARGETS` gives the
+combined portfolio view when you explicitly want it.
+
+Click any row in the **FINDING REGISTER** to inspect a finding: its AI risk score, the five-feature
+model vector (S, C, A, E, T), CVSS baseline, location and references.
+
+### Step 6 *(optional)* — Use PostgreSQL instead of SQLite
+
+The backend uses SQLite automatically when PostgreSQL is unreachable. To use PostgreSQL:
+
 ```bash
 docker compose up -d postgres
 ```
 
-### 4. Run Alembic Database Migrations
 ```bash
 alembic upgrade head
 ```
 
-### 5. Ingest Day-3 AI Risk-Scored Findings
+Then restart the backend. Set `DATABASE_URL` in `.env` if your instance is not on the default
+`localhost:5432`.
+
+### Step 7 *(optional)* — CLI pipeline for the bundled target apps
+
+The original command-line pipeline still works unchanged, for CI or the two bundled applications:
+
 ```bash
-python scripts/ingest_findings.py --input scans/processed/risk-scored-findings.json
+python scripts/run_pipeline.py --asset all --ingest
 ```
 
-### 6. Start FastAPI Backend Server
+### Step 8 — Run the test suite
+
 ```bash
-uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-- API Documentation (Swagger UI): [http://localhost:8000/docs](http://localhost:8000/docs)
-- API Redoc: [http://localhost:8000/redoc](http://localhost:8000/redoc)
-
-### 7. Start React Security Posture Dashboard
-```bash
-cd frontend
-npm install
-npm run dev
-```
-- Security Dashboard: [http://localhost:5173](http://localhost:5173)
-
-### 8. Run Automated Test Suite
-```bash
-pytest -v
-```
-*(All 36 unit and integration tests passing)*
-
----
-
-## 🔌 API Endpoints Summary
-
-| Method | Endpoint | Description |
-|:---|:---|:---|
-| `GET` | `/api/health` | Service health status and live PostgreSQL connectivity check |
-| `GET` | `/api/findings` | Paginated findings with multi-criteria filtering, search, and sorting |
-| `GET` | `/api/findings/top` | Top N highest-risk vulnerabilities ranked by AI Risk Score |
-| `GET` | `/api/findings/{id}` | Complete metadata, contextual dimensions, and raw scanner info for a finding |
-| `GET` | `/api/summary` | High-level posture metrics (Total, Critical, High, Medium, Low, Averages) |
-| `GET` | `/api/statistics/priority` | Priority breakdown (CRITICAL, HIGH, MEDIUM, LOW) for charts |
-| `GET` | `/api/statistics/severity` | Findings count grouped by scanner severity |
-| `GET` | `/api/statistics/scanners` | Findings count grouped by security scanner tool |
-
----
-
-## 🛡️ CVSS vs. AI Risk Score Distinction
-
-A core contribution of this framework is the distinction between **intrinsic flaw severity** and **contextual operational risk**:
-
-| Attribute | Baseline CVSS | AI Risk Engine Score |
-|:---|:---|:---|
-| **Measurement Focus** | Theoretical flaw severity in isolation | Real-world operational risk and exploitability |
-| **Calculation Timing** | Assigned statically at CVE publication time | Evaluated dynamically based on deployment environment |
-| **Environmental Awareness** | None (unless environmental vector is manually scored) | Incorporates Scanner Confidence, Asset Criticality, Network Exposure, and Threat Intel |
-| **Remediation Impact** | Causes alert fatigue by flagging unexposed internal code as critical | Prioritizes internet-facing, mission-critical assets with active threat intel |
-
----
-
-## 📂 Project Repository Structure
-
-```text
-AI-DevSecOps/
-├── .env.example                       # Environment template
-├── alembic.ini                        # Database migration configuration
-├── docker-compose.yml                 # Multi-container orchestration (Postgres + Backend)
-├── pytest.ini                         # Pytest configuration
-├── requirements.txt                   # Pinned Python dependencies
-├── alembic/                           # Migration revisions
-│   ├── env.py
-│   └── versions/
-├── ai_risk_engine/                    # Day 3 ML Scoring Engine
-│   ├── model/risk_model.joblib        # Serialized Random Forest model
-│   ├── baseline_target.py
-│   ├── feature_engineering.py
-│   ├── priority.py
-│   ├── score_findings.py
-│   ├── train_model.py
-│   └── validation.py
-├── backend/                           # Day 4 FastAPI Application
-│   ├── Dockerfile
-│   └── app/
-│       ├── config.py
-│       ├── database.py
-│       ├── main.py
-│       ├── models/vulnerability.py
-│       ├── routers/findings.py, health.py, summary.py
-│       ├── schemas/vulnerability.py
-│       └── services/ingestion.py, vulnerability_service.py
-├── frontend/                          # Day 4 React + TypeScript Dashboard
-│   ├── index.html
-│   ├── vite.config.ts
-│   ├── tailwind.config.js
-│   └── src/
-│       ├── App.tsx
-│       ├── main.tsx
-│       ├── api/client.ts, vulnerabilities.ts
-│       ├── components/AnalyticsGrid.tsx, CvssVsRiskExplainer.tsx, FilterBar.tsx,
-│       │              FindingsTable.tsx, FindingDetailModal.tsx, Header.tsx, SummaryCards.tsx
-│       └── types/vulnerability.ts
-├── normalizer/                        # Day 2 Parsers & Context Enricher
-├── scans/
-│   ├── raw/                           # Raw scanner output files
-│   └── processed/                     # Normalized, enriched, and scored findings
-├── scripts/
-│   ├── ingest_findings.py             # PostgreSQL data ingestion CLI
-│   └── run_pipeline.py
-├── target-app/juice-shop/             # Benchmark test target application
-└── tests/                             # Automated test suite (36 tests)
+pytest -q
 ```
 
 ---
 
-## 📜 License & Acknowledgments
+## 🧰 Troubleshooting
+
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| UI shows **LINK FAILURE** / `:: link failure ::` | Backend is not running | Start it, or re-run `.\start_app.ps1`; confirm http://localhost:8000/api/health responds |
+| **PARTIAL COVERAGE** banner on the scan console | Docker daemon is down | Start Docker Desktop, then press **SYNC** in the header |
+| Scan fails with `Failed to clone repository` | Private repo, typo, or no network | Only public HTTPS remotes are supported — SSH (`git@…`) URLs are rejected by design |
+| Semgrep reports **FAILED** | Image pull was interrupted | Re-run the scan; `docker pull semgrep/semgrep` first if it keeps failing |
+| First scan is very slow | Docker is pulling ~1 GB of images | One-off cost; later scans reuse the cached images and Trivy's cached DB |
+| `npm audit` reported as **N/A** | No `package.json` in the repository | Expected for non-Node projects; the other engines still run |
+| Port 8000 or 5173 already in use | A previous run is still alive | Close that window, or kill the process holding the port |
+| Dashboard is empty after a scan | Findings are scoped per project | Pick the project in **SELECT ANALYSIS TARGET**, or press **SYNC** |
+
+To start from a clean slate, stop the backend and delete `devsecops.db` (SQLite) and the
+`workspace/` directory (cloned repositories). Both are regenerated on the next scan.
+
+---
+
+## 📜 Benchmark Results
+
+| Application Target | Asset Type | Scanned Findings | CRITICAL (>= 8.0) | HIGH (6.0 - 7.9) | MEDIUM (4.0 - 5.9) | LOW (< 4.0) | Avg AI Risk Score |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| **OWASP Juice Shop** | Node.js / Angular Monolith | 279 | 12 (4.3%) | 99 (35.5%) | 161 (57.7%) | 7 (2.5%) | **5.65 / 10.0** |
+| **Crowd Funding** | Spring Boot 3.5.6 + React 19 | 113 | 3 (2.7%) | 48 (42.5%) | 61 (54.0%) | 1 (0.9%) | **5.76 / 10.0** |
+| **Combined Portfolio** | **Multi-Tier Portfolio** | **392** | **15 (3.8%)** | **147 (37.5%)** | **222 (56.6%)** | **8 (2.0%)** | **5.83 / 10.0** |
+
+---
+
+## 🛡️ License & Acknowledgments
 
 Developed as part of the Capstone Project: *"An AI-Driven DevSecOps Framework for Intelligent Vulnerability Prioritization and Secure Continuous Deployment"*.

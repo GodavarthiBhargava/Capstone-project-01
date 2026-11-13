@@ -33,26 +33,53 @@ def parse_args():
         description="Ingest Day-3 risk-scored findings into PostgreSQL."
     )
     parser.add_argument(
+        "--asset",
+        "-a",
+        type=str,
+        choices=["juice-shop", "crowd-funding", "all"],
+        default=None,
+        help="Target application asset to ingest ('juice-shop', 'crowd-funding', or 'all').",
+    )
+    parser.add_argument(
         "--input",
         "-i",
         type=str,
-        default="scans/processed/risk-scored-findings.json",
-        help="Path to the risk-scored findings JSON file.",
+        default=None,
+        help="Explicit path to the risk-scored findings JSON file.",
     )
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
-    input_path = Path(args.input)
-    if not input_path.is_absolute():
-        input_path = ROOT_DIR / input_path
+    
+    asset_map = {
+        "juice-shop": ROOT_DIR / "scans" / "processed" / "risk-scored-findings.json",
+        "crowd-funding": ROOT_DIR / "scans" / "crowd-funding" / "processed" / "risk-scored-findings.json",
+    }
 
-    logger.info(f"Target findings file: {input_path}")
+    files_to_ingest = []
+    if args.input:
+        input_path = Path(args.input)
+        if not input_path.is_absolute():
+            input_path = ROOT_DIR / input_path
+        files_to_ingest.append(("custom", input_path))
+    elif args.asset == "all":
+        files_to_ingest = [
+            ("juice-shop", asset_map["juice-shop"]),
+            ("crowd-funding", asset_map["crowd-funding"]),
+        ]
+    elif args.asset:
+        files_to_ingest = [(args.asset, asset_map[args.asset])]
+    else:
+        # Default to juice-shop baseline
+        files_to_ingest = [("juice-shop", asset_map["juice-shop"])]
 
-    if not input_path.exists():
-        logger.error(f"File not found: {input_path}")
-        sys.exit(1)
+    for label, path in files_to_ingest:
+        logger.info(f"Target findings file ({label}): {path}")
+        if not path.exists():
+            logger.error(f"File not found: {path}")
+            sys.exit(1)
 
     logger.info("Verifying PostgreSQL database connection...")
     if not check_db_connection():
@@ -61,24 +88,28 @@ def main():
     logger.info("Database connection established successfully.")
 
     db = SessionLocal()
+    total_errors = 0
     try:
-        logger.info("Beginning findings ingestion and transformation...")
-        report = ingest_findings_from_json(input_path, db)
+        for label, input_path in files_to_ingest:
+            logger.info(f"Beginning findings ingestion for {label} ({input_path.name})...")
+            report = ingest_findings_from_json(input_path, db)
 
-        print("\n" + "=" * 60)
-        print("  DAY 4 — POSTGRESQL FINDINGS INGESTION REPORT")
-        print("=" * 60)
-        print(f"  Input File:       {input_path.name}")
-        print(f"  Records Read:     {report['records_read']}")
-        print(f"  Valid Records:    {report['valid_records']}")
-        print(f"  Inserted Records: {report['inserted_records']}")
-        print(f"  Updated Records:  {report['updated_records']}")
-        print(f"  Skipped Records:  {report['skipped_records']}")
-        print(f"  Errors:           {report['errors']}")
-        print("=" * 60)
+            print("\n" + "=" * 60)
+            print(f"  DAY 4 — POSTGRESQL FINDINGS INGESTION REPORT [{label.upper()}]")
+            print("=" * 60)
+            print(f"  Input File:       {input_path.name}")
+            print(f"  Records Read:     {report['records_read']}")
+            print(f"  Valid Records:    {report['valid_records']}")
+            print(f"  Inserted Records: {report['inserted_records']}")
+            print(f"  Updated Records:  {report['updated_records']}")
+            print(f"  Skipped Records:  {report['skipped_records']}")
+            print(f"  Errors:           {report['errors']}")
+            print("=" * 60)
 
-        if report["errors"] > 0:
-            logger.warning(f"Ingestion completed with {report['errors']} error(s).")
+            total_errors += report["errors"]
+
+        if total_errors > 0:
+            logger.warning(f"Ingestion completed with {total_errors} total error(s).")
             sys.exit(1)
         else:
             logger.info("Ingestion completed successfully with ZERO errors.")

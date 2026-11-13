@@ -1,86 +1,70 @@
 import React, { useState } from 'react';
-import { Cpu, ShieldCheck, ChevronDown, ChevronUp, Layers, Compass, Network, AlertCircle } from 'lucide-react';
+import { Cpu, ChevronDown, ChevronUp, Gauge, Network, Compass, Radiation } from 'lucide-react';
+
+const DIMENSIONS = [
+  { icon: Gauge, code: 'S', label: 'Severity (CVSS)', text: 'Intrinsic technical impact as published by the advisory.' },
+  { icon: Compass, code: 'C', label: 'Scanner Confidence', text: 'How reliable this particular detection is.' },
+  { icon: Radiation, code: 'A', label: 'Asset Criticality', text: 'Business value of the project the finding lives in.' },
+  { icon: Network, code: 'E', label: 'Network Exposure', text: 'Reachability of the vulnerable code from untrusted networks.' },
+  { icon: Cpu, code: 'T', label: 'Threat Intelligence', text: 'Evidence of public exploits or active weaponisation.' },
+];
 
 export const CvssVsRiskExplainer: React.FC = () => {
-  const [expanded, setExpanded] = useState<boolean>(false);
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="rounded-xl border border-surface-border bg-gradient-to-r from-surface-card via-surface-card to-slate-900/60 p-4 shadow-md transition-all">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-cyber-purple/15 text-cyber-purple border border-cyber-purple/30">
-            <Cpu className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              Context-Aware Prioritization Engine
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                CVSS vs AI Risk Score
-              </span>
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Distinguishing theoretical vulnerability severity from real-world operational exploitability.
-            </p>
-          </div>
-        </div>
+    <div className="hud px-3 py-2.5">
+      <span className="hud-corners" aria-hidden="true" />
 
+      <div className="flex items-center gap-3">
+        <Cpu className="w-4 h-4 text-phos-glow shrink-0" />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-phos-glow glow-soft">
+            Context-Aware Prioritization Engine
+            <span className="ml-2 px-1.5 py-0.5 text-[9px] border border-phos-700 text-phos-500 tracking-wider">
+              CVSS vs AI RISK
+            </span>
+          </h3>
+          <p className="text-[10.5px] text-phos-600 mt-0.5 truncate">
+            risk = f(S, C, A, E, T) — theoretical severity re-weighted by operational exploitability
+          </p>
+        </div>
         <button
-          onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1 text-xs text-cyber-cyan hover:text-cyan-300 font-medium px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700/80 transition-colors"
+          onClick={() => setExpanded((v) => !v)}
+          className="flex items-center gap-1 px-2 py-1 border border-phos-700 text-[9.5px] font-bold uppercase tracking-wider text-phos-500 hover:text-phos-glow hover:border-phos-500 transition-all shrink-0"
         >
-          <span>{expanded ? 'Collapse Architecture' : 'View Methodology'}</span>
-          {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          {expanded ? 'collapse' : 'methodology'}
+          {expanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         </button>
       </div>
 
       {expanded && (
-        <div className="mt-4 pt-4 border-t border-surface-border grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          {/* CVSS Side */}
-          <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-cyber-blue font-bold">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Baseline CVSS (Intrinsic Severity)</span>
-            </div>
-            <p className="text-slate-300 leading-relaxed">
-              Measures the theoretical flaw severity under standardized conditions in isolation. CVSS does not know if
-              the affected library is network-exposed, deployed in production, or whether an active weaponized exploit
-              exists in the wild.
-            </p>
-            <div className="pt-2 text-slate-400 font-mono text-[11px] flex items-center gap-2">
-              <span className="px-1.5 py-0.5 bg-slate-800 rounded">Static Metric</span>
-              <span>Calculated once at CVE disclosure</span>
-            </div>
-          </div>
-
-          {/* AI Risk Score Side */}
-          <div className="p-3.5 rounded-lg bg-slate-900/80 border border-cyber-purple/30 space-y-2">
-            <div className="flex items-center gap-2 text-cyber-purple font-bold">
-              <Cpu className="w-4 h-4" />
-              <span>AI Risk Score (Operational Priority)</span>
-            </div>
-            <p className="text-slate-300 leading-relaxed">
-              Synthesized by our Random Forest Regressor (<span className="text-cyber-purple font-mono font-semibold">R² = 0.9956</span>)
-              using multi-dimensional contextual vectors:
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300 font-mono pt-1">
-              <div className="flex items-center gap-1.5">
-                <Compass className="w-3 h-3 text-cyan-400" />
-                <span>Scanner Confidence (0–1.0)</span>
+        <div className="mt-3 pt-3 border-t border-phos-700/60 grid grid-cols-1 md:grid-cols-5 gap-2">
+          {DIMENSIONS.map((dim) => {
+            const Icon = dim.icon;
+            return (
+              <div
+                key={dim.code}
+                className="border border-phos-700/70 bg-phos-glow/[0.03] p-2.5"
+              >
+                <div className="flex items-center gap-1.5">
+                  <Icon className="w-3 h-3 text-phos-500" />
+                  <span className="text-[13px] font-bold text-phos-glow">{dim.code}</span>
+                </div>
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-phos-400 mt-1">
+                  {dim.label}
+                </p>
+                <p className="text-[10px] text-phos-600 mt-1 leading-snug">{dim.text}</p>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Layers className="w-3 h-3 text-amber-400" />
-                <span>Asset Criticality (0–10.0)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Network className="w-3 h-3 text-red-400" />
-                <span>Network Exposure (0–1.0)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <AlertCircle className="w-3 h-3 text-purple-400" />
-                <span>Threat Intelligence (0–1.0)</span>
-              </div>
-            </div>
-          </div>
+            );
+          })}
+          <p className="md:col-span-5 text-[10px] text-phos-600 leading-relaxed pt-1">
+            <span className="text-phos-400 font-bold">Priority bands:</span>{' '}
+            CRITICAL ≥ 8.0 · HIGH 6.0–7.9 · MEDIUM 4.0–5.9 · LOW &lt; 4.0. A Random Forest
+            regressor trained on these five features produces the continuous score, so a
+            theoretically severe CVE buried in an unreachable dev-only path ranks below a
+            moderate one on an exposed, business-critical path.
+          </p>
         </div>
       )}
     </div>

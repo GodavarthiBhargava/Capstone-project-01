@@ -6,6 +6,8 @@ import {
   StatItem,
   HealthResponse,
   FilterParams,
+  AssetItem,
+  AssetBreakdown,
 } from '../types/vulnerability';
 
 export const getHealth = async (): Promise<HealthResponse> => {
@@ -13,8 +15,12 @@ export const getHealth = async (): Promise<HealthResponse> => {
   return response.data;
 };
 
-export const getSummary = async (): Promise<SummaryResponse> => {
-  const response = await apiClient.get<SummaryResponse>('/api/summary');
+export const getSummary = async (asset?: string): Promise<SummaryResponse> => {
+  const params: Record<string, any> = {};
+  if (asset && asset !== 'ALL') {
+    params.asset = asset;
+  }
+  const response = await apiClient.get<SummaryResponse>('/api/summary', { params });
   return response.data;
 };
 
@@ -26,6 +32,9 @@ export const getFindings = async (params: FilterParams): Promise<PaginatedFindin
     sort_order: params.sort_order,
   };
 
+  if (params.asset && params.asset !== 'ALL') {
+    queryParams.asset = params.asset;
+  }
   if (params.priority && params.priority !== 'ALL') {
     queryParams.priority = params.priority;
   }
@@ -50,24 +59,50 @@ export const getFindingById = async (id: string): Promise<FindingResponse> => {
   return response.data;
 };
 
-export const getTopFindings = async (limit: number = 5): Promise<FindingResponse[]> => {
-  const response = await apiClient.get<FindingResponse[]>('/api/findings/top', {
-    params: { limit },
-  });
+export const getTopFindings = async (limit: number = 5, asset?: string): Promise<FindingResponse[]> => {
+  const params: Record<string, any> = { limit };
+  if (asset && asset !== 'ALL') {
+    params.asset = asset;
+  }
+  const response = await apiClient.get<FindingResponse[]>('/api/findings/top', { params });
   return response.data;
 };
 
-export const getPriorityStats = async (): Promise<StatItem[]> => {
-  const response = await apiClient.get<StatItem[]>('/api/statistics/priority');
+export const getPriorityStats = async (asset?: string): Promise<StatItem[]> => {
+  const params: Record<string, any> = {};
+  if (asset && asset !== 'ALL') {
+    params.asset = asset;
+  }
+  const response = await apiClient.get<StatItem[]>('/api/statistics/priority', { params });
   return response.data;
 };
 
-export const getScannerStats = async (): Promise<StatItem[]> => {
-  const response = await apiClient.get<StatItem[]>('/api/statistics/scanners');
+export const getScannerStats = async (asset?: string): Promise<StatItem[]> => {
+  const params: Record<string, any> = {};
+  if (asset && asset !== 'ALL') {
+    params.asset = asset;
+  }
+  const response = await apiClient.get<StatItem[]>('/api/statistics/scanners', { params });
   return response.data;
 };
 
-export const getSeverityStats = async (): Promise<StatItem[]> => {
-  const response = await apiClient.get<StatItem[]>('/api/statistics/severity');
+export const getSeverityStats = async (asset?: string): Promise<StatItem[]> => {
+  const params: Record<string, any> = {};
+  if (asset && asset !== 'ALL') {
+    params.asset = asset;
+  }
+  const response = await apiClient.get<StatItem[]>('/api/statistics/severity', { params });
   return response.data;
 };
+
+/** One risk rollup per scanned project, for the dashboard target selector. */
+export const getAssetBreakdown = async (): Promise<AssetBreakdown[]> => {
+  const response = await apiClient.get<AssetBreakdown[]>('/api/assets/breakdown');
+  return response.data;
+};
+
+export const getAssets = async (): Promise<AssetItem[]> => {
+  const response = await apiClient.get<AssetItem[]>('/api/assets');
+  return response.data;
+};
+

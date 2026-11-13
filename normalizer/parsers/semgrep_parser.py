@@ -46,7 +46,11 @@ def _map_semgrep_confidence(conf: Optional[str]) -> Optional[float]:
     return None
 
 
-def parse_semgrep(filepath: str) -> List[Finding]:
+def parse_semgrep(
+    filepath: str,
+    asset_name: str = "juice-shop",
+    asset_version: str = "20.2.0",
+) -> List[Finding]:
     """Parse raw Semgrep JSON report into normalized Finding objects."""
     with open(filepath, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
@@ -99,9 +103,9 @@ def parse_semgrep(filepath: str) -> List[Finding]:
             title=check_id.split(".")[-1].replace("-", " ").title() if "." in check_id else check_id,
             description=message,
             asset=AssetInfo(
-                name="juice-shop",
+                name=asset_name,
                 type="source_code",
-                version="20.2.0",
+                version=asset_version,
             ),
             location=LocationInfo(
                 file=clean_path,

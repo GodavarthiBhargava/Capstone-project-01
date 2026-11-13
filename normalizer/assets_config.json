@@ -6,6 +6,22 @@
     "asset_criticality": 0.6,
     "network_exposure": 0.5
   },
+  "assets": {
+    "juice-shop": {
+      "name": "juice-shop",
+      "type": "container",
+      "environment": "development",
+      "asset_criticality": 0.6,
+      "network_exposure": 0.5
+    },
+    "crowd-funding": {
+      "name": "crowd-funding",
+      "type": "application",
+      "environment": "development",
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7
+    }
+  },
   "environments": {
     "development": {
       "asset_criticality": 0.5,

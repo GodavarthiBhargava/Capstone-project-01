@@ -1,0 +1,4548 @@
+[
+  {
+    "finding_id": "SEM-2e4fe62fef91f6ff",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\AdminController.java",
+      "line": 16
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-eb9f4d9a03a9d3f9",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Plaintext Password Authentication",
+    "description": "Plaintext password comparison in authentication endpoint. Passwords should be securely hashed using BCrypt, Argon2, or PBKDF2 before verification.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\AdminController.java",
+      "line": 25
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-256: Plaintext Storage of a Password",
+      "CWE-308: Use of Implicit Intent for Authentication"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-plaintext-password-authentication"
+    }
+  },
+  {
+    "finding_id": "SEM-4955aa9f9e621d04",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Missing Authorization Check",
+    "description": "Administrative deletion endpoint exposed without role-based access control (RBAC) annotations (@PreAuthorize or @Secured). Any network client can delete accounts or resources.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\AdminController.java",
+      "line": 44
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-285: Improper Authorization"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-missing-authorization-check"
+    }
+  },
+  {
+    "finding_id": "SEM-91b76e516dfbf8df",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\CampaignController.java",
+      "line": 30
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-60b6e345cd299de6",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\CampaignController.java",
+      "line": 39
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-fabd9b59efd637c4",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\CampaignController.java",
+      "line": 82
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-c08b16284f5bb724",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\CreatorController.java",
+      "line": 13
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-b9f119373bf2e2a7",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Spring Boot Permissive Cors Wildcard",
+    "description": "Permissive CORS wildcard detected (@CrossOrigin(\"*\")). This allows any origin to make cross-site requests to this endpoint, exposing sensitive application state and user data.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\java\\com\\klef\\sdp\\backend\\controller\\DonorController.java",
+      "line": 14
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-942: Permissive Cross-Origin Resource Sharing"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.spring-boot-permissive-cors-wildcard"
+    }
+  },
+  {
+    "finding_id": "SEM-448f937e714782f8",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Hardcoded Database Credentials Properties",
+    "description": "Hardcoded database password found in application properties file. Credentials should be injected via environment variables or secret manager.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\src\\main\\resources\\application.properties",
+      "line": 7
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.hardcoded-database-credentials-properties"
+    }
+  },
+  {
+    "finding_id": "SEM-32dfce8c4e07dd88",
+    "scanner": "semgrep",
+    "finding_type": "code",
+    "title": "Hardcoded Database Credentials Properties",
+    "description": "Hardcoded database password found in application properties file. Credentials should be injected via environment variables or secret manager.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "source_code",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app\\CROWD-FUNDING\\BACKEND\\target\\classes\\application.properties",
+      "line": 7
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "semgrep",
+      "original_id": "target-app.CROWD-FUNDING.hardcoded-database-credentials-properties"
+    }
+  },
+  {
+    "finding_id": "NPM-1a9a45572a1510ce",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "@babel/core: Arbitrary File Read via sourceMappingURL Comment",
+    "description": "@babel/core: Arbitrary File Read via sourceMappingURL Comment affecting @babel/core (<=7.29.0). Vulnerable path: node_modules/@babel/core",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/@babel/core",
+      "line": null
+    },
+    "package": {
+      "name": "@babel/core",
+      "version": "<=7.29.0",
+      "ecosystem": "npm"
+    },
+    "severity": "LOW",
+    "cvss": 3.2,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-4x5r-pxfx-6jf8"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-4x5r-pxfx-6jf8"
+    }
+  },
+  {
+    "finding_id": "NPM-3c58c7a0cf624d37",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "humanfs: Recursive copy follows symlinked files and copies data from outside the source tree",
+    "description": "humanfs: Recursive copy follows symlinked files and copies data from outside the source tree affecting @humanfs/node (<0.16.8). Vulnerable path: node_modules/@humanfs/node",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/@humanfs/node",
+      "line": null
+    },
+    "package": {
+      "name": "@humanfs/node",
+      "version": "<0.16.8",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-p498-v437-472g"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-p498-v437-472g"
+    }
+  },
+  {
+    "finding_id": "NPM-b15946f1f7b89f6a",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "ajv has ReDoS when using `$data` option",
+    "description": "ajv has ReDoS when using `$data` option affecting ajv (<6.14.0). Vulnerable path: node_modules/ajv",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/ajv",
+      "line": null
+    },
+    "package": {
+      "name": "ajv",
+      "version": "<6.14.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-1333"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-2g4f-4pwh-qvx6"
+    }
+  },
+  {
+    "finding_id": "NPM-de52c4f6d1d022d9",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+    "description": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 4.8,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-441",
+      "CWE-918"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3p68-rc4w-qgx5"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3p68-rc4w-qgx5"
+    }
+  },
+  {
+    "finding_id": "NPM-ca5115f7e7159552",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+    "description": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 4.8,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-287",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-w9j2-pvgh-6h63"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.55
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-w9j2-pvgh-6h63"
+    }
+  },
+  {
+    "finding_id": "NPM-239f90632a25ff3f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Incomplete Fix for CVE-2025-62718 \u00d4\u00c7\u00f6 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+    "description": "Axios: Incomplete Fix for CVE-2025-62718 \u00d4\u00c7\u00f6 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0 affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.2,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-183",
+      "CWE-441",
+      "CWE-918"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-pmwg-cvhr-8vh7"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-pmwg-cvhr-8vh7"
+    }
+  },
+  {
+    "finding_id": "NPM-808b3ba0deb64aa9",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`",
+    "description": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver` affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-915",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3w6x-2g7m-8v23"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3w6x-2g7m-8v23"
+    }
+  },
+  {
+    "finding_id": "NPM-24605d16a9d7e91f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+    "description": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "LOW",
+    "cvss": 3.7,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-116",
+      "CWE-626"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-xhjh-pmcv-23jw"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-xhjh-pmcv-23jw"
+    }
+  },
+  {
+    "finding_id": "NPM-404db15fd1727545",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream",
+    "description": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-93"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-445q-vr5w-6q77"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-445q-vr5w-6q77"
+    }
+  },
+  {
+    "finding_id": "NPM-d456baf1f1eb8b2e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: no_proxy bypass via IP alias allows SSRF",
+    "description": "Axios: no_proxy bypass via IP alias allows SSRF affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.8,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-918"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-m7pr-hjqh-92cm"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-m7pr-hjqh-92cm"
+    }
+  },
+  {
+    "finding_id": "NPM-b8c8d4c282729695",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+    "description": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0 affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-5c9x-8gcm-mpgx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-5c9x-8gcm-mpgx"
+    }
+  },
+  {
+    "finding_id": "NPM-9705d89e67c5558c",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+    "description": "Axios: HTTP adapter streamed responses bypass maxContentLength affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-vf2m-468p-8v99"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-vf2m-468p-8v99"
+    }
+  },
+  {
+    "finding_id": "NPM-69c070a86b44ce0b",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+    "description": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-pf86-5x62-jrwf"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-pf86-5x62-jrwf"
+    }
+  },
+  {
+    "finding_id": "NPM-18b31fe29482cd80",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Header Injection via Prototype Pollution",
+    "description": "Axios: Header Injection via Prototype Pollution affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-113",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-6chq-wfr3-2hj9"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-6chq-wfr3-2hj9"
+    }
+  },
+  {
+    "finding_id": "NPM-318215466f5a4308",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+    "description": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-183",
+      "CWE-201"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-xx6v-rp6x-q39c"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-xx6v-rp6x-q39c"
+    }
+  },
+  {
+    "finding_id": "NPM-09c0c2d36b57d73f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+    "description": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-754",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-43fc-jf86-j433"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-43fc-jf86-j433"
+    }
+  },
+  {
+    "finding_id": "NPM-5a5673b4b67c8702",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking",
+    "description": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-q8qp-cvcw-x6jj"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-q8qp-cvcw-x6jj"
+    }
+  },
+  {
+    "finding_id": "NPM-741b705f36b61e80",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+    "description": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 4.8,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-113",
+      "CWE-444",
+      "CWE-918"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-fvcv-3m26-pcqx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-fvcv-3m26-pcqx"
+    }
+  },
+  {
+    "finding_id": "NPM-af891a3886810986",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+    "description": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-62hf-57xw-28j9"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-62hf-57xw-28j9"
+    }
+  },
+  {
+    "finding_id": "NPM-69eb48dc8497cd07",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+    "description": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-1333"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-hfxv-24rg-xrqf"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-hfxv-24rg-xrqf"
+    }
+  },
+  {
+    "finding_id": "NPM-b445992371be2f14",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Allocation of Resources Without Limits or Throttling in Axios",
+    "description": "Allocation of Resources Without Limits or Throttling in Axios affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-777c-7fjr-54vf"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-777c-7fjr-54vf"
+    }
+  },
+  {
+    "finding_id": "NPM-fbfb99ea30f3c144",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+    "description": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-201"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-p92q-9vqr-4j8v"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-p92q-9vqr-4j8v"
+    }
+  },
+  {
+    "finding_id": "NPM-fd95b2c276a7ea9c",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+    "description": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-j5f8-grm9-p9fc"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-j5f8-grm9-p9fc"
+    }
+  },
+  {
+    "finding_id": "NPM-52afc2f0b34de34f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+    "description": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.0,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-94",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3g43-6gmg-66jw"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3g43-6gmg-66jw"
+    }
+  },
+  {
+    "finding_id": "NPM-0685f39d988c1fb9",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+    "description": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy` affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.7,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-441",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-35jp-ww65-95wh"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-35jp-ww65-95wh"
+    }
+  },
+  {
+    "finding_id": "NPM-7533a3cc8f4b4d76",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+    "description": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 4.8,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-898c-q2cr-xwhg"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-898c-q2cr-xwhg"
+    }
+  },
+  {
+    "finding_id": "NPM-ee4cb86be99ad6ff",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Prototype pollution gadgets can alter axios request construction",
+    "description": "Axios: Prototype pollution gadgets can alter axios request construction affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-mmx7-hfxf-jppx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-mmx7-hfxf-jppx"
+    }
+  },
+  {
+    "finding_id": "NPM-b2b255877baaacc2",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service",
+    "description": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-pmv8-rq9r-6j72"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-pmv8-rq9r-6j72"
+    }
+  },
+  {
+    "finding_id": "NPM-4e74c07de3ebbaeb",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Nested axios option objects can consume polluted prototype values",
+    "description": "Axios: Nested axios option objects can consume polluted prototype values affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-7q8q-rj6j-mhjq"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-7q8q-rj6j-mhjq"
+    }
+  },
+  {
+    "finding_id": "NPM-2ff6c31cb9336b2f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`",
+    "description": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength` affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-jqh4-m9w3-8hp9"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-jqh4-m9w3-8hp9"
+    }
+  },
+  {
+    "finding_id": "NPM-593a2706403d0479",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Excessive recursion in formDataToJSON can cause denial of service",
+    "description": "Axios: Excessive recursion in formDataToJSON can cause denial of service affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-42h9-826w-cgv3"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-42h9-826w-cgv3"
+    }
+  },
+  {
+    "finding_id": "NPM-94720ebfdeb4434a",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+    "description": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-vh66-26gq-q6x8"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-vh66-26gq-q6x8"
+    }
+  },
+  {
+    "finding_id": "NPM-7ff56f0a65b81af8",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+    "description": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-9fr6-4gfg-395g"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-9fr6-4gfg-395g"
+    }
+  },
+  {
+    "finding_id": "NPM-bf1d17bdb22bfd57",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+    "description": "Axios: Header Injection via Inherited headers After Minimal Interceptor affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-74",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-j8rh-479h-cp32"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-j8rh-479h-cp32"
+    }
+  },
+  {
+    "finding_id": "NPM-d163b959fbd73b52",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
+    "description": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders affecting axios (1.0.0 - 1.19.0). Vulnerable path: node_modules/axios",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/axios",
+      "line": null
+    },
+    "package": {
+      "name": "axios",
+      "version": "1.0.0 - 1.19.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-74",
+      "CWE-693",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-4hqw-qxg8-jxx2"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-4hqw-qxg8-jxx2"
+    }
+  },
+  {
+    "finding_id": "NPM-4922f361b0c72f8e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+    "description": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-f886-m6hf-6m8v"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-f886-m6hf-6m8v"
+    }
+  },
+  {
+    "finding_id": "NPM-a6f29b1025d9ecd4",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+    "description": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3jxr-9vmj-r5cp"
+    }
+  },
+  {
+    "finding_id": "NPM-0df85939e193328e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+    "description": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-mh99-v99m-4gvg"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-mh99-v99m-4gvg"
+    }
+  },
+  {
+    "finding_id": "NPM-193ac3896dfe1fce",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+    "description": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-rgw5-rvv9-x895"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-rgw5-rvv9-x895"
+    }
+  },
+  {
+    "finding_id": "NPM-a73a23f427d09cf2",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+    "description": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-q2hr-2g5m-vwhr"
+    }
+  },
+  {
+    "finding_id": "NPM-4048496dd44b81ea",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+    "description": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-qhr7-859c-m2p7"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-qhr7-859c-m2p7"
+    }
+  },
+  {
+    "finding_id": "NPM-3acde96193c8d1f8",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+    "description": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion affecting brace-expansion (<=1.1.20). Vulnerable path: node_modules/brace-expansion",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/brace-expansion",
+      "line": null
+    },
+    "package": {
+      "name": "brace-expansion",
+      "version": "<=1.1.20",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-6j4f-fj2g-mc7p"
+    }
+  },
+  {
+    "finding_id": "NPM-4f7d92f04b32c17e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+    "description": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM affecting browserslist (<=4.28.6). Vulnerable path: node_modules/browserslist",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/browserslist",
+      "line": null
+    },
+    "package": {
+      "name": "browserslist",
+      "version": "<=4.28.6",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-c83g-rgw3-j3cx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-c83g-rgw3-j3cx"
+    }
+  },
+  {
+    "finding_id": "NPM-ee890fb816124bbd",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+    "description": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats) affecting browserslist (<=4.28.6). Vulnerable path: node_modules/browserslist",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/browserslist",
+      "line": null
+    },
+    "package": {
+      "name": "browserslist",
+      "version": "<=4.28.6",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-248",
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-73wf-gq98-2v4g"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-73wf-gq98-2v4g"
+    }
+  },
+  {
+    "finding_id": "NPM-1590f1f6d7f36f88",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "flatted vulnerable to unbounded recursion DoS in parse() revive phase",
+    "description": "flatted vulnerable to unbounded recursion DoS in parse() revive phase affecting flatted (<=3.4.1). Vulnerable path: node_modules/flatted",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/flatted",
+      "line": null
+    },
+    "package": {
+      "name": "flatted",
+      "version": "<=3.4.1",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-25h7-pfq9-p65f"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-25h7-pfq9-p65f"
+    }
+  },
+  {
+    "finding_id": "NPM-d217f4ceb6daabdb",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Prototype Pollution via parse() in NodeJS flatted",
+    "description": "Prototype Pollution via parse() in NodeJS flatted affecting flatted (<=3.4.1). Vulnerable path: node_modules/flatted",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/flatted",
+      "line": null
+    },
+    "package": {
+      "name": "flatted",
+      "version": "<=3.4.1",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-rf6f-7fwh-wjgh"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-rf6f-7fwh-wjgh"
+    }
+  },
+  {
+    "finding_id": "NPM-bbbc70d202eb79ef",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+    "description": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets affecting follow-redirects (<=1.15.11). Vulnerable path: node_modules/follow-redirects",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/follow-redirects",
+      "line": null
+    },
+    "package": {
+      "name": "follow-redirects",
+      "version": "<=1.15.11",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-r4q5-vmmm-2653"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-r4q5-vmmm-2653"
+    }
+  },
+  {
+    "finding_id": "NPM-c8f973b0079b49a8",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+    "description": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames affecting form-data (4.0.0 - 4.0.5). Vulnerable path: node_modules/form-data",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/form-data",
+      "line": null
+    },
+    "package": {
+      "name": "form-data",
+      "version": "4.0.0 - 4.0.5",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-93"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-hmw2-7cc7-3qxx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-hmw2-7cc7-3qxx"
+    }
+  },
+  {
+    "finding_id": "NPM-c0e90ef93120d41b",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "js-yaml has prototype pollution in merge (<<)",
+    "description": "js-yaml has prototype pollution in merge (<<) affecting js-yaml (4.0.0 - 4.3.1). Vulnerable path: node_modules/js-yaml",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/js-yaml",
+      "line": null
+    },
+    "package": {
+      "name": "js-yaml",
+      "version": "4.0.0 - 4.3.1",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-mh29-5h37-fv8m"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-mh29-5h37-fv8m"
+    }
+  },
+  {
+    "finding_id": "NPM-bbd21547d0ed9b2b",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+    "description": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases affecting js-yaml (4.0.0 - 4.3.1). Vulnerable path: node_modules/js-yaml",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/js-yaml",
+      "line": null
+    },
+    "package": {
+      "name": "js-yaml",
+      "version": "4.0.0 - 4.3.1",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-h67p-54hq-rp68"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-h67p-54hq-rp68"
+    }
+  },
+  {
+    "finding_id": "NPM-e51d23f9ce2677fb",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+    "description": "js-yaml: YAML merge-key chains can force quadratic CPU consumption affecting js-yaml (4.0.0 - 4.3.1). Vulnerable path: node_modules/js-yaml",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/js-yaml",
+      "line": null
+    },
+    "package": {
+      "name": "js-yaml",
+      "version": "4.0.0 - 4.3.1",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-52cp-r559-cp3m"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-52cp-r559-cp3m"
+    }
+  },
+  {
+    "finding_id": "NPM-724d4090108c399c",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) \u00d4\u00c7\u00f6 CVE-2026-59870 fix not backported",
+    "description": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) \u00d4\u00c7\u00f6 CVE-2026-59870 fix not backported affecting js-yaml (4.0.0 - 4.3.1). Vulnerable path: node_modules/js-yaml",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/js-yaml",
+      "line": null
+    },
+    "package": {
+      "name": "js-yaml",
+      "version": "4.0.0 - 4.3.1",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-5p4m-2wfm-xmqj"
+    }
+  },
+  {
+    "finding_id": "NPM-d9f1689bf9dd794e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+    "description": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources affecting js-yaml (4.0.0 - 4.3.1). Vulnerable path: node_modules/js-yaml",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/js-yaml",
+      "line": null
+    },
+    "package": {
+      "name": "js-yaml",
+      "version": "4.0.0 - 4.3.1",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-2883-xcg3-v3hh"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-2883-xcg3-v3hh"
+    }
+  },
+  {
+    "finding_id": "NPM-088846a931bfef26",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+    "description": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern affecting minimatch (<=3.1.3). Vulnerable path: node_modules/minimatch",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/minimatch",
+      "line": null
+    },
+    "package": {
+      "name": "minimatch",
+      "version": "<=3.1.3",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1333"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3ppc-4f35-3m26"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3ppc-4f35-3m26"
+    }
+  },
+  {
+    "finding_id": "NPM-bc95d49dc52c30be",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+    "description": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments affecting minimatch (<=3.1.3). Vulnerable path: node_modules/minimatch",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/minimatch",
+      "line": null
+    },
+    "package": {
+      "name": "minimatch",
+      "version": "<=3.1.3",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-7r86-cg39-jmmj"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-7r86-cg39-jmmj"
+    }
+  },
+  {
+    "finding_id": "NPM-6c10fcc7815f21c4",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+    "description": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions affecting minimatch (<=3.1.3). Vulnerable path: node_modules/minimatch",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/minimatch",
+      "line": null
+    },
+    "package": {
+      "name": "minimatch",
+      "version": "<=3.1.3",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1333"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-23c5-xmqv-rm74"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-23c5-xmqv-rm74"
+    }
+  },
+  {
+    "finding_id": "NPM-ed3e167c0ba8bb0f",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+    "description": "nanoid: non-secure generators can loop indefinitely with negative size affecting nanoid (<=3.3.17). Vulnerable path: node_modules/nanoid",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/nanoid",
+      "line": null
+    },
+    "package": {
+      "name": "nanoid",
+      "version": "<=3.3.17",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 5.9,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-835"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-28wg-ghj8-5hjv"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-28wg-ghj8-5hjv"
+    }
+  },
+  {
+    "finding_id": "NPM-3e82338dd5ad830a",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "nanoid: custom generators can loop indefinitely when size is zero",
+    "description": "nanoid: custom generators can loop indefinitely when size is zero affecting nanoid (<=3.3.17). Vulnerable path: node_modules/nanoid",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/nanoid",
+      "line": null
+    },
+    "package": {
+      "name": "nanoid",
+      "version": "<=3.3.17",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 5.9,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-835"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-2v37-7h3g-55p8"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-2v37-7h3g-55p8"
+    }
+  },
+  {
+    "finding_id": "NPM-867154134c709a69",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "nanoid: Integer Overflow or Wraparound",
+    "description": "nanoid: Integer Overflow or Wraparound affecting nanoid (<=3.3.17). Vulnerable path: node_modules/nanoid",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/nanoid",
+      "line": null
+    },
+    "package": {
+      "name": "nanoid",
+      "version": "<=3.3.17",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-190"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-xwg4-73v4-xw9w"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-xwg4-73v4-xw9w"
+    }
+  },
+  {
+    "finding_id": "NPM-ac67ba47f1e33717",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+    "description": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching affecting picomatch (4.0.0 - 4.0.3). Vulnerable path: node_modules/picomatch",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/picomatch",
+      "line": null
+    },
+    "package": {
+      "name": "picomatch",
+      "version": "4.0.0 - 4.0.3",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1321"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-3v7f-55p6-f55p"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-3v7f-55p6-f55p"
+    }
+  },
+  {
+    "finding_id": "NPM-2f3ddb4c06ded221",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+    "description": "Picomatch has a ReDoS vulnerability via extglob quantifiers affecting picomatch (4.0.0 - 4.0.3). Vulnerable path: node_modules/picomatch",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/picomatch",
+      "line": null
+    },
+    "package": {
+      "name": "picomatch",
+      "version": "4.0.0 - 4.0.3",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-1333"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-c2c7-rcm5-vvqj"
+    }
+  },
+  {
+    "finding_id": "NPM-48b0c7cfd1441d54",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+    "description": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output affecting postcss (<=8.5.22). Vulnerable path: node_modules/postcss",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/postcss",
+      "line": null
+    },
+    "package": {
+      "name": "postcss",
+      "version": "<=8.5.22",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.1,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-qx2v-qp2m-jg93"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-qx2v-qp2m-jg93"
+    }
+  },
+  {
+    "finding_id": "NPM-0171ecdd235bde68",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+    "description": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments affecting postcss (<=8.5.22). Vulnerable path: node_modules/postcss",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/postcss",
+      "line": null
+    },
+    "package": {
+      "name": "postcss",
+      "version": "<=8.5.22",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-6g55-p6wh-862q"
+    }
+  },
+  {
+    "finding_id": "NPM-aa021446e2548035",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q \u00d4\u00c7\u00f6 attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+    "description": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q \u00d4\u00c7\u00f6 attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset affecting postcss (<=8.5.22). Vulnerable path: node_modules/postcss",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/postcss",
+      "line": null
+    },
+    "package": {
+      "name": "postcss",
+      "version": "<=8.5.22",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-fxqj-rqcc-2cmp"
+    }
+  },
+  {
+    "finding_id": "NPM-48500a6e118620fd",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+    "description": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure affecting postcss (<=8.5.22). Vulnerable path: node_modules/postcss",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/postcss",
+      "line": null
+    },
+    "package": {
+      "name": "postcss",
+      "version": "<=8.5.22",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-r28c-9q8g-f849"
+    }
+  },
+  {
+    "finding_id": "NPM-0a6ceeb477acb756",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router vulnerable to XSS via Open Redirects",
+    "description": "React Router vulnerable to XSS via Open Redirects affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.0,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-2w69-qvjg-hvjx"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-2w69-qvjg-hvjx"
+    }
+  },
+  {
+    "finding_id": "NPM-6542c9b045d0ab54",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router has unexpected external redirect via untrusted paths",
+    "description": "React Router has unexpected external redirect via untrusted paths affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-601"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-9jcx-v3wj-wh4m"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-9jcx-v3wj-wh4m"
+    }
+  },
+  {
+    "finding_id": "NPM-c154f6a40c2538bb",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE",
+    "description": "React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.1,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-502"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-49rj-9fvp-4h2h"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-49rj-9fvp-4h2h"
+    }
+  },
+  {
+    "finding_id": "NPM-4974624818e698a0",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router vulnerable to XSS in unstable RSC redirect handling via javascript: redirect targets",
+    "description": "React Router vulnerable to XSS in unstable RSC redirect handling via javascript: redirect targets affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.0,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-8646-j5j9-6r62"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-8646-j5j9-6r62"
+    }
+  },
+  {
+    "finding_id": "NPM-5c7e125068b81183",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint",
+    "description": "React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-8x6r-g9mw-2r78"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-8x6r-g9mw-2r78"
+    }
+  },
+  {
+    "finding_id": "NPM-aae09d270bc848dc",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router vulnerable to Denial of Service via reflected user input in single-fetch",
+    "description": "React Router vulnerable to Denial of Service via reflected user input in single-fetch affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-770"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-rxv8-25v2-qmq8"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-rxv8-25v2-qmq8"
+    }
+  },
+  {
+    "finding_id": "NPM-238c71ca7bc6a73d",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router has CSRF issue in Action/Server Action Request Processing",
+    "description": "React Router has CSRF issue in Action/Server Action Request Processing affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-346",
+      "CWE-352"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-h5cw-625j-3rxh"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-h5cw-625j-3rxh"
+    }
+  },
+  {
+    "finding_id": "NPM-c9f179b9c795215b",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+    "description": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass) affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-601"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-wrjc-x8rr-h8h6"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-wrjc-x8rr-h8h6"
+    }
+  },
+  {
+    "finding_id": "NPM-86103777468d1ff0",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+    "description": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 6.1,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-470"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-337j-9hxr-rhxg"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-337j-9hxr-rhxg"
+    }
+  },
+  {
+    "finding_id": "NPM-f7a271667395e204",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router: Unauthenticated Denial of Service via Inefficient Route Matching",
+    "description": "React Router: Unauthenticated Denial of Service via Inefficient Route Matching affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-400",
+      "CWE-407"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-chx6-hx7r-mcp5"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-chx6-hx7r-mcp5"
+    }
+  },
+  {
+    "finding_id": "NPM-8328afd0aca96549",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+    "description": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-601"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-2j2x-hqr9-3h42"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-2j2x-hqr9-3h42"
+    }
+  },
+  {
+    "finding_id": "NPM-a16a5db3e69676ad",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router has stored XSS via unescaped Location header in prerendered redirect HTML",
+    "description": "React Router has stored XSS via unescaped Location header in prerendered redirect HTML affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.4,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-f22v-gfqf-p8f3"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-f22v-gfqf-p8f3"
+    }
+  },
+  {
+    "finding_id": "NPM-b0c754d355aa26d2",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "React Router SSR XSS in ScrollRestoration",
+    "description": "React Router SSR XSS in ScrollRestoration affecting react-router (6.0.0 - 7.17.0). Vulnerable path: node_modules/react-router",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "6.0.0 - 7.17.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.2,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-8v8x-cx79-35w7"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-8v8x-cx79-35w7"
+    }
+  },
+  {
+    "finding_id": "NPM-693748decb04dde4",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Transitive dependency vulnerability in react-router-dom via react-router",
+    "description": "Package react-router-dom (7.0.0-pre.0 - 7.11.0) is transitively vulnerable via react-router.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/react-router-dom",
+      "line": null
+    },
+    "package": {
+      "name": "react-router-dom",
+      "version": "7.0.0-pre.0 - 7.11.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.85,
+    "cwe": [],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "npm-transitive-react-router-dom"
+    }
+  },
+  {
+    "finding_id": "NPM-5d095c07fa67b78e",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Rollup 4 has Arbitrary File Write via Path Traversal",
+    "description": "Rollup 4 has Arbitrary File Write via Path Traversal affecting rollup (4.0.0 - 4.58.0). Vulnerable path: node_modules/rollup",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/rollup",
+      "line": null
+    },
+    "package": {
+      "name": "rollup",
+      "version": "4.0.0 - 4.58.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-mw96-cpmx-2vgc"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-mw96-cpmx-2vgc"
+    }
+  },
+  {
+    "finding_id": "NPM-e68e16d865a78420",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Vite middleware may serve files starting with the same name with the public directory",
+    "description": "Vite middleware may serve files starting with the same name with the public directory affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "LOW",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200",
+      "CWE-284"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-g4jq-h2w9-997c"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-g4jq-h2w9-997c"
+    }
+  },
+  {
+    "finding_id": "NPM-fdfd935e063b2a91",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Vite's `server.fs` settings were not applied to HTML files",
+    "description": "Vite's `server.fs` settings were not applied to HTML files affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "LOW",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-23",
+      "CWE-200",
+      "CWE-284"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-jqfw-vq24-v9c3"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-jqfw-vq24-v9c3"
+    }
+  },
+  {
+    "finding_id": "NPM-615d7ffdffd70925",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "vite allows server.fs.deny bypass via backslash on Windows",
+    "description": "vite allows server.fs.deny bypass via backslash on Windows affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-93m4-6634-74q7"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-93m4-6634-74q7"
+    }
+  },
+  {
+    "finding_id": "NPM-8407ce42babf1124",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+    "description": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-4w7w-66w2-5vf9"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.4
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-4w7w-66w2-5vf9"
+    }
+  },
+  {
+    "finding_id": "NPM-461431fca6f78789",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket",
+    "description": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket affecting vite (<=6.4.2). Vulnerable path: node_modules/vite [Also detected by trivy]",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.2,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-200",
+      "CWE-306"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-p9ff-h696-f583"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-p9ff-h696-f583"
+    }
+  },
+  {
+    "finding_id": "NPM-748fbf9911f0f6b2",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+    "description": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-73",
+      "CWE-522"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-v6wh-96g9-6wx3"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.2
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-v6wh-96g9-6wx3"
+    }
+  },
+  {
+    "finding_id": "NPM-e12e313bffac69d6",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+    "description": "vite: `server.fs.deny` bypass on Windows alternate paths affecting vite (<=6.4.2). Vulnerable path: node_modules/vite",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/vite",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "<=6.4.2",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-fx2h-pf6j-xcff"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-fx2h-pf6j-xcff"
+    }
+  },
+  {
+    "finding_id": "NPM-72b37a7bd83c6875",
+    "scanner": "npm-audit",
+    "finding_type": "dependency",
+    "title": "yaml is vulnerable to Stack Overflow via deeply nested YAML collections",
+    "description": "yaml is vulnerable to Stack Overflow via deeply nested YAML collections affecting yaml (1.0.0 - 1.10.2 || 2.0.0 - 2.8.2). Vulnerable path: node_modules/cosmiconfig/node_modules/yaml [Also detected by npm-audit]",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "application",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "node_modules/cosmiconfig/node_modules/yaml",
+      "line": null
+    },
+    "package": {
+      "name": "yaml",
+      "version": "1.0.0 - 1.10.2 || 2.0.0 - 2.8.2",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 4.3,
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-674"
+    ],
+    "references": [
+      "https://github.com/advisories/GHSA-48c2-rrv3-qjmp"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "npm-audit",
+      "original_id": "GHSA-48c2-rrv3-qjmp"
+    }
+  },
+  {
+    "finding_id": "TRV-48d874113723e20c",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "vite: server.fs.deny bypass on Windows alternate data streams",
+    "description": "Vite before 6.4.3 allows bypassing server.fs.deny via backslash and Windows alternate path handling, leading to arbitrary file disclosure from the server host filesystem.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json",
+      "line": null
+    },
+    "package": {
+      "name": "vite",
+      "version": "6.2.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-22",
+      "CWE-200"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2025-24964",
+      "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-24964"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2025-24964"
+    }
+  },
+  {
+    "finding_id": "TRV-5d2d6b76ff6e00c8",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "Rollup Arbitrary File Write via Path Traversal in Output Chunks",
+    "description": "Rollup before 4.59.0 is vulnerable to arbitrary file overwrite through crafted module names or external import specifiers containing directory traversal sequences.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json",
+      "line": null
+    },
+    "package": {
+      "name": "rollup",
+      "version": "4.24.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-47068",
+      "https://github.com/advisories/GHSA-mw96-cpmx-2vgc",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-47068"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-47068"
+    }
+  },
+  {
+    "finding_id": "TRV-aa62feda74252510",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "React Router SSR Stored XSS in ScrollRestoration",
+    "description": "React Router versions between 7.0.0 and 7.12.0 suffer from cross-site scripting when restoring scroll position with unsanitized URL paths during server-side rendering.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json",
+      "line": null
+    },
+    "package": {
+      "name": "react-router",
+      "version": "7.1.0",
+      "ecosystem": "npm"
+    },
+    "severity": "HIGH",
+    "cvss": 8.2,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-79"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2025-24367",
+      "https://github.com/advisories/GHSA-8v8x-cx79-35w7",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-24367"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2025-24367"
+    }
+  },
+  {
+    "finding_id": "TRV-862e2a114fcbc41e",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "yaml Stack Overflow via deeply nested YAML collections",
+    "description": "The yaml package before 2.8.3 contains a denial-of-service vulnerability where parsing maliciously crafted deeply nested YAML structures leads to call stack exhaustion.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json",
+      "line": null
+    },
+    "package": {
+      "name": "yaml",
+      "version": "2.2.2",
+      "ecosystem": "npm"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.5,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-674"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-35368",
+      "https://github.com/advisories/GHSA-48c2-rrv3-qjmp",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-35368"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-35368"
+    }
+  },
+  {
+    "finding_id": "TRV-beccc17b3386f334",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "Spring Framework Path Traversal via Functional Web Framework",
+    "description": "Spring Framework before 6.1.14 allows remote unauthenticated users to craft HTTP requests with path traversal sequences to access arbitrary files when using RouterFunctions.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": null
+    },
+    "package": {
+      "name": "spring-web",
+      "version": "6.1.13",
+      "ecosystem": "pom"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-38816",
+      "https://spring.io/security/cve-2024-38816",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-38816"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-38816"
+    }
+  },
+  {
+    "finding_id": "TRV-907c13073ccc6b38",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "Spring Framework Path Traversal in WebMvc.fn",
+    "description": "A bypass of CVE-2024-38816 allows directory traversal attacks to succeed on specific Windows file path syntax when static resource handling is enabled.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": null
+    },
+    "package": {
+      "name": "spring-webmvc",
+      "version": "6.1.13",
+      "ecosystem": "pom"
+    },
+    "severity": "HIGH",
+    "cvss": 8.1,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-22"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-38819",
+      "https://spring.io/security/cve-2024-38819",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-38819"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-38819"
+    }
+  },
+  {
+    "finding_id": "TRV-fa3ccd42e50a0df2",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "Apache Tomcat HTTP/2 Request Smuggling and Header Corruption",
+    "description": "Incorrect handling of HTTP/2 headers in Apache Tomcat allows an attacker to manipulate server responses and cause HTTP request smuggling or session leakage.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": null
+    },
+    "package": {
+      "name": "tomcat-embed-core",
+      "version": "10.1.30",
+      "ecosystem": "pom"
+    },
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-444"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-52316",
+      "https://lists.apache.org/thread/920m63q9y0yghy21sp16lbt4c3k6y653",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-52316"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-52316"
+    }
+  },
+  {
+    "finding_id": "TRV-5650933eb85dbb9c",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "Apache Tomcat WebSocket Connection Denial of Service",
+    "description": "An unauthenticated remote attacker can exhaust server thread pool connections by keeping incomplete WebSocket handshakes open without timeout enforcement.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": null
+    },
+    "package": {
+      "name": "tomcat-embed-websocket",
+      "version": "10.1.30",
+      "ecosystem": "pom"
+    },
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-400"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2024-52317",
+      "https://lists.apache.org/thread/8nfr9s6hgbp6421q8b010r37o7d1l72w",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-52317"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.35
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2024-52317"
+    }
+  },
+  {
+    "finding_id": "TRV-da9af533f877c1da",
+    "scanner": "trivy",
+    "finding_type": "vulnerability",
+    "title": "MySQL Connector/J Arbitrary Code Execution via Unsafe Deserialization",
+    "description": "Vulnerability in MySQL Connector/J component allows high privileged attacker with network access via multiple protocols to compromise MySQL Connector/J and potentially execute arbitrary code.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": null
+    },
+    "package": {
+      "name": "mysql-connector-j",
+      "version": "8.3.0",
+      "ecosystem": "pom"
+    },
+    "severity": "HIGH",
+    "cvss": 7.1,
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-502"
+    ],
+    "references": [
+      "https://avd.aquasec.com/nvd/cve-2023-22102",
+      "https://www.oracle.com/security-alerts/cpuapr2023.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-22102"
+    ],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "CVE-2023-22102"
+    }
+  },
+  {
+    "finding_id": "TRV-b454f67bec76210b",
+    "scanner": "trivy",
+    "finding_type": "secret",
+    "title": "Hardcoded MySQL Database Password in application.properties",
+    "description": "Potential Secret (database-password) found in container image at target-app/CROWD-FUNDING/BACKEND/pom.xml:7",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": 7
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "CRITICAL",
+    "cvss": null,
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "database-password"
+    }
+  },
+  {
+    "finding_id": "TRV-72a203bf573e65b1",
+    "scanner": "trivy",
+    "finding_type": "secret",
+    "title": "Unencrypted HTTP Backend Endpoint in Frontend .env",
+    "description": "Potential Secret (insecure-http-endpoint) found in container image at target-app/CROWD-FUNDING/BACKEND/pom.xml:1",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "container",
+      "version": "day1"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "line": 1
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "MEDIUM",
+    "cvss": null,
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trivy",
+      "original_id": "insecure-http-endpoint"
+    }
+  },
+  {
+    "finding_id": "TRF-ed6a28c27334f4bd",
+    "scanner": "trufflehog",
+    "finding_type": "secret",
+    "title": "Exposed DatabaseCredentials Secret (Verified)",
+    "description": "Potential DatabaseCredentials credential identified in target-app/CROWD-FUNDING/BACKEND/src/main/resources/application.properties at line 7. Verification status: Verified by API.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "repository",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/src/main/resources/application.properties",
+      "line": 7
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "CRITICAL",
+    "cvss": null,
+    "confidence": 1.0,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trufflehog",
+      "original_id": "detector-databasecredentials"
+    }
+  },
+  {
+    "finding_id": "TRF-0b37b5e46a1ddadb",
+    "scanner": "trufflehog",
+    "finding_type": "secret",
+    "title": "Exposed DatabaseCredentials Secret (Verified)",
+    "description": "Potential DatabaseCredentials credential identified in target-app/CROWD-FUNDING/BACKEND/target/classes/application.properties at line 7. Verification status: Verified by API.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "repository",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/target/classes/application.properties",
+      "line": 7
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "CRITICAL",
+    "cvss": null,
+    "confidence": 1.0,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.7
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trufflehog",
+      "original_id": "detector-databasecredentials"
+    }
+  },
+  {
+    "finding_id": "TRF-87f246004b5d503d",
+    "scanner": "trufflehog",
+    "finding_type": "secret",
+    "title": "Exposed CleartextCredentialVerification Secret",
+    "description": "Potential CleartextCredentialVerification credential identified in target-app/CROWD-FUNDING/BACKEND/src/main/java/com/klef/sdp/backend/controller/AdminController.java at line 25. Verification status: Unverified pattern match.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "repository",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/BACKEND/src/main/java/com/klef/sdp/backend/controller/AdminController.java",
+      "line": 25
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.84,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trufflehog",
+      "original_id": "detector-cleartextcredentialverification"
+    }
+  },
+  {
+    "finding_id": "TRF-ba6f7cb61266387d",
+    "scanner": "trufflehog",
+    "finding_type": "secret",
+    "title": "Exposed EnvironmentEndpoint Secret",
+    "description": "Potential EnvironmentEndpoint credential identified in target-app/CROWD-FUNDING/FRONTEND/.env at line 1. Verification status: Unverified pattern match.",
+    "asset": {
+      "name": "crowd-funding",
+      "type": "repository",
+      "version": "20.2.0"
+    },
+    "location": {
+      "file": "target-app/CROWD-FUNDING/FRONTEND/.env",
+      "line": 1
+    },
+    "package": {
+      "name": null,
+      "version": null,
+      "ecosystem": null
+    },
+    "severity": "HIGH",
+    "cvss": null,
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+    ],
+    "references": [],
+    "context": {
+      "asset_criticality": 0.8,
+      "network_exposure": 0.7,
+      "threat_intelligence": 0.5
+    },
+    "status": "open",
+    "raw_source": {
+      "scanner": "trufflehog",
+      "original_id": "detector-environmentendpoint"
+    }
+  }
+]

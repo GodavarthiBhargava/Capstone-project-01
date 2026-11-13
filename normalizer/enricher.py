@@ -13,8 +13,13 @@ from typing import List, Dict, Any, Optional
 from normalizer.schema import Finding
 
 
+_MODULE_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets_config.json")
+
+
 def _load_asset_config(config_path: str = "normalizer/assets_config.json") -> Dict[str, Any]:
-    """Load configurable asset profiles."""
+    """Load configurable asset profiles (falls back to the packaged config)."""
+    if not os.path.exists(config_path) and os.path.exists(_MODULE_CONFIG_PATH):
+        config_path = _MODULE_CONFIG_PATH
     if os.path.exists(config_path):
         with open(config_path, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -86,13 +91,13 @@ def _calculate_network_exposure(finding: Finding, base_exposure: float) -> float
     file_path = (finding.location.file or "").lower()
 
     # CI workflows, tests, or mock files are not directly exposed to network traffic
-    if any(p in file_path for p in [".github/", "test/", "cypress/", "mocks/"]):
+    if any(p in file_path for p in [".github/", "test/", "cypress/", "mocks/", ".mvn/"]):
         exposure *= 0.5
     # Terraform / infrastructure files
     elif "terraform" in file_path:
         exposure *= 0.7
     # Core app libraries or server files
-    elif any(p in file_path for p in ["server.", "routes/", "build/", "node-pkg"]):
+    elif any(p in file_path for p in ["server.", "routes/", "controller", "build/", "node-pkg"]):
         exposure = min(exposure * 1.2, 1.0)
 
     return round(min(max(exposure, 0.1), 1.0), 2)
@@ -102,6 +107,7 @@ def enrich_findings(
     findings: List[Finding],
     environment: str = "development",
     config_path: str = "normalizer/assets_config.json",
+    asset_name: Optional[str] = None,
 ) -> List[Finding]:
     """
     Enrich a list of normalized findings with context attributes:
@@ -110,10 +116,15 @@ def enrich_findings(
     config = _load_asset_config(config_path)
     env_config = config.get("environments", {}).get(environment, config.get("default_asset", {}))
 
-    base_criticality = env_config.get("asset_criticality", 0.6)
-    base_exposure = env_config.get("network_exposure", 0.5)
+    default_criticality = env_config.get("asset_criticality", 0.6)
+    default_exposure = env_config.get("network_exposure", 0.5)
 
     for f in findings:
+        target_asset = asset_name or (f.asset.name if f.asset else None)
+        asset_profile = config.get("assets", {}).get(target_asset, {})
+        base_criticality = asset_profile.get("asset_criticality", default_criticality)
+        base_exposure = asset_profile.get("network_exposure", default_exposure)
+
         # Confidence (C): Preserve scanner confidence or apply default
         conf = f.confidence if f.confidence is not None else 0.85
 

@@ -13,6 +13,16 @@ def client():
         yield test_client
 
 
+@pytest.fixture(scope="module")
+def total_findings(client):
+    """Live finding count.
+
+    The database is populated by real scans launched from the UI, so this
+    suite asserts API contracts and invariants rather than fixed totals.
+    """
+    return client.get("/api/summary").json()["total"]
+
+
 # 1. Database connection verification
 def test_database_connection():
     """Verify that PostgreSQL is connected and operational."""
@@ -20,29 +30,31 @@ def test_database_connection():
 
 
 # 2. GET /api/health
-def test_api_health(client):
+def test_api_health(client, total_findings):
     """Verify backend health endpoint reports 'ok' and database 'connected'."""
     response = client.get("/api/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
     assert data["database"] == "connected"
-    assert data["total_findings"] == 279
+    assert data["total_findings"] == total_findings
 
 
 # 3. GET /api/findings pagination
-def test_api_findings_pagination(client):
+def test_api_findings_pagination(client, total_findings):
     """Verify findings listing with pagination."""
+    import math
+
     response = client.get("/api/findings?page=1&page_size=20")
     assert response.status_code == 200
     data = response.json()
     assert "items" in data
     assert "total" in data
-    assert data["total"] == 279
-    assert len(data["items"]) == 20
+    assert data["total"] == total_findings
+    assert len(data["items"]) == min(20, total_findings)
     assert data["page"] == 1
     assert data["page_size"] == 20
-    assert data["total_pages"] == 14  # ceil(279 / 20)
+    assert data["total_pages"] == math.ceil(total_findings / 20)
 
 
 # 4. GET /api/findings default sort by ai_risk_score desc
@@ -77,12 +89,12 @@ def test_api_findings_severity_filter(client):
 
 
 # 7. GET /api/findings with scanner filter
-def test_api_findings_scanner_filter(client):
-    """Verify filtering by scanner."""
+def test_api_findings_scanner_filter(client, total_findings):
+    """Verify filtering by scanner narrows the result set correctly."""
     response = client.get("/api/findings?scanner=semgrep")
     assert response.status_code == 200
     data = response.json()
-    assert data["total"] == 67
+    assert 0 < data["total"] <= total_findings
     for item in data["items"]:
         assert item["scanner"].lower() == "semgrep"
 
@@ -90,13 +102,18 @@ def test_api_findings_scanner_filter(client):
 # 8. GET /api/findings search
 def test_api_findings_search(client):
     """Verify search across finding IDs, titles, packages, and descriptions."""
-    response = client.get("/api/findings?search=decompress")
+    # Derive the term from a real record so the test does not depend on any
+    # particular repository having been scanned.
+    seed = client.get("/api/findings?page=1&page_size=1").json()["items"][0]
+    term = (seed.get("package_name") or seed["title"].split()[0]).lower()
+
+    response = client.get("/api/findings", params={"search": term})
     assert response.status_code == 200
     data = response.json()
     assert data["total"] > 0
     for item in data["items"]:
         searchable_text = f"{item['title']} {item['description']} {item['package_name']} {item['finding_id']}".lower()
-        assert "decompress" in searchable_text
+        assert term in searchable_text
 
 
 # 9. GET /api/findings invalid sort parameter
@@ -147,20 +164,15 @@ def test_api_findings_top(client):
 
 
 # 13. GET /api/summary and category balance
-def test_api_summary_metrics(client):
-    """
-    Verify summary metrics from PostgreSQL:
-    Critical + High + Medium + Low == Total (279)
-    """
+def test_api_summary_metrics(client, total_findings):
+    """Verify the priority buckets exactly partition the total finding count."""
     response = client.get("/api/summary")
     assert response.status_code == 200
     data = response.json()
 
-    assert data["total"] == 279
-    assert data["critical"] == 12
-    assert data["high"] == 93
-    assert data["medium"] == 167
-    assert data["low"] == 7
+    assert data["total"] == total_findings
+    for bucket in ("critical", "high", "medium", "low"):
+        assert data[bucket] >= 0
 
     # Invariant: Critical + High + Medium + Low == Total
     sum_priorities = data["critical"] + data["high"] + data["medium"] + data["low"]
@@ -169,11 +181,11 @@ def test_api_summary_metrics(client):
     assert data["average_ai_risk_score"] > 0
     assert data["average_cvss"] > 0
     assert "scanners_count" in data
-    assert sum(data["scanners_count"].values()) == 279
+    assert sum(data["scanners_count"].values()) == total_findings
 
 
 # 14. GET /api/statistics/priority
-def test_api_statistics_priority(client):
+def test_api_statistics_priority(client, total_findings):
     """Verify priority distribution endpoint."""
     response = client.get("/api/statistics/priority")
     assert response.status_code == 200
@@ -182,18 +194,16 @@ def test_api_statistics_priority(client):
     names = [item["name"] for item in items]
     assert names == ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
     total_val = sum(item["value"] for item in items)
-    assert total_val == 279
+    assert total_val == total_findings
 
 
 # 15. GET /api/statistics/scanners
-def test_api_statistics_scanners(client):
-    """Verify scanner statistics endpoint."""
+def test_api_statistics_scanners(client, total_findings):
+    """Verify scanner statistics cover every finding exactly once."""
     response = client.get("/api/statistics/scanners")
     assert response.status_code == 200
     items = response.json()
     scanners = {item["name"]: item["value"] for item in items}
-    assert "semgrep" in scanners
-    assert "trivy" in scanners
-    assert "npm-audit" in scanners
-    assert "trufflehog" in scanners
-    assert sum(scanners.values()) == 279
+    assert scanners, "expected at least one scanner to be represented"
+    assert set(scanners).issubset({"semgrep", "trivy", "npm-audit", "trufflehog"})
+    assert sum(scanners.values()) == total_findings

@@ -52,7 +52,7 @@ def generate_dedup_key(finding: Finding) -> str:
     elif ftype == "secret":
         file_path = (finding.location.file or "").lower().replace("\\", "/").strip()
         # Clean relative path prefixes
-        for prefix in ["juice-shop/", "repo/", "/"]:
+        for prefix in ["target-app/crowd-funding/", "target-app/juice-shop/", "crowd-funding/", "juice-shop/", "repo/", "/"]:
             if file_path.startswith(prefix):
                 file_path = file_path[len(prefix):]
         line = finding.location.line or 0

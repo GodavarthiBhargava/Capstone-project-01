@@ -29,7 +29,11 @@ def _map_trufflehog_severity(detector_name: str, verified: bool) -> str:
     return "HIGH"
 
 
-def parse_trufflehog(filepath: str) -> List[Finding]:
+def parse_trufflehog(
+    filepath: str,
+    asset_name: str = "juice-shop",
+    asset_version: str = "20.2.0",
+) -> List[Finding]:
     """Parse raw TruffleHog NDJSON report into normalized Finding objects."""
     findings: List[Finding] = []
 
@@ -86,9 +90,9 @@ def parse_trufflehog(filepath: str) -> List[Finding]:
                 title=title,
                 description=description,
                 asset=AssetInfo(
-                    name="juice-shop",
+                    name=asset_name,
                     type="repository",
-                    version="20.2.0",
+                    version=asset_version,
                 ),
                 location=LocationInfo(
                     file=clean_file,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import { ShieldAlert, RefreshCw } from 'lucide-react';
 
 interface ErrorStateProps {
   message?: string;
@@ -7,27 +7,41 @@ interface ErrorStateProps {
 }
 
 export const ErrorState: React.FC<ErrorStateProps> = ({
-  message = 'Unable to connect to security API or database.',
+  message = 'Unable to reach the findings API.',
   onRetry,
-}) => {
-  return (
-    <div className="rounded-xl border border-red-800/60 bg-red-950/30 p-8 text-center my-6 shadow-xl">
-      <div className="inline-flex p-3 rounded-full bg-red-950/80 border border-red-800/80 text-red-400 mb-3">
-        <AlertCircle className="w-8 h-8 animate-pulse" />
-      </div>
-      <h3 className="text-lg font-bold text-white mb-1">
-        API Connection Alert
-      </h3>
-      <p className="text-sm text-red-300 max-w-md mx-auto mb-4">
-        {message}
-      </p>
-      <button
-        onClick={onRetry}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-xs transition-colors shadow-lg shadow-red-900/40"
-      >
-        <RefreshCw className="w-4 h-4" />
-        <span>Retry Connection</span>
-      </button>
-    </div>
-  );
-};
+}) => (
+  <div
+    className="hud p-6 text-center"
+    style={{ borderColor: 'rgba(255,45,85,0.45)' }}
+    role="alert"
+  >
+    <span
+      className="hud-corners"
+      aria-hidden="true"
+      style={{ color: '#ff2d55' }}
+    />
+    <ShieldAlert
+      className="w-8 h-8 mx-auto animate-pulse"
+      style={{ color: '#ff2d55' }}
+    />
+    <p
+      className="text-[12px] font-bold uppercase tracking-[0.2em] mt-3"
+      style={{ color: '#ff2d55' }}
+    >
+      :: link failure ::
+    </p>
+    <p className="text-[11px] text-phos-400 max-w-md mx-auto mt-2 leading-relaxed">
+      {message}
+    </p>
+    <pre className="text-[10px] text-phos-700 mt-3">
+      {'> expected backend at http://localhost:8000'}
+    </pre>
+    <button
+      onClick={onRetry}
+      className="inline-flex items-center gap-2 px-4 py-1.5 mt-4 border border-phos-500 text-[10.5px] font-bold uppercase tracking-[0.16em] text-phos-glow hover:bg-phos-glow/10 hover:shadow-phos transition-all"
+    >
+      <RefreshCw className="w-3.5 h-3.5" />
+      retry connection
+    </button>
+  </div>
+);

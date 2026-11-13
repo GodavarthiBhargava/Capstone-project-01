@@ -1,18 +1,49 @@
-import React from 'react';
-import { ShieldAlert } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+
+const BOOT_LINES = [
+  'initialising secure channel ..........',
+  'authenticating to findings store .....',
+  'loading random-forest risk model .....',
+  'computing priority distribution ......',
+  'rendering tactical overlay ...........',
+];
 
 export const LoadingState: React.FC = () => {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setStep((s) => Math.min(s + 1, BOOT_LINES.length)),
+      280
+    );
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
-    <div className="rounded-xl border border-surface-border bg-surface-card/60 p-12 text-center my-6 shadow-xl">
-      <div className="inline-flex p-3 rounded-full bg-cyber-blue/10 border border-cyber-blue/20 text-cyber-blue mb-4">
-        <ShieldAlert className="w-8 h-8 animate-bounce" />
-      </div>
-      <h3 className="text-base font-bold text-white mb-1">
-        Loading Security Posture Findings...
-      </h3>
-      <p className="text-xs text-slate-400">
-        Querying PostgreSQL database and computing live risk metrics.
+    <div className="hud p-6">
+      <span className="hud-corners" aria-hidden="true" />
+      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-phos-glow glow mb-3">
+        ::: establishing link
       </p>
+      <div className="space-y-1 font-mono text-[11px]">
+        {BOOT_LINES.map((line, i) => (
+          <div key={line} className="flex items-center gap-2">
+            <span className="text-phos-700">&gt;</span>
+            <span className={i < step ? 'text-phos-400' : 'text-phos-800'}>{line}</span>
+            {i < step ? (
+              <span className="text-phos-glow font-bold">[ OK ]</span>
+            ) : i === step ? (
+              <span className="text-phos-500 animate-pulse">[ ... ]</span>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      <div className="meter mt-4">
+        <span
+          className="meter-seg transition-all duration-300"
+          style={{ width: `${(step / BOOT_LINES.length) * 100}%` }}
+        />
+      </div>
     </div>
   );
 };

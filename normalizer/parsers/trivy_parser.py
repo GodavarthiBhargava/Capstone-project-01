@@ -51,13 +51,17 @@ def _extract_trivy_cvss(cvss_dict: Optional[Dict[str, Any]]) -> Optional[float]:
     return None
 
 
-def parse_trivy(filepath: str) -> List[Finding]:
+def parse_trivy(
+    filepath: str,
+    asset_name: str = "juice-shop",
+    asset_version: str = "day1",
+) -> List[Finding]:
     """Parse raw Trivy JSON report into normalized Finding objects."""
     with open(filepath, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
 
     findings: List[Finding] = []
-    artifact_name = data.get("ArtifactName", "bhargav/juice-shop-target:day1")
+    artifact_name = data.get("ArtifactName", f"bhargav/{asset_name}-target:{asset_version}")
     results = data.get("Results", [])
 
     for target_res in results:
@@ -98,9 +102,9 @@ def parse_trivy(filepath: str) -> List[Finding]:
                 title=title,
                 description=desc.strip(),
                 asset=AssetInfo(
-                    name="juice-shop",
+                    name=asset_name,
                     type="container",
-                    version="day1",
+                    version=asset_version,
                 ),
                 location=LocationInfo(
                     file=target_name,
@@ -137,6 +141,8 @@ def parse_trivy(filepath: str) -> List[Finding]:
             clean_file = target_name
             if clean_file.startswith("/juice-shop/"):
                 clean_file = clean_file[12:]
+            elif clean_file.startswith("/crowd-funding/"):
+                clean_file = clean_file[15:]
             elif clean_file.startswith("/"):
                 clean_file = clean_file.lstrip("/")
 
@@ -151,9 +157,9 @@ def parse_trivy(filepath: str) -> List[Finding]:
                 title=title,
                 description=f"Potential {category} ({rule_id}) found in container image at {clean_file}:{start_line}",
                 asset=AssetInfo(
-                    name="juice-shop",
+                    name=asset_name,
                     type="container",
-                    version="day1",
+                    version=asset_version,
                 ),
                 location=LocationInfo(
                     file=clean_file,

@@ -1,0 +1,114 @@
+finding_id,scanner,finding_type,title,file,original_severity,original_cvss,feature_cvss_severity,feature_confidence,feature_asset_criticality,feature_network_exposure,feature_threat_intel,ai_risk_score,priority
+TRF-ed6a28c27334f4bd,trufflehog,secret,Exposed DatabaseCredentials Secret (Verified),target-app/CROWD-FUNDING/BACKEND/src/main/resources/application.properties,CRITICAL,,9.5,1.0,8.0,0.7,0.7,8.25,CRITICAL
+TRF-0b37b5e46a1ddadb,trufflehog,secret,Exposed DatabaseCredentials Secret (Verified),target-app/CROWD-FUNDING/BACKEND/target/classes/application.properties,CRITICAL,,9.5,1.0,8.0,0.7,0.7,8.25,CRITICAL
+TRV-b454f67bec76210b,trivy,secret,Hardcoded MySQL Database Password in application.properties,target-app/CROWD-FUNDING/BACKEND/pom.xml,CRITICAL,,9.5,0.85,8.0,0.7,0.7,8.16,CRITICAL
+TRV-907c13073ccc6b38,trivy,vulnerability,Spring Framework Path Traversal in WebMvc.fn,target-app/CROWD-FUNDING/BACKEND/pom.xml,HIGH,8.1,8.1,0.95,8.0,0.7,0.7,6.86,HIGH
+NPM-0685f39d988c1fb9,npm-audit,dependency,axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`,node_modules/axios,HIGH,8.7,8.7,0.9,8.0,0.7,0.5,6.85,HIGH
+TRV-48d874113723e20c,trivy,vulnerability,vite: server.fs.deny bypass on Windows alternate data streams,target-app/CROWD-FUNDING/FRONTEND/package-lock.json,HIGH,7.5,7.5,0.95,8.0,0.7,0.7,6.66,HIGH
+TRV-5d2d6b76ff6e00c8,trivy,vulnerability,Rollup Arbitrary File Write via Path Traversal in Output Chunks,target-app/CROWD-FUNDING/FRONTEND/package-lock.json,HIGH,7.5,7.5,0.95,8.0,0.7,0.7,6.66,HIGH
+TRV-beccc17b3386f334,trivy,vulnerability,Spring Framework Path Traversal via Functional Web Framework,target-app/CROWD-FUNDING/BACKEND/pom.xml,HIGH,7.5,7.5,0.95,8.0,0.7,0.7,6.66,HIGH
+NPM-0171ecdd235bde68,npm-audit,dependency,PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments,node_modules/postcss,HIGH,7.5,7.5,0.9,8.0,0.7,0.7,6.61,HIGH
+NPM-48500a6e118620fd,npm-audit,dependency,PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure,node_modules/postcss,HIGH,7.5,7.5,0.9,8.0,0.7,0.7,6.61,HIGH
+NPM-e12e313bffac69d6,npm-audit,dependency,vite: `server.fs.deny` bypass on Windows alternate paths,node_modules/vite,HIGH,7.5,7.5,0.9,8.0,0.7,0.7,6.61,HIGH
+NPM-461431fca6f78789,npm-audit,dependency,Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket,node_modules/vite,HIGH,8.2,8.2,0.95,8.0,0.7,0.5,6.56,HIGH
+TRV-aa62feda74252510,trivy,vulnerability,React Router SSR Stored XSS in ScrollRestoration,target-app/CROWD-FUNDING/FRONTEND/package-lock.json,HIGH,8.2,8.2,0.95,8.0,0.7,0.5,6.56,HIGH
+NPM-b0c754d355aa26d2,npm-audit,dependency,React Router SSR XSS in ScrollRestoration,node_modules/react-router,HIGH,8.2,8.2,0.9,8.0,0.7,0.5,6.53,HIGH
+NPM-0a6ceeb477acb756,npm-audit,dependency,React Router vulnerable to XSS via Open Redirects,node_modules/react-router,HIGH,8.0,8.0,0.9,8.0,0.7,0.5,6.51,HIGH
+NPM-c154f6a40c2538bb,npm-audit,dependency,React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE,node_modules/react-router,HIGH,8.1,8.1,0.9,8.0,0.7,0.5,6.51,HIGH
+NPM-4974624818e698a0,npm-audit,dependency,React Router vulnerable to XSS in unstable RSC redirect handling via javascript: redirect targets,node_modules/react-router,HIGH,8.0,8.0,0.9,8.0,0.7,0.5,6.51,HIGH
+NPM-52afc2f0b34de34f,npm-audit,dependency,axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge,node_modules/axios,HIGH,7.0,7.0,0.9,8.0,0.7,0.7,6.43,HIGH
+TRV-fa3ccd42e50a0df2,trivy,vulnerability,Apache Tomcat HTTP/2 Request Smuggling and Header Corruption,target-app/CROWD-FUNDING/BACKEND/pom.xml,HIGH,7.5,7.5,0.95,8.0,0.7,0.5,6.3,HIGH
+NPM-09c0c2d36b57d73f,npm-audit,dependency,Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig,node_modules/axios,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-af891a3886810986,npm-audit,dependency,Axios: unbounded recursion in toFormData causes DoS via deeply nested request data,node_modules/axios,MEDIUM,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-69eb48dc8497cd07,npm-audit,dependency,Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection,node_modules/axios,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-b445992371be2f14,npm-audit,dependency,Allocation of Resources Without Limits or Throttling in Axios,node_modules/axios,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-fd95b2c276a7ea9c,npm-audit,dependency,Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection,node_modules/axios,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-0df85939e193328e,npm-audit,dependency,brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash,node_modules/brace-expansion,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-193ac3896dfe1fce,npm-audit,dependency,"brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",node_modules/brace-expansion,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-4048496dd44b81ea,npm-audit,dependency,brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion,node_modules/brace-expansion,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-3acde96193c8d1f8,npm-audit,dependency,brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion,node_modules/brace-expansion,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-4f7d92f04b32c17e,npm-audit,dependency,"Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",node_modules/browserslist,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-ee890fb816124bbd,npm-audit,dependency,Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats),node_modules/browserslist,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-1590f1f6d7f36f88,npm-audit,dependency,flatted vulnerable to unbounded recursion DoS in parse() revive phase,node_modules/flatted,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-c8f973b0079b49a8,npm-audit,dependency,form-data: CRLF injection in form-data via unescaped multipart field names and filenames,node_modules/form-data,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-e51d23f9ce2677fb,npm-audit,dependency,js-yaml: YAML merge-key chains can force quadratic CPU consumption,node_modules/js-yaml,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-724d4090108c399c,npm-audit,dependency,JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) ÔÇö CVE-2026-59870 fix not backported,node_modules/js-yaml,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-d9f1689bf9dd794e,npm-audit,dependency,js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources,node_modules/js-yaml,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-bc95d49dc52c30be,npm-audit,dependency,minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments,node_modules/minimatch,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-6c10fcc7815f21c4,npm-audit,dependency,minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions,node_modules/minimatch,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-2f3ddb4c06ded221,npm-audit,dependency,Picomatch has a ReDoS vulnerability via extglob quantifiers,node_modules/picomatch,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-5c7e125068b81183,npm-audit,dependency,React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint,node_modules/react-router,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+NPM-aae09d270bc848dc,npm-audit,dependency,React Router vulnerable to Denial of Service via reflected user input in single-fetch,node_modules/react-router,HIGH,7.5,7.5,0.9,8.0,0.7,0.5,6.28,HIGH
+TRF-87f246004b5d503d,trufflehog,secret,Exposed CleartextCredentialVerification Secret,target-app/CROWD-FUNDING/BACKEND/src/main/java/com/klef/sdp/backend/controller/AdminController.java,HIGH,,7.5,0.8,8.0,0.84,0.5,6.27,HIGH
+TRF-ba6f7cb61266387d,trufflehog,secret,Exposed EnvironmentEndpoint Secret,target-app/CROWD-FUNDING/FRONTEND/.env,HIGH,,7.5,0.8,8.0,0.7,0.5,6.27,HIGH
+NPM-69c070a86b44ce0b,npm-audit,dependency,"Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",node_modules/axios,HIGH,7.4,7.4,0.9,8.0,0.7,0.5,6.23,HIGH
+NPM-18b31fe29482cd80,npm-audit,dependency,Axios: Header Injection via Prototype Pollution,node_modules/axios,HIGH,7.4,7.4,0.9,8.0,0.7,0.5,6.23,HIGH
+NPM-5a5673b4b67c8702,npm-audit,dependency,Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking,node_modules/axios,HIGH,7.4,7.4,0.9,8.0,0.7,0.5,6.23,HIGH
+NPM-867154134c709a69,npm-audit,dependency,nanoid: Integer Overflow or Wraparound,node_modules/nanoid,HIGH,7.4,7.4,0.9,8.0,0.7,0.5,6.23,HIGH
+NPM-239f90632a25ff3f,npm-audit,dependency,Axios: Incomplete Fix for CVE-2025-62718 ÔÇö NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0,node_modules/axios,HIGH,7.2,7.2,0.9,8.0,0.7,0.5,6.18,HIGH
+SEM-448f937e714782f8,semgrep,code,Hardcoded Database Credentials Properties,target-app\CROWD-FUNDING\BACKEND\src\main\resources\application.properties,HIGH,,7.5,0.9,8.0,0.7,0.4,6.16,HIGH
+SEM-32dfce8c4e07dd88,semgrep,code,Hardcoded Database Credentials Properties,target-app\CROWD-FUNDING\BACKEND\target\classes\application.properties,HIGH,,7.5,0.9,8.0,0.7,0.4,6.16,HIGH
+NPM-5d095c07fa67b78e,npm-audit,dependency,Rollup 4 has Arbitrary File Write via Path Traversal,node_modules/rollup,HIGH,,7.5,0.9,8.0,0.7,0.4,6.16,HIGH
+TRV-da9af533f877c1da,trivy,vulnerability,MySQL Connector/J Arbitrary Code Execution via Unsafe Deserialization,target-app/CROWD-FUNDING/BACKEND/pom.xml,HIGH,7.1,7.1,0.95,8.0,0.7,0.5,6.11,HIGH
+SEM-eb9f4d9a03a9d3f9,semgrep,code,Spring Boot Plaintext Password Authentication,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\AdminController.java,HIGH,,7.5,0.9,8.0,0.84,0.2,5.78,MEDIUM
+NPM-fbfb99ea30f3c144,npm-audit,dependency,Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter,node_modules/axios,HIGH,,7.5,0.9,8.0,0.7,0.2,5.78,MEDIUM
+NPM-d217f4ceb6daabdb,npm-audit,dependency,Prototype Pollution via parse() in NodeJS flatted,node_modules/flatted,HIGH,,7.5,0.9,8.0,0.7,0.2,5.78,MEDIUM
+NPM-088846a931bfef26,npm-audit,dependency,minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern,node_modules/minimatch,HIGH,,7.5,0.9,8.0,0.7,0.2,5.78,MEDIUM
+NPM-f7a271667395e204,npm-audit,dependency,React Router: Unauthenticated Denial of Service via Inefficient Route Matching,node_modules/react-router,HIGH,,7.5,0.9,8.0,0.7,0.2,5.78,MEDIUM
+NPM-d456baf1f1eb8b2e,npm-audit,dependency,Axios: no_proxy bypass via IP alias allows SSRF,node_modules/axios,MEDIUM,6.8,6.8,0.9,8.0,0.7,0.35,5.77,MEDIUM
+NPM-693748decb04dde4,npm-audit,dependency,Transitive dependency vulnerability in react-router-dom via react-router,node_modules/react-router-dom,HIGH,,7.5,0.85,8.0,0.7,0.2,5.72,MEDIUM
+NPM-808b3ba0deb64aa9,npm-audit,dependency,Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`,node_modules/axios,MEDIUM,6.5,6.5,0.9,8.0,0.7,0.35,5.65,MEDIUM
+NPM-4922f361b0c72f8e,npm-audit,dependency,brace-expansion: Zero-step sequence causes process hang and memory exhaustion,node_modules/brace-expansion,MEDIUM,6.5,6.5,0.9,8.0,0.7,0.35,5.65,MEDIUM
+NPM-6542c9b045d0ab54,npm-audit,dependency,React Router has unexpected external redirect via untrusted paths,node_modules/react-router,MEDIUM,6.5,6.5,0.9,8.0,0.7,0.35,5.65,MEDIUM
+NPM-238c71ca7bc6a73d,npm-audit,dependency,React Router has CSRF issue in Action/Server Action Request Processing,node_modules/react-router,MEDIUM,6.5,6.5,0.9,8.0,0.7,0.35,5.65,MEDIUM
+NPM-48b0c7cfd1441d54,npm-audit,dependency,PostCSS has XSS via Unescaped </style> in its CSS Stringify Output,node_modules/postcss,MEDIUM,6.1,6.1,0.9,8.0,0.7,0.35,5.43,MEDIUM
+NPM-86103777468d1ff0,npm-audit,dependency,React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration,node_modules/react-router,MEDIUM,6.1,6.1,0.9,8.0,0.7,0.35,5.43,MEDIUM
+NPM-ed3e167c0ba8bb0f,npm-audit,dependency,nanoid: non-secure generators can loop indefinitely with negative size,node_modules/nanoid,HIGH,5.9,5.9,0.9,8.0,0.7,0.35,5.39,MEDIUM
+NPM-3e82338dd5ad830a,npm-audit,dependency,nanoid: custom generators can loop indefinitely when size is zero,node_modules/nanoid,HIGH,5.9,5.9,0.9,8.0,0.7,0.35,5.39,MEDIUM
+TRV-72a203bf573e65b1,trivy,secret,Unencrypted HTTP Backend Endpoint in Frontend .env,target-app/CROWD-FUNDING/BACKEND/pom.xml,MEDIUM,,5.5,0.85,8.0,0.7,0.5,5.31,MEDIUM
+NPM-ca5115f7e7159552,npm-audit,dependency,Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy,node_modules/axios,MEDIUM,4.8,4.8,0.9,8.0,0.7,0.55,5.3,MEDIUM
+SEM-2e4fe62fef91f6ff,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\AdminController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+SEM-91b76e516dfbf8df,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\CampaignController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+SEM-60b6e345cd299de6,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\CampaignController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+SEM-fabd9b59efd637c4,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\CampaignController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+SEM-c08b16284f5bb724,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\CreatorController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+SEM-b9f119373bf2e2a7,semgrep,code,Spring Boot Permissive Cors Wildcard,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\DonorController.java,MEDIUM,,5.5,0.9,8.0,0.84,0.4,5.25,MEDIUM
+NPM-3c58c7a0cf624d37,npm-audit,dependency,humanfs: Recursive copy follows symlinked files and copies data from outside the source tree,node_modules/@humanfs/node,MEDIUM,,5.5,0.9,8.0,0.7,0.4,5.25,MEDIUM
+NPM-aa021446e2548035,npm-audit,dependency,PostCSS: incomplete fix of GHSA-6g55-p6wh-862q ÔÇö attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset,node_modules/postcss,MEDIUM,,5.5,0.9,8.0,0.7,0.4,5.25,MEDIUM
+NPM-615d7ffdffd70925,npm-audit,dependency,vite allows server.fs.deny bypass via backslash on Windows,node_modules/vite,MEDIUM,,5.5,0.9,8.0,0.7,0.4,5.25,MEDIUM
+NPM-8407ce42babf1124,npm-audit,dependency,Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling,node_modules/vite,MEDIUM,,5.5,0.9,8.0,0.7,0.4,5.25,MEDIUM
+TRV-862e2a114fcbc41e,trivy,vulnerability,yaml Stack Overflow via deeply nested YAML collections,target-app/CROWD-FUNDING/FRONTEND/package-lock.json,MEDIUM,5.5,5.5,0.95,8.0,0.7,0.35,5.23,MEDIUM
+TRV-5650933eb85dbb9c,trivy,vulnerability,Apache Tomcat WebSocket Connection Denial of Service,target-app/CROWD-FUNDING/BACKEND/pom.xml,MEDIUM,5.3,5.3,0.95,8.0,0.7,0.35,5.15,MEDIUM
+NPM-de52c4f6d1d022d9,npm-audit,dependency,Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF,node_modules/axios,MEDIUM,4.8,4.8,0.9,8.0,0.7,0.35,5.11,MEDIUM
+NPM-741b705f36b61e80,npm-audit,dependency,Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain,node_modules/axios,MEDIUM,4.8,4.8,0.9,8.0,0.7,0.35,5.11,MEDIUM
+NPM-7533a3cc8f4b4d76,npm-audit,dependency,axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions,node_modules/axios,MEDIUM,4.8,4.8,0.9,8.0,0.7,0.35,5.11,MEDIUM
+NPM-404db15fd1727545,npm-audit,dependency,Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream,node_modules/axios,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-b8c8d4c282729695,npm-audit,dependency,Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0,node_modules/axios,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-9705d89e67c5558c,npm-audit,dependency,Axios: HTTP adapter streamed responses bypass maxContentLength,node_modules/axios,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-318215466f5a4308,npm-audit,dependency,Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion,node_modules/axios,MEDIUM,5.4,5.4,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-a6f29b1025d9ecd4,npm-audit,dependency,brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups,node_modules/brace-expansion,HIGH,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-a73a23f427d09cf2,npm-audit,dependency,"brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",node_modules/brace-expansion,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-c0e90ef93120d41b,npm-audit,dependency,js-yaml has prototype pollution in merge (<<),node_modules/js-yaml,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-bbd21547d0ed9b2b,npm-audit,dependency,JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases,node_modules/js-yaml,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-ac67ba47f1e33717,npm-audit,dependency,Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching,node_modules/picomatch,MEDIUM,5.3,5.3,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-a16a5db3e69676ad,npm-audit,dependency,React Router has stored XSS via unescaped Location header in prerendered redirect HTML,node_modules/react-router,MEDIUM,5.4,5.4,0.9,8.0,0.7,0.35,5.1,MEDIUM
+NPM-b15946f1f7b89f6a,npm-audit,dependency,ajv has ReDoS when using `$data` option,node_modules/ajv,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-ee4cb86be99ad6ff,npm-audit,dependency,Axios: Prototype pollution gadgets can alter axios request construction,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-b2b255877baaacc2,npm-audit,dependency,Axios: Deep formToJSON Key Recursion Can Cause Denial of Service,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-4e74c07de3ebbaeb,npm-audit,dependency,Axios: Nested axios option objects can consume polluted prototype values,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-2ff6c31cb9336b2f,npm-audit,dependency,Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-593a2706403d0479,npm-audit,dependency,Axios: Excessive recursion in formDataToJSON can cause denial of service,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-94720ebfdeb4434a,npm-audit,dependency,Axios: Prototype pollution gadget in fetch adapter can alter outbound requests,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-7ff56f0a65b81af8,npm-audit,dependency,Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-bf1d17bdb22bfd57,npm-audit,dependency,Axios: Header Injection via Inherited headers After Minimal Interceptor,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-d163b959fbd73b52,npm-audit,dependency,Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders,node_modules/axios,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-bbbc70d202eb79ef,npm-audit,dependency,follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets,node_modules/follow-redirects,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-c9f179b9c795215b,npm-audit,dependency,React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass),node_modules/react-router,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-8328afd0aca96549,npm-audit,dependency,React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation,node_modules/react-router,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-748fbf9911f0f6b2,npm-audit,dependency,launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows,node_modules/vite,MEDIUM,,5.5,0.9,8.0,0.7,0.2,4.97,MEDIUM
+NPM-72b37a7bd83c6875,npm-audit,dependency,yaml is vulnerable to Stack Overflow via deeply nested YAML collections,node_modules/cosmiconfig/node_modules/yaml,MEDIUM,4.3,4.3,0.9,8.0,0.7,0.35,4.86,MEDIUM
+SEM-4955aa9f9e621d04,semgrep,code,Spring Boot Missing Authorization Check,target-app\CROWD-FUNDING\BACKEND\src\main\java\com\klef\sdp\backend\controller\AdminController.java,MEDIUM,,5.5,0.7,8.0,0.84,0.2,4.81,MEDIUM
+NPM-1a9a45572a1510ce,npm-audit,dependency,@babel/core: Arbitrary File Read via sourceMappingURL Comment,node_modules/@babel/core,LOW,3.2,3.2,0.9,8.0,0.7,0.4,4.64,MEDIUM
+NPM-e68e16d865a78420,npm-audit,dependency,Vite middleware may serve files starting with the same name with the public directory,node_modules/vite,LOW,,2.5,0.9,8.0,0.7,0.4,4.27,MEDIUM
+NPM-24605d16a9d7e91f,npm-audit,dependency,Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams,node_modules/axios,LOW,3.7,3.7,0.9,8.0,0.7,0.2,4.16,MEDIUM
+NPM-fdfd935e063b2a91,npm-audit,dependency,Vite's `server.fs` settings were not applied to HTML files,node_modules/vite,LOW,,2.5,0.9,8.0,0.7,0.2,3.57,LOW

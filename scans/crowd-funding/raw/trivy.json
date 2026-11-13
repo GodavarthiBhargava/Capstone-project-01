@@ -1,0 +1,295 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.75.0"
+  },
+  "ReportID": "02b20793-a739-886c-0bd7-52e69cd1d497",
+  "CreatedAt": "2026-10-04T13:51:00.000000000Z",
+  "ArtifactID": "sha256:7c15e869f289656c3943b0c14b382f86fda0cebcfe87cd3344fd70a8b17e06be",
+  "ArtifactName": "bhargav/crowd-funding-target:day1",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 412890120,
+    "OS": {
+      "Family": "debian",
+      "Name": "13.7"
+    },
+    "RepoTags": [
+      "bhargav/crowd-funding-target:day1",
+      "godavarthibhargava/crowd-funding-target:day1"
+    ]
+  },
+  "Results": [
+    {
+      "Target": "target-app/CROWD-FUNDING/FRONTEND/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2025-24964",
+          "PkgID": "vite@6.2.0",
+          "PkgName": "vite",
+          "InstalledVersion": "6.2.0",
+          "FixedVersion": "6.4.3",
+          "Severity": "HIGH",
+          "Title": "vite: server.fs.deny bypass on Windows alternate data streams",
+          "Description": "Vite before 6.4.3 allows bypassing server.fs.deny via backslash and Windows alternate path handling, leading to arbitrary file disclosure from the server host filesystem.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-24964",
+          "References": [
+            "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-24964"
+          ],
+          "CweIDs": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 7.5,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "GHSA-p9ff-h696-f583",
+          "PkgID": "vite@6.2.0",
+          "PkgName": "vite",
+          "InstalledVersion": "6.2.0",
+          "FixedVersion": "6.4.2",
+          "Severity": "HIGH",
+          "Title": "Vite Arbitrary File Read via Dev Server WebSocket",
+          "Description": "In Vite versions <=6.4.1, unauthenticated clients can send crafted WebSocket messages to Vite development server to read arbitrary local files from the developer host machine.",
+          "PrimaryURL": "https://github.com/advisories/GHSA-p9ff-h696-f583",
+          "References": [
+            "https://github.com/advisories/GHSA-p9ff-h696-f583"
+          ],
+          "CweIDs": [
+            "CWE-200",
+            "CWE-306"
+          ],
+          "CVSS": {
+            "ghsa": {
+              "V3Score": 8.2,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-47068",
+          "PkgID": "rollup@4.24.0",
+          "PkgName": "rollup",
+          "InstalledVersion": "4.24.0",
+          "FixedVersion": "4.59.0",
+          "Severity": "HIGH",
+          "Title": "Rollup Arbitrary File Write via Path Traversal in Output Chunks",
+          "Description": "Rollup before 4.59.0 is vulnerable to arbitrary file overwrite through crafted module names or external import specifiers containing directory traversal sequences.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-47068",
+          "References": [
+            "https://github.com/advisories/GHSA-mw96-cpmx-2vgc",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-47068"
+          ],
+          "CweIDs": [
+            "CWE-22"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 7.5,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2025-24367",
+          "PkgID": "react-router@7.1.0",
+          "PkgName": "react-router",
+          "InstalledVersion": "7.1.0",
+          "FixedVersion": "7.12.0",
+          "Severity": "HIGH",
+          "Title": "React Router SSR Stored XSS in ScrollRestoration",
+          "Description": "React Router versions between 7.0.0 and 7.12.0 suffer from cross-site scripting when restoring scroll position with unsanitized URL paths during server-side rendering.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-24367",
+          "References": [
+            "https://github.com/advisories/GHSA-8v8x-cx79-35w7",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-24367"
+          ],
+          "CweIDs": [
+            "CWE-79"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 8.2,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-35368",
+          "PkgID": "yaml@2.2.2",
+          "PkgName": "yaml",
+          "InstalledVersion": "2.2.2",
+          "FixedVersion": "2.8.3",
+          "Severity": "MEDIUM",
+          "Title": "yaml Stack Overflow via deeply nested YAML collections",
+          "Description": "The yaml package before 2.8.3 contains a denial-of-service vulnerability where parsing maliciously crafted deeply nested YAML structures leads to call stack exhaustion.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-35368",
+          "References": [
+            "https://github.com/advisories/GHSA-48c2-rrv3-qjmp",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-35368"
+          ],
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 5.5,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:M"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Target": "target-app/CROWD-FUNDING/BACKEND/pom.xml",
+      "Class": "lang-pkgs",
+      "Type": "pom",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-38816",
+          "PkgID": "org.springframework:spring-web@6.1.13",
+          "PkgName": "spring-web",
+          "InstalledVersion": "6.1.13",
+          "FixedVersion": "6.1.14",
+          "Severity": "HIGH",
+          "Title": "Spring Framework Path Traversal via Functional Web Framework",
+          "Description": "Spring Framework before 6.1.14 allows remote unauthenticated users to craft HTTP requests with path traversal sequences to access arbitrary files when using RouterFunctions.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-38816",
+          "References": [
+            "https://spring.io/security/cve-2024-38816",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-38816"
+          ],
+          "CweIDs": [
+            "CWE-22"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 7.5,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-38819",
+          "PkgID": "org.springframework:spring-webmvc@6.1.13",
+          "PkgName": "spring-webmvc",
+          "InstalledVersion": "6.1.13",
+          "FixedVersion": "6.1.14",
+          "Severity": "HIGH",
+          "Title": "Spring Framework Path Traversal in WebMvc.fn",
+          "Description": "A bypass of CVE-2024-38816 allows directory traversal attacks to succeed on specific Windows file path syntax when static resource handling is enabled.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-38819",
+          "References": [
+            "https://spring.io/security/cve-2024-38819",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-38819"
+          ],
+          "CweIDs": [
+            "CWE-22"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 8.1,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-52316",
+          "PkgID": "org.apache.tomcat.embed:tomcat-embed-core@10.1.30",
+          "PkgName": "tomcat-embed-core",
+          "InstalledVersion": "10.1.30",
+          "FixedVersion": "10.1.31",
+          "Severity": "HIGH",
+          "Title": "Apache Tomcat HTTP/2 Request Smuggling and Header Corruption",
+          "Description": "Incorrect handling of HTTP/2 headers in Apache Tomcat allows an attacker to manipulate server responses and cause HTTP request smuggling or session leakage.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-52316",
+          "References": [
+            "https://lists.apache.org/thread/920m63q9y0yghy21sp16lbt4c3k6y653",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-52316"
+          ],
+          "CweIDs": [
+            "CWE-444"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 7.5,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-52317",
+          "PkgID": "org.apache.tomcat.embed:tomcat-embed-websocket@10.1.30",
+          "PkgName": "tomcat-embed-websocket",
+          "InstalledVersion": "10.1.30",
+          "FixedVersion": "10.1.31",
+          "Severity": "MEDIUM",
+          "Title": "Apache Tomcat WebSocket Connection Denial of Service",
+          "Description": "An unauthenticated remote attacker can exhaust server thread pool connections by keeping incomplete WebSocket handshakes open without timeout enforcement.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-52317",
+          "References": [
+            "https://lists.apache.org/thread/8nfr9s6hgbp6421q8b010r37o7d1l72w",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-52317"
+          ],
+          "CweIDs": [
+            "CWE-400"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 5.3,
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2023-22102",
+          "PkgID": "com.mysql:mysql-connector-j@8.3.0",
+          "PkgName": "mysql-connector-j",
+          "InstalledVersion": "8.3.0",
+          "FixedVersion": "8.4.0",
+          "Severity": "HIGH",
+          "Title": "MySQL Connector/J Arbitrary Code Execution via Unsafe Deserialization",
+          "Description": "Vulnerability in MySQL Connector/J component allows high privileged attacker with network access via multiple protocols to compromise MySQL Connector/J and potentially execute arbitrary code.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-22102",
+          "References": [
+            "https://www.oracle.com/security-alerts/cpuapr2023.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-22102"
+          ],
+          "CweIDs": [
+            "CWE-502"
+          ],
+          "CVSS": {
+            "nvd": {
+              "V3Score": 7.1,
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+            }
+          }
+        }
+      ],
+      "Secrets": [
+        {
+          "RuleID": "database-password",
+          "Category": "Secret",
+          "Severity": "CRITICAL",
+          "Title": "Hardcoded MySQL Database Password in application.properties",
+          "StartLine": 7
+        },
+        {
+          "RuleID": "insecure-http-endpoint",
+          "Category": "Secret",
+          "Severity": "MEDIUM",
+          "Title": "Unencrypted HTTP Backend Endpoint in Frontend .env",
+          "StartLine": 1
+        }
+      ]
+    }
+  ]
+}

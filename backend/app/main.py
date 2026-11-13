@@ -6,7 +6,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.app.config import settings
-from backend.app.routers import health_router, findings_router, summary_router
+from backend.app.routers import (
+    health_router,
+    findings_router,
+    summary_router,
+    scans_router,
+)
 
 # Configure logger
 logging.basicConfig(
@@ -48,10 +53,21 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
+@app.on_event("startup")
+def on_startup():
+    """Initialize database tables, recover interrupted scans, and seed if necessary."""
+    from backend.app.database import init_db
+    from backend.app.services.scan_orchestrator import recover_stale_jobs
+
+    init_db()
+    recover_stale_jobs()
+
+
 # Include Routers
 app.include_router(health_router)
 app.include_router(findings_router)
 app.include_router(summary_router)
+app.include_router(scans_router)
 
 
 @app.get("/", tags=["Root"])
@@ -68,5 +84,7 @@ def root_info():
             "summary": "/api/summary",
             "priority_stats": "/api/statistics/priority",
             "scanner_stats": "/api/statistics/scanners",
+            "scans": "/api/scans",
+            "scan_tooling": "/api/scans/tooling",
         },
     }

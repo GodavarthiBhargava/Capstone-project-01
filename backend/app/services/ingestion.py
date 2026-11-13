@@ -98,22 +98,44 @@ def ingest_findings_from_json(
             transformed = transform_finding_dict(item)
             report["valid_records"] += 1
 
-            # Check if record already exists to accurately track inserted vs updated
-            existing = db.query(Vulnerability).filter_by(finding_id=transformed["finding_id"]).first()
-
-            stmt = insert(Vulnerability).values(**transformed)
-            update_cols = {
-                k: stmt.excluded[k]
-                for k in transformed.keys()
-                if k not in ["id", "finding_id", "created_at"]
-            }
-
-            upsert_stmt = stmt.on_conflict_do_update(
-                index_elements=["finding_id"],
-                set_=update_cols,
+            # Check if record already exists to accurately track inserted vs updated.
+            # Keyed on (finding_id, asset_name): the same scanner finding ID can
+            # legitimately occur in more than one scanned repository.
+            conflict_key = ["finding_id", "asset_name"]
+            existing = (
+                db.query(Vulnerability)
+                .filter_by(
+                    finding_id=transformed["finding_id"],
+                    asset_name=transformed["asset_name"],
+                )
+                .first()
             )
 
-            db.execute(upsert_stmt)
+            if db.bind and db.bind.dialect.name == "sqlite":
+                from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+                stmt = sqlite_insert(Vulnerability).values(**transformed)
+                update_cols = {
+                    k: getattr(stmt.excluded, k)
+                    for k in transformed.keys()
+                    if k not in ["id", "finding_id", "asset_name", "created_at"]
+                }
+                upsert_stmt = stmt.on_conflict_do_update(
+                    index_elements=conflict_key,
+                    set_=update_cols,
+                )
+                db.execute(upsert_stmt)
+            else:
+                stmt = insert(Vulnerability).values(**transformed)
+                update_cols = {
+                    k: stmt.excluded[k]
+                    for k in transformed.keys()
+                    if k not in ["id", "finding_id", "asset_name", "created_at"]
+                }
+                upsert_stmt = stmt.on_conflict_do_update(
+                    index_elements=conflict_key,
+                    set_=update_cols,
+                )
+                db.execute(upsert_stmt)
 
             if existing is None:
                 report["inserted_records"] += 1
