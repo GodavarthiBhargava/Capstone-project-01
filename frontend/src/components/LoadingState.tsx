@@ -22,14 +22,14 @@ export const LoadingState: React.FC = () => {
   return (
     <div className="hud p-6">
       <span className="hud-corners" aria-hidden="true" />
-      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-phos-glow glow mb-3">
+      <p className="text-[13.5px] font-bold uppercase tracking-[0.12em] text-phos-glow glow mb-3">
         ::: establishing link
       </p>
-      <div className="space-y-1 font-mono text-[11px]">
+      <div className="space-y-1 font-mono text-[13.5px]">
         {BOOT_LINES.map((line, i) => (
           <div key={line} className="flex items-center gap-2">
-            <span className="text-phos-700">&gt;</span>
-            <span className={i < step ? 'text-phos-400' : 'text-phos-800'}>{line}</span>
+            <span className="text-phos-500">&gt;</span>
+            <span className={i < step ? 'text-phos-400' : 'text-phos-600'}>{line}</span>
             {i < step ? (
               <span className="text-phos-glow font-bold">[ OK ]</span>
             ) : i === step ? (

@@ -43,30 +43,30 @@ const STATE_LABEL: Record<string, string> = {
 };
 
 const STATE_COLOR: Record<string, string> = {
-  pending: '#074a2e',
-  running: '#00ff88',
-  completed: '#00ff88',
-  skipped: '#0f9a60',
-  unavailable: '#ffb627',
-  failed: '#ff2d55',
-  disabled: '#074a2e',
+  pending: '#1f6244',
+  running: '#00ff95',
+  completed: '#00ff95',
+  skipped: '#58d79f',
+  unavailable: '#ffc247',
+  failed: '#ff4d6d',
+  disabled: '#1f6244',
 };
 
 const ScannerIcon: React.FC<{ status: string }> = ({ status }) => {
   const cls = 'w-3.5 h-3.5';
   switch (status) {
     case 'running':
-      return <Loader2 className={`${cls} animate-spin`} style={{ color: '#00ff88' }} />;
+      return <Loader2 className={`${cls} animate-spin`} style={{ color: '#00ff95' }} />;
     case 'completed':
-      return <CheckCircle2 className={cls} style={{ color: '#00ff88' }} />;
+      return <CheckCircle2 className={cls} style={{ color: '#00ff95' }} />;
     case 'failed':
-      return <XCircle className={cls} style={{ color: '#ff2d55' }} />;
+      return <XCircle className={cls} style={{ color: '#ff4d6d' }} />;
     case 'unavailable':
     case 'skipped':
     case 'disabled':
-      return <MinusCircle className={cls} style={{ color: '#0f9a60' }} />;
+      return <MinusCircle className={cls} style={{ color: '#58d79f' }} />;
     default:
-      return <Circle className={cls} style={{ color: '#074a2e' }} />;
+      return <Circle className={cls} style={{ color: '#1f6244' }} />;
   }
 };
 
@@ -119,14 +119,14 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [job.logs?.length]);
 
-  const headColor = done ? '#00ff88' : failed ? '#ff2d55' : '#00ff88';
+  const headColor = done ? '#00ff95' : failed ? '#ff4d6d' : '#00ff95';
 
   return (
     <Panel
       title={`Pipeline :: ${job.repo_name}`}
       icon={Activity}
       meta={
-        <span className="flex items-center gap-2 text-[9.5px] uppercase tracking-wider">
+        <span className="flex items-center gap-2 text-[12px] uppercase tracking-wider">
           {job.branch && (
             <span className="flex items-center gap-1 text-phos-600">
               <GitCommitHorizontal className="w-3 h-3" />
@@ -148,15 +148,15 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
       }
     >
       {/* -------------------------------------------------------- url + bar */}
-      <div className="px-3 pt-3">
-        <p className="text-[10px] text-phos-700 truncate">{job.repo_url}</p>
+      <div className="px-4 pt-4">
+        <p className="text-[12.5px] text-phos-500 truncate">{job.repo_url}</p>
 
         <div className="flex items-center justify-between mt-2 mb-1">
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-phos-300">
+          <span className="text-[13.5px] font-bold uppercase tracking-[0.09em] text-phos-300">
             {job.stage}
             {!done && !failed && <span className="caret" />}
           </span>
-          <span className="text-[12px] font-bold tabular-nums" style={{ color: headColor }}>
+          <span className="text-[14.5px] font-bold tabular-nums" style={{ color: headColor }}>
             {String(job.progress).padStart(3, '0')}%
           </span>
         </div>
@@ -165,14 +165,14 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
       </div>
 
       {/* ----------------------------------------------------------- stages */}
-      <div className="px-3 py-3">
+      <div className="px-4 py-3.5">
         <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
           {PIPELINE_STAGES.map((stage) => {
             const idx = stageIndex(stage.key);
             const isDone = done || current > idx;
             const isActive = !done && !failed && current === idx;
             const isFailedHere = failed && current === idx;
-            const color = isFailedHere ? '#ff2d55' : isDone || isActive ? '#00ff88' : '#074a2e';
+            const color = isFailedHere ? '#ff4d6d' : isDone || isActive ? '#00ff95' : '#1f6244';
 
             return (
               <li
@@ -194,13 +194,13 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
                     <Circle className="w-3.5 h-3.5 shrink-0" style={{ color }} />
                   )}
                   <span
-                    className="text-[10px] font-bold uppercase tracking-[0.14em]"
-                    style={{ color: isDone || isActive || isFailedHere ? color : '#0f9a60' }}
+                    className="text-[12.5px] font-bold uppercase tracking-[0.09em]"
+                    style={{ color: isDone || isActive || isFailedHere ? color : '#58d79f' }}
                   >
                     {stage.label}
                   </span>
                 </div>
-                <p className="text-[9px] text-phos-700 mt-1 leading-snug">{stage.description}</p>
+                <p className="text-[11.5px] text-phos-500 mt-1 leading-snug">{stage.description}</p>
               </li>
             );
           })}
@@ -208,15 +208,15 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
       </div>
 
       {/* ---------------------------------------------------------- engines */}
-      <div className="px-3 pb-3">
-        <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600 mb-1.5">
+      <div className="px-4 pb-4">
+        <p className="text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600 mb-1.5">
           Engine Execution
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {SCANNER_KEYS.map((key) => {
             const scanner: ScannerStatus | undefined = job.scanners?.[key];
             const state = scanner?.status || 'pending';
-            const color = STATE_COLOR[state] || '#074a2e';
+            const color = STATE_COLOR[state] || '#1f6244';
 
             return (
               <div
@@ -225,38 +225,38 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
                 style={{ borderColor: `${color}55` }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold tracking-wider text-phos-300 truncate">
+                  <span className="text-[12.5px] font-bold tracking-wider text-phos-300 truncate">
                     {(scanner?.label || key).toUpperCase()}
                   </span>
                   <ScannerIcon status={state} />
                 </div>
 
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="text-[9.5px] font-bold" style={{ color }}>
+                  <span className="text-[12px] font-bold" style={{ color }}>
                     {STATE_LABEL[state] || state.toUpperCase()}
                   </span>
                   {scanner?.mode && scanner.mode !== 'none' && (
-                    <span className="text-[8.5px] px-1 border border-phos-800 text-phos-600">
+                    <span className="text-[11px] px-1 border border-phos-800 text-phos-600">
                       {scanner.mode}
                     </span>
                   )}
                   {state === 'completed' && (
-                    <span className="ml-auto text-[8.5px] text-phos-700 tabular-nums">
+                    <span className="ml-auto text-[11px] text-phos-500 tabular-nums">
                       {scanner?.duration?.toFixed(1)}s
                     </span>
                   )}
                 </div>
 
                 {state === 'completed' ? (
-                  <p className="text-[18px] font-bold text-phos-glow mt-1 leading-none tabular-nums">
+                  <p className="text-[22px] font-bold text-phos-glow mt-1 leading-none tabular-nums">
                     {scanner?.findings ?? 0}
-                    <span className="text-[8.5px] font-normal text-phos-700 ml-1.5 uppercase">
+                    <span className="text-[11px] font-normal text-phos-500 ml-1.5 uppercase">
                       raw
                     </span>
                   </p>
                 ) : (
                   scanner?.message && (
-                    <p className="text-[9px] text-phos-700 mt-1 leading-snug line-clamp-3">
+                    <p className="text-[11.5px] text-phos-500 mt-1 leading-snug line-clamp-3">
                       {scanner.message}
                     </p>
                   )
@@ -269,19 +269,19 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
 
       {/* --------------------------------------------------------- rollup */}
       {done && (
-        <div className="px-3 pb-3">
+        <div className="px-4 pb-4">
           <div
-            className="border px-3 py-3"
+            className="border px-4 py-3.5"
             style={{ borderColor: 'rgba(0,255,136,0.4)', background: 'rgba(0,255,136,0.04)' }}
           >
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600 mb-2">
+            <p className="text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600 mb-2">
               Result :: {job.repo_name}
             </p>
             <div className="flex flex-col xl:flex-row xl:items-end gap-3">
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 flex-1">
                 {(
                   [
-                    ['FINDINGS', job.total_findings, '#00ff88'],
+                    ['FINDINGS', job.total_findings, '#00ff95'],
                     ['CRITICAL', job.critical_count, SEV_COLORS.CRITICAL],
                     ['HIGH', job.high_count, SEV_COLORS.HIGH],
                     ['MEDIUM', job.medium_count, SEV_COLORS.MEDIUM],
@@ -296,7 +296,7 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
                     >
                       {value}
                     </p>
-                    <p className="text-[8.5px] uppercase tracking-[0.14em] text-phos-700 mt-1">
+                    <p className="text-[11px] uppercase tracking-[0.09em] text-phos-500 mt-1">
                       {label}
                     </p>
                   </div>
@@ -307,14 +307,14 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
                 <button
                   onClick={onRescan}
                   disabled={rescanBusy}
-                  className="flex items-center gap-1.5 px-3 py-1.5 border border-phos-700 text-[10px] font-bold uppercase tracking-wider text-phos-400 hover:text-phos-glow hover:border-phos-500 transition-all disabled:opacity-40"
+                  className="flex items-center gap-1.5 px-4 py-2 border border-phos-700 text-[12.5px] font-bold uppercase tracking-wider text-phos-400 hover:text-phos-glow hover:border-phos-500 transition-all disabled:opacity-40"
                 >
                   <RotateCw className={`w-3 h-3 ${rescanBusy ? 'animate-spin' : ''}`} />
                   re-scan
                 </button>
                 <button
                   onClick={() => onViewDashboard(job.repo_name)}
-                  className="flex items-center gap-1.5 px-4 py-1.5 border-2 border-phos-glow bg-phos-glow/10 text-[10px] font-bold uppercase tracking-[0.14em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all"
+                  className="flex items-center gap-1.5 px-4 py-1.5 border-2 border-phos-glow bg-phos-glow/10 text-[12.5px] font-bold uppercase tracking-[0.09em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all"
                 >
                   <LayoutGrid className="w-3 h-3" />
                   open risk dashboard
@@ -323,7 +323,7 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
             </div>
 
             {job.duplicates_merged > 0 && (
-              <p className="text-[9.5px] text-phos-600 mt-2">
+              <p className="text-[12px] text-phos-600 mt-2">
                 {job.duplicates_merged} duplicate finding
                 {job.duplicates_merged === 1 ? '' : 's'} merged across engines during normalization.
               </p>
@@ -334,17 +334,17 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
 
       {/* --------------------------------------------------------- failure */}
       {failed && job.error && (
-        <div className="px-3 pb-3">
+        <div className="px-4 pb-4">
           <div
-            className="flex items-start gap-2 border px-3 py-2"
+            className="flex items-start gap-2 border px-4 py-2.5"
             style={{ borderColor: 'rgba(255,45,85,0.5)', background: 'rgba(255,45,85,0.06)' }}
           >
-            <XCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ff2d55' }} />
+            <XCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ff4d6d' }} />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#ff2d55' }}>
+              <p className="text-[12.5px] font-bold uppercase tracking-wider" style={{ color: '#ff4d6d' }}>
                 pipeline aborted
               </p>
-              <p className="text-[10.5px] mt-0.5 break-words" style={{ color: '#ff8aa3' }}>
+              <p className="text-[13px] mt-0.5 break-words" style={{ color: '#ffa8bb' }}>
                 {job.error}
               </p>
             </div>
@@ -354,21 +354,21 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
 
       {/* ----------------------------------------------------- live console */}
       <div className="border-t border-phos-700/70">
-        <div className="px-3 py-1.5 flex items-center justify-between">
-          <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600">
+        <div className="px-4 py-2 flex items-center justify-between">
+          <span className="text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600">
             stdout
           </span>
-          <span className="text-[9px] text-phos-700 tabular-nums">
+          <span className="text-[11.5px] text-phos-500 tabular-nums">
             {job.logs?.length || 0} lines
           </span>
         </div>
         <div
           ref={logRef}
-          className="max-h-56 overflow-y-auto bg-[#000301] border-t border-phos-800 px-3 py-2 text-[10.5px] leading-[1.6]"
+          className="max-h-56 overflow-y-auto bg-[#04110b] border-t border-phos-800 px-4 py-2.5 text-[13px] leading-[1.6]"
         >
           {(job.logs || []).map((entry, index) => (
             <div key={index} className="flex gap-2">
-              <span className="text-phos-800 shrink-0 tabular-nums">{formatClock(entry.ts)}</span>
+              <span className="text-phos-600 shrink-0 tabular-nums">{formatClock(entry.ts)}</span>
               <span className={`${LOG_COLORS[entry.level] || 'text-phos-500'} shrink-0`}>
                 {LOG_PREFIX[entry.level] || '[*]'}
               </span>
@@ -376,7 +376,7 @@ export const ScanProgress: React.FC<ScanProgressProps> = ({
             </div>
           ))}
           {(!job.logs || job.logs.length === 0) && (
-            <span className="text-phos-800">waiting for worker<span className="caret" /></span>
+            <span className="text-phos-600">waiting for worker<span className="caret" /></span>
           )}
         </div>
       </div>

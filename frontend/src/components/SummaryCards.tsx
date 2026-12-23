@@ -1,7 +1,7 @@
 import React from 'react';
 import { Shield, Flame, AlertTriangle, AlertOctagon, Info } from 'lucide-react';
 import { SummaryResponse } from '../types/vulnerability';
-import { Meter, SEV_COLORS, hexBlock } from './ui/Hud';
+import { Meter, SEV_COLORS } from './ui/Hud';
 
 interface SummaryCardsProps {
   summary: SummaryResponse | null;
@@ -23,7 +23,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
 }) => {
   if (!summary) {
     return (
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         {[...Array(5)].map((_, i) => (
           <div key={i} className="h-[104px] hud animate-pulse" />
         ))}
@@ -39,7 +39,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
       label: 'Total Findings',
       value: summary.total,
       pct: 100,
-      color: '#00ff88',
+      color: '#00ff95',
       icon: Shield,
       note: `AVG RISK ${summary.average_ai_risk_score.toFixed(2)}/10`,
     },
@@ -82,8 +82,8 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
-      {cards.map((card, index) => {
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      {cards.map((card) => {
         const Icon = card.icon;
         const active =
           (selectedPriority || 'ALL') === card.id ||
@@ -104,10 +104,10 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
 
             <div className="flex items-start justify-between">
               <div className="min-w-0">
-                <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600">
+                <p className="text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600">
                   {card.label}
                 </p>
-                <p className="text-[8px] text-phos-700 mt-0.5 truncate font-mono">
+                <p className="text-[11px] text-phos-500 mt-0.5 truncate font-mono">
                   {assetLabel}
                 </p>
               </div>
@@ -122,7 +122,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
                 {card.value}
               </span>
               {card.id !== 'ALL' && (
-                <span className="text-[10px] font-bold text-phos-600">
+                <span className="text-[12.5px] font-bold text-phos-600">
                   {card.pct.toFixed(1)}%
                 </span>
               )}
@@ -134,12 +134,9 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
               className="mt-2"
             />
 
-            <div className="flex items-center justify-between mt-1.5">
-              <span className="text-[8.5px] uppercase tracking-wider text-phos-700">
+            <div className="mt-2">
+              <span className="text-[11.5px] uppercase tracking-[0.08em] text-phos-500">
                 {card.note}
-              </span>
-              <span className="text-[8px] font-mono text-phos-800/80 group-hover:text-phos-700">
-                {hexBlock(index + card.value, 4)}
               </span>
             </div>
           </button>

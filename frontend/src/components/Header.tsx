@@ -47,18 +47,18 @@ export const Header: React.FC<HeaderProps> = ({
   const target = activeAsset && activeAsset !== 'ALL' ? activeAsset : 'ALL_TARGETS';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-phos-700/60 bg-[#000503]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-phos-700/60 bg-[#04110b]/95 backdrop-blur-sm">
       {/* ---------------------------------------------------- top status bar */}
-      <div className="border-b border-phos-700/40 px-4 py-1 flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-phos-600 overflow-x-auto">
+      <div className="border-b border-phos-700/40 px-4 py-1 flex items-center gap-3 text-[12.5px] uppercase tracking-[0.1em] text-phos-600 overflow-x-auto">
         <span className="flex items-center gap-1.5 text-phos-glow shrink-0">
           <Pulse ok={isHealthy} />
           {isHealthy ? 'LINK_ESTABLISHED' : 'LINK_DEGRADED'}
         </span>
-        <span className="text-phos-700">│</span>
+        <span className="text-phos-500">│</span>
         <span className="shrink-0">NODE: LOCALHOST:8000</span>
-        <span className="text-phos-700">│</span>
+        <span className="text-phos-500">│</span>
         <span className="shrink-0">ENGINE: RF_REGRESSOR R²=0.9956</span>
-        <span className="text-phos-700 hidden md:inline">│</span>
+        <span className="text-phos-500 hidden md:inline">│</span>
         <span className="hidden md:inline shrink-0">PROTO: HTTPS/GIT</span>
         <span className="ml-auto shrink-0 font-bold text-phos-400">UTC {clock}</span>
       </div>
@@ -66,21 +66,20 @@ export const Header: React.FC<HeaderProps> = ({
       {/* --------------------------------------------------------- identity */}
       <div className="px-4 py-3 flex flex-col lg:flex-row lg:items-center gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="relative p-2 border border-phos-500/50 text-phos-glow shadow-phos animate-flicker">
-            <Terminal className="w-5 h-5" />
-            <span className="absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-phos-glow" />
-            <span className="absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-phos-glow" />
+          <div className="relative p-2.5 border border-phos-500/60 text-phos-glow shadow-phos">
+            <Terminal className="w-6 h-6" />
+            <span className="absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-phos-glow" />
+            <span className="absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-phos-glow" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-base font-bold tracking-[0.18em] text-phos-glow glow whitespace-nowrap">
+            <h1 className="text-[22px] leading-tight font-bold tracking-[0.1em] text-phos-glow glow whitespace-nowrap">
               AI-DEVSECOPS
-              <span className="ml-2 text-[9px] tracking-[0.2em] text-phos-500 border border-phos-700 px-1.5 py-0.5">
-                v2.0 // AUTOMATED THREAT SURFACE SCANNER
-              </span>
             </h1>
-            <p className="text-[10.5px] text-phos-600 mt-0.5 truncate">
-              &gt; clone · scan · normalize · ai_score · prioritize
-              <span className="caret" />
+            <p className="text-[13px] text-phos-500 mt-1 truncate flex items-center gap-2">
+              <span className="text-[11.5px] tracking-[0.1em] text-phos-400 border border-phos-700 px-1.5 py-0.5">
+                v2.0
+              </span>
+              AUTOMATED THREAT SURFACE SCANNER
             </p>
           </div>
         </div>
@@ -108,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onRefresh}
             disabled={loading}
             title="Re-query the findings database"
-            className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-500/50 text-[10px] font-bold uppercase tracking-[0.14em] text-phos-300 hover:bg-phos-glow/10 hover:text-phos-glow hover:shadow-phos transition-all disabled:opacity-40"
+            className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-500/50 text-[12.5px] font-bold uppercase tracking-[0.09em] text-phos-300 hover:bg-phos-glow/10 hover:text-phos-glow hover:shadow-phos transition-all disabled:opacity-40"
           >
             <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin text-phos-glow' : ''}`} />
             SYNC
@@ -127,7 +126,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onViewChange(tab.key)}
               aria-current={active ? 'page' : undefined}
               className={[
-                'relative flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] border border-b-0 transition-all',
+                'relative flex items-center gap-2 px-4 py-2 text-[13.5px] font-bold uppercase tracking-[0.1em] border border-b-0 transition-all',
                 active
                   ? 'border-phos-500/60 bg-phos-glow/10 text-phos-glow glow-soft -mb-px'
                   : 'border-transparent text-phos-600 hover:text-phos-300 hover:bg-phos-glow/5',
@@ -152,7 +151,7 @@ const Chip: React.FC<{
   label: string;
   children: React.ReactNode;
 }> = ({ icon: Icon, label, children }) => (
-  <div className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-700/70 bg-phos-900/50 text-[10px] uppercase tracking-[0.12em]">
+  <div className="flex items-center gap-1.5 px-2.5 py-1 border border-phos-700/70 bg-phos-900/50 text-[12.5px] uppercase tracking-[0.12em]">
     <Icon className="w-3 h-3 text-phos-500" />
     <span className="text-phos-600">{label}:</span>
     <span className="font-bold">{children}</span>

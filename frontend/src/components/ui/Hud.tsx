@@ -44,7 +44,7 @@ export const Readout: React.FC<{
   value: React.ReactNode;
   valueClass?: string;
 }> = ({ label, value, valueClass = 'text-phos-300' }) => (
-  <div className="flex items-baseline text-[11px]">
+  <div className="flex items-baseline text-[13.5px]">
     <span className="uppercase tracking-wider text-phos-600">{label}</span>
     <span className="leader" aria-hidden="true" />
     <span className={`font-bold ${valueClass}`}>{value}</span>
@@ -81,7 +81,7 @@ export const SectionLabel: React.FC<{ children: React.ReactNode; className?: str
   className = '',
 }) => (
   <div className={`flex items-center gap-3 ${className}`}>
-    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-phos-500 glow-soft">
+    <span className="text-[12.5px] font-bold uppercase tracking-[0.13em] text-phos-500 glow-soft">
       {children}
     </span>
     <span className="flex-1 h-px bg-phos-700/60" />
@@ -95,7 +95,7 @@ export const Tag: React.FC<{
   className?: string;
 }> = ({ children, color, className = '' }) => (
   <span
-    className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider border ${className}`}
+    className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wider border ${className}`}
     style={
       color
         ? { color, borderColor: `${color}66`, background: `${color}14` }
@@ -114,30 +114,30 @@ export const Pulse: React.FC<{ ok?: boolean; className?: string }> = ({
   <span className={`relative flex h-1.5 w-1.5 ${className}`}>
     <span
       className="absolute inline-flex h-full w-full animate-ping opacity-75"
-      style={{ background: ok ? '#00ff88' : '#ff2d55' }}
+      style={{ background: ok ? '#00ff95' : '#ff4d6d' }}
     />
     <span
       className="relative inline-flex h-1.5 w-1.5"
-      style={{ background: ok ? '#00ff88' : '#ff2d55' }}
+      style={{ background: ok ? '#00ff95' : '#ff4d6d' }}
     />
   </span>
 );
 
 /** Severity palette shared by every chart, table and card. */
 export const SEV_COLORS: Record<string, string> = {
-  CRITICAL: '#ff2d55',
-  HIGH: '#ffb627',
-  MEDIUM: '#00e7ff',
-  LOW: '#00ff88',
-  INFO: '#0f9a60',
-  UNKNOWN: '#0f9a60',
+  CRITICAL: '#ff4d6d',
+  HIGH: '#ffc247',
+  MEDIUM: '#45d7ff',
+  LOW: '#00ff95',
+  INFO: '#58d79f',
+  UNKNOWN: '#58d79f',
 };
 
 export const SCANNER_COLORS: Record<string, string> = {
-  semgrep: '#00ff88',
+  semgrep: '#00ff95',
   'npm-audit': '#2bf79a',
-  trivy: '#17c97e',
-  trufflehog: '#6cffbd',
+  trivy: '#3cb782',
+  trufflehog: '#a8f8d2',
 };
 
 /** Deterministic pseudo-hex blocks, used as decorative HUD filler. */

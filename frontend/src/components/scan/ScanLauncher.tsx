@@ -66,17 +66,17 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
       title="Target Acquisition"
       icon={Github}
       meta={
-        <span className="text-[9.5px] uppercase tracking-wider text-phos-600">
+        <span className="text-[12px] uppercase tracking-wider text-phos-600">
           git · https only
         </span>
       }
       bodyClassName="p-4"
     >
-      <p className="text-[11px] text-phos-500 leading-relaxed mb-3">
+      <p className="text-[13.5px] text-phos-500 leading-relaxed mb-3">
         <span className="text-phos-glow">&gt;</span> Supply a repository URL. The platform clones it,
         executes every available engine, normalizes and deduplicates the output, scores each finding
         with the AI risk model and publishes the result.
-        <span className="text-phos-700"> No manual commands.</span>
+        <span className="text-phos-500"> No manual commands.</span>
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -84,13 +84,13 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
         <div>
           <label
             htmlFor="repo-url"
-            className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600 mb-1.5"
+            className="block text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600 mb-1.5"
           >
             Repository URL
           </label>
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
-              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-phos-glow text-[12px] font-bold pointer-events-none">
+              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-phos-glow text-[14.5px] font-bold pointer-events-none">
                 $
               </span>
               <input
@@ -102,13 +102,13 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
                 autoComplete="off"
                 spellCheck={false}
                 disabled={busy}
-                className="w-full pl-7 pr-3 py-2 bg-[#000503] border border-phos-600 text-[12px] text-phos-200 placeholder:text-phos-800 focus:outline-none focus:border-phos-glow focus:shadow-phos transition-all disabled:opacity-50"
+                className="w-full pl-7 pr-3 py-2 bg-[#04110b] border border-phos-600 text-[14.5px] text-phos-200 placeholder:text-phos-600 focus:outline-none focus:border-phos-glow focus:shadow-phos transition-all disabled:opacity-50"
               />
             </div>
             <button
               type="submit"
               disabled={!canSubmit}
-              className="flex items-center justify-center gap-2 px-5 py-2 border-2 border-phos-glow bg-phos-glow/10 text-[11px] font-bold uppercase tracking-[0.16em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:border-phos-700 disabled:text-phos-700 whitespace-nowrap"
+              className="flex items-center justify-center gap-2 px-5 py-2 border-2 border-phos-glow bg-phos-glow/10 text-[13.5px] font-bold uppercase tracking-[0.1em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:border-phos-700 disabled:text-phos-500 whitespace-nowrap"
             >
               {busy ? (
                 <>
@@ -125,14 +125,14 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 mt-2">
-            <span className="text-[9.5px] uppercase tracking-wider text-phos-700">presets:</span>
+            <span className="text-[12px] uppercase tracking-wider text-phos-500">presets:</span>
             {EXAMPLES.map((example) => (
               <button
                 key={example}
                 type="button"
                 disabled={busy}
                 onClick={() => setRepoUrl(example)}
-                className="text-[9.5px] px-1.5 py-0.5 border border-phos-800 text-phos-600 hover:text-phos-glow hover:border-phos-500 transition-colors disabled:opacity-40"
+                className="text-[12px] px-1.5 py-0.5 border border-phos-700 text-phos-400 hover:text-phos-glow hover:border-phos-500 transition-colors disabled:opacity-40"
               >
                 {example.replace('https://github.com/', '')}
               </button>
@@ -144,10 +144,10 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 px-3 py-2 border text-[10.5px]"
-            style={{ borderColor: 'rgba(255,45,85,0.5)', background: 'rgba(255,45,85,0.07)', color: '#ff8aa3' }}
+            className="flex items-start gap-2 px-4 py-2.5 border text-[13px]"
+            style={{ borderColor: 'rgba(255,45,85,0.5)', background: 'rgba(255,45,85,0.07)', color: '#ffa8bb' }}
           >
-            <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ff2d55' }} />
+            <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ff4d6d' }} />
             <span>{error}</span>
           </div>
         )}
@@ -156,7 +156,7 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
         <button
           type="button"
           onClick={() => setShowAdvanced((v) => !v)}
-          className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-phos-600 hover:text-phos-glow transition-colors"
+          className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-phos-600 hover:text-phos-glow transition-colors"
         >
           <Settings2 className="w-3 h-3" />
           {showAdvanced ? 'hide' : 'show'} scan options
@@ -167,7 +167,7 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
             <div className="max-w-xs">
               <label
                 htmlFor="branch"
-                className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600 mb-1.5"
+                className="block text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600 mb-1.5"
               >
                 Branch (optional)
               </label>
@@ -180,13 +180,13 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
                   onChange={(e) => setBranch(e.target.value)}
                   placeholder="default branch"
                   disabled={busy}
-                  className="w-full pl-8 pr-3 py-1.5 bg-[#000503] border border-phos-700 text-[11px] text-phos-200 placeholder:text-phos-800 focus:outline-none focus:border-phos-glow transition-colors disabled:opacity-50"
+                  className="w-full pl-8 pr-3 py-1.5 bg-[#04110b] border border-phos-700 text-[13.5px] text-phos-200 placeholder:text-phos-600 focus:outline-none focus:border-phos-glow transition-colors disabled:opacity-50"
                 />
               </div>
             </div>
 
             <div>
-              <span className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-phos-600 mb-1.5">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.11em] text-phos-600 mb-1.5">
                 Engine Selection
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -211,24 +211,24 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`text-[10px] font-bold tracking-wider ${
+                          className={`text-[12.5px] font-bold tracking-wider ${
                             active ? 'text-phos-glow' : 'text-phos-500'
                           }`}
                         >
                           [{active ? 'X' : ' '}] {meta.title}
                         </span>
                         <span
-                          className="text-[8.5px] font-bold px-1 border"
+                          className="text-[11px] font-bold px-1 border"
                           style={
                             available
-                              ? { color: '#00ff88', borderColor: '#00ff8866' }
-                              : { color: '#ffb627', borderColor: '#ffb62766' }
+                              ? { color: '#00ff95', borderColor: '#00ff9566' }
+                              : { color: '#ffc247', borderColor: '#ffc24766' }
                           }
                         >
                           {info ? (available ? info.mode.toUpperCase() : 'N/A') : '···'}
                         </span>
                       </div>
-                      <p className="text-[9.5px] text-phos-700 mt-0.5">{meta.detail}</p>
+                      <p className="text-[12px] text-phos-500 mt-0.5">{meta.detail}</p>
                     </button>
                   );
                 })}
@@ -240,17 +240,17 @@ export const ScanLauncher: React.FC<ScanLauncherProps> = ({
         {/* --------------------------------------------------- tooling state */}
         {tooling && (
           <div
-            className="flex items-start gap-2 px-3 py-2 border text-[10px] leading-relaxed"
+            className="flex items-start gap-2 px-4 py-2.5 border text-[12.5px] leading-relaxed"
             style={
               unavailable.length === 0
-                ? { borderColor: 'rgba(0,255,136,0.35)', background: 'rgba(0,255,136,0.05)', color: '#6cffbd' }
+                ? { borderColor: 'rgba(0,255,136,0.35)', background: 'rgba(0,255,136,0.05)', color: '#a8f8d2' }
                 : { borderColor: 'rgba(255,182,39,0.4)', background: 'rgba(255,182,39,0.05)', color: '#ffd98a' }
             }
           >
             {unavailable.length === 0 ? (
-              <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#00ff88' }} />
+              <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#00ff95' }} />
             ) : (
-              <Container className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ffb627' }} />
+              <Container className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#ffc247' }} />
             )}
             <div>
               {unavailable.length === 0 ? (

@@ -33,7 +33,7 @@ const PriorityTag: React.FC<{ priority: Priority }> = ({ priority }) => {
   const color = SEV_COLORS[priority] || SEV_COLORS.INFO;
   return (
     <span
-      className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] border"
+      className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-[0.12em] border"
       style={{ color, borderColor: `${color}66`, background: `${color}12` }}
     >
       <span
@@ -63,15 +63,15 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
       title="Finding Register"
       icon={Terminal}
       meta={
-        <span className="text-[9.5px] text-phos-600 font-mono uppercase tracking-wider">
+        <span className="text-[12px] text-phos-600 font-mono uppercase tracking-wider">
           {loading ? 'querying…' : `rows ${from}-${to} / ${totalFindings}`}
         </span>
       }
     >
       <div className="relative overflow-x-auto">
         {loading && (
-          <div className="absolute inset-0 z-10 bg-[#000503]/70 flex items-center justify-center">
-            <span className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-phos-glow">
+          <div className="absolute inset-0 z-10 bg-[#04110b]/70 flex items-center justify-center">
+            <span className="flex items-center gap-2 text-[13.5px] uppercase tracking-[0.12em] text-phos-glow">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               retrieving records
             </span>
@@ -86,7 +86,7 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                   <th
                     key={head || i}
                     className={[
-                      'px-3 py-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-phos-500',
+                      'px-4 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] text-phos-500',
                       i >= 4 && i <= 5 ? 'text-right' : 'text-left',
                     ].join(' ')}
                   >
@@ -101,10 +101,10 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
             {findings.length === 0 && !loading ? (
               <tr>
                 <td colSpan={8} className="px-3 py-12 text-center">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-phos-600">
+                  <p className="text-[13.5px] uppercase tracking-[0.12em] text-phos-600">
                     no records matched
                   </p>
-                  <p className="text-[10px] text-phos-700 mt-1">
+                  <p className="text-[12.5px] text-phos-500 mt-1">
                     adjust the query filters or scan another target
                   </p>
                 </td>
@@ -121,20 +121,20 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                     className="border-b border-phos-800/60 hover:bg-phos-glow/[0.06] cursor-pointer transition-colors group"
                   >
                     {/* ID / title */}
-                    <td className="px-3 py-2 max-w-[320px]">
+                    <td className="px-4 py-2.5 max-w-[320px]">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[9px] text-phos-700 tabular-nums">
+                        <span className="text-[11.5px] text-phos-500 tabular-nums">
                           {String((currentPage - 1) * pageSize + index + 1).padStart(3, '0')}
                         </span>
-                        <span className="text-[10.5px] font-bold text-phos-glow truncate glow-soft">
+                        <span className="text-[13px] font-bold text-phos-glow truncate glow-soft">
                           {finding.vulnerability_id || finding.finding_id}
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-phos-400 truncate mt-0.5 group-hover:text-phos-200">
+                      <p className="text-[13px] text-phos-400 truncate mt-0.5 group-hover:text-phos-200">
                         {finding.title}
                       </p>
                       {finding.file_path && (
-                        <p className="text-[9px] text-phos-700 truncate mt-0.5">
+                        <p className="text-[11.5px] text-phos-500 truncate mt-0.5">
                           {finding.file_path}
                           {finding.line_number ? `:${finding.line_number}` : ''}
                         </p>
@@ -142,31 +142,31 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                     </td>
 
                     {/* Component */}
-                    <td className="px-3 py-2 max-w-[180px]">
+                    <td className="px-4 py-2.5 max-w-[180px]">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <TypeIcon className="w-3 h-3 text-phos-600 shrink-0" />
-                        <span className="text-[10.5px] text-phos-300 truncate">
+                        <span className="text-[13px] text-phos-300 truncate">
                           {finding.package_name || finding.asset_name || '—'}
                         </span>
                       </div>
                       {finding.package_version && (
-                        <span className="text-[9px] text-phos-700 ml-4.5">
+                        <span className="text-[11.5px] text-phos-500 ml-4.5">
                           @{finding.package_version}
                         </span>
                       )}
                     </td>
 
                     {/* Engine */}
-                    <td className="px-3 py-2">
-                      <span className="text-[9.5px] uppercase tracking-wider px-1.5 py-0.5 border border-phos-700 text-phos-400">
+                    <td className="px-4 py-2.5">
+                      <span className="text-[12px] uppercase tracking-wider px-1.5 py-0.5 border border-phos-700 text-phos-400">
                         {finding.scanner}
                       </span>
                     </td>
 
                     {/* Severity */}
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-2.5">
                       <span
-                        className="text-[9.5px] font-bold uppercase"
+                        className="text-[12px] font-bold uppercase"
                         style={{ color: SEV_COLORS[finding.severity.toUpperCase()] || SEV_COLORS.INFO }}
                       >
                         {finding.severity}
@@ -174,16 +174,16 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                     </td>
 
                     {/* CVSS */}
-                    <td className="px-3 py-2 text-right">
-                      <span className="text-[11px] font-bold text-phos-500 tabular-nums">
+                    <td className="px-4 py-2.5 text-right">
+                      <span className="text-[13.5px] font-bold text-phos-500 tabular-nums">
                         {finding.cvss != null ? finding.cvss.toFixed(1) : '—'}
                       </span>
                     </td>
 
                     {/* AI risk */}
-                    <td className="px-3 py-2 text-right w-[96px]">
+                    <td className="px-4 py-2.5 text-right w-[96px]">
                       <span
-                        className="text-[12px] font-bold tabular-nums"
+                        className="text-[14.5px] font-bold tabular-nums"
                         style={{ color: riskColor, textShadow: `0 0 8px ${riskColor}55` }}
                       >
                         {finding.ai_risk_score.toFixed(2)}
@@ -197,13 +197,13 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                     </td>
 
                     {/* Priority */}
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-2.5">
                       <PriorityTag priority={finding.priority} />
                     </td>
 
                     {/* Inspect */}
-                    <td className="px-3 py-2 text-right">
-                      <span className="text-[9.5px] uppercase tracking-wider text-phos-700 group-hover:text-phos-glow transition-colors">
+                    <td className="px-4 py-2.5 text-right">
+                      <span className="text-[12px] uppercase tracking-wider text-phos-500 group-hover:text-phos-glow transition-colors">
                         inspect →
                       </span>
                     </td>
@@ -217,8 +217,8 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between gap-3 px-3 py-2 border-t border-phos-700/70">
-          <span className="text-[10px] uppercase tracking-wider text-phos-600">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-phos-700/70">
+          <span className="text-[12.5px] uppercase tracking-wider text-phos-600">
             page <span className="text-phos-glow font-bold">{currentPage}</span> of {totalPages}
           </span>
 
@@ -233,7 +233,7 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
 
             {buildPageWindow(currentPage, totalPages).map((page, i) =>
               page === '…' ? (
-                <span key={`gap-${i}`} className="px-1.5 text-[10px] text-phos-700">
+                <span key={`gap-${i}`} className="px-1.5 text-[12.5px] text-phos-500">
                   …
                 </span>
               ) : (
@@ -242,7 +242,7 @@ export const FindingsTable: React.FC<FindingsTableProps> = ({
                   onClick={() => onPageChange(page as number)}
                   aria-current={page === currentPage ? 'page' : undefined}
                   className={[
-                    'min-w-[26px] px-1.5 py-1 text-[10px] font-bold border transition-all',
+                    'min-w-[26px] px-1.5 py-1 text-[12.5px] font-bold border transition-all',
                     page === currentPage
                       ? 'border-phos-glow text-phos-glow bg-phos-glow/10 shadow-phos'
                       : 'border-phos-700 text-phos-500 hover:text-phos-glow hover:border-phos-500',

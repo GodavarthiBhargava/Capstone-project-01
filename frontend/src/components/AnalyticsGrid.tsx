@@ -27,7 +27,7 @@ const HudTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   const point = payload[0];
   return (
-    <div className="border border-phos-500/60 bg-[#01170d] px-2.5 py-1.5 text-[10px] shadow-phos">
+    <div className="border border-phos-500/60 bg-[#0b2718] px-2.5 py-1.5 text-[12.5px] shadow-phos">
       <p className="uppercase tracking-wider text-phos-glow font-bold">
         {label || point.name}
       </p>
@@ -49,13 +49,13 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
   const maxScanner = Math.max(1, ...scannerStats.map((s) => s.value));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
       {/* ------------------------------------------- priority distribution */}
       <Panel
         title="Priority Distribution"
         icon={Radar}
-        meta={<span className="text-[9.5px] text-phos-600 font-mono">{assetLabel}</span>}
-        bodyClassName="p-3"
+        meta={<span className="text-[12px] text-phos-600 font-mono">{assetLabel}</span>}
+        bodyClassName="p-4"
       >
         <div className="h-[168px] relative">
           {totalPriority === 0 ? (
@@ -73,7 +73,7 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
                     innerRadius={48}
                     outerRadius={72}
                     paddingAngle={3}
-                    stroke="#000503"
+                    stroke="#04110b"
                     strokeWidth={2}
                   >
                     {priorityData.map((entry) => (
@@ -91,7 +91,7 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
                 <span className="text-2xl font-bold text-phos-glow glow leading-none tabular-nums">
                   {totalPriority}
                 </span>
-                <span className="text-[8.5px] uppercase tracking-[0.2em] text-phos-600 mt-1">
+                <span className="text-[11px] uppercase tracking-[0.12em] text-phos-600 mt-1">
                   Findings
                 </span>
               </div>
@@ -109,7 +109,7 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
                 value={
                   <span style={{ color }}>
                     {stat.value}
-                    <span className="text-phos-700 ml-1.5 font-normal">
+                    <span className="text-phos-500 ml-1.5 font-normal">
                       {stat.percentage?.toFixed(1)}%
                     </span>
                   </span>
@@ -126,12 +126,12 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
         icon={Activity}
         meta={
           summary ? (
-            <span className="text-[9.5px] text-phos-600 font-mono">
+            <span className="text-[12px] text-phos-600 font-mono">
               MEAN {summary.average_ai_risk_score.toFixed(2)}
             </span>
           ) : null
         }
-        bodyClassName="p-3"
+        bodyClassName="p-4"
       >
         <RiskSpectrum summary={summary} priorityStats={priorityStats} />
       </Panel>
@@ -141,11 +141,11 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
         title="Scanner Coverage"
         icon={Boxes}
         meta={
-          <span className="text-[9.5px] text-phos-600 font-mono">
+          <span className="text-[12px] text-phos-600 font-mono">
             {scannerStats.length} ENGINES
           </span>
         }
-        bodyClassName="p-3"
+        bodyClassName="p-4"
       >
         <div className="h-[168px]">
           {scannerStats.length === 0 ? (
@@ -171,7 +171,7 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
                   {scannerStats.map((entry) => (
                     <Cell
                       key={entry.name}
-                      fill={SCANNER_COLORS[entry.name] || '#0f9a60'}
+                      fill={SCANNER_COLORS[entry.name] || '#58d79f'}
                     />
                   ))}
                 </Bar>
@@ -183,11 +183,11 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
         <div className="space-y-1.5 mt-2">
           {scannerStats.map((stat) => (
             <div key={stat.name}>
-              <div className="flex items-baseline justify-between text-[10px]">
+              <div className="flex items-baseline justify-between text-[12.5px]">
                 <span className="uppercase tracking-wider text-phos-500">{stat.name}</span>
                 <span className="font-bold text-phos-200">
                   {stat.value}
-                  <span className="text-phos-700 ml-1.5 font-normal">
+                  <span className="text-phos-500 ml-1.5 font-normal">
                     {stat.percentage?.toFixed(1)}%
                   </span>
                 </span>
@@ -195,7 +195,7 @@ export const AnalyticsGrid: React.FC<AnalyticsGridProps> = ({
               <Meter
                 value={stat.value}
                 max={maxScanner}
-                color={SCANNER_COLORS[stat.name] || '#0f9a60'}
+                color={SCANNER_COLORS[stat.name] || '#58d79f'}
                 className="mt-0.5 !h-1.5"
               />
             </div>
@@ -278,8 +278,8 @@ const RiskSpectrum: React.FC<{
 };
 
 const EmptyChart: React.FC = () => (
-  <div className="h-full flex flex-col items-center justify-center text-phos-700">
-    <span className="text-[10px] uppercase tracking-[0.2em]">No signal</span>
-    <span className="text-[9px] mt-1">awaiting scan data</span>
+  <div className="h-full flex flex-col items-center justify-center text-phos-500">
+    <span className="text-[12.5px] uppercase tracking-[0.12em]">No signal</span>
+    <span className="text-[11.5px] mt-1">awaiting scan data</span>
   </div>
 );

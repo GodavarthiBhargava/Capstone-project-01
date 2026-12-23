@@ -212,7 +212,7 @@ export const App: React.FC = () => {
         scanRunning={scanRunning}
       />
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-4">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
         {/* ------------------------------------------------- scan console */}
         <div className={view === 'scan' ? 'block' : 'hidden'}>
           <ScanCenter
@@ -223,7 +223,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* ---------------------------------------------- risk dashboard */}
-        <div className={view === 'dashboard' ? 'block space-y-2.5' : 'hidden'}>
+        <div className={view === 'dashboard' ? 'block space-y-4' : 'hidden'}>
           {error ? (
             <ErrorState message={error} onRetry={handleRefresh} />
           ) : initialLoading ? (
@@ -232,16 +232,16 @@ export const App: React.FC = () => {
             <div className="hud px-6 py-16 text-center">
               <span className="hud-corners" aria-hidden="true" />
               <ScanLine className="w-8 h-8 mx-auto text-phos-glow animate-pulse" />
-              <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-phos-glow glow mt-3">
+              <p className="text-[14.5px] font-bold uppercase tracking-[0.13em] text-phos-glow glow mt-3">
                 no targets indexed
               </p>
-              <p className="text-[11px] text-phos-600 mt-2 max-w-md mx-auto leading-relaxed">
+              <p className="text-[13.5px] text-phos-600 mt-2 max-w-md mx-auto leading-relaxed">
                 The dashboard populates automatically once a repository has been scanned. Switch to
                 the scan console, supply a Git URL, and the pipeline handles the rest.
               </p>
               <button
                 onClick={() => setView('scan')}
-                className="mt-5 inline-flex items-center gap-2 px-5 py-2 border-2 border-phos-glow bg-phos-glow/10 text-[10.5px] font-bold uppercase tracking-[0.16em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all"
+                className="mt-5 inline-flex items-center gap-2 px-5 py-2 border-2 border-phos-glow bg-phos-glow/10 text-[13px] font-bold uppercase tracking-[0.1em] text-phos-glow hover:bg-phos-glow/20 hover:shadow-phos-lg transition-all"
               >
                 <ScanLine className="w-3.5 h-3.5" />
                 open scan console
@@ -304,7 +304,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      <footer className="border-t border-phos-700/60 py-2.5 px-4 text-center text-[9.5px] uppercase tracking-[0.18em] text-phos-700">
+      <footer className="border-t border-phos-700/60 py-2.5 px-4 text-center text-[12px] uppercase tracking-[0.11em] text-phos-500">
         ai-devsecops framework · clone → scan → normalize → ai_score → prioritize
       </footer>
     </div>

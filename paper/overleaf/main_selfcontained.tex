@@ -1,0 +1,1002 @@
+%% =====================================================================
+%% Identifier Fragmentation Bounds CVE-Centric Vulnerability
+%% Prioritization: An Empirical Study of a Multi-Scanner DevSecOps
+%% Pipeline
+%%
+%% SELF-CONTAINED Overleaf version: all six figures are drawn natively
+%% with pgfplots and the bibliography is inline, so this single file
+%% compiles on its own with no uploads.
+%%
+%% INTEGRITY NOTE TO CO-AUTHORS
+%% Every value plotted or quoted in Sections V-VI is produced by
+%%   experiments/run_paper_experiments.py
+%% Nothing here is estimated or illustrative.
+%% =====================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usetikzlibrary{patterns}
+
+\definecolor{cvedark}{HTML}{1B4965}
+\definecolor{cvemid}{HTML}{5FA8D3}
+\definecolor{cvelight}{HTML}{CAE9FF}
+\definecolor{accentred}{HTML}{C1121F}
+
+\pgfplotsset{
+  every axis/.append style={
+    font=\scriptsize,
+    axis line style={gray!60},
+    grid style={gray!25, line width=0.3pt},
+    label style={font=\scriptsize},
+    title style={font=\small},
+  },
+}
+
+\begin{document}
+
+\title{Identifier Fragmentation Bounds CVE-Centric Vulnerability
+Prioritization: An Empirical Study of a Multi-Scanner DevSecOps Pipeline}
+
+\author{
+\IEEEauthorblockN{Godavarthi Bhargava}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{Koneru Lakshmaiah}\\
+\textit{Education Foundation}\\
+Vaddeswaram, A.P., India\\
+bhargava9553@gmail.com}
+\and
+\IEEEauthorblockN{Maridi Leela Akash}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{Koneru Lakshmaiah}\\
+\textit{Education Foundation}\\
+Vaddeswaram, A.P., India\\
+leelaakash9@gmail.com}
+\and
+\IEEEauthorblockN{Putti Bhargavi}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{Koneru Lakshmaiah}\\
+\textit{Education Foundation}\\
+Vaddeswaram, A.P., India\\
+bhargaviputti0708@gmail.com}
+\and
+\IEEEauthorblockN{Shaik Yakoob Vali}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{Koneru Lakshmaiah}\\
+\textit{Education Foundation}\\
+Vaddeswaram, A.P., India\\
+shaikyakoob00@gmail.com}
+\and
+\IEEEauthorblockN{\hphantom{Ganga Rama Koteswara Rao}}
+\IEEEauthorblockA{\hphantom{Dept. of Computer Science \& Engg.}}
+\and
+\IEEEauthorblockN{Ganga Rama Koteswara Rao}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engg.}\\
+\textit{Koneru Lakshmaiah}\\
+\textit{Education Foundation}\\
+Vaddeswaram, A.P., India\\
+grkraoganga@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Modern vulnerability prioritization rests on CVE-indexed signals: the
+Exploit Prediction Scoring System, the Known Exploited Vulnerabilities
+catalog, and stakeholder-specific decision trees all consume a CVE
+identifier and emit a score or decision. Real continuous-integration
+pipelines, however, emit \emph{scanner findings}, not CVEs. We quantify
+the resulting mismatch on a four-scanner pipeline (Trivy, Semgrep,
+npm~audit, TruffleHog) applied to OWASP Juice Shop v20.2.0, yielding 279
+normalized findings. Only 41.9\% carry a CVE and are therefore directly
+EPSS-scorable or KEV-matchable; 23.7\% carry only a GHSA advisory
+identifier; and 34.4\% carry no standard identifier at all, including
+every static-analysis and secret-detection finding. We further show that
+identifier-namespace divergence defeats advisory-keyed deduplication:
+41 probable duplicate pairs spanning 16 packages are undetectable by any
+(package, advisory-identifier) key because Trivy reports CVEs where
+npm~audit reports GHSAs. Comparing scanner-assigned severity labels
+against CVSS-derived bands on the 165 findings carrying both, we measure
+26.1\% disagreement, 18.2\% of it in the escalating direction, including
+four findings a distribution rated LOW that carry CVSS scores of 7.5--9.8.
+Finally, we report a negative result that constrains a common design
+assumption: when asset criticality and network exposure are uniform
+across an asset, they cannot reorder findings at all (Kendall
+$\tau = 1.0000$ under ablation), and the observed re-ranking relative to
+CVSS-only ordering ($\tau = 0.7616$) is attributable entirely to
+threat-intelligence and scanner-confidence signals. We make no predictive
+accuracy claim: the deployed model is bootstrap-trained on a
+deterministic composite target, and exploitation-outcome validation
+remains future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+vulnerability prioritization, DevSecOps, EPSS, CVSS, software supply
+chain, empirical software engineering, security operations
+\end{IEEEkeywords}
+
+%% =====================================================================
+\section{Introduction}
+%% =====================================================================
+
+A continuous-integration pipeline that runs several security scanners
+produces more findings than any team can act on. The accepted response is
+prioritization, and the state of the art is strikingly effective: the
+Exploit Prediction Scoring System (EPSS) estimates the probability that a
+vulnerability will be exploited in the wild~\cite{epss2021, epss2023}, the
+CISA Known Exploited Vulnerabilities (KEV) catalog records those already
+exploited~\cite{kev}, and Stakeholder-Specific Vulnerability
+Categorization (SSVC) maps environmental facts onto remediation
+decisions~\cite{ssvc}. Recent work integrates these signals into decision
+trees that cut urgent remediation workload by roughly 95\% while retaining
+85.6\% coverage~\cite{chaining}, and a careful time-aligned evaluation
+finds that EPSS alone is a stronger ranking signal than machine-learning
+fusions of CVSS attributes~\cite{fusion}.
+
+Every one of these mechanisms takes a CVE identifier as input.
+
+This paper asks a question that follows directly from that observation
+and, to our knowledge, has not been quantified: \emph{what fraction of a
+real multi-scanner pipeline's output can CVE-centric prioritization
+actually reach?} The question matters because a pipeline that combines
+container scanning, dependency auditing, static analysis and secret
+detection produces findings in several distinct identifier namespaces,
+and some findings in none. A hardcoded credential has no CVE. An
+injection sink found by static analysis has no CVE. Neither has an EPSS
+score, and neither will ever appear in KEV, yet both may warrant
+attention ahead of the median CVE.
+
+We study this on a deliberately reproducible target. Our contributions
+are empirical and deliberately narrow:
+
+\begin{enumerate}
+\item \textbf{An applicability ceiling for CVE-centric prioritization.}
+On 279 findings from four scanners, 41.9\% carry a CVE, 23.7\% carry only
+a GHSA identifier, and 34.4\% carry neither (Section~\ref{sec:coverage}).
+\item \textbf{Evidence that namespace divergence defeats advisory-keyed
+deduplication.} We identify 41 probable cross-scanner duplicate pairs
+across 16 packages that no (package, advisory-identifier) key can match
+(Section~\ref{sec:dedup}).
+\item \textbf{A measurement of severity-assignment conflict inside a
+pipeline.} On findings carrying both a scanner label and a CVSS score,
+26.1\% fall in different severity bands (Section~\ref{sec:conflict}).
+\item \textbf{A negative result on uniform environmental context.}
+Asset criticality and network exposure, when uniform across an asset,
+provably cannot reorder findings; we measure $\tau = 1.0000$ under
+ablation (Section~\ref{sec:context}).
+\item \textbf{An open implementation} with a scanner-agnostic finding
+schema and a script that regenerates every number in this paper.
+\end{enumerate}
+
+We are explicit about what this paper does \emph{not} claim. We do not
+claim improved prioritization accuracy, because we have no exploitation
+ground truth; we do not claim a reduction in false positives, because the
+pipeline does not suppress findings; and we report no model accuracy
+metric, because the deployed model is trained on a target derived
+deterministically from its own inputs. Section~\ref{sec:threats} states
+these limits in full.
+
+%% =====================================================================
+\section{Background and Related Work}
+%% =====================================================================
+
+\subsection{Scoring and prioritization systems}
+CVSS characterizes intrinsic severity; version 4.0 adds threat and
+environmental metric groups, but leaves their population to the adopting
+organization~\cite{cvss4}. That gap motivated contextual extensions as
+early as Fr\"uhwirth and M\"annist\"o, who showed that adding
+environmental context materially changes CVSS-based
+prioritization~\cite{fruhwirth}. EPSS reframed the problem as exploitation
+prediction~\cite{epss2021}, and its community-informed successor improved
+discrimination substantially~\cite{epss2023}. SSVC instead produces
+decisions rather than scores, conditioning on exploitation status,
+exposure and mission impact~\cite{ssvc}.
+
+Koscinski \emph{et al.} provide the first large-scale outcome-linked
+comparison of CVSS, SSVC, EPSS and the Exploitability Index, finding
+substantial disagreement in how these systems rank the same
+vulnerabilities~\cite{conflicting}. Our Section~\ref{sec:conflict}
+examines an adjacent but distinct conflict: not between scoring
+\emph{systems}, but between a scanner's own severity label and the CVSS
+score attached to the same finding.
+
+\subsection{Learned and context-aware prioritization}
+CAVP models vulnerability prioritization as a context-aware task over
+organizational factors~\cite{cavp}; ILLATION learns network-specific risk
+patterns and evaluates against both CVSS base and environmental
+metrics~\cite{illation}; and recent work estimates decision-oriented risk
+probabilistically~\cite{decision}. Offensive-security-informed assessment
+offers a complementary view~\cite{offensive}. Within DevSecOps
+specifically, AI-assisted detection and response pipelines have been
+proposed~\cite{yulianto, awajan}, alongside learned vulnerability
+discovery~\cite{kishore} and report tagging~\cite{vrt}, and prioritization
+for enterprise IoT estates~\cite{devchhillar} and fintech
+delivery~\cite{fintech}.
+
+Two results bound what a paper such as this one may claim. Shimizu and
+Hashimoto's chaining framework already demonstrates large, measured
+workload reduction from KEV/EPSS/CVSS integration on 28,377
+vulnerabilities~\cite{chaining}. Wang and Xu show, with time-aligned
+panels and paired bootstrap intervals, that machine-learning fusion of
+CVSS attributes does \emph{not} reliably outperform EPSS
+alone~\cite{fusion}. We therefore make no attempt to beat EPSS, and we do
+not present our model as a predictive advance. Both frameworks, however,
+operate exclusively on CVE-indexed input --- which is precisely the limit
+we quantify.
+
+\subsection{Scanner heterogeneity}
+The empirical SAST literature establishes that tools disagree
+substantially: warnings differ in kind and volume across
+tools~\cite{aloraini}, head-to-head comparisons show limited
+overlap~\cite{esposito, liupython}, and most projects run tools
+untuned~\cite{bennett}. This work compares \emph{detection sets}. The
+downstream problem --- reconciling several scanners' reports of one defect
+into a single prioritizable record --- remains, to our knowledge,
+unmeasured for mixed container/dependency/static/secret pipelines.
+
+%% =====================================================================
+\section{Pipeline Under Study}
+%% =====================================================================
+
+We study a four-stage pipeline. Our purpose is measurement, not novelty
+of construction; the stages are described only as far as needed to
+interpret Section~\ref{sec:results}.
+
+\subsection{Acquisition and normalization}
+Four scanners run against the target: Trivy (container and OS packages),
+Semgrep (static analysis), npm~audit (dependency advisories) and
+TruffleHog (secrets). Each scanner's native report is parsed into a
+Common Finding Schema with fields for the finding identifier, scanner
+provenance, finding type, title, affected package coordinate, file
+location, severity label, CVSS score where present, CWE list, references,
+and an enrichment context block. Normalization is followed by
+deduplication keyed on (package coordinate, advisory identifier) for
+dependency and container findings, on (file, line) for secrets, and on
+(rule, file, line) for static-analysis findings.
+
+\subsection{Contextual enrichment}
+Each normalized finding is enriched with four signals. Scanner confidence
+$C \in [0,1]$ is carried from the scanner or defaulted. Asset criticality
+$A \in [1,10]$ and network exposure $E \in [0,1]$ are read from an asset
+inventory configuration, with exposure refined by file-path heuristics
+(test and CI paths are down-weighted; server and route paths
+up-weighted). Threat intelligence $T \in [0,1]$ is derived from evidence
+available locally: CVSS magnitude, the presence of exploit-indicative
+references, membership of high-impact CWE classes, and whether the
+finding is a verified secret.
+
+\subsection{Risk scoring}
+\label{sec:scoring}
+Features $X = [S, C, A, E, T]$, where $S$ is the CVSS score or a
+documented severity midpoint fallback, are mapped to a risk score
+$R = f(X) \in [0,10]$ by a \texttt{RandomForestRegressor}
+(200 estimators), and $R$ is bucketed into four priority classes at
+thresholds 8.0, 6.0 and 4.0.
+
+We must be precise about the status of $f$, because it determines what
+this paper can claim. The scanner corpus contains no analyst triage or
+remediation records. In their absence, training targets were generated by
+a documented deterministic composite of the same five features. The
+regressor therefore learns a closed-form function it was supplied, and
+any accuracy figure computed against those targets would be circular. We
+consequently report \textbf{no} accuracy, $R^2$, MAE or classification
+metric for $f$ anywhere in this paper. Where we use $f$, we use it only
+as the system's deployed ranking function, and we evaluate \emph{ranking
+behaviour} --- which is well defined regardless of how the targets were
+obtained. Section~\ref{sec:threats} treats this as the principal
+limitation of the study.
+
+%% =====================================================================
+\section{Experimental Setup}
+%% =====================================================================
+
+\textbf{Target.} OWASP Juice Shop v20.2.0~\cite{juiceshop}, scanned as
+both a source tree and a container image in October 2026. Juice Shop is a
+deliberately vulnerable reference application. We selected it for
+reproducibility, not representativeness, and Section~\ref{sec:threats}
+discusses the consequence.
+
+\textbf{Dataset.} Scanning produced 279 findings after normalization and
+deduplication: Trivy 126, npm~audit 83, Semgrep 67, TruffleHog 3. By
+finding type: 120 container/OS vulnerabilities, 83 dependency advisories,
+67 static-analysis code findings and 9 secrets.
+
+\textbf{Implementation.} Python 3.13 with scikit-learn 1.9.1, NumPy 2.5.3,
+SciPy 1.18.1 and pandas 3.0.6; findings persisted in PostgreSQL via
+SQLAlchemy and Alembic; results served by FastAPI and presented in a
+React dashboard. Timing measurements in Section~\ref{sec:latency} were
+taken on a consumer Windows~11 laptop, single process, best of three
+runs.
+
+\textbf{Deployment contexts.} Several experiments score the same finding
+set under four declared context profiles --- sandbox ($A{=}0.2$,
+$E{=}0.1$), development ($0.5, 0.3$), staging ($0.7, 0.5$) and production
+($0.9, 0.9$). These are stated experimental conditions, not observations
+of a production estate; no production system was scanned.
+
+%% =====================================================================
+\section{Results}
+\label{sec:results}
+%% =====================================================================
+
+\subsection{Identifier coverage and the applicability ceiling}
+\label{sec:coverage}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=1.9cm,
+  xbar stacked, xmin=0, xmax=100,
+  ymin=-0.5, ymax=0.5,
+  bar width=11pt,
+  ytick=\empty,
+  xlabel={share of findings (\%)},
+  legend style={at={(0.5,-0.85)}, anchor=north, legend columns=3,
+                draw=none, font=\scriptsize,
+                /tikz/every even column/.append style={column sep=3pt}},
+  enlarge y limits=0.7,
+]
+\addplot[fill=cvedark, draw=white] coordinates {(41.9,0)};
+\addplot[fill=cvemid, draw=white] coordinates {(23.7,0)};
+\addplot[fill=cvelight, draw=gray] coordinates {(34.4,0)};
+\legend{CVE (41.9\%), GHSA only (23.7\%), no identifier (34.4\%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Share of findings reachable by CVE-indexed prioritization
+signals. Only the leftmost segment is directly EPSS-scorable or
+KEV-matchable.}
+\label{fig:ceiling}
+\end{figure}
+
+
+Fig.~\ref{fig:ceiling} gives the central
+measurement. Of 279 findings, 117 (41.9\%) carry a CVE and can be scored
+by EPSS or matched against KEV without further work. A further 66
+(23.7\%) carry only a GHSA advisory identifier, reachable only through an
+advisory-to-CVE mapping that is itself incomplete. The remaining 96
+(34.4\%) carry no standard identifier whatsoever.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=3.4cm,
+  ybar stacked, bar width=17pt,
+  ymin=0, ymax=150,
+  ylabel={findings},
+  symbolic x coords={trivy, npm-audit, semgrep, trufflehog},
+  xtick=data, x tick label style={rotate=18, anchor=east, font=\scriptsize},
+  ymajorgrids=true,
+  legend style={at={(0.98,0.97)}, anchor=north east, draw=none,
+                font=\scriptsize},
+]
+\addplot[fill=cvedark, draw=none] coordinates
+  {(trivy,117) (npm-audit,0) (semgrep,0) (trufflehog,0)};
+\addplot[fill=cvemid, draw=none] coordinates
+  {(trivy,0) (npm-audit,66) (semgrep,0) (trufflehog,0)};
+\addplot[fill=cvelight, draw=gray] coordinates
+  {(trivy,9) (npm-audit,17) (semgrep,67) (trufflehog,3)};
+\legend{CVE (EPSS-scorable), GHSA only, no identifier}
+\end{axis}
+\end{tikzpicture}
+\caption{Identifier namespace by scanner. Semgrep and TruffleHog findings
+carry no standard identifier; npm~audit reports GHSA advisories; Trivy
+reports CVEs.}
+\label{fig:coverage}
+\end{figure}
+
+The per-scanner breakdown in Fig.~\ref{fig:coverage} shows the structure
+behind the aggregate. Namespace is almost entirely a property of the
+scanner: all 67 Semgrep findings and all 3 TruffleHog findings are
+unidentified, all 66 identified npm~audit findings are GHSA, and all 117
+identified Trivy findings are CVE. By finding type, the unidentified set
+comprises every static-analysis finding (67), every secret (9), 17
+dependency advisories and 3 container findings.
+
+The practical consequence is a hard ceiling. Assuming a perfect
+GHSA$\rightarrow$CVE mapping --- which does not exist --- the optimistic
+upper bound on CVE-indexed coverage is 65.6\%. At the mapping fidelity
+available in practice, the realistic figure is the 41.9\% directly
+observed. Prioritization schemes built on EPSS, KEV or SSVC therefore
+have nothing to say about roughly one third of this pipeline's output,
+and that third is not a random sample: it is exactly the static-analysis
+and secret-detection findings, categories in which exploitability is
+often immediate.
+
+\subsection{Namespace divergence defeats advisory-keyed deduplication}
+\label{sec:dedup}
+
+We first measured residual duplication under the pipeline's shipped
+deduplication key. Within a single identifier namespace, we found
+\emph{zero} unmerged duplicate groups: advisory-keyed deduplication works
+as intended when scanners agree on the namespace.
+
+They frequently do not. We therefore searched for duplicate candidates
+\emph{across} namespaces, pairing findings from different scanners that
+share a canonicalized package coordinate (npm scope stripped) and whose
+titles have a token Jaccard similarity $\geq 0.5$. This yields \textbf{41
+probable duplicate pairs spanning 16 distinct packages}, among them
+\texttt{crypto-js}, \texttt{jsonwebtoken}, \texttt{lodash},
+\texttt{express-jwt}, \texttt{decompress}, \texttt{socket.io},
+\texttt{sanitize-html}, \texttt{tar} and \texttt{ws}. Many pairs have
+Jaccard similarity 1.0 --- for example, npm~audit's GHSA-identified
+``\texttt{cookie} accepts cookie name, path, and domain with
+out-of-bounds characters'' and Trivy's CVE-identified report of the same
+defect in the same package.
+
+No (package, advisory-identifier) key can merge these, because the
+identifiers belong to different namespaces. The duplicates are invisible
+to the deduplicator by construction, and they surface at the head of the
+ranking: in our scored output, one \texttt{decompress} path-traversal
+defect occupies three of the top four positions. Cross-namespace identity
+resolution is thus a prerequisite both for honest Precision@$K$
+measurement and for an analyst-facing queue.
+
+\subsection{Scanner severity versus CVSS-derived severity}
+\label{sec:conflict}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\columnwidth, height=3.4cm,
+  enlargelimits=false, axis on top,
+  colormap={blues}{color=(white) color=(cvemid) color=(cvedark)},
+  colorbar, colorbar style={width=6pt, font=\tiny},
+  point meta min=0, point meta max=57,
+  xtick={0,1,2,3}, ytick={0,1,2,3},
+  xticklabels={LOW, MED, HIGH, CRIT},
+  yticklabels={LOW, MED, HIGH, CRIT},
+  x tick label style={rotate=25, anchor=east, font=\tiny},
+  y tick label style={font=\tiny},
+  xlabel={CVSS-derived band}, ylabel={scanner-reported severity},
+  y dir=reverse,
+]
+\addplot[matrix plot*, mesh/cols=4, point meta=explicit] table[meta=C] {
+x y C
+0 0 6
+1 0 5
+2 0 3
+3 0 1
+0 1 0
+1 1 57
+2 1 20
+3 1 0
+0 2 0
+1 2 10
+2 2 49
+3 2 1
+0 3 0
+1 3 0
+2 3 3
+3 3 10
+};
+\node[font=\tiny, white] at (axis cs:1,1) {57};
+\node[font=\tiny, white] at (axis cs:2,2) {49};
+\node[font=\tiny] at (axis cs:2,1) {20};
+\node[font=\tiny] at (axis cs:1,2) {10};
+\node[font=\tiny] at (axis cs:3,3) {10};
+\node[font=\tiny] at (axis cs:0,0) {6};
+\node[font=\tiny] at (axis cs:1,0) {5};
+\node[font=\tiny] at (axis cs:2,0) {3};
+\node[font=\tiny] at (axis cs:3,0) {1};
+\node[font=\tiny] at (axis cs:3,2) {1};
+\node[font=\tiny] at (axis cs:2,3) {3};
+\end{axis}
+\end{tikzpicture}
+\caption{Scanner-reported severity label against CVSS-derived band for
+the 165 findings carrying both. Off-diagonal mass is disagreement;
+the colour scale counts findings.}
+\label{fig:conflict}
+\end{figure}
+
+165 findings carry both a scanner severity label and a numeric CVSS
+score. Mapping the score onto the CVSS v3.1 qualitative bands,
+Fig.~\ref{fig:conflict} shows that the two agree on 122 findings
+(73.9\%) and disagree on 43 (26.1\%). Disagreement is asymmetric: in 30
+cases (18.2\%) the CVSS band is \emph{higher} than the scanner's label,
+and in 13 (7.9\%) it is lower.
+
+Four findings disagree by two bands or more, and all four are
+distribution-rated LOW with CVSS scores between 7.5 and 9.8 --- including
+a glibc stack-guard-bypass finding Trivy labels LOW that carries a CVSS
+score of 9.8. The divergence is not an error by either party. A
+distribution assigns LOW because it has assessed the vulnerability as
+mitigated or unreachable in its build; NVD assigns 9.8 to the
+vulnerability in the abstract. A pipeline that silently prefers one
+source inherits its blind spot: preferring CVSS discards the
+distribution's build-specific knowledge and promotes these four findings
+to the top of the queue, while preferring the scanner label risks burying
+genuinely critical defects that the distribution has not yet triaged. Our
+pipeline currently prefers CVSS, and Fig.~\ref{fig:conflict} quantifies
+what that choice costs. We know of no published policy for resolving this
+conflict, and we do not propose one here; we establish its frequency.
+
+\subsection{Environmental context cannot reorder when it is uniform}
+\label{sec:context}
+
+A framework that enriches findings with asset criticality and network
+exposure implies that deployment context changes what to fix first. We
+tested that implication directly by scoring the identical finding set
+under all four context profiles.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=2.9cm,
+  boxplot/draw direction=y,
+  ylabel={AI risk score},
+  ymin=2.5, ymax=8.8,
+  xtick={1,2,3,4},
+  xticklabels={sandbox, development, staging, production},
+  x tick label style={rotate=15, anchor=east, font=\scriptsize},
+  ymajorgrids=true,
+  boxplot/box extend=0.45,
+]
+\addplot[boxplot prepared={lower whisker=3.17, lower quartile=4.89,
+  median=5.63, upper quartile=6.03, upper whisker=7.75},
+  fill=cvelight, draw=cvedark] coordinates {};
+\addplot[boxplot prepared={lower whisker=2.94, lower quartile=4.93,
+  median=5.63, upper quartile=6.25, upper whisker=8.24},
+  fill=cvelight, draw=cvedark] coordinates {};
+\addplot[boxplot prepared={lower whisker=3.02, lower quartile=4.98,
+  median=5.69, upper quartile=6.28, upper whisker=8.24},
+  fill=cvelight, draw=cvedark] coordinates {};
+\addplot[boxplot prepared={lower whisker=3.02, lower quartile=4.98,
+  median=5.69, upper quartile=6.28, upper whisker=8.24},
+  fill=cvelight, draw=cvedark] coordinates {};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{1mm}
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=2.3cm,
+  ybar, bar width=20pt,
+  ymin=0, ymax=120,
+  ylabel={overlap (\%)},
+  symbolic x coords={Top-5, Top-10, Top-20, Top-50},
+  xtick=data, ymajorgrids=true,
+  nodes near coords, nodes near coords style={font=\tiny},
+]
+\addplot[fill=cvedark, draw=none] coordinates
+  {(Top-5,100) (Top-10,100) (Top-20,100) (Top-50,88)};
+\end{axis}
+\end{tikzpicture}
+\caption{Top: risk-score distributions for the same 279 findings under
+four deployment contexts. Bottom: Top-$K$ membership overlap (\%) between
+the sandbox and production contexts. Context shifts the scores but barely
+reorders them.}
+\label{fig:context}
+\end{figure}
+
+\begin{table}[t]
+\caption{Rank correlation between deployment contexts}
+\label{tab:context}
+\centering
+\scriptsize
+\begin{tabular}{llrr}
+\toprule
+Context A & Context B & Kendall $\tau$ & Spearman $\rho$ \\
+\midrule
+sandbox     & development & 0.9663 & 0.9935 \\
+sandbox     & staging     & 0.9591 & 0.9897 \\
+sandbox     & production  & 0.9591 & 0.9897 \\
+development & staging     & 0.9928 & 0.9992 \\
+development & production  & 0.9928 & 0.9992 \\
+staging     & production  & 1.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The effect on scores is visible but small (Fig.~\ref{fig:context}, top):
+mean risk rises from 5.53 in sandbox to 5.67 in production, with the
+observed range essentially unchanged. The effect on \emph{ordering} is
+smaller still. Table~\ref{tab:context} reports Kendall $\tau \geq 0.9591$
+for every context pair, and staging and production produce
+\emph{identical} rankings ($\tau = 1.0000$). Top-$K$ overlap between the
+two most dissimilar contexts, sandbox and production, is 100\% at
+$K = 5$, $10$ and $20$, falling only to 88\% at $K = 50$
+(Fig.~\ref{fig:context}, bottom). An analyst working the top of the queue
+would do the same work in a sandbox as in production.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=2.9cm,
+  xbar, bar width=8pt,
+  xmin=0, xmax=1.12,
+  xlabel={Kendall $\tau$ vs full model},
+  symbolic y coords={scanner confidence, asset criticality,
+                     network exposure, threat intelligence},
+  ytick=data, y tick label style={font=\scriptsize},
+  xmajorgrids=true,
+  nodes near coords, nodes near coords style={font=\tiny},
+  enlarge y limits=0.22,
+]
+\addplot[fill=cvedark, draw=none] coordinates {
+  (0.9476,scanner confidence) (1.0000,asset criticality)
+  (1.0000,network exposure) (0.8776,threat intelligence)};
+\end{axis}
+\end{tikzpicture}
+\caption{Ranking sensitivity to neutralizing each contextual feature.
+A value of $\tau = 1$ means the feature has no influence on ordering
+whatsoever.}
+\label{fig:ablation}
+\end{figure}
+
+The ablation in Fig.~\ref{fig:ablation} explains why, and is the clearest
+result in this study. Neutralizing asset criticality leaves the ranking
+\emph{exactly} unchanged ($\tau = 1.0000$, Top-10 overlap 100\%), as does
+neutralizing network exposure ($\tau = 1.0000$). Neutralizing threat
+intelligence changes it materially ($\tau = 0.8776$, Top-10 overlap
+80\%), and scanner confidence has a smaller but real effect
+($\tau = 0.9476$, Top-10 overlap 90\%).
+
+The explanation is structural rather than empirical, and it generalizes
+beyond our implementation. Asset criticality and network exposure are
+assigned per \emph{asset}. When a pipeline scans one application, these
+features take the same value for every finding, and a feature with zero
+variance contributes a constant offset to every score. A constant offset
+cannot change a ranking. Any monotone scoring function has this property,
+so no amount of model capacity repairs it.
+
+This has a direct consequence for the design of context-aware
+prioritization systems. Asset-level context is useful only for
+prioritizing \emph{across} assets of differing importance; within a
+single asset it is inert, however elaborately it is modelled. Reported
+benefits of asset-criticality features should therefore be scrutinized
+for whether criticality actually varied in the evaluation. Conversely,
+finding-level signals --- threat intelligence, scanner confidence --- do
+reorder, because they vary per finding. Relative to a CVSS-only ordering,
+the full scoring function attains $\tau = 0.7616$: the context layer does
+reorder the queue meaningfully, but entirely through its finding-level
+signals.
+
+\subsection{Threshold sensitivity}
+
+\begin{table}[t]
+\caption{Priority class sizes under varying thresholds ($N = 279$,
+production context; observed score range $[2.84, 8.42]$)}
+\label{tab:thresholds}
+\centering
+\scriptsize
+\begin{tabular}{rrrrr}
+\toprule
+CRITICAL cut & CRITICAL & HIGH & MEDIUM & LOW \\
+\midrule
+7.0 & 12 & 194 &  71 &  2 \\
+7.5 & 12 & 133 & 132 &  2 \\
+8.0 & 12 &  99 & 161 &  7 \\
+8.5 &  0 &  32 & 234 & 13 \\
+9.0 &  0 &  12 & 194 & 73 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:thresholds} sweeps the priority cut-points. The deployed
+thresholds (8.0/6.0/4.0) yield 12 CRITICAL and 99 HIGH findings. The
+sweep exposes a calibration artifact: because the weighted scoring
+function compresses scores into $[2.84, 8.42]$, cut-points at 8.5 or
+above empty the CRITICAL class entirely, and the LOW class is nearly
+unreachable at the deployed setting. Class sizes here are a property of
+the scoring function's output range, not of risk in the world, and
+thresholds for any such system should be justified against the observed
+distribution rather than inherited from CVSS convention.
+
+\subsection{Latency and throughput}
+\label{sec:latency}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=2.9cm,
+  xmode=log, log basis x=10,
+  xlabel={findings scored}, ylabel={findings / s},
+  xmin=200, xmax=15000, ymin=0, ymax=50000,
+  ymajorgrids=true, xmajorgrids=true,
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed,
+                    /pgf/number format/1000 sep={,}},
+  mark size=1.6pt,
+]
+\addplot[color=cvedark, thick, mark=*] coordinates
+  {(279,8942) (1000,18756) (5000,43152) (10000,40531)};
+\end{axis}
+\end{tikzpicture}
+\caption{Scoring throughput for feature extraction plus inference,
+excluding scanner execution. Replicated datasets are produced by
+duplicating the measured finding set.}
+\label{fig:latency}
+\end{figure}
+
+Fig.~\ref{fig:latency} reports scoring cost. On the real 279-finding set,
+feature extraction and inference complete in 31.2~ms (0.112~ms per
+finding). Throughput improves with batch size through vectorization,
+reaching 43{,}152 findings per second at $N = 5{,}000$ before flattening
+at $N = 10{,}000$. Absolute timings vary by tens of percent between runs
+on a loaded consumer machine, so these figures should be read as an order
+of magnitude rather than a precise benchmark. The scoring layer is
+nonetheless clearly not a bottleneck: scanner execution dominates
+end-to-end pipeline time by orders of magnitude. These figures exclude
+scanner execution and bound the prioritization stage only.
+
+%% =====================================================================
+\section{Discussion}
+%% =====================================================================
+
+Our results point in one direction: the hard problems in multi-scanner
+prioritization are problems of \emph{identity and coverage}, not of model
+capacity.
+
+The applicability ceiling of Section~\ref{sec:coverage} means that
+improving a CVE-indexed score, however effective, leaves a third of the
+queue untouched. Given that EPSS already outperforms machine-learning
+fusions of CVSS attributes~\cite{fusion}, effort spent on another
+CVE-level model has a low expected return relative to effort spent on
+making the uncovered findings rankable at all.
+
+The deduplication result sharpens this. Advisory-keyed matching is not
+weak; it is namespace-bound. Because the choice of namespace is a
+property of the scanner rather than the defect, a pipeline that mixes
+scanners necessarily mixes namespaces, and cross-namespace identity
+resolution becomes a precondition for any correct ranking metric --- a
+duplicate at rank 1 inflates Precision@5 while wasting analyst attention.
+
+The context result is the one we expected least and consider most useful.
+Enriching findings with asset criticality is intuitive, widely proposed,
+and --- within a single asset --- mathematically incapable of changing
+priorities. We report this as a constraint on experimental design rather
+than a criticism of the idea: evaluations of context-aware prioritization
+should vary asset context explicitly, or acknowledge that their
+contextual features cannot have influenced the reported ordering.
+
+%% =====================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+%% =====================================================================
+
+\textbf{No exploitation ground truth.} We report no predictive accuracy
+because we have none to report. The risk model is bootstrap-trained on a
+deterministic composite of its own inputs (Section~\ref{sec:scoring});
+any accuracy figure against those targets would measure function
+approximation, not risk prediction. All results in
+Section~\ref{sec:results} are either coverage and conflict
+\emph{measurements}, which do not depend on the model, or
+\emph{ranking-behaviour} analyses, which are valid for the deployed
+function as it stands but say nothing about its correctness.
+
+\textbf{Single target application.} All findings derive from one
+deliberately vulnerable application. Its vulnerability profile is not
+representative of production software, and the per-scanner namespace
+distribution --- the mechanism behind our central result --- will differ
+for other technology stacks. A Python or Java target would shift the
+Semgrep and dependency-advisory proportions substantially. We expect the
+qualitative conclusion (a substantial unidentified fraction) to hold,
+since it follows from static analysis and secret detection having no CVE
+namespace at all, but the specific percentages are target-specific.
+
+\textbf{Scale.} $N = 279$ is small. Rank correlations at this size are
+stable, but the four severe severity conflicts and 41 duplicate pairs are
+counts, not rates with confidence intervals.
+
+\textbf{Duplicate identification is heuristic.} Section~\ref{sec:dedup}
+uses title-token Jaccard similarity $\geq 0.5$ as a proxy for identity
+and reports \emph{probable} duplicates. We did not manually adjudicate
+all 41 pairs, so this count has not been validated against a
+human-labelled ground truth.
+
+\textbf{Simulated deployment contexts.} The four context profiles are
+declared experimental conditions. No production estate was scanned, and
+no claim is made that these values reflect any real deployment.
+
+\textbf{Single-machine timing.} Section~\ref{sec:latency} reports
+best-of-three timings from one consumer laptop in a single process, and
+these vary materially between runs.
+
+%% =====================================================================
+\section{Conclusion and Future Work}
+%% =====================================================================
+
+We measured how far CVE-centric vulnerability prioritization reaches
+inside a four-scanner DevSecOps pipeline, and the answer is 41.9\% of
+findings directly, 65.6\% under an idealized advisory mapping that does
+not exist. One third of the pipeline's output --- every static-analysis
+finding and every secret --- lies outside the namespace that EPSS, KEV
+and SSVC require. We showed that identifier-namespace divergence makes 41
+probable duplicate pairs across 16 packages undetectable by
+advisory-keyed deduplication, that scanner severity labels and CVSS bands
+disagree on 26.1\% of comparable findings, and that uniform asset-level
+context cannot reorder a queue at all, with the observed re-ranking
+attributable entirely to finding-level signals.
+
+Three lines of work follow directly. \emph{First}, exploitation-outcome
+validation: joining the CVE-identified subset to the KEV catalog and EPSS
+scores to establish whether our ranking agrees with exploitation evidence
+where such evidence exists, using the time-aligned, budget-aware protocol
+of Wang and Xu~\cite{fusion} and group-aware cross-validation keyed on
+CVE to prevent leakage across the duplicates we identified.
+\emph{Second}, ground truth for the uncovered third: independent expert
+triage of a stratified sample with inter-rater agreement reported, since
+no automated signal exists for these findings. \emph{Third},
+cross-namespace identity resolution evaluated against a manually
+adjudicated duplicate set. Replacing the bootstrap target with any of
+these external labels is a precondition for any predictive claim, and we
+make none until it is done.
+
+\section*{Reproducibility}
+
+Every number and figure in this paper is regenerated by a single script,
+\texttt{experiments/run\_paper\_experiments.py}, operating on the
+committed scan artifacts. Scanner outputs, the normalized and enriched
+finding sets, the serialized model with its training metadata, and the
+four parsers are included in the repository, together with a ten-module
+test suite. The model metadata records the bootstrap labelling strategy
+explicitly.
+
+%% =====================================================================
+\begin{thebibliography}{99}
+\scriptsize
+
+\bibitem{epss2021}
+J.~Jacobs, S.~Romanosky, B.~Edwards, I.~Adjerid, and M.~Roytman,
+``Exploit Prediction Scoring System (EPSS),''
+\emph{Digital Threats: Research and Practice}, vol.~2, no.~3, pp.~1--17,
+2021, doi: 10.1145/3436242.
+
+\bibitem{epss2023}
+J.~Jacobs, S.~Romanosky, O.~Suciu, B.~Edwards, and A.~Sarabi,
+``Enhancing vulnerability prioritization: Data-driven exploit predictions
+with community-driven insights,'' in \emph{2023 IEEE European Symp. on
+Security and Privacy Workshops (EuroS\&PW)}, 2023, pp.~194--206,
+doi: 10.1109/EuroSPW59978.2023.00027.
+
+\bibitem{kev}
+Cybersecurity and Infrastructure Security Agency, ``Known Exploited
+Vulnerabilities Catalog.'' [Online]. Available:
+\url{https://www.cisa.gov/known-exploited-vulnerabilities-catalog}
+
+\bibitem{ssvc}
+J.~M. Spring, A.~Householder, E.~Hatleback, A.~Manion, M.~Oliver,
+V.~Sarvapalli, L.~Tyzenhaus, and C.~Yarbrough, ``Prioritizing
+vulnerability response: A stakeholder-specific vulnerability
+categorization (version 2.0),'' Carnegie Mellon Univ., Software
+Engineering Institute, White Paper, 2021.
+
+\bibitem{chaining}
+N.~Shimizu and M.~Hashimoto, ``Vulnerability management chaining: An
+integrated framework for efficient cybersecurity risk prioritization,''
+\emph{IEEE Access}, vol.~14, pp.~31407--31424,
+doi: 10.1109/ACCESS.2026.3665768.
+
+\bibitem{fusion}
+Y.~Wang and Y.~Xu, ``Do machine-learning fusion models improve
+vulnerability prioritization? A time-aligned budget-aware evaluation of
+CVSS, EPSS, and CISA KEV,'' \emph{IEEE Access}, vol.~14,
+pp.~169574--169593, 2026, doi: 10.1109/ACCESS.2026.3745734.
+
+\bibitem{cvss4}
+FIRST CVSS Special Interest Group, ``Common Vulnerability Scoring System
+version 4.0: Specification document,'' 2023. [Online]. Available:
+\url{https://www.first.org/cvss/v4.0/specification-document}
+
+\bibitem{fruhwirth}
+C.~Fr\"uhwirth and T.~M\"annist\"o, ``Improving CVSS-based vulnerability
+prioritization and response with context information,'' in \emph{2009 3rd
+Int. Symp. on Empirical Software Engineering and Measurement}, 2009,
+doi: 10.1109/ESEM.2009.5314230.
+
+\bibitem{conflicting}
+V.~Koscinski, M.~Nelson, A.~Okutan, R.~Falso, and M.~Mirakhorli,
+``Conflicting scores, confusing signals: An empirical study of
+vulnerability scoring systems,'' in \emph{Proc. 2025 ACM SIGSAC Conf. on
+Computer and Communications Security}, 2025, pp.~1904--1918,
+doi: 10.1145/3719027.3765210.
+
+\bibitem{cavp}
+B.~Jung, Y.~Li, and T.~Bechor, ``CAVP: A context-aware vulnerability
+prioritization model,'' \emph{Computers \& Security}, vol.~116,
+p.~102639, 2022, doi: 10.1016/j.cose.2022.102639.
+
+\bibitem{illation}
+Z.~Zeng, ``ILLATION: Improving vulnerability risk prioritization by
+learning from network,'' \emph{IEEE Trans. Dependable and Secure
+Computing}, 2024, doi: 10.1109/TDSC.2023.3294433.
+
+\bibitem{decision}
+S.~Sevimli Deniz and M.~Koca, ``Decision-oriented vulnerability
+prioritization via context-aware probabilistic risk estimation,''
+\emph{Computers \& Security}, vol.~170, p.~105062, 2026,
+doi: 10.1016/j.cose.2026.105062.
+
+\bibitem{offensive}
+S.-S. Yoon, D.-Y. Kim, K.-K. Kim, and I.-C. Euom, ``Vulnerability
+exploitation risk assessment based on offensive security approach,''
+\emph{Applied Sciences}, vol.~13, no.~22, p.~12180, 2023,
+doi: 10.3390/app132212180.
+
+\bibitem{yulianto}
+S.~Yulianto and G.~N. Cac Ngo, ``Enhancing DevSecOps pipelines with
+AI-driven threat detection and response,'' in \emph{2024 Int. Conf. on
+ICT for Smart Society (ICISS)}, 2024, pp.~1--8,
+doi: 10.1109/ICISS62896.2024.10751269.
+
+\bibitem{awajan}
+A.~Awajan, S.~Shatnawi, and J.~Alsaket, ``A practical conceptual
+AI-driven framework for cybersecurity threat detection and secure
+deployment,'' in \emph{2026 2nd Int. Conf. on Computational Intelligence
+Approaches and Applications (ICCIAA)}, 2026,
+doi: 10.1109/ICCIAA68481.2026.11543886.
+
+\bibitem{kishore}
+A.~H.~A. Kishore, H.~R. Herald, and L.~S. Raveendran, ``A deep
+learning-based approach to intelligent web vulnerability discovery and
+risk assessment,'' in \emph{2026 1st Int. Conf. on Emerging Trends in
+Advancements and Applications of Computing (ETAACT)}, 2026,
+doi: 10.1109/ETAACT69135.2026.11542196.
+
+\bibitem{vrt}
+F.~A. Alshaya, S.~S. Alqahtani, and Y.~A. Alsamel, ``VrT: A CWE-based
+vulnerability report tagger,'' in \emph{2023 IEEE/ACM 1st Int. Workshop
+on Software Vulnerability (SVM)}, 2023,
+doi: 10.1109/SVM59160.2023.00007.
+
+\bibitem{devchhillar}
+Y.~Dev and K.~Chhillar, ``A real-time adaptive AI framework for
+continuous vulnerability detection and prioritization in enterprise IoT
+networks,'' in \emph{2026 4th Int. Conf. on Secure Cyber Computing and
+Communications (ICSCCC)}, 2026, pp.~344--349,
+doi: 10.1109/ICSCCC69031.2026.11600196.
+
+\bibitem{fintech}
+K.~Jayabalan, S.~Parmsivan, G.~Sunkara, M.~Parikh, P.~Challa, and
+V.~Nutalapati, ``Innovative framework for secure and scalable web and
+mobile application development in fintech,'' in \emph{2025 5th Int. Conf.
+on Ubiquitous Computing and Intelligent Information Systems (ICUIS)},
+2025, doi: 10.1109/ICUIS67429.2025.11380645.
+
+\bibitem{aloraini}
+B.~Aloraini, M.~Nagappan, D.~M. German, S.~Hayashi, and Y.~Higo, ``An
+empirical study of security warnings from static application security
+testing tools,'' \emph{Journal of Systems and Software}, vol.~158,
+p.~110427, 2019, doi: 10.1016/j.jss.2019.110427.
+
+\bibitem{esposito}
+M.~Esposito, V.~Falaschi, and D.~Falessi, ``An extensive comparison of
+static application security testing tools,'' in \emph{Proc. 28th Int.
+Conf. on Evaluation and Assessment in Software Engineering}, 2024,
+doi: 10.1145/3661167.3661199.
+
+\bibitem{liupython}
+Z.~Liu, Z.~Wang, H.~Liu, and W.~Li, ``An empirical study on static
+application security testing (SAST) tools for Python,'' in \emph{Proc.
+2026 IEEE/ACM 48th Int. Conf. on Software Engineering}, 2026,
+doi: 10.1145/3744916.3773110.
+
+\bibitem{bennett}
+G.~Bennett, T.~Hall, S.~Counsell, and E.~Winter, ``Do developers use
+static application security testing (SAST) tools straight out of the
+box? A large-scale empirical study,'' in \emph{Proc. 18th ACM/IEEE Int.
+Symp. on Empirical Software Engineering and Measurement}, 2024,
+doi: 10.1145/3674805.3690750.
+
+\bibitem{juiceshop}
+OWASP Foundation, ``OWASP Juice Shop.'' [Online]. Available:
+\url{https://owasp.org/www-project-juice-shop/}
+
+\end{thebibliography}
+
+\end{document}

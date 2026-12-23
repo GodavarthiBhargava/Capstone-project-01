@@ -8,90 +8,81 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ----------------------------------------------------------------
-        // Terminal chrome: strictly green phosphor on black.
-        // ----------------------------------------------------------------
-        term: {
-          black: '#000503',
-          void: '#000000',
-          panel: '#01120a',
-          raised: '#02190f',
-          hover: '#032a1a',
-        },
-        // Panel / surface scale
-        surface: {
-          DEFAULT: '#01120a',
-          card: '#01170d',
-          hover: '#032a1a',
-          border: '#0b4b2e',
-        },
-        // Phosphor green ramp
+        // ------------------------------------------------------------------
+        // Phosphor ramp. Every step from 500 upward clears WCAG AA (4.5:1)
+        // against the #04110b ground, so no text token is unreadable.
+        // 700 and below are reserved for borders and dividers, never body text.
+        // ------------------------------------------------------------------
         phos: {
-          900: '#02150d',
-          800: '#042a1b',
-          700: '#074a2e',
-          600: '#0a6b43',
-          500: '#0f9a60',
-          400: '#17c97e',
-          300: '#2bf79a',
-          200: '#6cffbd',
-          100: '#b4ffdd',
-          glow: '#00ff88',
+          950: '#04110b',  // page ground
+          900: '#071c12',  // panel ground
+          850: '#0b2718',  // raised panel
+          800: '#14402a',  // hairline border
+          700: '#1f6244',  // border / divider
+          600: '#3cb782',  // muted text      ~5.6:1
+          500: '#58d79f',  // secondary text  ~8.0:1
+          400: '#7eecbb',  // body text      ~10.5:1
+          300: '#a8f8d2',  // emphasis       ~13.0:1
+          200: '#d2ffec',  // strong
+          100: '#effff8',  // max
+          glow: '#00ff95', // accent / headings
         },
-        // Severity accents - used ONLY on severity-bearing elements so the
-        // overall interface stays green/black.
+
+        // Panel surfaces
+        surface: {
+          DEFAULT: '#071c12',
+          card: '#0b2718',
+          hover: '#123523',
+          border: '#1f6244',
+        },
+
+        // Severity accents. Each is lifted for legibility on a dark ground and
+        // is used ONLY on severity-bearing elements, so the interface reads
+        // green-on-black overall.
         sev: {
-          critical: '#ff2d55',
-          high: '#ffb627',
-          medium: '#00e7ff',
-          low: '#00ff88',
-          info: '#0f9a60',
+          critical: '#ff4d6d',
+          high: '#ffc247',
+          medium: '#45d7ff',
+          low: '#2bf79a',
+          info: '#58d79f',
         },
-        // Backwards-compatible aliases used across existing components
+
+        // Aliases retained for components that still reference the old names
         cyber: {
-          red: '#ff2d55',
-          amber: '#ffb627',
-          emerald: '#00ff88',
-          blue: '#00e7ff',
-          cyan: '#00ff88',
-          purple: '#2bf79a',
+          red: '#ff4d6d',
+          amber: '#ffc247',
+          emerald: '#2bf79a',
+          blue: '#45d7ff',
+          cyan: '#00ff95',
+          purple: '#a8f8d2',
         },
-        background: '#000503',
+        background: '#04110b',
       },
+
       fontFamily: {
         mono: ['JetBrains Mono', 'IBM Plex Mono', 'Fira Code', 'Consolas', 'monospace'],
         sans: ['JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'monospace'],
       },
+
       boxShadow: {
-        phos: '0 0 12px -2px rgba(0, 255, 136, 0.45)',
-        'phos-lg': '0 0 28px -6px rgba(0, 255, 136, 0.55)',
-        'phos-inset': 'inset 0 0 24px -12px rgba(0, 255, 136, 0.6)',
+        phos: '0 0 14px -2px rgba(0, 255, 149, 0.35)',
+        'phos-lg': '0 0 30px -6px rgba(0, 255, 149, 0.45)',
+        panel: '0 2px 18px -6px rgba(0, 0, 0, 0.85)',
       },
+
       keyframes: {
         scan: {
           '0%': { transform: 'translateY(-100%)' },
           '100%': { transform: 'translateY(2000%)' },
         },
-        flicker: {
-          '0%, 100%': { opacity: '1' },
-          '92%': { opacity: '1' },
-          '94%': { opacity: '0.72' },
-          '96%': { opacity: '1' },
-        },
         blink: {
           '0%, 49%': { opacity: '1' },
           '50%, 100%': { opacity: '0' },
         },
-        sweep: {
-          '0%': { transform: 'rotate(0deg)' },
-          '100%': { transform: 'rotate(360deg)' },
-        },
       },
       animation: {
-        scan: 'scan 7s linear infinite',
-        flicker: 'flicker 6s linear infinite',
+        scan: 'scan 9s linear infinite',
         blink: 'blink 1.1s step-end infinite',
-        sweep: 'sweep 3.6s linear infinite',
       },
     },
   },

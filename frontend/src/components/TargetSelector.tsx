@@ -45,13 +45,13 @@ export const TargetSelector: React.FC<TargetSelectorProps> = ({
       title="Select Analysis Target"
       icon={Crosshair}
       meta={
-        <span className="text-[10px] text-phos-600 uppercase tracking-wider">
+        <span className="text-[12.5px] text-phos-600 uppercase tracking-wider">
           {assets.length} project{assets.length === 1 ? '' : 's'} indexed
         </span>
       }
-      bodyClassName="p-3"
+      bodyClassName="p-4"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
         {/* Portfolio view, explicitly opt-in */}
         <button
           onClick={() => onSelect('ALL')}
@@ -66,22 +66,22 @@ export const TargetSelector: React.FC<TargetSelectorProps> = ({
           <div className="flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-phos-500" />
             <span
-              className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+              className={`text-[13.5px] font-bold uppercase tracking-[0.09em] ${
                 selected === 'ALL' ? 'text-phos-glow glow-soft' : 'text-phos-300'
               }`}
             >
               ALL_TARGETS
             </span>
           </div>
-          <p className="text-[9.5px] text-phos-600 mt-1 uppercase tracking-wider">
+          <p className="text-[12px] text-phos-600 mt-1 uppercase tracking-wider">
             Combined portfolio view
           </p>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-2xl font-bold text-phos-200 leading-none">
               {portfolio.total}
             </span>
-            <span className="text-[9.5px] text-phos-600 uppercase">findings</span>
-            <span className="ml-auto text-[10px] font-bold" style={{ color: SEV_COLORS.CRITICAL }}>
+            <span className="text-[12px] text-phos-600 uppercase">findings</span>
+            <span className="ml-auto text-[12.5px] font-bold" style={{ color: SEV_COLORS.CRITICAL }}>
               {portfolio.critical} CRIT
             </span>
           </div>
@@ -125,13 +125,13 @@ export const TargetSelector: React.FC<TargetSelectorProps> = ({
                   style={{ background: riskColor, boxShadow: `0 0 6px ${riskColor}` }}
                 />
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-[0.1em] truncate ${
+                  className={`text-[13.5px] font-bold uppercase tracking-[0.1em] truncate ${
                     active ? 'text-phos-glow glow-soft' : 'text-phos-300'
                   }`}
                 >
                   {asset.asset_name}
                 </span>
-                <span className="ml-auto flex items-center gap-1 text-[9px] text-phos-700 shrink-0">
+                <span className="ml-auto flex items-center gap-1 text-[11.5px] text-phos-500 shrink-0">
                   <Clock className="w-2.5 h-2.5" />
                   {ago(asset.last_scanned)}
                 </span>
@@ -141,9 +141,9 @@ export const TargetSelector: React.FC<TargetSelectorProps> = ({
                 <span className="text-2xl font-bold text-phos-200 leading-none">
                   {asset.total}
                 </span>
-                <span className="text-[9.5px] text-phos-600 uppercase">findings</span>
+                <span className="text-[12px] text-phos-600 uppercase">findings</span>
                 <span
-                  className="ml-auto text-[10px] font-bold font-mono"
+                  className="ml-auto text-[12.5px] font-bold font-mono"
                   style={{ color: riskColor }}
                 >
                   RISK {risk.toFixed(2)}
@@ -162,8 +162,8 @@ export const TargetSelector: React.FC<TargetSelectorProps> = ({
                 ).map(([label, value, color]) => (
                   <div key={label}>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[8.5px] uppercase text-phos-700">{label}</span>
-                      <span className="text-[10px] font-bold" style={{ color }}>
+                      <span className="text-[11px] uppercase text-phos-500">{label}</span>
+                      <span className="text-[12.5px] font-bold" style={{ color }}>
                         {value}
                       </span>
                     </div>

@@ -22,7 +22,7 @@ const SCANNER_LABELS: Record<string, string> = {
 };
 
 const selectClass =
-  'px-2 py-1 bg-[#01170d] border border-phos-700 text-[10px] uppercase tracking-wider text-phos-300 ' +
+  'px-2 py-1 bg-[#0b2718] border border-phos-700 text-[12.5px] uppercase tracking-wider text-phos-300 ' +
   'focus:outline-none focus:border-phos-glow hover:border-phos-500 transition-colors';
 
 export const FilterBar: React.FC<FilterBarProps> = ({
@@ -55,8 +55,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   ].filter(Boolean) as string[];
 
   return (
-    <Panel title="Query Filters" icon={SlidersHorizontal} bodyClassName="p-3 space-y-2.5">
-      <div className="flex flex-col xl:flex-row xl:items-center gap-2.5">
+    <Panel title="Query Filters" icon={SlidersHorizontal} bodyClassName="p-4 space-y-3">
+      <div className="flex flex-col xl:flex-row xl:items-center gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-0">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-phos-600 pointer-events-none" />
@@ -66,7 +66,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             value={filters.search || ''}
             onChange={(e) => onFilterChange({ search: e.target.value, page: 1 })}
             spellCheck={false}
-            className="w-full pl-8 pr-3 py-1.5 bg-[#01170d] border border-phos-700 text-[11px] text-phos-200 placeholder:text-phos-700 focus:outline-none focus:border-phos-glow transition-colors"
+            className="w-full pl-8 pr-3 py-1.5 bg-[#0b2718] border border-phos-700 text-[13.5px] text-phos-200 placeholder:text-phos-500 focus:outline-none focus:border-phos-glow transition-colors"
           />
         </div>
 
@@ -151,7 +151,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <button
             onClick={onReset}
             title="Reset all filters"
-            className="flex items-center gap-1 px-2 py-1 border border-phos-700 text-[10px] font-bold uppercase tracking-wider text-phos-500 hover:text-phos-glow hover:border-phos-glow transition-all"
+            className="flex items-center gap-1 px-2 py-1 border border-phos-700 text-[12.5px] font-bold uppercase tracking-wider text-phos-500 hover:text-phos-glow hover:border-phos-glow transition-all"
           >
             <RotateCcw className="w-3 h-3" />
             Reset
@@ -160,14 +160,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       </div>
 
       {/* Active query summary */}
-      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-phos-700/50 text-[10px]">
+      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-phos-700/50 text-[12.5px]">
         <span className="text-phos-600 uppercase tracking-wider">
           Matched:{' '}
           <span className="text-phos-glow font-bold glow-soft">{totalFindings}</span> records
         </span>
-        <span className="text-phos-700">│</span>
+        <span className="text-phos-500">│</span>
         {activeChips.length === 0 ? (
-          <span className="text-phos-700 uppercase tracking-wider">no filters applied</span>
+          <span className="text-phos-500 uppercase tracking-wider">no filters applied</span>
         ) : (
           activeChips.map((chip) => (
             <span
@@ -185,7 +185,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
 const Field: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <label className="flex items-center gap-1.5">
-    <span className="hidden sm:inline text-[9.5px] uppercase tracking-[0.14em] text-phos-600">
+    <span className="hidden sm:inline text-[12px] uppercase tracking-[0.09em] text-phos-600">
       {label}
     </span>
     {children}

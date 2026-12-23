@@ -1,0 +1,297 @@
+{
+  "E1": {
+    "total": 279,
+    "namespace_counts": {
+      "NONE": 96,
+      "GHSA": 66,
+      "CVE": 117
+    },
+    "by_scanner": {
+      "semgrep": {
+        "NONE": 67
+      },
+      "npm-audit": {
+        "GHSA": 66,
+        "NONE": 17
+      },
+      "trivy": {
+        "CVE": 117,
+        "NONE": 9
+      },
+      "trufflehog": {
+        "NONE": 3
+      }
+    },
+    "by_type": {
+      "code": {
+        "NONE": 67
+      },
+      "dependency": {
+        "GHSA": 66,
+        "NONE": 17
+      },
+      "vulnerability": {
+        "CVE": 117,
+        "NONE": 3
+      },
+      "secret": {
+        "NONE": 9
+      }
+    },
+    "epss_ceiling_direct": 0.41935483870967744,
+    "epss_ceiling_optimistic": 0.6559139784946236
+  },
+  "E2": {
+    "identified_findings": 183,
+    "residual_groups_shipped_key": 0,
+    "residual_groups_canonical_key": 0,
+    "cross_scanner_groups": 0,
+    "additional_merges": 0,
+    "residual_duplication_rate": 0.0,
+    "examples": []
+  },
+  "E3": {
+    "comparable": 165,
+    "agreement": 122,
+    "agreement_rate": 0.7393939393939394,
+    "disagreement": 43,
+    "disagreement_rate": 0.2606060606060606,
+    "cvss_higher": 30,
+    "cvss_lower": 13,
+    "severe_escalations": 4,
+    "matrix": {
+      "LOW->LOW": 6,
+      "CRITICAL->CRITICAL": 10,
+      "MEDIUM->MEDIUM": 57,
+      "HIGH->HIGH": 49,
+      "MEDIUM->HIGH": 20,
+      "CRITICAL->HIGH": 3,
+      "LOW->MEDIUM": 5,
+      "LOW->HIGH": 3,
+      "LOW->CRITICAL": 1,
+      "HIGH->CRITICAL": 1,
+      "HIGH->MEDIUM": 10
+    },
+    "severe_examples": [
+      {
+        "finding_id": "TRV-40c1751cd443e38c",
+        "scanner": "trivy",
+        "title": "glibc: stack guard protection bypass",
+        "scanner_severity": "LOW",
+        "cvss": 9.8,
+        "cvss_band": "CRITICAL",
+        "delta_bands": 3
+      },
+      {
+        "finding_id": "TRV-c327d06a20f14496",
+        "scanner": "trivy",
+        "title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size comput",
+        "scanner_severity": "LOW",
+        "cvss": 8.8,
+        "cvss_band": "HIGH",
+        "delta_bands": 2
+      },
+      {
+        "finding_id": "TRV-99c7d86bd5650318",
+        "scanner": "trivy",
+        "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+        "scanner_severity": "LOW",
+        "cvss": 7.5,
+        "cvss_band": "HIGH",
+        "delta_bands": 2
+      },
+      {
+        "finding_id": "TRV-acc755502fa307ed",
+        "scanner": "trivy",
+        "title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+        "scanner_severity": "LOW",
+        "cvss": 7.5,
+        "cvss_band": "HIGH",
+        "delta_bands": 2
+      }
+    ]
+  },
+  "E4": {
+    "profiles": {
+      "sandbox": {
+        "asset_criticality": 0.2,
+        "network_exposure": 0.1
+      },
+      "development": {
+        "asset_criticality": 0.5,
+        "network_exposure": 0.3
+      },
+      "staging": {
+        "asset_criticality": 0.7,
+        "network_exposure": 0.5
+      },
+      "production": {
+        "asset_criticality": 0.9,
+        "network_exposure": 0.9
+      }
+    },
+    "distributions": {
+      "sandbox": {
+        "CRITICAL": 12,
+        "HIGH": 82,
+        "MEDIUM": 178,
+        "LOW": 7
+      },
+      "development": {
+        "CRITICAL": 12,
+        "HIGH": 99,
+        "MEDIUM": 161,
+        "LOW": 7
+      },
+      "staging": {
+        "CRITICAL": 12,
+        "HIGH": 99,
+        "MEDIUM": 161,
+        "LOW": 7
+      },
+      "production": {
+        "CRITICAL": 12,
+        "HIGH": 99,
+        "MEDIUM": 161,
+        "LOW": 7
+      }
+    },
+    "score_stats": {
+      "sandbox": {
+        "min": 2.828449999999994,
+        "mean": 5.532804838709672,
+        "max": 8.41620000000001,
+        "std": 0.9190172049316899
+      },
+      "development": {
+        "min": 2.8284499999999952,
+        "mean": 5.636955913978492,
+        "max": 8.41620000000001,
+        "std": 0.9230917255372536
+      },
+      "staging": {
+        "min": 2.842849999999997,
+        "mean": 5.665210215053758,
+        "max": 8.41620000000001,
+        "std": 0.914927475960045
+      },
+      "production": {
+        "min": 2.842849999999997,
+        "mean": 5.665210215053758,
+        "max": 8.416200000000012,
+        "std": 0.9149274759600451
+      }
+    },
+    "pairwise": {
+      "sandbox|development": {
+        "kendall_tau": 0.9663391943069294,
+        "spearman_rho": 0.9935293394842039
+      },
+      "sandbox|staging": {
+        "kendall_tau": 0.9591374613730125,
+        "spearman_rho": 0.9897065818421479
+      },
+      "sandbox|production": {
+        "kendall_tau": 0.9591374613730125,
+        "spearman_rho": 0.9897065818421479
+      },
+      "development|staging": {
+        "kendall_tau": 0.9928063304292223,
+        "spearman_rho": 0.9992436172592586
+      },
+      "development|production": {
+        "kendall_tau": 0.9928063304292223,
+        "spearman_rho": 0.9992436172592586
+      },
+      "staging|production": {
+        "kendall_tau": 1.0,
+        "spearman_rho": 0.9999999999999998
+      }
+    },
+    "topk_overlap_sandbox_vs_production": {
+      "top5": 1.0,
+      "top10": 1.0,
+      "top20": 1.0,
+      "top50": 0.88
+    }
+  },
+  "E5": {
+    "vs_cvss_only": 0.7615862156735362,
+    "features": {
+      "scanner_confidence": {
+        "kendall_tau_vs_full": 0.9475938394914737,
+        "top10_overlap": 0.9
+      },
+      "asset_criticality": {
+        "kendall_tau_vs_full": 1.0,
+        "top10_overlap": 1.0
+      },
+      "network_exposure": {
+        "kendall_tau_vs_full": 1.0,
+        "top10_overlap": 1.0
+      },
+      "threat_intelligence": {
+        "kendall_tau_vs_full": 0.8775720464794039,
+        "top10_overlap": 0.8
+      }
+    }
+  },
+  "E6": {
+    "observed_min": 2.842849999999996,
+    "observed_max": 8.41620000000001,
+    "sweep": {
+      "crit_7.0": {
+        "CRITICAL": 12,
+        "HIGH": 194,
+        "MEDIUM": 71,
+        "LOW": 2
+      },
+      "crit_7.5": {
+        "CRITICAL": 12,
+        "HIGH": 133,
+        "MEDIUM": 132,
+        "LOW": 2
+      },
+      "crit_8.0": {
+        "CRITICAL": 12,
+        "HIGH": 99,
+        "MEDIUM": 161,
+        "LOW": 7
+      },
+      "crit_8.5": {
+        "CRITICAL": 0,
+        "HIGH": 32,
+        "MEDIUM": 234,
+        "LOW": 13
+      },
+      "crit_9.0": {
+        "CRITICAL": 0,
+        "HIGH": 12,
+        "MEDIUM": 194,
+        "LOW": 73
+      }
+    }
+  },
+  "E7": {
+    "279": {
+      "total_ms": 31.201699981465936,
+      "ms_per_finding": 0.11183405011278112,
+      "throughput_per_s": 8941.820483041894
+    },
+    "1000": {
+      "total_ms": 53.3172000432387,
+      "ms_per_finding": 0.0533172000432387,
+      "throughput_per_s": 18755.67357605105
+    },
+    "5000": {
+      "total_ms": 115.86959997657686,
+      "ms_per_finding": 0.023173919995315373,
+      "throughput_per_s": 43151.95703627832
+    },
+    "10000": {
+      "total_ms": 246.7219999525696,
+      "ms_per_finding": 0.024672199995256962,
+      "throughput_per_s": 40531.44835856722
+    }
+  }
+}

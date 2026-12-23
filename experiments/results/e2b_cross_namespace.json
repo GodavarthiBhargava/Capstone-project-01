@@ -1,0 +1,96 @@
+{
+  "cross_namespace_pairs": 41,
+  "packages_affected": 16,
+  "packages": [
+    "base64url",
+    "cookie",
+    "crypto-js",
+    "decompress",
+    "express-jwt",
+    "http-cache-semantics",
+    "jsonwebtoken",
+    "jws",
+    "lodash",
+    "moment",
+    "notevil",
+    "once",
+    "sanitize-html",
+    "socket.io",
+    "tar",
+    "ws"
+  ],
+  "examples": [
+    {
+      "pkg": "cookie",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:cookie accepts cookie name, path, and domain with ou",
+      "b": "trivy/CVE:cookie: cookie accepts cookie name, path, and domain"
+    },
+    {
+      "pkg": "crypto-js",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:crypto-js PBKDF2 1,000 times weaker than specified i",
+      "b": "trivy/CVE:crypto-js: PBKDF2 1,000 times weaker than specified "
+    },
+    {
+      "pkg": "crypto-js",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:crypto-js: Insufficient Entropy in Cryptographic Sec",
+      "b": "trivy/CVE:crypto-js: crypto-js: Insufficient Entropy in Crypto"
+    },
+    {
+      "pkg": "decompress",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:@xhmikosr/decompress: Path traversal via symlink cha",
+      "b": "trivy/CVE:@xhmikosr/decompress: Path traversal via symlink cha"
+    },
+    {
+      "pkg": "express-jwt",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Authorization bypass in express-jwt",
+      "b": "trivy/CVE:Authorization bypass in express-jwt"
+    },
+    {
+      "pkg": "jsonwebtoken",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:jsonwebtoken's insecure implementation of key retrie",
+      "b": "trivy/CVE:jsonwebtoken: Insecure implementation of key retriev"
+    },
+    {
+      "pkg": "jws",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Forgeable Public/Private Tokens in jws",
+      "b": "trivy/CVE:Forgeable Public/Private Tokens"
+    },
+    {
+      "pkg": "moment",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Regular Expression Denial of Service in moment",
+      "b": "trivy/CVE:moment.js: regular expression denial of service"
+    },
+    {
+      "pkg": "moment",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Regular Expression Denial of Service in moment",
+      "b": "trivy/CVE:moment.js: regular expression denial of service"
+    },
+    {
+      "pkg": "notevil",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Sandbox escape in notevil and argencoders-notevil",
+      "b": "trivy/CVE:Sandbox escape in notevil and argencoders-notevil"
+    },
+    {
+      "pkg": "sanitize-html",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Cross-Site Scripting in sanitize-html",
+      "b": "trivy/CVE:Cross-Site Scripting in sanitize-html"
+    },
+    {
+      "pkg": "sanitize-html",
+      "jaccard": 1.0,
+      "a": "npm-audit/GHSA:Cross-Site Scripting in sanitize-html",
+      "b": "trivy/CVE:sanitize-html: sanitize-html cross site scripting"
+    }
+  ]
+}

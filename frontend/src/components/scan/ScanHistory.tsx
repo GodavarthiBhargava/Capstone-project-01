@@ -37,7 +37,7 @@ const relativeTime = (iso: string): string => {
 const StatusCell: React.FC<{ status: string }> = ({ status }) => {
   if (status === 'completed') {
     return (
-      <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-phos-glow">
+      <span className="inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-wider text-phos-glow">
         <CheckCircle2 className="w-3 h-3" /> complete
       </span>
     );
@@ -45,15 +45,15 @@ const StatusCell: React.FC<{ status: string }> = ({ status }) => {
   if (status === 'failed') {
     return (
       <span
-        className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider"
-        style={{ color: '#ff2d55' }}
+        className="inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-wider"
+        style={{ color: '#ff4d6d' }}
       >
         <XCircle className="w-3 h-3" /> failed
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-phos-300">
+    <span className="inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-wider text-phos-300">
       <Loader2 className="w-3 h-3 animate-spin" /> {status}
     </span>
   );
@@ -71,15 +71,15 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
     title="Scan Log"
     icon={History}
     meta={
-      <span className="text-[9.5px] text-phos-600 uppercase tracking-wider">
+      <span className="text-[12px] text-phos-600 uppercase tracking-wider">
         {scans.length} record{scans.length === 1 ? '' : 's'}
       </span>
     }
   >
     {scans.length === 0 ? (
       <div className="px-4 py-10 text-center">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-phos-600">no scans recorded</p>
-        <p className="text-[10px] text-phos-700 mt-1">
+        <p className="text-[13.5px] uppercase tracking-[0.12em] text-phos-600">no scans recorded</p>
+        <p className="text-[12.5px] text-phos-500 mt-1">
           supply a repository URL above to begin
         </p>
       </div>
@@ -93,7 +93,7 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                   <th
                     key={head || i}
                     className={[
-                      'px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-phos-500',
+                      'px-4 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-phos-500',
                       i >= 2 && i <= 7 ? 'text-right' : 'text-left',
                     ].join(' ')}
                   >
@@ -112,45 +112,45 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
                   activeScanId === scan.scan_id ? 'bg-phos-glow/[0.08]' : '',
                 ].join(' ')}
               >
-                <td className="px-3 py-2">
-                  <p className="text-[10.5px] font-bold text-phos-200 uppercase tracking-wider">
+                <td className="px-4 py-2.5">
+                  <p className="text-[13px] font-bold text-phos-200 uppercase tracking-wider">
                     {scan.repo_name}
                   </p>
-                  <p className="text-[9px] text-phos-700 truncate max-w-[240px]">
+                  <p className="text-[11.5px] text-phos-500 truncate max-w-[240px]">
                     {scan.repo_url.replace('https://', '')}
                     {scan.branch ? ` · ${scan.branch}` : ''}
                   </p>
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-4 py-2.5">
                   <StatusCell status={scan.status} />
                   {scan.status === 'failed' && scan.error && (
-                    <p className="text-[8.5px] mt-0.5 max-w-[180px] truncate" style={{ color: '#ff8aa3' }}>
+                    <p className="text-[11px] mt-0.5 max-w-[180px] truncate" style={{ color: '#ffa8bb' }}>
                       {scan.error}
                     </p>
                   )}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold text-phos-200 tabular-nums">
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold text-phos-200 tabular-nums">
                   {scan.total_findings}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold tabular-nums" style={{ color: SEV_COLORS.CRITICAL }}>
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold tabular-nums" style={{ color: SEV_COLORS.CRITICAL }}>
                   {scan.critical_count}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold tabular-nums" style={{ color: SEV_COLORS.HIGH }}>
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold tabular-nums" style={{ color: SEV_COLORS.HIGH }}>
                   {scan.high_count}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold tabular-nums" style={{ color: SEV_COLORS.MEDIUM }}>
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold tabular-nums" style={{ color: SEV_COLORS.MEDIUM }}>
                   {scan.medium_count}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold tabular-nums" style={{ color: SEV_COLORS.LOW }}>
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold tabular-nums" style={{ color: SEV_COLORS.LOW }}>
                   {scan.low_count}
                 </td>
-                <td className="px-3 py-2 text-right text-[11px] font-bold text-phos-300 tabular-nums">
+                <td className="px-4 py-2.5 text-right text-[13.5px] font-bold text-phos-300 tabular-nums">
                   {scan.average_risk_score ? scan.average_risk_score.toFixed(2) : '—'}
                 </td>
-                <td className="px-3 py-2 text-[9.5px] text-phos-700 whitespace-nowrap">
+                <td className="px-4 py-2.5 text-[12px] text-phos-500 whitespace-nowrap">
                   {relativeTime(scan.created_at)}
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-4 py-2.5">
                   <div className="flex items-center justify-end gap-1">
                     <IconButton title="Open scan detail" onClick={() => onOpen(scan.scan_id)}>
                       <Eye className="w-3 h-3" />

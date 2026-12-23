@@ -209,7 +209,7 @@ export const ScanCenter: React.FC<ScanCenterProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <ScanLauncher
         tooling={tooling}
         busy={starting}
