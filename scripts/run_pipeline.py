@@ -212,7 +212,7 @@ def execute_pipeline_for_asset(config: Dict[str, Any], live_scans: bool = False,
                 db = SessionLocal()
                 try:
                     ingest_report = ingest_findings_from_json(config["risk_scored_out"], db)
-                    print(f"    -> Successfully inserted/upserted {ingest_report['inserted'] + ingest_report['updated']} findings.")
+                    print(f"    -> Successfully inserted/upserted {ingest_report['inserted_records'] + ingest_report['updated_records']} findings.")
                 finally:
                     db.close()
             else:
