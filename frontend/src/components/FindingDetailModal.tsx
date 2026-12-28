@@ -107,7 +107,10 @@ export const FindingDetailModal: React.FC<FindingDetailModalProps> = ({ finding,
               {FEATURES.map((feature) => {
                 const raw = (features as Record<string, number | undefined>)[feature.key];
                 const value = typeof raw === 'number' ? raw : 0;
-                const normalised = feature.key === 'severity_cvss' ? value / 10 : value;
+                // CVSS and asset criticality are on a 0-10 scale; the rest are 0-1.
+                const onTenScale =
+                  feature.key === 'severity_cvss' || feature.key === 'asset_criticality';
+                const normalised = onTenScale ? value / 10 : value;
                 return (
                   <div key={feature.key} title={feature.hint}>
                     <div className="flex items-baseline justify-between text-[12.5px]">
