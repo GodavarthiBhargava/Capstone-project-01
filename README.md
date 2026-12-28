@@ -18,7 +18,7 @@ Traditional DevSecOps pipelines overwhelm software engineering and security team
 This repository implements a **production-grade, multi-target, AI-Driven DevSecOps Framework** that:
 1. **Aggregates Multi-Modal Scans:** Integrates SAST (Semgrep), SCA (npm audit), Secret Scanning (TruffleHog), and Container/Vulnerability Scanning (Trivy).
 2. **Normalizes & Deduplicates:** Ingests heterogeneous scan files into a unified Pydantic schema and deduplicates overlapping reports.
-3. **Contextual Operational Enrichment:** Enriches each finding with operational vectors: Scanner Confidence ($S$), Asset Criticality ($C$), Network Exposure ($E$), and Threat Intelligence ($T$).
+3. **Contextual Operational Enrichment:** Enriches each finding with operational vectors: Scanner Confidence ($C$), Asset Criticality ($A$), Network Exposure ($E$), and Threat Intelligence ($T$).
 4. **Machine Learning Risk Engine:** Uses a calibrated **Random Forest Regressor ($R^2 = 0.9956$)** to predict a realistic, continuous AI Risk Score ($0.0 - 10.0$) and categorizes vulnerabilities into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` priority tiers.
 5. **Zero-Command Automation:** Paste any Git repository URL into the dashboard — the platform clones it, runs every available scanner, normalizes, enriches, risk-scores and publishes the results with live progress, no terminal commands required. (A CLI pipeline remains available for CI.)
 6. **Persistence & Presentation:** Stores enriched findings in PostgreSQL 16 (relational schema with 10 B-tree indexes), serves REST APIs via FastAPI, and visualizes security posture in a modern React + TypeScript + Tailwind CSS SOC Dashboard.
@@ -49,7 +49,7 @@ This repository implements a **production-grade, multi-target, AI-Driven DevSecO
 >        deduplicates overlapping findings (normalizer/deduplicator.py), and enriches with operational
 >        vectors [Confidence, Criticality, Exposure, Threat Intel] (normalizer/enricher.py).
 >     2) AI Risk Engine (ai_risk_engine/score_findings.py): Uses trained Random Forest Regressor
->        (ai_risk_engine/model/risk_model.joblib) on 5 features [CVSS, S, C, E, T] to calculate continuous
+>        (ai_risk_engine/model/risk_model.joblib) on 5 features [CVSS, C, A, E, T] to calculate continuous
 >        ai_risk_score (0.0-10.0) and assigns priority (CRITICAL >= 8.0, HIGH 6.0-7.9, MEDIUM 4.0-5.9, LOW < 4.0).
 >     3) Ingestion (scripts/ingest_findings.py): Idempotent upsert into PostgreSQL database table `vulnerabilities`.
 >     4) Backend & Frontend: FastAPI app on port 8000 (backend/app/main.py), React/Vite dashboard on port 5173 (frontend/).
@@ -154,8 +154,8 @@ Close the two windows, or press `Ctrl+C` in each.
 | 7 | — | Persists the findings and shows the result rollup (total / critical / high / medium / low / average risk) |
 | 8 | Press **OPEN RISK DASHBOARD** | Opens that project's own dashboard, scoped to the repository you just scanned |
 
-Re-scanning a repository replaces its previous snapshot, so the dashboard always reflects the latest
-state of that asset. Past runs stay in the **Scan History** table, where each can be reopened,
+Re-scanning a repository replaces the findings of every engine that completed. Findings from an engine
+that failed, was unavailable or was switched off are kept. Past runs stay in the **Scan History** table, where each can be reopened,
 re-run or deleted.
 
 > **In short:** start the platform → open http://localhost:5173 → paste your GitHub URL →
@@ -247,7 +247,7 @@ AI-DevSecOps/
 ├── alembic.ini                        # Alembic database migration configuration
 ├── docker-compose.yml                 # Multi-container orchestration (PostgreSQL 16 + FastAPI backend)
 ├── pytest.ini                         # Pytest configuration file
-├── requirements.txt                   # Pinned Python dependencies (FastAPI, Scikit-Learn, Pydantic, etc.)
+├── requirements.txt                   # Python dependencies (scikit-learn is pinned to match the model)
 ├── run_all.bat                        # Windows 1-click batch runner script
 ├── run_all.ps1                        # PowerShell 1-click automation script
 │
@@ -321,13 +321,18 @@ AI-DevSecOps/
 │       ├── main.py                    # FastAPI application initialization & middleware
 │       ├── config.py                  # Pydantic BaseSettings for database & server
 │       ├── database.py                # SQLAlchemy engine, session maker, health checks
+│       ├── models/scan.py             # SQLAlchemy ORM model (scan_jobs table)
 │       ├── models/vulnerability.py    # SQLAlchemy ORM model (vulnerabilities table)
 │       ├── schemas/vulnerability.py   # Request/response validation schemas
 │       ├── routers/                   # API route handlers
 │       │   ├── findings.py            # /api/findings pagination, search, filter, detail
 │       │   ├── health.py              # /api/health database & service status
+│       │   ├── scans.py               # /api/scans automated scan endpoints
 │       │   └── summary.py             # /api/summary & /api/statistics endpoints
 │       └── services/                  # Business logic
+│           ├── repo_service.py        # Safe repository cloning
+│           ├── scanner_runner.py      # Runs the four scanners
+│           ├── scan_orchestrator.py   # Clone → scan → normalize → score → store
 │           ├── ingestion.py           # Database persistence & batch upsert logic
 │           └── vulnerability_service.py # Filtering, search, and aggregation queries
 │
@@ -346,11 +351,17 @@ AI-DevSecOps/
 │   ├── env.py                         # Alembic migration environment
 │   └── versions/                      # Versioned schema revision scripts
 │
-└── tests/                             # 🧪 AUTOMATED TEST SUITE (36+ TESTS)
+├── experiments/                       # Paper experiments and their results
+├── paper/                             # Conference paper sources and PDF
+├── docs/                              # Capstone reports and paper review notes
+│
+└── tests/                             # 🧪 AUTOMATED TEST SUITE (83 TESTS)
+    ├── conftest.py                    # Isolated, seeded database for each test run
     ├── test_ai_risk_engine.py         # Model accuracy, priority boundaries, feature integrity
     ├── test_backend_api.py            # FastAPI REST endpoints & query filters
     ├── test_crowd_funding_pipeline.py # End-to-end multi-tier pipeline validation
-    ├── test_deduplication.py          # Cross-scanner duplicate merging tests
+    ├── test_rescan_safety.py          # Asset naming and rescan replacement tests
+    ├── test_scan_engine.py            # URL validation, scanner output and scan API tests
     ├── test_enricher.py               # Operational context vector scoring tests
     ├── test_normalization.py          # Unified schema compliance tests
     ├── test_npm_parser.py             # npm audit parser tests
@@ -364,6 +375,11 @@ AI-DevSecOps/
 ## 🎯 Target Applications Explained
 
 All target applications are located in `target-app/`:
+
+> [!WARNING]
+> The `target-app/CROWD-FUNDING` source code is not included in this repository (the folder is empty
+> after cloning). Its sample scan results under `scans/crowd-funding/` still work; live scan commands
+> that point at the folder need the source to be restored first.
 
 ### 1. OWASP Juice Shop (`target-app/juice-shop`)
 * **Technology Stack:** Node.js, Express, Angular, SQLite / Sequelize.
@@ -593,21 +609,30 @@ All raw findings are translated into a standardized `Finding` schema:
 * `cvss`: Base CVSS score (0.0 – 10.0).
 * `scanner`: Identifying scanner (`semgrep`, `npm-audit`, `trivy`, `trufflehog`).
 * `finding_type`: Modality category (`code`, `dependency`, `secret`, `vulnerability`).
-* `location`: File path, line number, column, and code snippet.
+* `location`: File path and line number.
 * `package`: Package name, installed version, and fixed version (if applicable).
 * `context`: Operational vectors ($S, C, E, T$).
 
 ### 2. Cross-Scanner Deduplication (`normalizer/deduplicator.py`)
-When multiple tools flag the same underlying issue (e.g., both Trivy and npm audit flagging CVE-2023-45133 in `@babel/traverse`), the deduplicator creates a canonical fingerprint:
-$$\text{Fingerprint} = \text{SHA256}(\text{asset} + \text{package/file} + \text{cve/rule})$$
-Duplicate findings are merged, taking the highest scanner confidence and retaining cross-scanner references.
+When multiple tools flag the same underlying issue, the deduplicator builds a text key per finding type:
+
+| Type | Key |
+|:---|:---|
+| Dependency / vulnerability | package name + CVE or GHSA ID |
+| Secret | file + line |
+| Code | rule ID + file + line |
+
+Findings with the same key are merged, taking the highest CVSS and confidence and combining references.
+
+**Known limitation:** CVE and GHSA IDs are not cross-referenced, so one advisory reported as a CVE by Trivy
+and as a GHSA by npm audit appears twice.
 
 ### 3. Contextual Enrichment Vectors (`normalizer/enricher.py`)
 Standard CVSS is static. Our enricher attaches four operational context dimensions based on `normalizer/assets_config.json`:
-* **$S$ (Scanner Confidence, 0.0 – 1.0):** Tool certainty. Verified secrets = 1.0, Trivy CVE = 0.9, Semgrep heuristic = 0.7.
-* **$C$ (Asset Criticality, 0.0 – 1.0):** Mission value of target app (`crowd-funding` = 0.8, `juice-shop` = 0.6).
-* **$E$ (Network Exposure, 0.0 – 1.0):** Attack surface reachability. Public internet-facing = 0.9, internal dev = 0.3.
-* **$T$ (Threat Intelligence & Exploitability, 0.0 – 1.0):** Presence of known exploits (CISA KEV, public PoCs, active weaponization).
+* **$C$ (Scanner Confidence, 0.0 – 1.0):** Tool certainty. Verified secrets = 1.0, Trivy CVE = 0.95, Trivy secret = 0.85, npm audit = 0.85 – 0.90, Semgrep = 0.5 – 0.9 from rule metadata.
+* **$A$ (Asset Criticality, 0.0 – 1.0, scaled to 1 – 10 for the model):** Set per asset (`crowd-funding` = 0.8, `juice-shop` = 0.6). Other repositories use the environment profile (`development` = 0.5).
+* **$E$ (Network Exposure, 0.0 – 1.0):** The asset or environment value (0.3 – 0.9), lowered for test and CI paths and raised for server and route files.
+* **$T$ (Threat Intelligence, 0.0 – 1.0):** A heuristic from the CVSS band, exploit-related reference links, high-impact CWEs and secret findings. No live feed such as CISA KEV or EPSS is used.
 
 ---
 
@@ -617,13 +642,18 @@ The AI Risk Engine is located in `ai_risk_engine/`:
 
 ### 1. Feature Vector Representation
 For every enriched finding, a 5-dimensional numerical feature vector $\mathbf{x}$ is extracted:
-$$\mathbf{x} = \begin{bmatrix} \text{CVSS}_{\text{norm}} & S & C & E & T \end{bmatrix}$$
+$$\mathbf{x} = \begin{bmatrix} S & C & A & E & T \end{bmatrix}$$
+
+where $S$ is the CVSS score (0 – 10), or a severity midpoint when a scanner gives no CVSS.
 
 ### 2. Trained Random Forest Regressor
-A non-linear ensemble model (`RandomForestRegressor(n_estimators=100, max_depth=8)`) was trained and validated:
+A non-linear ensemble model (`RandomForestRegressor(n_estimators=200)`, unlimited depth) was trained and validated.
+There is no analyst triage data, so the training labels come from the weighted formula in
+`ai_risk_engine/baseline_target.py`. These metrics show how closely the forest reproduces that formula,
+not how accurately it predicts real-world exploitation:
 * **$R^2$ Score:** `0.9956` (Explains 99.56% of contextual risk variance)
 * **Mean Absolute Error (MAE):** `0.0264`
-* **Root Mean Squared Error (RMSE):** `0.0381`
+* **Root Mean Squared Error (RMSE):** `0.0613`
 * **Pearson Correlation ($r$):** `0.9978`
 
 ### 3. Continuous AI Risk Score & Priority Mapping
@@ -637,8 +667,8 @@ $$\text{Priority} = \begin{cases}
 \end{cases}$$
 
 ### 4. Why AI Risk Score Outperforms CVSS
-* **Eliminates Alert Fatigue:** A CVSS 9.8 flaw in an internal test tool with no network access ($E=0.2$) is downgraded from a false emergency to `MEDIUM`.
-* **Surfaces Stealth Attacks:** A CVSS 6.5 flaw with active threat intelligence ($T=1.0$) on an internet-facing production server ($E=0.9, C=0.9$) is upgraded to `HIGH` / `CRITICAL`.
+* **Context moves the score:** the same CVSS 9.8 finding (criticality 6, confidence 0.9) scores `8.25` (`CRITICAL`) with $T=0.6$ and `6.68` (`HIGH`) with $T=0.2$, both at $E=0.2$.
+* **Re-orders rather than suppresses:** every finding is kept and ranked. No reduction in false positives has been measured.
 
 ---
 
@@ -647,7 +677,7 @@ $$\text{Priority} = \begin{cases}
 When the pipeline runs, the final output is generated in two formats:
 
 ### 1. Structured JSON (`risk-scored-findings.json`)
-Each finding in the final output file contains the complete vulnerability intelligence:
+Each finding in the final output file contains the complete vulnerability intelligence (illustrative example):
 
 ```json
 {
@@ -725,7 +755,7 @@ git clone <repo-url>
 ```
 
 ```bash
-cd AI-DEVSECOPS
+cd Capstone-project-01
 ```
 
 ```bash
