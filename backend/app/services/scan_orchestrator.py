@@ -12,6 +12,7 @@ UI can render live progress by polling `/api/scans/{scan_id}`.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import shutil
@@ -54,9 +55,12 @@ from backend.app.services.scanner_runner import (
     SCANNER_FUNCTIONS,
     SCANNER_LABELS,
     SCANNER_ORDER,
+    STATUS_COMPLETED,
     STATUS_PENDING,
     STATUS_RUNNING,
+    STATUS_SKIPPED,
     ScannerResult,
+    _find_npm_projects,
 )
 
 logger = logging.getLogger(__name__)
@@ -79,6 +83,54 @@ _active_scans: set = set()
 # Job creation / submission
 # ---------------------------------------------------------------------------
 
+def _repo_key(repo_url: str) -> str:
+    """Comparable form of a repository URL (case and a trailing .git ignored)."""
+    key = repo_url.lower().rstrip("/")
+    return key[: -len(".git")] if key.endswith(".git") else key
+
+
+def _resolve_asset_name(db: Session, repo_url: str) -> str:
+    """Pick the dashboard name for a repository without colliding with another one.
+
+    A repository keeps the name it was first scanned under. A different repository
+    with the same short name (a/app and b/app) is qualified with its owner.
+    """
+    key = _repo_key(repo_url)
+    jobs = db.query(ScanJob.repo_name, ScanJob.repo_url).order_by(ScanJob.id).all()
+    for name, url in jobs:
+        if _repo_key(url) == key:
+            return name
+
+    taken = {name for name, _ in jobs}
+    base = derive_repo_name(repo_url)
+    if base not in taken:
+        return base
+
+    parts = key.split("://", 1)[-1].split("/")
+    owner = derive_repo_name("https://" + "/".join(parts[:-1])) if len(parts) > 2 else parts[0]
+    candidate = ("%s-%s" % (owner, base))[:120]
+    if candidate not in taken:
+        return candidate
+    return "%s-%s" % (candidate, hashlib.sha1(key.encode("utf-8")).hexdigest()[:6])
+
+
+def _refreshed_scanners(scanners: Optional[Dict], repo_path: Path) -> List[str]:
+    """Scanners whose earlier findings this run is entitled to replace.
+
+    A scanner that failed, was unavailable or was switched off produced no new
+    picture of the repository, so its previous findings are kept.
+    """
+    refreshed = [
+        name for name, info in (scanners or {}).items()
+        if info.get("status") == STATUS_COMPLETED
+    ]
+    # npm audit is skipped, correctly, when the repository no longer has a package.json.
+    npm = (scanners or {}).get("npm-audit", {})
+    if npm.get("status") == STATUS_SKIPPED and not _find_npm_projects(repo_path):
+        refreshed.append("npm-audit")
+    return refreshed
+
+
 def create_scan_job(
     db: Session,
     repo_url: str,
@@ -88,7 +140,7 @@ def create_scan_job(
     """Validate the request and persist a queued scan job."""
     clean_url = normalize_repo_url(repo_url)
     clean_branch = validate_branch(branch)
-    repo_name = derive_repo_name(clean_url)
+    repo_name = _resolve_asset_name(db, clean_url)
 
     selected = [s for s in (scanners or SCANNER_ORDER) if s in SCANNER_ORDER]
     if not selected:
@@ -244,7 +296,6 @@ def _run_scan(scan_id: str) -> None:
             _fail(writer, str(exc))
             return
 
-        job.repo_name = clone.repo_name
         job.branch = clone.branch
         job.commit_sha = clone.commit_sha
         writer.stage(SCAN_STATUS_CLONING, "Repository cloned", 15)
@@ -390,18 +441,20 @@ def _run_scan(scan_id: str) -> None:
         # ------------------------------------------------------------------
         writer.stage(SCAN_STATUS_INGESTING, "Publishing results to the dashboard", 92)
 
-        # A rescan replaces the previous snapshot for this asset.
-        removed = (
-            db.query(Vulnerability)
-            .filter(Vulnerability.asset_name == job.repo_name)
-            .delete(synchronize_session=False)
-        )
-        db.commit()
-        if removed:
-            writer.log("info", "Replaced %d finding(s) from the previous scan of this asset." % removed)
-
+        # A rescan replaces the previous snapshot, but only for scanners that ran.
+        # The delete is committed together with the new findings.
         try:
+            removed = (
+                db.query(Vulnerability)
+                .filter(
+                    Vulnerability.asset_name == job.repo_name,
+                    Vulnerability.scanner.in_(_refreshed_scanners(job.scanners, clone.path)),
+                )
+                .delete(synchronize_session=False)
+            )
             report = ingest_findings_from_json(scored_out, db)
+            if removed:
+                writer.log("info", "Replaced %d finding(s) from the previous scan of this asset." % removed)
             writer.log(
                 "success",
                 "Persisted %d findings to the dashboard database (%d inserted, %d updated)."
@@ -412,6 +465,7 @@ def _run_scan(scan_id: str) -> None:
                 ),
             )
         except Exception as exc:
+            db.rollback()
             _fail(writer, "Database ingestion failed: %s" % str(exc)[:400])
             return
 
