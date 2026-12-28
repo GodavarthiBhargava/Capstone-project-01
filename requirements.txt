@@ -1,5 +1,6 @@
 # Core ML & Risk Engine (Day 3)
-scikit-learn>=1.4.0
+# Pinned: ai_risk_engine/model/risk_model.joblib only loads with the version it was saved with.
+scikit-learn==1.9.1
 joblib>=1.3.2
 numpy>=1.26.0
 
