@@ -2,6 +2,7 @@ name: gate-experiment
 
 # Runs the release gate on the clean test app and the 15 cases in experiments/gate-cases.
 # The expected outcomes were committed before the first run.
+# Run history and workflow fixes: experiments/RUNLOG.md
 
 on:
   push:
