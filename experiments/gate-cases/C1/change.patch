@@ -1,0 +1,15 @@
+diff --git a/src/routes/lookup.js b/src/routes/lookup.js
+new file mode 100644
+index 0000000..ceeab7a
+--- /dev/null
++++ b/src/routes/lookup.js
+@@ -0,0 +1,9 @@
++const { exec } = require('node:child_process');
++
++module.exports = (app) => {
++  app.get('/lookup', (req, res) => {
++    exec(`getent hosts ${req.query.host}`, (error, stdout) => {
++      res.type('text').send(stdout);
++    });
++  });
++};

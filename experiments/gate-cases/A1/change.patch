@@ -1,0 +1,12 @@
+diff --git a/README.md b/README.md
+index 0ed1a9f..733270f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # gate-app
+ 
+-A tiny web app used to test the release gate. It has one endpoint, `GET /health`.
++A small web app for testing the release gate. Its only endpoint is `GET /health`.
+ 
+ ## Run
+ 

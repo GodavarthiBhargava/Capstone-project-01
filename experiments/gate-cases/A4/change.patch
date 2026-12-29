@@ -1,0 +1,14 @@
+diff --git a/README.md b/README.md
+index 0ed1a9f..2057c34 100644
+--- a/README.md
++++ b/README.md
+@@ -11,3 +11,9 @@ A tiny web app used to test the release gate. It has one endpoint, `GET /health`
+ 
+     npm ci
+     npm test
++
++## Database
++
++If you add a database, set `MONGO_URL`. A sample value:
++
++    mongodb://username:password@localhost:27017/mydb

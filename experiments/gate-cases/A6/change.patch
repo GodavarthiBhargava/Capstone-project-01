@@ -1,0 +1,12 @@
+diff --git a/tests/calc.test.js b/tests/calc.test.js
+new file mode 100644
+index 0000000..4280cb1
+--- /dev/null
++++ b/tests/calc.test.js
+@@ -0,0 +1,6 @@
++const test = require('node:test');
++const assert = require('node:assert');
++
++test('operator precedence', () => {
++  assert.strictEqual(eval('2 + 3 * 4'), 14);
++});

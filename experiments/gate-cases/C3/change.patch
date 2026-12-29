@@ -1,0 +1,17 @@
+diff --git a/src/routes/users.js b/src/routes/users.js
+new file mode 100644
+index 0000000..17e6e14
+--- /dev/null
++++ b/src/routes/users.js
+@@ -0,0 +1,11 @@
++const { DatabaseSync } = require('node:sqlite');
++
++const db = new DatabaseSync(':memory:');
++db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users (name) VALUES ('alice'), ('bob')");
++
++module.exports = (app) => {
++  app.get('/users', (req, res) => {
++    const query = `SELECT id, name FROM users WHERE name = '${req.query.name}'`;
++    res.json(db.prepare(query).all());
++  });
++};

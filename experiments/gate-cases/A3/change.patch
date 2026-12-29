@@ -1,0 +1,48 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..ee384c1 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,6 +8,7 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
++        "dayjs": "1.11.23",
+         "express": "5.3.0"
+       },
+       "engines": {
+@@ -151,6 +152,12 @@
+         "node": ">=6.6.0"
+       }
+     },
++    "node_modules/dayjs": {
++      "version": "1.11.23",
++      "resolved": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
++      "integrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
++      "license": "MIT"
++    },
+     "node_modules/debug": {
+       "version": "4.4.3",
+       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..48efe56 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
++    "dayjs": "1.11.23",
+     "express": "5.3.0"
+   }
+ }
+diff --git a/src/routes/time.js b/src/routes/time.js
+new file mode 100644
+index 0000000..e1c4d92
+--- /dev/null
++++ b/src/routes/time.js
+@@ -0,0 +1,5 @@
++const dayjs = require('dayjs');
++
++module.exports = (app) => {
++  app.get('/time', (req, res) => res.json({ time: dayjs().format() }));
++};

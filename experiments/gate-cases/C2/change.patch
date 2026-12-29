@@ -1,0 +1,11 @@
+diff --git a/src/routes/calc.js b/src/routes/calc.js
+new file mode 100644
+index 0000000..6eee837
+--- /dev/null
++++ b/src/routes/calc.js
+@@ -0,0 +1,5 @@
++module.exports = (app) => {
++  app.get('/calc', (req, res) => {
++    res.json({ result: eval(String(req.query.expr)) });
++  });
++};

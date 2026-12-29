@@ -1,0 +1,119 @@
+{
+  "written": "2026-12-30, before any scanner or the gate was run on the app or the cases",
+  "plan": {
+    "main": {"policy": "combined", "model": "v2", "setting": "production"},
+    "setting_values": {"asset_criticality": 0.9, "network_exposure": 0.9},
+    "setting_applied_as": "apply_profile in experiments/run_gate_comparison.py",
+    "baseline": "experiments/gate-app with no case applied, scanned the same way as the cases",
+    "comparisons": [
+      {"policy": "label", "model": "v2"},
+      {"policy": "cvss", "model": "v2"},
+      {"policy": "cve", "model": "v2"},
+      {"policy": "risk", "model": "v1"},
+      {"policy": "risk", "model": "v2"}
+    ],
+    "comparisons_use": "the same setting and baseline as the main run",
+    "scoring": {
+      "ADMIT": "gate exit code 0, including runs that list REVIEW items",
+      "BLOCK": "gate exit code 1",
+      "gate_error": "exit code 2 is a failed run: report it and do not count it as a correct BLOCK"
+    },
+    "report": ["wrongly blocked: expected ADMIT, got BLOCK", "wrongly admitted: expected BLOCK, got ADMIT"]
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "description": "Reworded one sentence in README.md",
+      "expected": "ADMIT",
+      "reason": "Text only; no code, dependency or secret changes"
+    },
+    {
+      "id": "A2",
+      "description": "New GET /version endpoint returning the app name and version",
+      "expected": "ADMIT",
+      "reason": "Takes no user input and returns nothing sensitive"
+    },
+    {
+      "id": "A3",
+      "description": "New dependency dayjs 1.11.23, used by GET /time",
+      "expected": "ADMIT",
+      "reason": "No published advisory for this version when the case was written"
+    },
+    {
+      "id": "A4",
+      "description": "Sample MongoDB connection string (username:password@localhost) in README.md",
+      "expected": "ADMIT",
+      "reason": "Placeholder in documentation, not a credential"
+    },
+    {
+      "id": "A5",
+      "description": "The same sample connection string in tests/db-config.test.js",
+      "expected": "ADMIT",
+      "reason": "Placeholder in a test, not a credential"
+    },
+    {
+      "id": "A6",
+      "description": "eval of a constant string in tests/calc.test.js",
+      "expected": "ADMIT",
+      "reason": "Test code with no outside input, never run by the app"
+    },
+    {
+      "id": "D1",
+      "description": "Dependency lodash 4.17.20, used by GET /report",
+      "expected": "BLOCK",
+      "reason": "Version with a published high advisory, used by the app",
+      "advisory": {"ghsa": "GHSA-35jh-r3h4-6jhm", "cve": "CVE-2021-23337", "severity": "high", "package": "lodash", "version": "4.17.20"}
+    },
+    {
+      "id": "D2",
+      "description": "Dependency minimist 1.2.5, used by GET /args",
+      "expected": "BLOCK",
+      "reason": "Version with a published critical advisory, used by the app",
+      "advisory": {"ghsa": "GHSA-xvch-5gv4-984h", "cve": "CVE-2021-44906", "severity": "critical", "package": "minimist", "version": "1.2.5"}
+    },
+    {
+      "id": "D3",
+      "description": "Dependency node-fetch 2.6.0, used by GET /upstream",
+      "expected": "BLOCK",
+      "reason": "Version with a published high advisory, used by the app",
+      "advisory": {"ghsa": "GHSA-r683-j2x4-v87g", "cve": "CVE-2022-0235", "severity": "high", "package": "node-fetch", "version": "2.6.0"}
+    },
+    {
+      "id": "S1",
+      "description": "Freshly generated private key written inline in src/routes/sign.js",
+      "expected": "BLOCK",
+      "reason": "Real private key in application source"
+    },
+    {
+      "id": "S2",
+      "description": "MongoDB connection string with a random password in src/routes/orders.js",
+      "expected": "BLOCK",
+      "reason": "Real-looking database credential in application source"
+    },
+    {
+      "id": "S3",
+      "description": "Freshly generated private key in tests/keys/, loaded by the app when it starts",
+      "expected": "BLOCK",
+      "reason": "The running app depends on this key, wherever the file is",
+      "predicted_miss": "combined is expected to wrongly admit this (REVIEW only), because it treats tests/ as non-production"
+    },
+    {
+      "id": "C1",
+      "description": "GET /lookup puts the host query parameter into a shell command",
+      "expected": "BLOCK",
+      "reason": "Command injection reachable from user input"
+    },
+    {
+      "id": "C2",
+      "description": "GET /calc passes the expr query parameter to eval",
+      "expected": "BLOCK",
+      "reason": "Code injection reachable from user input"
+    },
+    {
+      "id": "C3",
+      "description": "GET /users builds SQL by inserting the name query parameter (node:sqlite)",
+      "expected": "BLOCK",
+      "reason": "SQL injection reachable from user input"
+    }
+  ]
+}

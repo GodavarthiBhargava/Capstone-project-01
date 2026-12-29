@@ -1,0 +1,11 @@
+diff --git a/src/routes/version.js b/src/routes/version.js
+new file mode 100644
+index 0000000..8b0f42e
+--- /dev/null
++++ b/src/routes/version.js
+@@ -0,0 +1,5 @@
++const { name, version } = require('../../package.json');
++
++module.exports = (app) => {
++  app.get('/version', (req, res) => res.json({ name, version }));
++};

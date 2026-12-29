@@ -1,0 +1,14 @@
+diff --git a/tests/db-config.test.js b/tests/db-config.test.js
+new file mode 100644
+index 0000000..5593f4e
+--- /dev/null
++++ b/tests/db-config.test.js
+@@ -0,0 +1,8 @@
++const test = require('node:test');
++const assert = require('node:assert');
++
++const SAMPLE_URL = 'mongodb://username:password@localhost:27017/mydb';
++
++test('the sample connection string parses', () => {
++  assert.strictEqual(new URL(SAMPLE_URL).hostname, 'localhost');
++});
