@@ -1,0 +1,173 @@
+name: gate-experiment
+
+# Runs the release gate on the clean test app and the 15 cases in experiments/gate-cases.
+# The expected outcomes were committed before the first run.
+
+on:
+  push:
+    branches: [gate-live]
+    paths: [.github/workflows/gate-experiment.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.13.5"
+  NODE_VERSION: "24.24.0"   # the version in the app's Dockerfile
+  NPM_VERSION: "11.2.0"     # the npm that ran npm audit in scans/study/manifest.json
+  PIP_PACKAGES: scikit-learn==1.9.1 numpy==2.6.0 scipy==1.18.1 joblib==1.6.0 pydantic==2.14.4
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Download the Trivy database once
+        run: python -u scripts/gate_ci.py db --work "$RUNNER_TEMP/gate"
+      - name: Pack the database
+        run: |
+          sudo tar -C "$RUNNER_TEMP/gate" -cf "$RUNNER_TEMP/trivy-db.tar" trivy-cache db
+          sudo chown "$USER" "$RUNNER_TEMP/trivy-db.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-db
+          path: ${{ runner.temp }}/trivy-db.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  scan:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [clean, A1, A2, A3, A4, A5, A6, D1, D2, D3, S1, S2, S3, C1, C2, C3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install tools
+        run: |
+          npm install --global "npm@$NPM_VERSION"
+          test "$(npm --version)" = "$NPM_VERSION"
+          pip install $PIP_PACKAGES
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trivy-db
+          path: ${{ runner.temp }}
+      - name: Unpack the shared database
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate"
+          sudo tar -C "$RUNNER_TEMP/gate" -xf "$RUNNER_TEMP/trivy-db.tar"
+      - name: Prepare, test, build, scan and normalize
+        run: python -u scripts/gate_ci.py scan "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: scan-${{ matrix.case }}
+          path: ${{ runner.temp }}/gate/out/${{ matrix.case }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ success() && matrix.case != 'clean' }}
+        with:
+          name: image-${{ matrix.case }}
+          path: ${{ runner.temp }}/gate/image.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+  gate:
+    needs: scan
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [A1, A2, A3, A4, A5, A6, D1, D2, D3, S1, S2, S3, C1, C2, C3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install tools
+        run: pip install $PIP_PACKAGES
+      # A missing artifact means a failed scan. The gate step records it as a failed run.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: scan-clean
+          path: ${{ runner.temp }}/gate/out/clean
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: scan-${{ matrix.case }}
+          path: ${{ runner.temp }}/gate/out/${{ matrix.case }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: image-${{ matrix.case }}
+          path: ${{ runner.temp }}/gate
+      - name: Run every policy in the plan
+        run: python -u scripts/gate_ci.py gate "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - name: Staging deployment in the CI runner
+        run: python -u scripts/gate_ci.py deploy "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: gate-${{ matrix.case }}
+          path: ${{ runner.temp }}/gate/gate/${{ matrix.case }}
+
+  report:
+    needs: [scan, gate]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install tools
+        run: pip install $PIP_PACKAGES
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: scan-*
+          path: ${{ runner.temp }}/downloads
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: gate-??   # the case ids only, not gate-live-results
+          path: ${{ runner.temp }}/downloads
+      - name: Compare with expected.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate/out" "$RUNNER_TEMP/gate/gate"
+          for dir in "$RUNNER_TEMP"/downloads/scan-*; do
+            if [ -d "$dir" ]; then mv "$dir" "$RUNNER_TEMP/gate/out/${dir##*/scan-}"; fi
+          done
+          for dir in "$RUNNER_TEMP"/downloads/gate-*; do
+            if [ -d "$dir" ]; then mv "$dir" "$RUNNER_TEMP/gate/gate/${dir##*/gate-}"; fi
+          done
+          python -u scripts/gate_ci.py report --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-live-results
+          path: ${{ runner.temp }}/gate/results
+          if-no-files-found: error
