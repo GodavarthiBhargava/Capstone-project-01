@@ -1,0 +1,316 @@
+{
+  "target": "compute_bootstrap_target (a rule, not human labels)",
+  "test": "leave one app out",
+  "profiles": {
+    "sandbox": {
+      "asset_criticality": 0.2,
+      "network_exposure": 0.1
+    },
+    "development": {
+      "asset_criticality": 0.5,
+      "network_exposure": 0.3
+    },
+    "staging": {
+      "asset_criticality": 0.7,
+      "network_exposure": 0.5
+    },
+    "production": {
+      "asset_criticality": 0.9,
+      "network_exposure": 0.9
+    }
+  },
+  "apps": {
+    "juice-shop": {
+      "findings": 373,
+      "profiles": {
+        "sandbox": {
+          "rule": {
+            "ge6": 10,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 115,
+            "mae_vs_rule": 0.8768159517426212,
+            "kendall_tau_vs_rule": 0.9558428684598539
+          },
+          "new_model": {
+            "ge6": 12,
+            "mae_vs_rule": 0.11028090819936194,
+            "kendall_tau_vs_rule": 0.941313494407608
+          }
+        },
+        "development": {
+          "rule": {
+            "ge6": 127,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 129,
+            "mae_vs_rule": 0.01864651474531217,
+            "kendall_tau_vs_rule": 0.9823654290100123
+          },
+          "new_model": {
+            "ge6": 142,
+            "mae_vs_rule": 0.09666459506939987,
+            "kendall_tau_vs_rule": 0.9426453852330222
+          }
+        },
+        "staging": {
+          "rule": {
+            "ge6": 235,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 135,
+            "mae_vs_rule": 0.7425567024128751,
+            "kendall_tau_vs_rule": 0.9516166272259972
+          },
+          "new_model": {
+            "ge6": 223,
+            "mae_vs_rule": 0.10650460667156167,
+            "kendall_tau_vs_rule": 0.9476589442360275
+          }
+        },
+        "production": {
+          "rule": {
+            "ge6": 356,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 135,
+            "mae_vs_rule": 1.853814477211803,
+            "kendall_tau_vs_rule": 0.9082782050191038
+          },
+          "new_model": {
+            "ge6": 356,
+            "mae_vs_rule": 0.11751196110037093,
+            "kendall_tau_vs_rule": 0.9266816711109096
+          }
+        }
+      }
+    },
+    "uptime-kuma": {
+      "findings": 3305,
+      "profiles": {
+        "sandbox": {
+          "rule": {
+            "ge6": 150,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 0.9999999999999998
+          },
+          "old_model": {
+            "ge6": 1421,
+            "mae_vs_rule": 0.9687599697428083,
+            "kendall_tau_vs_rule": 0.9664808957040307
+          },
+          "new_model": {
+            "ge6": 156,
+            "mae_vs_rule": 0.19873803583090574,
+            "kendall_tau_vs_rule": 0.9505580287838276
+          }
+        },
+        "development": {
+          "rule": {
+            "ge6": 1424,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 1426,
+            "mae_vs_rule": 0.04434189107412549,
+            "kendall_tau_vs_rule": 0.9817769532614277
+          },
+          "new_model": {
+            "ge6": 1457,
+            "mae_vs_rule": 0.15828947014247097,
+            "kendall_tau_vs_rule": 0.9605067780126315
+          }
+        },
+        "staging": {
+          "rule": {
+            "ge6": 2314,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 1428,
+            "mae_vs_rule": 0.7430881845688407,
+            "kendall_tau_vs_rule": 0.9787742881988823
+          },
+          "new_model": {
+            "ge6": 2149,
+            "mae_vs_rule": 0.15274127428838521,
+            "kendall_tau_vs_rule": 0.9610798940767261
+          }
+        },
+        "production": {
+          "rule": {
+            "ge6": 3108,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 0.9999999999999998
+          },
+          "old_model": {
+            "ge6": 1428,
+            "mae_vs_rule": 1.8925335098335914,
+            "kendall_tau_vs_rule": 0.9677863433597927
+          },
+          "new_model": {
+            "ge6": 3118,
+            "mae_vs_rule": 0.2608412949630109,
+            "kendall_tau_vs_rule": 0.9146718473528151
+          }
+        }
+      }
+    },
+    "parse-server": {
+      "findings": 337,
+      "profiles": {
+        "sandbox": {
+          "rule": {
+            "ge6": 2,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 54,
+            "mae_vs_rule": 0.8421908011869385,
+            "kendall_tau_vs_rule": 0.8877036089525263
+          },
+          "new_model": {
+            "ge6": 4,
+            "mae_vs_rule": 0.1487313975975205,
+            "kendall_tau_vs_rule": 0.9240075055578674
+          }
+        },
+        "development": {
+          "rule": {
+            "ge6": 59,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 59,
+            "mae_vs_rule": 0.027318249258164853,
+            "kendall_tau_vs_rule": 0.9901138782056311
+          },
+          "new_model": {
+            "ge6": 68,
+            "mae_vs_rule": 0.0945728205841885,
+            "kendall_tau_vs_rule": 0.9443527356786517
+          }
+        },
+        "staging": {
+          "rule": {
+            "ge6": 113,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 59,
+            "mae_vs_rule": 0.6932867952522298,
+            "kendall_tau_vs_rule": 0.9104916134704507
+          },
+          "new_model": {
+            "ge6": 110,
+            "mae_vs_rule": 0.0665491332974297,
+            "kendall_tau_vs_rule": 0.9863807793595704
+          }
+        },
+        "production": {
+          "rule": {
+            "ge6": 252,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 0.9999999999999999
+          },
+          "old_model": {
+            "ge6": 59,
+            "mae_vs_rule": 1.670378635014839,
+            "kendall_tau_vs_rule": 0.7075331809486521
+          },
+          "new_model": {
+            "ge6": 252,
+            "mae_vs_rule": 0.07441433127029387,
+            "kendall_tau_vs_rule": 0.9842425632801325
+          }
+        }
+      }
+    },
+    "nightscout": {
+      "findings": 277,
+      "profiles": {
+        "sandbox": {
+          "rule": {
+            "ge6": 0,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 63,
+            "mae_vs_rule": 0.8873102888086588,
+            "kendall_tau_vs_rule": 0.9512276676230291
+          },
+          "new_model": {
+            "ge6": 5,
+            "mae_vs_rule": 0.12869838280437912,
+            "kendall_tau_vs_rule": 0.9489554564778042
+          }
+        },
+        "development": {
+          "rule": {
+            "ge6": 68,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 68,
+            "mae_vs_rule": 0.03772888086643047,
+            "kendall_tau_vs_rule": 0.9899800218808761
+          },
+          "new_model": {
+            "ge6": 69,
+            "mae_vs_rule": 0.06892533703455662,
+            "kendall_tau_vs_rule": 0.9689208552426316
+          }
+        },
+        "staging": {
+          "rule": {
+            "ge6": 125,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 68,
+            "mae_vs_rule": 0.7174413357400781,
+            "kendall_tau_vs_rule": 0.965155158038406
+          },
+          "new_model": {
+            "ge6": 121,
+            "mae_vs_rule": 0.06600503647437268,
+            "kendall_tau_vs_rule": 0.9820164411793072
+          }
+        },
+        "production": {
+          "rule": {
+            "ge6": 232,
+            "mae_vs_rule": 0.0,
+            "kendall_tau_vs_rule": 1.0
+          },
+          "old_model": {
+            "ge6": 68,
+            "mae_vs_rule": 1.8025406137184168,
+            "kendall_tau_vs_rule": 0.9149229036546239
+          },
+          "new_model": {
+            "ge6": 232,
+            "mae_vs_rule": 0.09235394461150993,
+            "kendall_tau_vs_rule": 0.961515546342778
+          }
+        }
+      }
+    }
+  }
+}

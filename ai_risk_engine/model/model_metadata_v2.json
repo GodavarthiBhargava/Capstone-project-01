@@ -1,0 +1,48 @@
+{
+  "model_type": "RandomForestRegressor",
+  "library": "scikit-learn",
+  "parameters": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "random_state": 42
+  },
+  "feature_names": [
+    "severity_cvss",
+    "scanner_confidence",
+    "asset_criticality",
+    "network_exposure",
+    "threat_intelligence"
+  ],
+  "feature_importances": {
+    "severity_cvss": 0.605,
+    "scanner_confidence": 0.0059,
+    "asset_criticality": 0.1852,
+    "network_exposure": 0.1532,
+    "threat_intelligence": 0.0506
+  },
+  "training_apps": [
+    "juice-shop",
+    "uptime-kuma",
+    "parse-server",
+    "nightscout"
+  ],
+  "rows_per_app": 2000,
+  "total_rows": 8000,
+  "sampling": {
+    "findings": "drawn with replacement within each app",
+    "asset_criticality": "uniform 1 to 10",
+    "network_exposure": "uniform 0.1 to 1.0",
+    "seed": 42
+  },
+  "training_source_files": [
+    "scans/study-merged/juice-shop/processed/enriched-findings.json",
+    "scans/study-merged/uptime-kuma/processed/enriched-findings.json",
+    "scans/study-merged/parse-server/processed/enriched-findings.json",
+    "scans/study-merged/nightscout/processed/enriched-findings.json"
+  ],
+  "training_timestamp": "2026-12-29T20:00:54.484904+00:00",
+  "label_strategy": "deterministic_composite_bootstrap",
+  "label_notes": "The target is a rule (compute_bootstrap_target), not human labels. The model can at best reproduce that rule; agreement with it says nothing about real-world risk or analyst judgement.",
+  "evaluation": "experiments/results/context_model_results.json",
+  "default_model": false
+}
