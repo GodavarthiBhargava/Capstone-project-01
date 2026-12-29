@@ -1,0 +1,3078 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@google-cloud/firestore": {
+      "name": "@google-cloud/firestore",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "google-gax"
+      ],
+      "effects": [
+        "firebase-admin"
+      ],
+      "range": "7.5.0-pre.0 || 7.6.0 - 7.11.6",
+      "nodes": [
+        "node_modules/@google-cloud/firestore"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "@google-cloud/storage": {
+      "name": "@google-cloud/storage",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "retry-request",
+        "teeny-request"
+      ],
+      "effects": [
+        "firebase-admin"
+      ],
+      "range": "2.2.0 - 2.5.0 || 5.19.0 - 8.0.0",
+      "nodes": [
+        "node_modules/@google-cloud/storage"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/utils": {
+      "name": "@graphql-tools/utils",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1242879,
+          "name": "@graphql-tools/utils",
+          "dependency": "@graphql-tools/utils",
+          "title": "GraphQL Tools: Prototype pollution in mergeIncrementalResult via non-primitive path segments",
+          "url": "https://github.com/advisories/GHSA-c4qx-w738-7hr3",
+          "severity": "high",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=10.10.1 <=12.0.1"
+        }
+      ],
+      "effects": [],
+      "range": "10.10.1 - 12.0.1",
+      "nodes": [
+        "node_modules/@graphql-tools/utils"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-tools/utils",
+        "version": "12.1.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@mongodb-js/mongodb-downloader": {
+      "name": "@mongodb-js/mongodb-downloader",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "tar"
+      ],
+      "effects": [],
+      "range": "2.0.3 - 3.0.10",
+      "nodes": [
+        "node_modules/@mongodb-js/mongodb-downloader"
+      ],
+      "fixAvailable": true
+    },
+    "@mongodb-js/mongodb-runner": {
+      "name": "@mongodb-js/mongodb-runner",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        "mongodb"
+      ],
+      "effects": [],
+      "range": ">=8.1.3",
+      "nodes": [
+        "node_modules/@mongodb-js/mongodb-runner"
+      ],
+      "fixAvailable": {
+        "name": "@mongodb-js/mongodb-runner",
+        "version": "8.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@npmcli/arborist": {
+      "name": "@npmcli/arborist",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/map-workspaces",
+        "@npmcli/map-workspaces",
+        "@npmcli/metavuln-calculator",
+        "@npmcli/metavuln-calculator",
+        "@npmcli/package-json",
+        "@npmcli/run-script",
+        "cacache",
+        "minimatch",
+        "npm-registry-fetch",
+        "pacote",
+        "pacote"
+      ],
+      "effects": [
+        "libnpmexec",
+        "libnpmfund",
+        "libnpmpack",
+        "npm"
+      ],
+      "range": ">=2.8.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@npmcli/arborist",
+        "node_modules/npm/node_modules/@npmcli/arborist",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@npmcli/arborist"
+      ],
+      "fixAvailable": true
+    },
+    "@npmcli/config": {
+      "name": "@npmcli/config",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@npmcli/map-workspaces",
+        "@npmcli/map-workspaces",
+        "@npmcli/package-json"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "8.3.4 - 11.0.0-pre.3",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@npmcli/config",
+        "node_modules/npm/node_modules/@npmcli/config",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@npmcli/config"
+      ],
+      "fixAvailable": true
+    },
+    "@npmcli/map-workspaces": {
+      "name": "@npmcli/map-workspaces",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@npmcli/package-json",
+        "glob",
+        "minimatch"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "@npmcli/config"
+      ],
+      "range": "3.0.3 - 6.0.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@npmcli/map-workspaces",
+        "node_modules/npm/node_modules/@npmcli/map-workspaces",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@npmcli/map-workspaces"
+      ],
+      "fixAvailable": true
+    },
+    "@npmcli/metavuln-calculator": {
+      "name": "@npmcli/metavuln-calculator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "cacache",
+        "pacote",
+        "pacote"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "npm"
+      ],
+      "range": "2.0.0 - 9.0.3",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@npmcli/metavuln-calculator",
+        "node_modules/npm/node_modules/@npmcli/metavuln-calculator",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@npmcli/metavuln-calculator"
+      ],
+      "fixAvailable": true
+    },
+    "@npmcli/package-json": {
+      "name": "@npmcli/package-json",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "@npmcli/config",
+        "@npmcli/map-workspaces",
+        "@npmcli/run-script",
+        "init-package-json",
+        "npm",
+        "pacote"
+      ],
+      "range": "3.1.0 - 7.0.3",
+      "nodes": [
+        "node_modules/npm/node_modules/@npmcli/package-json"
+      ],
+      "fixAvailable": true
+    },
+    "@npmcli/run-script": {
+      "name": "@npmcli/run-script",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@npmcli/package-json",
+        "node-gyp"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "libnpmexec",
+        "libnpmpack",
+        "libnpmversion",
+        "npm",
+        "pacote"
+      ],
+      "range": "7.0.2 - 10.0.2",
+      "nodes": [
+        "node_modules/npm/node_modules/@npmcli/run-script"
+      ],
+      "fixAvailable": true
+    },
+    "@octokit/endpoint": {
+      "name": "@octokit/endpoint",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1113209,
+          "name": "@octokit/endpoint",
+          "dependency": "@octokit/endpoint",
+          "title": "@octokit/endpoint has a Regular Expression in parse that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+          "url": "https://github.com/advisories/GHSA-x4c5-c7rf-jjgv",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=9.0.5 <9.0.6"
+        }
+      ],
+      "effects": [],
+      "range": "9.0.5",
+      "nodes": [
+        "node_modules/@saithodev/semantic-release-backmerge/node_modules/@octokit/endpoint"
+      ],
+      "fixAvailable": true
+    },
+    "@octokit/plugin-paginate-rest": {
+      "name": "@octokit/plugin-paginate-rest",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1102898,
+          "name": "@octokit/plugin-paginate-rest",
+          "dependency": "@octokit/plugin-paginate-rest",
+          "title": "@octokit/plugin-paginate-rest has a Regular Expression in iterator Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+          "url": "https://github.com/advisories/GHSA-h5c3-5r3r-rr8q",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.0.0 <9.2.2"
+        }
+      ],
+      "effects": [],
+      "range": "<=9.2.1",
+      "nodes": [
+        "node_modules/@saithodev/semantic-release-backmerge/node_modules/@octokit/plugin-paginate-rest"
+      ],
+      "fixAvailable": true
+    },
+    "@octokit/request": {
+      "name": "@octokit/request",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1112248,
+          "name": "@octokit/request",
+          "dependency": "@octokit/request",
+          "title": "@octokit/request has a Regular Expression in fetchWrapper that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+          "url": "https://github.com/advisories/GHSA-rmvr-2pp2-xj38",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.0.0 <8.4.1"
+        }
+      ],
+      "effects": [],
+      "range": "<=8.4.0",
+      "nodes": [
+        "node_modules/@saithodev/semantic-release-backmerge/node_modules/@octokit/request"
+      ],
+      "fixAvailable": true
+    },
+    "@octokit/request-error": {
+      "name": "@octokit/request-error",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1102256,
+          "name": "@octokit/request-error",
+          "dependency": "@octokit/request-error",
+          "title": "@octokit/request-error has a Regular Expression in index that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+          "url": "https://github.com/advisories/GHSA-xx4v-prfh-6cgc",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.0.0 <5.1.1"
+        }
+      ],
+      "effects": [],
+      "range": "<=5.1.0",
+      "nodes": [
+        "node_modules/@saithodev/semantic-release-backmerge/node_modules/@octokit/request-error"
+      ],
+      "fixAvailable": true
+    },
+    "@parse/node-apn": {
+      "name": "@parse/node-apn",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        "node-forge"
+      ],
+      "effects": [
+        "@parse/push-adapter"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@parse/node-apn"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "@parse/push-adapter": {
+      "name": "@parse/push-adapter",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@parse/node-apn",
+        "firebase-admin"
+      ],
+      "effects": [],
+      "range": ">=3.0.10",
+      "nodes": [
+        "node_modules/@parse/push-adapter"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "@sigstore/core": {
+      "name": "@sigstore/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1121792,
+          "name": "@sigstore/core",
+          "dependency": "@sigstore/core",
+          "title": "@sigstore/core has DSSE payloadType type-binding failure",
+          "url": "https://github.com/advisories/GHSA-jfc7-64v2-mr8c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"
+          },
+          "range": "<=3.2.0"
+        }
+      ],
+      "effects": [
+        "@sigstore/sign",
+        "@sigstore/verify",
+        "sigstore"
+      ],
+      "range": "<=3.2.0",
+      "nodes": [
+        "node_modules/npm/node_modules/@sigstore/core"
+      ],
+      "fixAvailable": true
+    },
+    "@sigstore/sign": {
+      "name": "@sigstore/sign",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@sigstore/core",
+        "make-fetch-happen"
+      ],
+      "effects": [],
+      "range": "2.0.0 - 3.1.0",
+      "nodes": [
+        "node_modules/npm/node_modules/@sigstore/sign"
+      ],
+      "fixAvailable": true
+    },
+    "@sigstore/tuf": {
+      "name": "@sigstore/tuf",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "tuf-js"
+      ],
+      "effects": [
+        "npm",
+        "sigstore"
+      ],
+      "range": "<=4.0.2",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@sigstore/tuf",
+        "node_modules/npm/node_modules/@sigstore/tuf",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@sigstore/tuf"
+      ],
+      "fixAvailable": true
+    },
+    "@sigstore/verify": {
+      "name": "@sigstore/verify",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@sigstore/core"
+      ],
+      "effects": [],
+      "range": "<=2.1.1",
+      "nodes": [
+        "node_modules/npm/node_modules/@sigstore/verify"
+      ],
+      "fixAvailable": true
+    },
+    "@tufjs/models": {
+      "name": "@tufjs/models",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "tuf-js"
+      ],
+      "range": "1.0.1 - 5.0.2",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/@tufjs/models",
+        "node_modules/npm/node_modules/tuf-js/node_modules/@tufjs/models",
+        "node_modules/semantic-release/node_modules/npm/node_modules/@tufjs/models"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/eslint-plugin": {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/eslint-plugin"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/parser": {
+      "name": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/parser"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.79.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/type-utils": {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [
+        "@typescript-eslint/eslint-plugin"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/type-utils"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/typescript-estree": {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "@typescript-eslint/parser",
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils",
+        "detective-typescript",
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/typescript-estree",
+        "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/typescript-estree",
+        "node_modules/@typescript-eslint/typescript-estree",
+        "node_modules/@typescript-eslint/utils/node_modules/@typescript-eslint/typescript-estree",
+        "node_modules/typescript-eslint/node_modules/@typescript-eslint/typescript-estree"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.79.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/utils": {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/utils"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.79.0",
+        "isSemVerMajor": false
+      }
+    },
+    "ajv": {
+      "name": "ajv",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1113714,
+          "name": "ajv",
+          "dependency": "ajv",
+          "title": "ajv has ReDoS when using `$data` option",
+          "url": "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<6.14.0"
+        }
+      ],
+      "effects": [],
+      "range": "<6.14.0",
+      "nodes": [
+        "node_modules/ajv"
+      ],
+      "fixAvailable": true
+    },
+    "brace-expansion": {
+      "name": "brace-expansion",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1115541,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+          "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.0.3"
+        },
+        {
+          "source": 1123896,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+          "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=2.0.0 <2.1.2"
+        },
+        {
+          "source": 1130589,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+          "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.1.3"
+        },
+        {
+          "source": 1130736,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+          "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.1.4"
+        },
+        {
+          "source": 1240101,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=2.0.0 <2.1.7"
+        },
+        {
+          "source": 1240103,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=4.0.0 <5.0.12"
+        },
+        {
+          "source": 1240105,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.1.6"
+        },
+        {
+          "source": 1240107,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0 <5.0.11"
+        },
+        {
+          "source": 1240109,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.1.5"
+        },
+        {
+          "source": 1240111,
+          "name": "brace-expansion",
+          "dependency": "brace-expansion",
+          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0 <5.0.10"
+        }
+      ],
+      "effects": [],
+      "range": "2.0.0 - 2.1.6 || 4.0.0 - 5.0.11",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/brace-expansion",
+        "node_modules/npm/node_modules/brace-expansion",
+        "node_modules/semantic-release/node_modules/npm/node_modules/brace-expansion"
+      ],
+      "fixAvailable": true
+    },
+    "cacache": {
+      "name": "cacache",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "@npmcli/metavuln-calculator",
+        "make-fetch-happen",
+        "pacote"
+      ],
+      "range": "17.0.5 - 20.0.2",
+      "nodes": [
+        "node_modules/npm/node_modules/cacache"
+      ],
+      "fixAvailable": true
+    },
+    "clean-jsdoc-theme": {
+      "name": "clean-jsdoc-theme",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "showdown"
+      ],
+      "effects": [],
+      "range": "4.1.10 - 4.3.3",
+      "nodes": [
+        "node_modules/clean-jsdoc-theme"
+      ],
+      "fixAvailable": {
+        "name": "clean-jsdoc-theme",
+        "version": "5.5.1",
+        "isSemVerMajor": true
+      }
+    },
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        },
+        {
+          "source": 1251546,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "severity": "high",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.4 <7.1.0"
+        },
+        {
+          "source": 1251581,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "severity": "high",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=7.0.0 <7.1.1"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.1.0",
+      "nodes": [
+        "node_modules/cross-spawn",
+        "node_modules/npm/node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
+    },
+    "detective-typescript": {
+      "name": "detective-typescript",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "detective-vue2",
+        "precinct"
+      ],
+      "range": "12.0.0 - 13.0.1",
+      "nodes": [
+        "node_modules/detective-typescript"
+      ],
+      "fixAvailable": true
+    },
+    "detective-vue2": {
+      "name": "detective-vue2",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "detective-typescript"
+      ],
+      "effects": [],
+      "range": "2.0.0 - 2.1.2",
+      "nodes": [
+        "node_modules/detective-vue2"
+      ],
+      "fixAvailable": true
+    },
+    "firebase-admin": {
+      "name": "firebase-admin",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@google-cloud/firestore",
+        "@google-cloud/storage"
+      ],
+      "effects": [
+        "@parse/push-adapter"
+      ],
+      "range": "7.0.0 - 8.2.0 || 11.0.0 - 14.3.0",
+      "nodes": [
+        "node_modules/firebase-admin"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "gaxios": {
+      "name": "gaxios",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "uuid"
+      ],
+      "effects": [],
+      "range": "6.4.0 - 6.7.1",
+      "nodes": [
+        "node_modules/gaxios"
+      ],
+      "fixAvailable": true
+    },
+    "glob": {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250742,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=9.0.0 <13.0.7"
+        },
+        {
+          "source": 1250818,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=13.0.5 <=14.0.5"
+        },
+        "minimatch"
+      ],
+      "effects": [
+        "@npmcli/map-workspaces",
+        "@npmcli/package-json",
+        "cacache",
+        "npm"
+      ],
+      "range": "9.0.0 - 14.0.5",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/glob",
+        "node_modules/jasmine/node_modules/glob",
+        "node_modules/npm/node_modules/glob",
+        "node_modules/semantic-release/node_modules/npm/node_modules/glob"
+      ],
+      "fixAvailable": true
+    },
+    "google-gax": {
+      "name": "google-gax",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "retry-request",
+        "uuid"
+      ],
+      "effects": [
+        "@google-cloud/firestore"
+      ],
+      "range": "4.0.5-experimental - 4.6.1",
+      "nodes": [
+        "node_modules/google-gax"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "http-cache-semantics": {
+      "name": "http-cache-semantics",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253783,
+          "name": "http-cache-semantics",
+          "dependency": "http-cache-semantics",
+          "title": "http-cache-semantics: improperly matches Vary wildcard values",
+          "url": "https://github.com/advisories/GHSA-f27v-pv5m-c5g6",
+          "severity": "high",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "range": "<4.3.0"
+        }
+      ],
+      "effects": [],
+      "range": "<4.3.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/http-cache-semantics",
+        "node_modules/http-cache-semantics",
+        "node_modules/npm/node_modules/http-cache-semantics",
+        "node_modules/semantic-release/node_modules/npm/node_modules/http-cache-semantics"
+      ],
+      "fixAvailable": true
+    },
+    "ignore-walk": {
+      "name": "ignore-walk",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "npm-packlist"
+      ],
+      "range": "6.0.2 - 9.0.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/ignore-walk",
+        "node_modules/npm/node_modules/ignore-walk",
+        "node_modules/semantic-release/node_modules/npm/node_modules/ignore-walk"
+      ],
+      "fixAvailable": true
+    },
+    "init-package-json": {
+      "name": "init-package-json",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/package-json",
+        "promzard"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/init-package-json",
+        "node_modules/npm/node_modules/init-package-json",
+        "node_modules/semantic-release/node_modules/npm/node_modules/init-package-json"
+      ],
+      "fixAvailable": true
+    },
+    "ip-address": {
+      "name": "ip-address",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1118827,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address has XSS in Address6 HTML-emitting methods",
+          "url": "https://github.com/advisories/GHSA-v2v4-37r5-5v8g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.1.0"
+        },
+        {
+          "source": 1130722,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass",
+          "url": "https://github.com/advisories/GHSA-mwp4-54f8-5fhr",
+          "severity": "high",
+          "cwe": [
+            "CWE-20",
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.3.0"
+        },
+        {
+          "source": 1239948,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: Address6.isLinkLocal() recognizes fe80::/64 rather than fe80::/10, allowing SSRF and trust-boundary bypass to on-link hosts",
+          "url": "https://github.com/advisories/GHSA-rpw4-54j3-4h4q",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-697",
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.5.0"
+        },
+        {
+          "source": 1239949,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: no classifier recognizes the NAT64 local-use range 64:ff9b:1::/48, allowing SSRF and trust-boundary bypass",
+          "url": "https://github.com/advisories/GHSA-2vr4-cq9g-pvrc",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=10.2.0 <=10.5.0"
+        },
+        {
+          "source": 1240097,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: isInSubnet() and isHostInSubnet() compare addresses of different families as if they shared an address space, allowing an allowlist check to admit an address outside its range",
+          "url": "https://github.com/advisories/GHSA-j6r3-76f7-8jcv",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-697",
+            "CWE-843"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.7.0"
+        },
+        {
+          "source": 1240098,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: Address6 builds a parse diagnostic proportional to the input with no length bound, allowing a single long string to stall or crash the process",
+          "url": "https://github.com/advisories/GHSA-h3mg-xc3c-68pw",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.7.0"
+        },
+        {
+          "source": 1242883,
+          "name": "ip-address",
+          "dependency": "ip-address",
+          "title": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process",
+          "url": "https://github.com/advisories/GHSA-rxp7-6hxx-x8q5",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=10.7.3"
+        }
+      ],
+      "effects": [],
+      "range": "<=10.7.3",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/ip-address",
+        "node_modules/npm/node_modules/ip-address",
+        "node_modules/semantic-release/node_modules/npm/node_modules/ip-address"
+      ],
+      "fixAvailable": true
+    },
+    "istanbul-lib-processinfo": {
+      "name": "istanbul-lib-processinfo",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "uuid"
+      ],
+      "effects": [
+        "nyc"
+      ],
+      "range": "<=3.0.0",
+      "nodes": [
+        "node_modules/istanbul-lib-processinfo"
+      ],
+      "fixAvailable": {
+        "name": "nyc",
+        "version": "18.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "libnpmaccess": {
+      "name": "libnpmaccess",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [],
+      "range": "8.0.0-pre.0 - 10.0.1",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmaccess"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmdiff": {
+      "name": "libnpmdiff",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/arborist",
+        "minimatch",
+        "pacote",
+        "pacote"
+      ],
+      "effects": [],
+      "range": ">=2.0.4",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/libnpmdiff",
+        "node_modules/npm/node_modules/libnpmdiff",
+        "node_modules/semantic-release/node_modules/npm/node_modules/libnpmdiff"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmexec": {
+      "name": "libnpmexec",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/arborist",
+        "@npmcli/run-script",
+        "pacote",
+        "pacote"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/libnpmexec",
+        "node_modules/npm/node_modules/libnpmexec",
+        "node_modules/semantic-release/node_modules/npm/node_modules/libnpmexec"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmfund": {
+      "name": "libnpmfund",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@npmcli/arborist"
+      ],
+      "effects": [],
+      "range": ">=4.0.14",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/libnpmfund",
+        "node_modules/npm/node_modules/libnpmfund",
+        "node_modules/semantic-release/node_modules/npm/node_modules/libnpmfund"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmhook": {
+      "name": "libnpmhook",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": ">=10.0.0-pre.0",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmhook"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmorg": {
+      "name": "libnpmorg",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [],
+      "range": "6.0.0-pre.0 - 8.0.0",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmorg"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmpack": {
+      "name": "libnpmpack",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/arborist",
+        "@npmcli/run-script",
+        "pacote",
+        "pacote"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": ">=3.0.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/libnpmpack",
+        "node_modules/npm/node_modules/libnpmpack",
+        "node_modules/semantic-release/node_modules/npm/node_modules/libnpmpack"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmpublish": {
+      "name": "libnpmpublish",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch",
+        "sigstore",
+        "sigstore"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "7.1.0 - 11.2.1",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/libnpmpublish",
+        "node_modules/npm/node_modules/libnpmpublish",
+        "node_modules/semantic-release/node_modules/npm/node_modules/libnpmpublish"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmsearch": {
+      "name": "libnpmsearch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "7.0.0-pre.0 - 9.0.0",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmsearch"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmteam": {
+      "name": "libnpmteam",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [],
+      "range": "6.0.0-pre.0 - 8.0.1",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmteam"
+      ],
+      "fixAvailable": true
+    },
+    "libnpmversion": {
+      "name": "libnpmversion",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@npmcli/run-script"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "6.0.0 - 8.0.1",
+      "nodes": [
+        "node_modules/npm/node_modules/libnpmversion"
+      ],
+      "fixAvailable": true
+    },
+    "make-fetch-happen": {
+      "name": "make-fetch-happen",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "cacache"
+      ],
+      "effects": [
+        "@sigstore/sign",
+        "node-gyp",
+        "npm-registry-fetch",
+        "tuf-js"
+      ],
+      "range": "13.0.0 - 14.0.3",
+      "nodes": [
+        "node_modules/npm/node_modules/make-fetch-happen"
+      ],
+      "fixAvailable": true
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "@npmcli/map-workspaces",
+        "@tufjs/models",
+        "@typescript-eslint/typescript-estree",
+        "glob",
+        "ignore-walk",
+        "libnpmdiff",
+        "npm"
+      ],
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/minimatch",
+        "node_modules/@typescript-eslint/parser/node_modules/minimatch",
+        "node_modules/@typescript-eslint/type-utils/node_modules/minimatch",
+        "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "node_modules/@typescript-eslint/utils/node_modules/minimatch",
+        "node_modules/jasmine/node_modules/minimatch",
+        "node_modules/npm/node_modules/minimatch",
+        "node_modules/semantic-release/node_modules/npm/node_modules/minimatch",
+        "node_modules/typescript-eslint/node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.79.0",
+        "isSemVerMajor": false
+      }
+    },
+    "mongodb": {
+      "name": "mongodb",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1252398,
+          "name": "mongodb",
+          "dependency": "mongodb",
+          "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
+          "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+          "severity": "critical",
+          "cwe": [
+            "CWE-180"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=3.3.3 <7.8.0"
+        },
+        {
+          "source": 1252399,
+          "name": "mongodb",
+          "dependency": "mongodb",
+          "title": "MongoDB Node.js driver timeout can expose other users’ database replies",
+          "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm",
+          "severity": "high",
+          "cwe": [
+            "CWE-226"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.8.0"
+        },
+        {
+          "source": 1252655,
+          "name": "mongodb",
+          "dependency": "mongodb",
+          "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
+          "url": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-923"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=6.7.0 <7.9.0"
+        }
+      ],
+      "effects": [
+        "@mongodb-js/mongodb-runner"
+      ],
+      "range": "3.3.3 - 7.9.0-dev.20261119.sha.37e6a04c",
+      "nodes": [
+        "node_modules/@mongodb-js/mongodb-runner/node_modules/mongodb",
+        "node_modules/mongodb"
+      ],
+      "fixAvailable": {
+        "name": "@mongodb-js/mongodb-runner",
+        "version": "8.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "node-forge": {
+      "name": "node-forge",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1246031,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: Ed25519 signature verification accepts small-order public keys",
+          "url": "https://github.com/advisories/GHSA-6889-vf6x-f3g5",
+          "severity": "low",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": "<=1.4.2"
+        },
+        {
+          "source": 1246032,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: TLS client crash on an unsupported ServerHello compression method",
+          "url": "https://github.com/advisories/GHSA-w4xr-hqv8-ch44",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=1.4.2"
+        },
+        {
+          "source": 1246034,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: TLS client crash on a handshake record received without a session",
+          "url": "https://github.com/advisories/GHSA-j8rw-jp99-435v",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-476"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=1.4.2"
+        },
+        {
+          "source": 1250778,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: ReDoS in forge.http response header and cookie trimming",
+          "url": "https://github.com/advisories/GHSA-6cv4-p8m7-4r25",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=0.1.2 <=1.4.2"
+        },
+        {
+          "source": 1251036,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+          "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
+          "severity": "low",
+          "cwe": [
+            "CWE-20",
+            "CWE-325"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": "<=1.4.3"
+        },
+        {
+          "source": 1254820,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: Certificates can be changed without invalidating their signature through another encoding",
+          "url": "https://github.com/advisories/GHSA-4f24-j528-49r3",
+          "severity": "low",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": "<1.5.0"
+        },
+        {
+          "source": 1254902,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
+          "url": "https://github.com/advisories/GHSA-v27q-xm59-5w47",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<=1.4.5"
+        },
+        {
+          "source": 1254936,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "Forge: Restrictions of an issuer in the CA store are not enforced by verifyCertificateChain()",
+          "url": "https://github.com/advisories/GHSA-j9p8-jr9h-jf4f",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-295"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<1.5.0"
+        },
+        {
+          "source": 1254938,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": " Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+          "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+          "severity": "high",
+          "cwe": [
+            "CWE-20",
+            "CWE-295"
+          ],
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": "<=1.4.5"
+        }
+      ],
+      "effects": [
+        "@parse/node-apn"
+      ],
+      "range": "<=1.4.6",
+      "nodes": [
+        "node_modules/node-forge"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "node-gyp": {
+      "name": "node-gyp",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "make-fetch-happen"
+      ],
+      "effects": [
+        "@npmcli/run-script",
+        "npm"
+      ],
+      "range": "10.0.0 - 11.5.0",
+      "nodes": [
+        "node_modules/npm/node_modules/node-gyp"
+      ],
+      "fixAvailable": true
+    },
+    "npm": {
+      "name": "npm",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/arborist",
+        "@npmcli/config",
+        "@npmcli/config",
+        "@npmcli/map-workspaces",
+        "@npmcli/map-workspaces",
+        "@npmcli/metavuln-calculator",
+        "@npmcli/package-json",
+        "@npmcli/run-script",
+        "@sigstore/tuf",
+        "cacache",
+        "glob",
+        "init-package-json",
+        "libnpmaccess",
+        "libnpmdiff",
+        "libnpmexec",
+        "libnpmexec",
+        "libnpmfund",
+        "libnpmhook",
+        "libnpmorg",
+        "libnpmpack",
+        "libnpmpack",
+        "libnpmpublish",
+        "libnpmpublish",
+        "libnpmsearch",
+        "libnpmteam",
+        "libnpmversion",
+        "make-fetch-happen",
+        "minimatch",
+        "node-gyp",
+        "npm-profile",
+        "npm-registry-fetch",
+        "pacote",
+        "pacote",
+        "semver",
+        "tar"
+      ],
+      "effects": [],
+      "range": ">=1.1.70",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm",
+        "node_modules/npm",
+        "node_modules/semantic-release/node_modules/npm"
+      ],
+      "fixAvailable": true
+    },
+    "npm-packlist": {
+      "name": "npm-packlist",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "ignore-walk"
+      ],
+      "effects": [
+        "pacote"
+      ],
+      "range": "8.0.1 - 10.0.4",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/npm-packlist",
+        "node_modules/npm/node_modules/npm-packlist",
+        "node_modules/semantic-release/node_modules/npm/node_modules/npm-packlist"
+      ],
+      "fixAvailable": true
+    },
+    "npm-profile": {
+      "name": "npm-profile",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "npm-registry-fetch"
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "9.0.0 - 11.0.1",
+      "nodes": [
+        "node_modules/npm/node_modules/npm-profile"
+      ],
+      "fixAvailable": true
+    },
+    "npm-registry-fetch": {
+      "name": "npm-registry-fetch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "make-fetch-happen"
+      ],
+      "effects": [
+        "libnpmaccess",
+        "libnpmhook",
+        "libnpmorg",
+        "libnpmpublish",
+        "libnpmsearch",
+        "libnpmteam",
+        "npm-profile",
+        "pacote"
+      ],
+      "range": "16.0.0 - 18.0.2",
+      "nodes": [
+        "node_modules/npm/node_modules/npm-registry-fetch"
+      ],
+      "fixAvailable": true
+    },
+    "nyc": {
+      "name": "nyc",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "istanbul-lib-processinfo"
+      ],
+      "effects": [],
+      "range": "15.0.0-alpha.0 - 17.1.0",
+      "nodes": [
+        "node_modules/nyc"
+      ],
+      "fixAvailable": {
+        "name": "nyc",
+        "version": "18.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "pacote": {
+      "name": "pacote",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@npmcli/package-json",
+        "@npmcli/run-script",
+        {
+          "source": 1146559,
+          "name": "pacote",
+          "dependency": "pacote",
+          "title": "pacote is vulnerable to Denial of Service (DoS) via the addGitSha function",
+          "url": "https://github.com/advisories/GHSA-w4pp-8pjf-rmxw",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.2.7 <21.5.1"
+        },
+        "cacache",
+        "npm-packlist",
+        "npm-registry-fetch",
+        "sigstore",
+        "sigstore"
+      ],
+      "effects": [
+        "@npmcli/arborist",
+        "@npmcli/metavuln-calculator",
+        "libnpmdiff",
+        "libnpmexec",
+        "libnpmpack",
+        "npm"
+      ],
+      "range": "11.2.7 - 21.5.3",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/pacote",
+        "node_modules/npm/node_modules/@npmcli/metavuln-calculator/node_modules/pacote",
+        "node_modules/npm/node_modules/pacote",
+        "node_modules/semantic-release/node_modules/npm/node_modules/pacote"
+      ],
+      "fixAvailable": true
+    },
+    "picomatch": {
+      "name": "picomatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1115551,
+          "name": "picomatch",
+          "dependency": "picomatch",
+          "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+          "url": "https://github.com/advisories/GHSA-3v7f-55p6-f55p",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": ">=4.0.0 <4.0.4"
+        },
+        {
+          "source": 1115554,
+          "name": "picomatch",
+          "dependency": "picomatch",
+          "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+          "url": "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0 <4.0.4"
+        }
+      ],
+      "effects": [],
+      "range": "4.0.0 - 4.0.3",
+      "nodes": [
+        "node_modules/npm/node_modules/picomatch"
+      ],
+      "fixAvailable": true
+    },
+    "postcss-selector-parser": {
+      "name": "postcss-selector-parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1153169,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "postcss-selector-parser allows denial of service through uncontrolled AST recursion",
+          "url": "https://github.com/advisories/GHSA-w9m9-85wc-3x92",
+          "severity": "low",
+          "cwe": [
+            "CWE-404"
+          ],
+          "cvss": {
+            "score": 4.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=7.1.0 <7.1.3"
+        },
+        {
+          "source": 1243380,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <7.1.6"
+        },
+        {
+          "source": 1254466,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <7.1.8"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.1.7",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/postcss-selector-parser",
+        "node_modules/npm/node_modules/postcss-selector-parser",
+        "node_modules/semantic-release/node_modules/npm/node_modules/postcss-selector-parser"
+      ],
+      "fixAvailable": true
+    },
+    "precinct": {
+      "name": "precinct",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "detective-typescript"
+      ],
+      "effects": [],
+      "range": "12.0.0 - 12.1.3",
+      "nodes": [
+        "node_modules/precinct"
+      ],
+      "fixAvailable": true
+    },
+    "promzard": {
+      "name": "promzard",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253802,
+          "name": "promzard",
+          "dependency": "promzard",
+          "title": "promzard context property names allow JavaScript code injection",
+          "url": "https://github.com/advisories/GHSA-fc4x-77cm-c82f",
+          "severity": "high",
+          "cwe": [
+            "CWE-94"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": "<=4.0.0"
+        }
+      ],
+      "effects": [
+        "init-package-json"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/promzard",
+        "node_modules/npm/node_modules/promzard",
+        "node_modules/semantic-release/node_modules/npm/node_modules/promzard"
+      ],
+      "fixAvailable": true
+    },
+    "retry-request": {
+      "name": "retry-request",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "teeny-request"
+      ],
+      "effects": [
+        "@google-cloud/storage",
+        "google-gax"
+      ],
+      "range": "7.0.0 - 7.0.2",
+      "nodes": [
+        "node_modules/retry-request"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "semver": {
+      "name": "semver",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1112918,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "semver vulnerable to Regular Expression Denial of Service",
+          "url": "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0-alpha <5.7.2"
+        },
+        {
+          "source": 1112922,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "semver vulnerable to Regular Expression Denial of Service",
+          "url": "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.0.0 <6.3.1"
+        },
+        {
+          "source": 1253088,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <7.8.6"
+        },
+        {
+          "source": 1253089,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.0.0 <6.3.2"
+        },
+        {
+          "source": 1253090,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<5.7.3"
+        }
+      ],
+      "effects": [
+        "npm"
+      ],
+      "range": "<=5.7.2 || 6.0.0 - 6.3.1 || 7.0.0 - 7.8.5",
+      "nodes": [
+        "node_modules/@babel/core/node_modules/semver",
+        "node_modules/@babel/eslint-parser/node_modules/semver",
+        "node_modules/@babel/helper-compilation-targets/node_modules/semver",
+        "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver",
+        "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver",
+        "node_modules/@babel/preset-env/node_modules/semver",
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/semver",
+        "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver",
+        "node_modules/caching-transform/node_modules/semver",
+        "node_modules/find-cache-dir/node_modules/semver",
+        "node_modules/istanbul-lib-report/node_modules/semver",
+        "node_modules/make-dir/node_modules/semver",
+        "node_modules/npm/node_modules/semver",
+        "node_modules/nyc/node_modules/semver",
+        "node_modules/semantic-release/node_modules/npm/node_modules/semver",
+        "node_modules/semver",
+        "node_modules/spawn-wrap/node_modules/semver"
+      ],
+      "fixAvailable": {
+        "name": "semver",
+        "version": "7.8.6",
+        "isSemVerMajor": false
+      }
+    },
+    "showdown": {
+      "name": "showdown",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1117038,
+          "name": "showdown",
+          "dependency": "showdown",
+          "title": "Showdown vulnerable to Regular Expression Denial of Service (ReDoS) in link/anchor parsing",
+          "url": "https://github.com/advisories/GHSA-rmmh-p597-ppvv",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674",
+            "CWE-777"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": "<=2.1.0"
+        },
+        {
+          "source": 1138814,
+          "name": "showdown",
+          "dependency": "showdown",
+          "title": "showdown metadata title handling allows cross-site scripting",
+          "url": "https://github.com/advisories/GHSA-cr32-g25g-vxjj",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": "<=2.1.0"
+        },
+        {
+          "source": 1138815,
+          "name": "showdown",
+          "dependency": "showdown",
+          "title": "showdown allows stored cross-site scripting through table header ID injection",
+          "url": "https://github.com/advisories/GHSA-22g5-r2x5-97cx",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": "<=2.1.0"
+        }
+      ],
+      "effects": [
+        "clean-jsdoc-theme"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/showdown"
+      ],
+      "fixAvailable": {
+        "name": "clean-jsdoc-theme",
+        "version": "5.5.1",
+        "isSemVerMajor": true
+      }
+    },
+    "sigstore": {
+      "name": "sigstore",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@sigstore/core",
+        "@sigstore/sign",
+        "@sigstore/tuf",
+        "@sigstore/verify",
+        {
+          "source": 1122163,
+          "name": "sigstore",
+          "dependency": "sigstore",
+          "title": "sigstore's `certificateOIDs` verification constraints are silently dropped and never enforced",
+          "url": "https://github.com/advisories/GHSA-52v5-jr5w-gjxr",
+          "severity": "high",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<=4.1.0"
+        }
+      ],
+      "effects": [
+        "libnpmpublish",
+        "pacote"
+      ],
+      "range": "<=4.1.1",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/sigstore",
+        "node_modules/npm/node_modules/sigstore",
+        "node_modules/semantic-release/node_modules/npm/node_modules/sigstore"
+      ],
+      "fixAvailable": true
+    },
+    "tar": {
+      "name": "tar",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251052,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "severity": "high",
+          "cwe": [
+            "CWE-667",
+            "CWE-696",
+            "CWE-911"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.22 <8.0.0"
+        },
+        {
+          "source": 1251100,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+          "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251101,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+          "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+          "severity": "high",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.5 <8.0.0"
+        },
+        {
+          "source": 1251102,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+          "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251103,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+          "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251104,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+          "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+          "severity": "high",
+          "cwe": [
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.22 <8.0.0"
+        },
+        {
+          "source": 1251105,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+          "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.5 <8.0.0"
+        },
+        {
+          "source": 1251106,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+          "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.5 <8.0.0"
+        },
+        {
+          "source": 1251107,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+          "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+          "severity": "high",
+          "cwe": [
+            "CWE-667",
+            "CWE-833"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.22 <8.0.0"
+        },
+        {
+          "source": 1251110,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+          "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+          "severity": "high",
+          "cwe": [
+            "CWE-158"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251111,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+          "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+          "severity": "high",
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.0 <8.0.0"
+        },
+        {
+          "source": 1251112,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+          "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+          "severity": "high",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251113,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+          "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <8.0.0"
+        },
+        {
+          "source": 1251114,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+          "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-93"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251115,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+          "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+          "severity": "high",
+          "cwe": [
+            "CWE-20",
+            "CWE-345"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251116,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+          "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+          "severity": "high",
+          "cwe": [
+            "CWE-401",
+            "CWE-407",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.2"
+        },
+        {
+          "source": 1251117,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+          "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-755"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.22 <8.0.0"
+        },
+        {
+          "source": 1251118,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+          "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+          "severity": "high",
+          "cwe": [
+            "CWE-1284"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.5.24"
+        },
+        {
+          "source": 1251319,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+          "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+          "severity": "high",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251320,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+          "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+          "severity": "high",
+          "cwe": [
+            "CWE-409",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251785,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1251786,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        },
+        {
+          "source": 1253684,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
+        }
+      ],
+      "effects": [
+        "@mongodb-js/mongodb-downloader",
+        "npm"
+      ],
+      "range": "<=8.0.1",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/tar",
+        "node_modules/npm/node_modules/tar",
+        "node_modules/semantic-release/node_modules/npm/node_modules/tar",
+        "node_modules/tar"
+      ],
+      "fixAvailable": true
+    },
+    "teeny-request": {
+      "name": "teeny-request",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "uuid"
+      ],
+      "effects": [
+        "@google-cloud/storage",
+        "retry-request"
+      ],
+      "range": "3.9.1 - 9.0.0",
+      "nodes": [
+        "node_modules/teeny-request"
+      ],
+      "fixAvailable": {
+        "name": "@parse/push-adapter",
+        "version": "3.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "tuf-js": {
+      "name": "tuf-js",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@tufjs/models",
+        "make-fetch-happen"
+      ],
+      "effects": [
+        "@sigstore/tuf"
+      ],
+      "range": "1.1.2 - 6.0.2",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/tuf-js",
+        "node_modules/npm/node_modules/tuf-js",
+        "node_modules/semantic-release/node_modules/npm/node_modules/tuf-js"
+      ],
+      "fixAvailable": true
+    },
+    "typescript-eslint": {
+      "name": "typescript-eslint",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [],
+      "range": "<=8.72.2",
+      "nodes": [
+        "node_modules/typescript-eslint"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.79.0",
+        "isSemVerMajor": false
+      }
+    },
+    "underscore": {
+      "name": "underscore",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1117689,
+          "name": "underscore",
+          "dependency": "underscore",
+          "title": "Underscore has unlimited recursion in _.flatten and _.isEqual, potential for DoS attack",
+          "url": "https://github.com/advisories/GHSA-qpx9-hpmf-5gmw",
+          "severity": "high",
+          "cwe": [
+            "CWE-674",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=1.13.7"
+        }
+      ],
+      "effects": [],
+      "range": "<=1.13.7",
+      "nodes": [
+        "node_modules/underscore"
+      ],
+      "fixAvailable": true
+    },
+    "undici": {
+      "name": "undici",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1239934,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to Denial of Service via unhandled error in WebSocket permessage-deflate decompression",
+          "url": "https://github.com/advisories/GHSA-3wwx-pv8p-q78v",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.25.0 <6.28.1"
+        },
+        {
+          "source": 1240039,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to downstream response splitting via retry interceptor",
+          "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
+          "severity": "low",
+          "cwe": [
+            "CWE-444"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": "<6.28.1"
+        },
+        {
+          "source": 1240042,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+          "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-252"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.7.0 <6.28.1"
+        },
+        {
+          "source": 1243079,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+          "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.5.0 <6.29.1"
+        },
+        {
+          "source": 1243114,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+          "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-459"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.23.0 <6.29.1"
+        },
+        {
+          "source": 1243476,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+          "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+          "severity": "high",
+          "cwe": [
+            "CWE-295"
+          ],
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=4.0.0 <6.29.1"
+        },
+        {
+          "source": 1243479,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+          "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-617"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.2.1 <6.29.1"
+        },
+        {
+          "source": 1243482,
+          "name": "undici",
+          "dependency": "undici",
+          "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+          "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=5.15.0 <6.29.1"
+        }
+      ],
+      "effects": [],
+      "range": "<=6.29.0",
+      "nodes": [
+        "node_modules/@semantic-release/npm/node_modules/npm/node_modules/undici",
+        "node_modules/semantic-release/node_modules/npm/node_modules/undici"
+      ],
+      "fixAvailable": true
+    },
+    "uuid": {
+      "name": "uuid",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1119441,
+          "name": "uuid",
+          "dependency": "uuid",
+          "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+          "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-787",
+            "CWE-1285"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<11.1.1"
+        }
+      ],
+      "effects": [
+        "gaxios",
+        "google-gax",
+        "istanbul-lib-processinfo",
+        "teeny-request"
+      ],
+      "range": "<11.1.1",
+      "nodes": [
+        "node_modules/gaxios/node_modules/uuid",
+        "node_modules/google-gax/node_modules/uuid",
+        "node_modules/istanbul-lib-processinfo/node_modules/uuid",
+        "node_modules/teeny-request/node_modules/uuid"
+      ],
+      "fixAvailable": {
+        "name": "nyc",
+        "version": "18.0.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 54,
+      "high": 22,
+      "critical": 3,
+      "total": 80
+    },
+    "dependencies": {
+      "prod": 370,
+      "dev": 1621,
+      "optional": 123,
+      "peer": 2,
+      "peerOptional": 0,
+      "total": 2097
+    }
+  }
+}

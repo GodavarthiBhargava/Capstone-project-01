@@ -1,0 +1,1287 @@
+{
+  "started_at": "2026-12-29T23:53:50+05:30",
+  "runs": [
+    {
+      "started_at": "2026-12-29T23:53:50+05:30"
+    }
+  ],
+  "downloads": [
+    {
+      "what": "image aquasec/trivy:0.75.0",
+      "attempt": 1,
+      "at": "2026-12-29T23:53:52+05:30",
+      "ok": true
+    },
+    {
+      "what": "image semgrep/semgrep:1.177.0",
+      "attempt": 1,
+      "at": "2026-12-29T23:53:52+05:30",
+      "ok": true
+    },
+    {
+      "what": "image trufflesecurity/trufflehog:3.101.0",
+      "attempt": 1,
+      "at": "2026-12-29T23:53:53+05:30",
+      "ok": true
+    },
+    {
+      "what": "image bkimminich/juice-shop:v20.2.0",
+      "attempt": 1,
+      "at": "2026-12-29T23:53:53+05:30",
+      "ok": true
+    },
+    {
+      "what": "clone juice-shop",
+      "attempt": 1,
+      "at": "2026-12-29T23:53:53+05:30",
+      "ok": true
+    },
+    {
+      "what": "image louislam/uptime-kuma:2.5.13",
+      "attempt": 1,
+      "at": "2026-12-29T23:54:01+05:30",
+      "ok": true
+    },
+    {
+      "what": "clone uptime-kuma",
+      "attempt": 1,
+      "at": "2026-12-29T23:56:07+05:30",
+      "ok": true
+    },
+    {
+      "what": "image parseplatform/parse-server:9.12.0",
+      "attempt": 1,
+      "at": "2026-12-29T23:56:11+05:30",
+      "ok": true
+    },
+    {
+      "what": "clone parse-server",
+      "attempt": 1,
+      "at": "2026-12-29T23:56:48+05:30",
+      "ok": true
+    },
+    {
+      "what": "image nightscout/cgm-remote-monitor:15.0.9",
+      "attempt": 1,
+      "at": "2026-12-29T23:56:51+05:30",
+      "ok": true
+    },
+    {
+      "what": "clone nightscout",
+      "attempt": 1,
+      "at": "2026-12-29T23:57:23+05:30",
+      "ok": true
+    },
+    {
+      "what": "trivy database",
+      "attempt": 1,
+      "at": "2026-12-29T23:57:27+05:30",
+      "ok": true
+    }
+  ],
+  "discarded_attempts": [],
+  "tools": {
+    "python": "3.13.5",
+    "commands": [
+      {
+        "step": "git version",
+        "command": [
+          "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:53:50+05:30",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "node version",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.EXE",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:53:50+05:30",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "npm version",
+        "command": [
+          "C:\\Program Files\\nodejs\\npm.CMD",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:53:50+05:30",
+        "exit_code": 0,
+        "duration_seconds": 1.6
+      },
+      {
+        "step": "docker version",
+        "command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:53:52+05:30",
+        "exit_code": 0,
+        "duration_seconds": 0.1
+      },
+      {
+        "step": "trivy version",
+        "command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+          "run",
+          "--rm",
+          "aquasec/trivy:0.75.0",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:57:59+05:30",
+        "exit_code": 0,
+        "duration_seconds": 1.6
+      },
+      {
+        "step": "semgrep version",
+        "command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+          "run",
+          "--rm",
+          "semgrep/semgrep:1.177.0",
+          "semgrep",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:58:01+05:30",
+        "exit_code": 0,
+        "duration_seconds": 12.4
+      },
+      {
+        "step": "trufflehog version",
+        "command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+          "run",
+          "--rm",
+          "trufflesecurity/trufflehog:3.101.0",
+          "--version"
+        ],
+        "cwd": "E:\\Capstone-project-01",
+        "started_at": "2026-12-29T23:58:13+05:30",
+        "exit_code": 0,
+        "duration_seconds": 3.6
+      }
+    ],
+    "git": "git version 2.47.1.windows.1",
+    "node": "v22.12.0",
+    "npm": "11.2.0",
+    "docker": "Docker version 28.5.1, build e180ab8",
+    "image_digests": {
+      "aquasec/trivy:0.75.0": [
+        "aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
+      ],
+      "semgrep/semgrep:1.177.0": [
+        "semgrep/semgrep@sha256:acaac22ffc7b7cc5926de0751b223bce0b2491c33d18422fa72f632c78d81198"
+      ],
+      "trufflesecurity/trufflehog:3.101.0": [
+        "trufflesecurity/trufflehog@sha256:690ced359cf0dbb746e191ec3e418e0624aeb7af919944128137ce5220e0bdbf"
+      ]
+    },
+    "trivy": "Version: 0.75.0",
+    "semgrep": "1.177.0",
+    "trufflehog": "trufflehog 3.101.0"
+  },
+  "apps": {
+    "juice-shop": {
+      "repo": "https://github.com/juice-shop/juice-shop",
+      "tag": "v20.2.0",
+      "image": "bkimminich/juice-shop:v20.2.0",
+      "status": "complete",
+      "image_digests": [
+        "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b"
+      ],
+      "commands": [
+        {
+          "step": "commit",
+          "command": [
+            "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+            "-C",
+            "E:\\Capstone-project-01\\workspace\\study\\juice-shop",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-29T23:58:17+05:30",
+          "exit_code": 0,
+          "duration_seconds": 0.1
+        },
+        {
+          "step": "trivy",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock",
+            "--mount",
+            "type=volume,source=study-trivy-cache,target=/root/.cache",
+            "-e",
+            "TRIVY_TIMEOUT=30m",
+            "aquasec/trivy:0.75.0",
+            "image",
+            "--format",
+            "json",
+            "--scanners",
+            "vuln,secret",
+            "--skip-db-update",
+            "bkimminich/juice-shop:v20.2.0"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-29T23:58:17+05:30",
+          "exit_code": 0,
+          "duration_seconds": 29.6
+        },
+        {
+          "step": "npm lockfile",
+          "command": [
+            "C:\\Program Files\\nodejs\\npm.CMD",
+            "install",
+            "--package-lock-only",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--legacy-peer-deps"
+          ],
+          "cwd": "E:\\Capstone-project-01\\workspace\\study\\_npm\\juice-shop",
+          "started_at": "2026-12-29T23:58:51+05:30",
+          "exit_code": 0,
+          "duration_seconds": 90.1
+        },
+        {
+          "step": "npm audit",
+          "command": [
+            "C:\\Program Files\\nodejs\\npm.CMD",
+            "audit",
+            "--package-lock-only",
+            "--json"
+          ],
+          "cwd": "E:\\Capstone-project-01\\workspace\\study\\_npm\\juice-shop",
+          "started_at": "2026-12-30T00:00:21+05:30",
+          "exit_code": 1,
+          "duration_seconds": 11.4
+        },
+        {
+          "step": "semgrep",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\juice-shop,target=/src,readonly",
+            "semgrep/semgrep:1.177.0",
+            "semgrep",
+            "scan",
+            "--config",
+            "p/default",
+            "--json",
+            "--quiet",
+            "--metrics",
+            "off",
+            "--no-git-ignore",
+            "--exclude",
+            "node_modules",
+            "--exclude",
+            "dist",
+            "--exclude",
+            "build",
+            "/src"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:00:32+05:30",
+          "exit_code": 0,
+          "duration_seconds": 268.2
+        },
+        {
+          "step": "trufflehog",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\juice-shop,target=/src,readonly",
+            "trufflesecurity/trufflehog:3.101.0",
+            "filesystem",
+            "/src",
+            "--json",
+            "--no-update",
+            "--no-verification"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:05:01+05:30",
+          "exit_code": 0,
+          "duration_seconds": 16.7
+        }
+      ],
+      "commit": "5658473cf8814459bf89000ce373b20ed0b4eb37",
+      "own_scanner_config": [],
+      "trivy_scanned_digests": [
+        "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b"
+      ],
+      "files": {
+        "scans/study/juice-shop/raw/trivy.json": {
+          "bytes": 1615780,
+          "sha256": "135a04ed8469231db62e0b0b47342ce1f62ef1b1756445e4bf16fde119549f5b"
+        },
+        "scans/study/juice-shop/package-lock.generated.json": {
+          "bytes": 613776,
+          "sha256": "36dcc07a823971a040fa5cb3328de5894d3526002a5ec5e96e978ce1ed030570"
+        },
+        "scans/study/juice-shop/raw/npm-audit.json": {
+          "bytes": 76929,
+          "sha256": "4427b3a8d07498d9282e9777c95ce7d59c0ada50237c4f210eec0fd8221d3c4a"
+        },
+        "scans/study/juice-shop/raw/semgrep.json": {
+          "bytes": 216831,
+          "sha256": "27ab43dcb9d7299907c1c85e10c3e9ce68258a27457dde9fbd0213007b17f867"
+        },
+        "scans/study/juice-shop/raw/trufflehog.json": {
+          "bytes": 5409,
+          "sha256": "7219fea3b8a302842f6cb625fdabc9307468ab82c29226167a7fea302876872f"
+        }
+      },
+      "trivy_db_updated_at": "2026-12-29T13:11:29.613541533Z",
+      "lockfile_generated": true,
+      "attempts": [
+        {
+          "what": "npm lockfile",
+          "attempt": 1,
+          "at": "2026-12-29T23:58:51+05:30",
+          "ok": true
+        },
+        {
+          "what": "npm audit",
+          "attempt": 1,
+          "at": "2026-12-30T00:00:21+05:30",
+          "ok": true
+        },
+        {
+          "what": "semgrep",
+          "attempt": 1,
+          "at": "2026-12-30T00:00:32+05:30",
+          "ok": true
+        }
+      ],
+      "semgrep_files_scanned": 1027,
+      "semgrep_errors_reported": 53,
+      "trufflehog_findings": 6,
+      "trufflehog_extra_secret_copies_removed": 6
+    },
+    "uptime-kuma": {
+      "repo": "https://github.com/louislam/uptime-kuma",
+      "tag": "2.5.13",
+      "image": "louislam/uptime-kuma:2.5.13",
+      "status": "complete",
+      "image_digests": [
+        "louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e"
+      ],
+      "commands": [
+        {
+          "step": "commit",
+          "command": [
+            "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+            "-C",
+            "E:\\Capstone-project-01\\workspace\\study\\uptime-kuma",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:05:17+05:30",
+          "exit_code": 0,
+          "duration_seconds": 0.1
+        },
+        {
+          "step": "trivy",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock",
+            "--mount",
+            "type=volume,source=study-trivy-cache,target=/root/.cache",
+            "-e",
+            "TRIVY_TIMEOUT=30m",
+            "aquasec/trivy:0.75.0",
+            "image",
+            "--format",
+            "json",
+            "--scanners",
+            "vuln,secret",
+            "--skip-db-update",
+            "louislam/uptime-kuma:2.5.13"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:05:17+05:30",
+          "exit_code": 0,
+          "duration_seconds": 123.4
+        },
+        {
+          "step": "npm audit",
+          "command": [
+            "C:\\Program Files\\nodejs\\npm.CMD",
+            "audit",
+            "--package-lock-only",
+            "--json"
+          ],
+          "cwd": "E:\\Capstone-project-01\\workspace\\study\\_npm\\uptime-kuma",
+          "started_at": "2026-12-30T00:07:25+05:30",
+          "exit_code": 1,
+          "duration_seconds": 155.4
+        },
+        {
+          "step": "semgrep",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\uptime-kuma,target=/src,readonly",
+            "semgrep/semgrep:1.177.0",
+            "semgrep",
+            "scan",
+            "--config",
+            "p/default",
+            "--json",
+            "--quiet",
+            "--metrics",
+            "off",
+            "--no-git-ignore",
+            "--exclude",
+            "node_modules",
+            "--exclude",
+            "dist",
+            "--exclude",
+            "build",
+            "/src"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:10:01+05:30",
+          "exit_code": 0,
+          "duration_seconds": 195.6
+        },
+        {
+          "step": "trufflehog",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\uptime-kuma,target=/src,readonly",
+            "trufflesecurity/trufflehog:3.101.0",
+            "filesystem",
+            "/src",
+            "--json",
+            "--no-update",
+            "--no-verification"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:13:16+05:30",
+          "exit_code": 0,
+          "duration_seconds": 9.4
+        }
+      ],
+      "commit": "949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05",
+      "own_scanner_config": [],
+      "trivy_scanned_digests": [
+        "louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e"
+      ],
+      "files": {
+        "scans/study/uptime-kuma/raw/trivy.json": {
+          "bytes": 13630402,
+          "sha256": "fc97ec2b17d8783205ddbb2e033e75ef6e2b28945a699e5b66253cfd43db8c62"
+        },
+        "scans/study/uptime-kuma/raw/npm-audit.json": {
+          "bytes": 125009,
+          "sha256": "54f4632ae0bba269447cd47f144d86fe255afc24b62dc47d2867c59329035137"
+        },
+        "scans/study/uptime-kuma/raw/semgrep.json": {
+          "bytes": 145593,
+          "sha256": "ba53eae03fab076d7bbd97c949d7c876cccda655bedaff2c02012b55a73faa87"
+        },
+        "scans/study/uptime-kuma/raw/trufflehog.json": {
+          "bytes": 2817,
+          "sha256": "6b483170d142532ff8edf3990be16c55619d90d693be645cad66a55c4e161b96"
+        }
+      },
+      "trivy_db_updated_at": "2026-12-29T13:11:29.613541533Z",
+      "lockfile_generated": false,
+      "attempts": [
+        {
+          "what": "npm audit",
+          "attempt": 1,
+          "at": "2026-12-30T00:07:25+05:30",
+          "ok": true
+        },
+        {
+          "what": "semgrep",
+          "attempt": 1,
+          "at": "2026-12-30T00:10:01+05:30",
+          "ok": true
+        }
+      ],
+      "semgrep_files_scanned": 734,
+      "semgrep_errors_reported": 18,
+      "trufflehog_findings": 3,
+      "trufflehog_extra_secret_copies_removed": 3
+    },
+    "parse-server": {
+      "repo": "https://github.com/parse-community/parse-server",
+      "tag": "9.12.0",
+      "image": "parseplatform/parse-server:9.12.0",
+      "status": "complete",
+      "image_digests": [
+        "parseplatform/parse-server@sha256:27b4ef61777b66f07eb80184f5910e1be4812a85f04ba73defcddb66eb162166"
+      ],
+      "commands": [
+        {
+          "step": "commit",
+          "command": [
+            "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+            "-C",
+            "E:\\Capstone-project-01\\workspace\\study\\parse-server",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:13:26+05:30",
+          "exit_code": 0,
+          "duration_seconds": 0.1
+        },
+        {
+          "step": "trivy",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock",
+            "--mount",
+            "type=volume,source=study-trivy-cache,target=/root/.cache",
+            "-e",
+            "TRIVY_TIMEOUT=30m",
+            "aquasec/trivy:0.75.0",
+            "image",
+            "--format",
+            "json",
+            "--scanners",
+            "vuln,secret",
+            "--skip-db-update",
+            "parseplatform/parse-server:9.12.0"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:13:26+05:30",
+          "exit_code": 0,
+          "duration_seconds": 27.0
+        },
+        {
+          "step": "npm audit",
+          "command": [
+            "C:\\Program Files\\nodejs\\npm.CMD",
+            "audit",
+            "--package-lock-only",
+            "--json"
+          ],
+          "cwd": "E:\\Capstone-project-01\\workspace\\study\\_npm\\parse-server",
+          "started_at": "2026-12-30T00:13:55+05:30",
+          "exit_code": 1,
+          "duration_seconds": 123.5
+        },
+        {
+          "step": "semgrep",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\parse-server,target=/src,readonly",
+            "semgrep/semgrep:1.177.0",
+            "semgrep",
+            "scan",
+            "--config",
+            "p/default",
+            "--json",
+            "--quiet",
+            "--metrics",
+            "off",
+            "--no-git-ignore",
+            "--exclude",
+            "node_modules",
+            "--exclude",
+            "dist",
+            "--exclude",
+            "build",
+            "/src"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:15:59+05:30",
+          "exit_code": 0,
+          "duration_seconds": 198.4
+        },
+        {
+          "step": "trufflehog",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\parse-server,target=/src,readonly",
+            "trufflesecurity/trufflehog:3.101.0",
+            "filesystem",
+            "/src",
+            "--json",
+            "--no-update",
+            "--no-verification"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:19:17+05:30",
+          "exit_code": 0,
+          "duration_seconds": 5.4
+        }
+      ],
+      "commit": "3403fb28e75296fd107e7d47d2d554f46e7fd665",
+      "own_scanner_config": [],
+      "trivy_scanned_digests": [
+        "parseplatform/parse-server@sha256:27b4ef61777b66f07eb80184f5910e1be4812a85f04ba73defcddb66eb162166"
+      ],
+      "files": {
+        "scans/study/parse-server/raw/trivy.json": {
+          "bytes": 820815,
+          "sha256": "5c7971c7237aa3d404be73e1839b50607fde0a8a77fa3da239f6a29c9f378502"
+        },
+        "scans/study/parse-server/raw/npm-audit.json": {
+          "bytes": 91438,
+          "sha256": "620725866fa98385362d9d37243b4b398e0ee67079d0164a715f1814772cd181"
+        },
+        "scans/study/parse-server/raw/semgrep.json": {
+          "bytes": 290243,
+          "sha256": "f606c19bd67e0efbbf027eb4460ebbed4a90ad315d3e020b7afc6e49489cab72"
+        },
+        "scans/study/parse-server/raw/trufflehog.json": {
+          "bytes": 8971,
+          "sha256": "2f17f4d240fabe693cebda14bceed03a500ea05f165d42d95e7425e531dc5164"
+        }
+      },
+      "trivy_db_updated_at": "2026-12-29T13:11:29.613541533Z",
+      "lockfile_generated": false,
+      "attempts": [
+        {
+          "what": "npm audit",
+          "attempt": 1,
+          "at": "2026-12-30T00:13:55+05:30",
+          "ok": true
+        },
+        {
+          "what": "semgrep",
+          "attempt": 1,
+          "at": "2026-12-30T00:15:59+05:30",
+          "ok": true
+        }
+      ],
+      "semgrep_files_scanned": 485,
+      "semgrep_errors_reported": 24,
+      "trufflehog_findings": 9,
+      "trufflehog_extra_secret_copies_removed": 12
+    },
+    "nightscout": {
+      "repo": "https://github.com/nightscout/cgm-remote-monitor",
+      "tag": "v15.0.9",
+      "image": "nightscout/cgm-remote-monitor:15.0.9",
+      "status": "complete",
+      "image_digests": [
+        "nightscout/cgm-remote-monitor@sha256:28ec928271a293745724f934df2ed9f2cddaf66442de734c2780662171b611a2"
+      ],
+      "commands": [
+        {
+          "step": "commit",
+          "command": [
+            "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+            "-C",
+            "E:\\Capstone-project-01\\workspace\\study\\nightscout",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:19:23+05:30",
+          "exit_code": 0,
+          "duration_seconds": 0.0
+        },
+        {
+          "step": "trivy",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock",
+            "--mount",
+            "type=volume,source=study-trivy-cache,target=/root/.cache",
+            "-e",
+            "TRIVY_TIMEOUT=30m",
+            "aquasec/trivy:0.75.0",
+            "image",
+            "--format",
+            "json",
+            "--scanners",
+            "vuln,secret",
+            "--skip-db-update",
+            "nightscout/cgm-remote-monitor:15.0.9"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:19:23+05:30",
+          "exit_code": 0,
+          "duration_seconds": 22.9
+        },
+        {
+          "step": "npm audit",
+          "command": [
+            "C:\\Program Files\\nodejs\\npm.CMD",
+            "audit",
+            "--package-lock-only",
+            "--json"
+          ],
+          "cwd": "E:\\Capstone-project-01\\workspace\\study\\_npm\\nightscout",
+          "started_at": "2026-12-30T00:19:48+05:30",
+          "exit_code": 1,
+          "duration_seconds": 10.2
+        },
+        {
+          "step": "semgrep",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\nightscout,target=/src,readonly",
+            "semgrep/semgrep:1.177.0",
+            "semgrep",
+            "scan",
+            "--config",
+            "p/default",
+            "--json",
+            "--quiet",
+            "--metrics",
+            "off",
+            "--no-git-ignore",
+            "--exclude",
+            "node_modules",
+            "--exclude",
+            "dist",
+            "--exclude",
+            "build",
+            "/src"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:19:58+05:30",
+          "exit_code": 0,
+          "duration_seconds": 133.6
+        },
+        {
+          "step": "trufflehog",
+          "command": [
+            "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+            "run",
+            "--rm",
+            "--mount",
+            "type=bind,source=E:\\Capstone-project-01\\workspace\\study\\nightscout,target=/src,readonly",
+            "trufflesecurity/trufflehog:3.101.0",
+            "filesystem",
+            "/src",
+            "--json",
+            "--no-update",
+            "--no-verification"
+          ],
+          "cwd": "E:\\Capstone-project-01",
+          "started_at": "2026-12-30T00:22:12+05:30",
+          "exit_code": 0,
+          "duration_seconds": 9.4
+        }
+      ],
+      "commit": "c6a0d8ed65637bc90d3090e6e7a0f752041c57fd",
+      "own_scanner_config": [],
+      "trivy_scanned_digests": [
+        "nightscout/cgm-remote-monitor@sha256:28ec928271a293745724f934df2ed9f2cddaf66442de734c2780662171b611a2"
+      ],
+      "files": {
+        "scans/study/nightscout/raw/trivy.json": {
+          "bytes": 1177983,
+          "sha256": "f2898f57291b25d5491883567929ecd6ca0d275f07202726a1f3c22129c94417"
+        },
+        "scans/study/nightscout/raw/npm-audit.json": {
+          "bytes": 58932,
+          "sha256": "9e598970337cba31b721a55dde4776fbd8652f540e5eba24994729c0d673077b"
+        },
+        "scans/study/nightscout/raw/semgrep.json": {
+          "bytes": 187493,
+          "sha256": "7c2e8c5c3ccf9261d0ded1273d864344b8cfb71a1bd0f2ed702225c0c82795fe"
+        },
+        "scans/study/nightscout/raw/trufflehog.json": {
+          "bytes": 6248,
+          "sha256": "891b983fc2564a4e66de4d8400db53162a52c10c34ba9e080c09d8b26e0214ba"
+        }
+      },
+      "trivy_db_updated_at": "2026-12-29T13:11:29.613541533Z",
+      "lockfile_generated": false,
+      "attempts": [
+        {
+          "what": "npm audit",
+          "attempt": 1,
+          "at": "2026-12-30T00:19:48+05:30",
+          "ok": true
+        },
+        {
+          "what": "semgrep",
+          "attempt": 1,
+          "at": "2026-12-30T00:19:58+05:30",
+          "ok": true
+        }
+      ],
+      "semgrep_files_scanned": 486,
+      "semgrep_errors_reported": 15,
+      "trufflehog_findings": 7,
+      "trufflehog_extra_secret_copies_removed": 12
+    }
+  },
+  "status": "complete",
+  "commands": [
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "aquasec/trivy:0.75.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:52+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.2
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "aquasec/trivy:0.75.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:52+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.2
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "semgrep/semgrep:1.177.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:52+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.2
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "semgrep/semgrep:1.177.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:52+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.2
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "trufflesecurity/trufflehog:3.101.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "trufflesecurity/trufflehog:3.101.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "bkimminich/juice-shop:v20.2.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "bkimminich/juice-shop:v20.2.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "git clone",
+      "command": [
+        "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.longpaths=true",
+        "clone",
+        "--depth",
+        "1",
+        "--branch",
+        "v20.2.0",
+        "https://github.com/juice-shop/juice-shop",
+        "E:\\Capstone-project-01\\workspace\\study\\juice-shop"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:53:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 8.0
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "louislam/uptime-kuma:2.5.13"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:54:01+05:30",
+      "exit_code": 1,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "docker pull",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "pull",
+        "louislam/uptime-kuma:2.5.13"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:54:01+05:30",
+      "exit_code": 0,
+      "duration_seconds": 125.3
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "louislam/uptime-kuma:2.5.13"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:07+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "git clone",
+      "command": [
+        "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.longpaths=true",
+        "clone",
+        "--depth",
+        "1",
+        "--branch",
+        "2.5.13",
+        "https://github.com/louislam/uptime-kuma",
+        "E:\\Capstone-project-01\\workspace\\study\\uptime-kuma"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:07+05:30",
+      "exit_code": 0,
+      "duration_seconds": 4.6
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "parseplatform/parse-server:9.12.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:11+05:30",
+      "exit_code": 1,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "docker pull",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "pull",
+        "parseplatform/parse-server:9.12.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:11+05:30",
+      "exit_code": 0,
+      "duration_seconds": 36.3
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "parseplatform/parse-server:9.12.0"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:48+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "git clone",
+      "command": [
+        "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.longpaths=true",
+        "clone",
+        "--depth",
+        "1",
+        "--branch",
+        "9.12.0",
+        "https://github.com/parse-community/parse-server",
+        "E:\\Capstone-project-01\\workspace\\study\\parse-server"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:48+05:30",
+      "exit_code": 0,
+      "duration_seconds": 2.8
+    },
+    {
+      "step": "image present?",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "nightscout/cgm-remote-monitor:15.0.9"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:51+05:30",
+      "exit_code": 1,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "docker pull",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "pull",
+        "nightscout/cgm-remote-monitor:15.0.9"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:56:51+05:30",
+      "exit_code": 0,
+      "duration_seconds": 32.5
+    },
+    {
+      "step": "image digest",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "nightscout/cgm-remote-monitor:15.0.9"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:57:23+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.1
+    },
+    {
+      "step": "git clone",
+      "command": [
+        "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.longpaths=true",
+        "clone",
+        "--depth",
+        "1",
+        "--branch",
+        "v15.0.9",
+        "https://github.com/nightscout/cgm-remote-monitor",
+        "E:\\Capstone-project-01\\workspace\\study\\nightscout"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:57:23+05:30",
+      "exit_code": 0,
+      "duration_seconds": 4.1
+    },
+    {
+      "step": "trivy db download",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "image",
+        "--download-db-only"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:57:27+05:30",
+      "exit_code": 0,
+      "duration_seconds": 30.9
+    },
+    {
+      "step": "trivy db version",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:57:58+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.9
+    },
+    {
+      "step": "trivy db version",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-29T23:58:47+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.8
+    },
+    {
+      "step": "trivy db version",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-30T00:07:21+05:30",
+      "exit_code": 0,
+      "duration_seconds": 1.6
+    },
+    {
+      "step": "trivy db version",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-30T00:13:53+05:30",
+      "exit_code": 0,
+      "duration_seconds": 1.0
+    },
+    {
+      "step": "trivy db version",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "run",
+        "--rm",
+        "--mount",
+        "type=volume,source=study-trivy-cache,target=/root/.cache",
+        "aquasec/trivy:0.75.0",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": "E:\\Capstone-project-01",
+      "started_at": "2026-12-30T00:19:46+05:30",
+      "exit_code": 0,
+      "duration_seconds": 0.8
+    }
+  ],
+  "trivy_db": {
+    "source": "default (mirror.gcr.io)",
+    "Version": 2,
+    "NextUpdate": "2026-12-30T13:11:29.613541102Z",
+    "UpdatedAt": "2026-12-29T13:11:29.613541533Z",
+    "DownloadedAt": "2026-12-29T18:27:59.918449Z"
+  },
+  "finished_at": "2026-12-30T00:22:22+05:30"
+}
