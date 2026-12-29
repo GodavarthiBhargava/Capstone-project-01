@@ -1,0 +1,1086 @@
+{
+  "chosen": {
+    "text": {
+      "max_features": 5000,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    "model": {
+      "kind": "forest",
+      "min_samples_leaf": 5,
+      "class_weight": null
+    },
+    "validation_ap": 0.09732
+  },
+  "validation_share_of_positives": 0.00544,
+  "remove_patterns": [
+    "\\bin[- ]the[- ]wild\\b",
+    "\\bknown[- ]exploited\\b",
+    "\\bactively\\b.{0,30}\\bexploit",
+    "\\bexploit\\w*\\b.{0,40}\\bactively\\b",
+    "\\b(has|have|had) (already )?been\\b.{0,30}\\bexploited\\b",
+    "\\b(is|are|was|were) (currently )?being exploited\\b",
+    "\\b(was|were) exploited\\b",
+    "\\bexploited in (19|20)\\d\\d\\b",
+    "\\bexploitation\\b.{0,60}\\b(observed|reported|detected|seen|confirmed|occurr)",
+    "\\b(observed|reported|detected|seen|aware)\\b.{0,80}\\bexploit(ed|ation|ing)\\b",
+    "\\battacks?\\b.{0,40}\\b(observed|reported|detected|seen)\\b",
+    "\\bCISA\\b",
+    "\\bKEV\\b",
+    "\\bzero[- ]day\\b",
+    "\\b0[- ]day\\b",
+    "\\bshadowserver\\b"
+  ],
+  "features": 5284,
+  "checks": {
+    "splits": {
+      "cve_in_two_splits": 0,
+      "dates_inside_split": true,
+      "record_fields": [
+        "cvss",
+        "cwes",
+        "description",
+        "id",
+        "published"
+      ]
+    },
+    "features": {
+      "columns_of_another_kind": [],
+      "columns_naming_exploitation": [
+        "word:exploit",
+        "word:exploitability",
+        "word:exploitable",
+        "word:exploitation",
+        "word:exploited",
+        "word:exploiting",
+        "word:exploits"
+      ]
+    },
+    "shuffled_labels": {
+      "average_precision": [
+        0.00622,
+        0.00664,
+        0.00717,
+        0.01035,
+        0.00496
+      ],
+      "mean": 0.00707,
+      "share_of_positives": 0.00544
+    },
+    "strongest_features": [
+      {
+        "feature": "word:security",
+        "weight": 0.0158,
+        "share_of_validation_exploited": 0.175,
+        "share_of_validation_other": 0.044
+      },
+      {
+        "feature": "word:ipados",
+        "weight": 0.0148,
+        "share_of_validation_exploited": 0.125,
+        "share_of_validation_other": 0.009
+      },
+      {
+        "feature": "word:feature",
+        "weight": 0.014,
+        "share_of_validation_exploited": 0.125,
+        "share_of_validation_other": 0.017
+      },
+      {
+        "feature": "word:bypass",
+        "weight": 0.0137,
+        "share_of_validation_exploited": 0.163,
+        "share_of_validation_other": 0.038
+      },
+      {
+        "feature": "word:ios",
+        "weight": 0.0133,
+        "share_of_validation_exploited": 0.15,
+        "share_of_validation_other": 0.011
+      },
+      {
+        "feature": "word:safari",
+        "weight": 0.0104,
+        "share_of_validation_exploited": 0.038,
+        "share_of_validation_other": 0.002
+      },
+      {
+        "feature": "word:older",
+        "weight": 0.0093,
+        "share_of_validation_exploited": 0.013,
+        "share_of_validation_other": 0.002
+      },
+      {
+        "feature": "word:elevation",
+        "weight": 0.0093,
+        "share_of_validation_exploited": 0.075,
+        "share_of_validation_other": 0.01
+      },
+      {
+        "feature": "word:usg",
+        "weight": 0.0092,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:zcs",
+        "weight": 0.0088,
+        "share_of_validation_exploited": 0.013,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:appliances",
+        "weight": 0.0086,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:zimbra",
+        "weight": 0.0085,
+        "share_of_validation_exploited": 0.013,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:sophos",
+        "weight": 0.0084,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:privilege",
+        "weight": 0.0082,
+        "share_of_validation_exploited": 0.112,
+        "share_of_validation_other": 0.073
+      },
+      {
+        "feature": "word:active",
+        "weight": 0.0076,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.004
+      },
+      {
+        "feature": "word:replication",
+        "weight": 0.0076,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:domain",
+        "weight": 0.0073,
+        "share_of_validation_exploited": 0.038,
+        "share_of_validation_other": 0.004
+      },
+      {
+        "feature": "word:exchange",
+        "weight": 0.007,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.002
+      },
+      {
+        "feature": "word:windows",
+        "weight": 0.007,
+        "share_of_validation_exploited": 0.125,
+        "share_of_validation_other": 0.033
+      },
+      {
+        "feature": "CWE-917",
+        "weight": 0.0068,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:code",
+        "weight": 0.0067,
+        "share_of_validation_exploited": 0.275,
+        "share_of_validation_other": 0.164
+      },
+      {
+        "feature": "word:msp",
+        "weight": 0.0061,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:rv160",
+        "weight": 0.0059,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:vulnerability",
+        "weight": 0.0059,
+        "share_of_validation_exploited": 0.587,
+        "share_of_validation_other": 0.521
+      },
+      {
+        "feature": "word:12",
+        "weight": 0.0058,
+        "share_of_validation_exploited": 0.075,
+        "share_of_validation_other": 0.034
+      },
+      {
+        "feature": "word:remote",
+        "weight": 0.0055,
+        "share_of_validation_exploited": 0.225,
+        "share_of_validation_other": 0.143
+      },
+      {
+        "feature": "word:win32k",
+        "weight": 0.0055,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:common",
+        "weight": 0.0055,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.004
+      },
+      {
+        "feature": "word:execution",
+        "weight": 0.0054,
+        "share_of_validation_exploited": 0.213,
+        "share_of_validation_other": 0.127
+      },
+      {
+        "feature": "word:97",
+        "weight": 0.0053,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:microsoft",
+        "weight": 0.0051,
+        "share_of_validation_exploited": 0.05,
+        "share_of_validation_other": 0.014
+      },
+      {
+        "feature": "word:rv340",
+        "weight": 0.0051,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:v8",
+        "weight": 0.0049,
+        "share_of_validation_exploited": 0.013,
+        "share_of_validation_other": 0.002
+      },
+      {
+        "feature": "word:fortios",
+        "weight": 0.0047,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.001
+      },
+      {
+        "feature": "word:15",
+        "weight": 0.0047,
+        "share_of_validation_exploited": 0.087,
+        "share_of_validation_other": 0.023
+      },
+      {
+        "feature": "cvss:score>=8",
+        "weight": 0.0047,
+        "share_of_validation_exploited": 0.488,
+        "share_of_validation_other": 0.241
+      },
+      {
+        "feature": "word:rv260",
+        "weight": 0.0047,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:mitel",
+        "weight": 0.0046,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.0
+      },
+      {
+        "feature": "word:web",
+        "weight": 0.0046,
+        "share_of_validation_exploited": 0.163,
+        "share_of_validation_other": 0.091
+      },
+      {
+        "feature": "word:isolation",
+        "weight": 0.0044,
+        "share_of_validation_exploited": 0.0,
+        "share_of_validation_other": 0.001
+      }
+    ]
+  },
+  "grid": [
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": null
+      },
+      "validation_ap": 0.03603,
+      "seconds": 0.6
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.05521,
+      "seconds": 1.2
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.05995,
+      "seconds": 0.8
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.0575,
+      "seconds": 2.2
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": null
+      },
+      "validation_ap": 0.0627,
+      "seconds": 2.1
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.047,
+      "seconds": 2.1
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.07103,
+      "seconds": 12.4
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.06923,
+      "seconds": 13.1
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "validation_ap": 0.09732,
+      "seconds": 9.0
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.05785,
+      "seconds": 7.0
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": null
+      },
+      "validation_ap": 0.06097,
+      "seconds": 6.4
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.03932,
+      "seconds": 6.2
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": null
+      },
+      "validation_ap": 0.03451,
+      "seconds": 0.4
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.06245,
+      "seconds": 1.0
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.05932,
+      "seconds": 0.7
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.05875,
+      "seconds": 1.5
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": null
+      },
+      "validation_ap": 0.06029,
+      "seconds": 1.6
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.04995,
+      "seconds": 2.5
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.07308,
+      "seconds": 14.6
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.07407,
+      "seconds": 17.5
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "validation_ap": 0.09447,
+      "seconds": 11.6
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.04515,
+      "seconds": 7.6
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": null
+      },
+      "validation_ap": 0.07193,
+      "seconds": 9.0
+    },
+    {
+      "text": {
+        "max_features": 5000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.04142,
+      "seconds": 6.7
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": null
+      },
+      "validation_ap": 0.03535,
+      "seconds": 0.3
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.05381,
+      "seconds": 0.7
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.05738,
+      "seconds": 0.5
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.05819,
+      "seconds": 1.1
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": null
+      },
+      "validation_ap": 0.06648,
+      "seconds": 1.7
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.0501,
+      "seconds": 2.2
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.07034,
+      "seconds": 13.7
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.06584,
+      "seconds": 13.6
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "validation_ap": 0.04851,
+      "seconds": 7.3
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.03925,
+      "seconds": 7.4
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": null
+      },
+      "validation_ap": 0.04858,
+      "seconds": 6.3
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.03689,
+      "seconds": 6.4
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": null
+      },
+      "validation_ap": 0.03322,
+      "seconds": 2.2
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.07397,
+      "seconds": 3.7
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.0659,
+      "seconds": 2.4
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.06186,
+      "seconds": 4.3
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": null
+      },
+      "validation_ap": 0.07225,
+      "seconds": 3.5
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "logistic",
+        "C": 10,
+        "class_weight": "balanced"
+      },
+      "validation_ap": 0.05386,
+      "seconds": 6.1
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "validation_ap": 0.08339,
+      "seconds": 26.6
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.07811,
+      "seconds": 19.0
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "validation_ap": 0.05608,
+      "seconds": 9.1
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.04121,
+      "seconds": 8.9
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": null
+      },
+      "validation_ap": 0.06159,
+      "seconds": 8.4
+    },
+    {
+      "text": {
+        "max_features": 20000,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "model": {
+        "kind": "forest",
+        "min_samples_leaf": 20,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_ap": 0.04899,
+      "seconds": 8.3
+    }
+  ],
+  "manual_review": "Strongest features read before the test split was scored. They are product and flaw words and CVSS or CWE parts; none states that exploitation happened. 'older' comes from affected-version wording, 'active' from Active Directory, 'security'/'feature' from Microsoft titles. Words built on 'exploit' are in the vocabulary (ordinary 'can exploit' wording) and rank 186th or lower. The removal list was not changed."
+}
