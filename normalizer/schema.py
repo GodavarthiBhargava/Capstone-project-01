@@ -3,7 +3,7 @@ Unified Common Finding Schema for AI-DevSecOps Normalization Layer.
 Defines the standard data contract for all security scanner findings.
 """
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -11,6 +11,7 @@ class PackageInfo(BaseModel):
     name: Optional[str] = None
     version: Optional[str] = None
     ecosystem: Optional[str] = None
+    fixed_version: Optional[str] = None
 
 
 class AssetInfo(BaseModel):
@@ -33,6 +34,10 @@ class ContextInfo(BaseModel):
 class RawSourceInfo(BaseModel):
     scanner: str
     original_id: Optional[str] = None
+    # Filled in only when findings are merged, so nothing from either report is lost.
+    original_ids: List[str] = Field(default_factory=list)
+    scanners: List[str] = Field(default_factory=list)
+    cvss_by_scanner: Dict[str, float] = Field(default_factory=dict)
 
 
 class Finding(BaseModel):
@@ -53,6 +58,7 @@ class Finding(BaseModel):
 
     cwe: List[str] = Field(default_factory=list)
     references: List[str] = Field(default_factory=list)
+    aliases: List[str] = Field(default_factory=list)  # other IDs for the same flaw (GHSA)
 
     context: ContextInfo = Field(default_factory=ContextInfo)
 

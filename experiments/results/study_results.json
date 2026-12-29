@@ -1,0 +1,725 @@
+{
+ "juice-shop": {
+  "findings": 456,
+  "by_scanner": {
+   "semgrep": 67,
+   "npm-audit": 126,
+   "trivy": 257,
+   "trufflehog": 6
+  },
+  "by_type": {
+   "code": 67,
+   "dependency": 126,
+   "vulnerability": 251,
+   "secret": 12
+  },
+  "os_package_findings": 105,
+  "id_before": {
+   "NONE": 103,
+   "GHSA": 105,
+   "CVE": 248
+  },
+  "id_after": {
+   "NONE": 103,
+   "GHSA": 22,
+   "CVE": 331
+  },
+  "id_before_no_os": {
+   "NONE": 103,
+   "GHSA": 105,
+   "CVE": 143
+  },
+  "id_after_no_os": {
+   "NONE": 103,
+   "GHSA": 22,
+   "CVE": 226
+  },
+  "n_no_os": 351,
+  "ghsa": 105,
+  "ghsa_resolved": 83,
+  "ambiguous_alias": 0,
+  "distinct": 373,
+  "alias_pairs": 83,
+  "title_pairs": 46,
+  "title_confirmed": 29,
+  "severity": {
+   "app|agree": 156,
+   "app|cvss_higher": 18,
+   "app|cvss_lower": 24,
+   "os|agree": 77,
+   "os|cvss_higher": 26
+  },
+  "two_bands": 9,
+  "two_bands_ex": [
+   [
+    "CVE-2018-20796",
+    "libc6",
+    "LOW",
+    7.5,
+    "debian"
+   ],
+   [
+    "CVE-2019-1010022",
+    "libc6",
+    "LOW",
+    9.8,
+    "debian"
+   ],
+   [
+    "CVE-2019-1010023",
+    "libc6",
+    "LOW",
+    8.8,
+    "debian"
+   ],
+   [
+    "CVE-2019-9192",
+    "libc6",
+    "LOW",
+    7.5,
+    "debian"
+   ]
+  ],
+  "two_src": {
+   "debian": 4,
+   "None": 4,
+   "ghsa": 1
+  },
+  "context": {
+   "sandbox": {
+    "rule_ge6": 13,
+    "model_ge6": 144,
+    "rule_mean": 4.648464912280701,
+    "model_mean": 5.528373793859643
+   },
+   "development": {
+    "rule_ge6": 163,
+    "model_ge6": 165,
+    "rule_mean": 5.614254385964912,
+    "model_mean": 5.615337390350874
+   },
+   "staging": {
+    "rule_ge6": 296,
+    "model_ge6": 171,
+    "rule_mean": 6.384824561403509,
+    "model_mean": 5.642182456140346
+   },
+   "production": {
+    "rule_ge6": 437,
+    "model_ge6": 171,
+    "rule_mean": 7.510921052631579,
+    "model_mean": 5.648741337719294
+   }
+  },
+  "tau_model_vs_rule": 0.9843667875307913,
+  "default_ctx": [
+   [
+    5.0
+   ]
+  ],
+  "gate": {
+   "P1": {
+    "total": 192,
+    "issues": 142,
+    "by": {
+     "code": 18,
+     "dependency": 78,
+     "os": 8,
+     "vulnerability": 81,
+     "secret": 7
+    }
+   },
+   "P2": {
+    "total": 134,
+    "issues": 106,
+    "by": {
+     "dependency": 35,
+     "os": 30,
+     "vulnerability": 69
+    }
+   },
+   "P3": {
+    "total": 99,
+    "issues": 99,
+    "by": {
+     "os": 30,
+     "vulnerability": 69
+    }
+   },
+   "P4": {
+    "total": 165,
+    "issues": 133,
+    "by": {
+     "code": 6,
+     "dependency": 50,
+     "os": 30,
+     "vulnerability": 72,
+     "secret": 7
+    }
+   }
+  },
+  "jaccard": {
+   "P1|P2": 0.4298245614035088,
+   "P1|P3": 0.29333333333333333,
+   "P1|P4": 0.5657894736842105,
+   "P2|P3": 0.7388059701492538,
+   "P2|P4": 0.8121212121212121,
+   "P3|P4": 0.6
+  },
+  "top8_vs_cvss9": [
+   13,
+   13,
+   "13"
+  ],
+  "secret": {
+   "total": 12,
+   "nonprod": 5,
+   "sev": {
+    "HIGH": 7,
+    "MEDIUM": 5
+   },
+   "P1": 7,
+   "P4": "7",
+   "P1_nonprod": 0,
+   "P4_nonprod": 0
+  },
+  "code": {
+   "total": 67,
+   "nonprod": 3,
+   "sev": {
+    "MEDIUM": 45,
+    "HIGH": 18,
+    "INFO": 2,
+    "LOW": 2
+   },
+   "P1": 18,
+   "P4": "6",
+   "P1_nonprod": 3,
+   "P4_nonprod": 0
+  }
+ },
+ "uptime-kuma": {
+  "findings": 3401,
+  "by_scanner": {
+   "semgrep": 67,
+   "npm-audit": 212,
+   "trivy": 3119,
+   "trufflehog": 3
+  },
+  "by_type": {
+   "code": 67,
+   "dependency": 212,
+   "vulnerability": 3119,
+   "secret": 3
+  },
+  "os_package_findings": 2888,
+  "id_before": {
+   "NONE": 171,
+   "GHSA": 166,
+   "CVE": 3064
+  },
+  "id_after": {
+   "NONE": 171,
+   "CVE": 3161,
+   "GHSA": 69
+  },
+  "id_before_no_os": {
+   "NONE": 117,
+   "GHSA": 166,
+   "CVE": 230
+  },
+  "id_after_no_os": {
+   "NONE": 117,
+   "CVE": 327,
+   "GHSA": 69
+  },
+  "n_no_os": 513,
+  "ghsa": 166,
+  "ghsa_resolved": 97,
+  "ambiguous_alias": 0,
+  "distinct": 3304,
+  "alias_pairs": 97,
+  "title_pairs": 23,
+  "title_confirmed": 19,
+  "severity": {
+   "app|agree": 274,
+   "app|cvss_higher": 26,
+   "app|cvss_lower": 24,
+   "os|agree": 2045,
+   "os|cvss_higher": 582,
+   "os|cvss_lower": 20
+  },
+  "two_bands": 68,
+  "two_bands_ex": [
+   [
+    "CVE-2025-15079",
+    "curl",
+    "LOW",
+    8.1,
+    "debian"
+   ],
+   [
+    "CVE-2026-9547",
+    "curl",
+    "LOW",
+    7.4,
+    "debian"
+   ],
+   [
+    "CVE-2016-1585",
+    "libapparmor1",
+    "LOW",
+    9.8,
+    "debian"
+   ],
+   [
+    "CVE-2025-29481",
+    "libbpf1",
+    "LOW",
+    7.3,
+    "debian"
+   ]
+  ],
+  "two_src": {
+   "debian": 67,
+   "None": 1
+  },
+  "context": {
+   "sandbox": {
+    "rule_ge6": 151,
+    "model_ge6": 1451,
+    "rule_mean": 4.80235224933843,
+    "model_mean": 5.76825255807115
+   },
+   "development": {
+    "rule_ge6": 1462,
+    "model_ge6": 1464,
+    "rule_mean": 5.78402822699206,
+    "model_mean": 5.810901631872974
+   },
+   "staging": {
+    "rule_ge6": 2374,
+    "model_ge6": 1466,
+    "rule_mean": 6.56582769773596,
+    "model_mean": 5.822546809761829
+   },
+   "production": {
+    "rule_ge6": 3204,
+    "model_ge6": 1466,
+    "rule_mean": 7.715157306674508,
+    "model_mean": 5.822741811231985
+   }
+  },
+  "tau_model_vs_rule": 0.9796283729259637,
+  "default_ctx": [
+   [
+    5.0
+   ]
+  ],
+  "gate": {
+   "P1": {
+    "total": 1447,
+    "issues": 1391,
+    "by": {
+     "code": 15,
+     "dependency": 110,
+     "os": 1205,
+     "vulnerability": 114,
+     "secret": 3
+    }
+   },
+   "P2": {
+    "total": 1435,
+    "issues": 1409,
+    "by": {
+     "dependency": 49,
+     "os": 1285,
+     "vulnerability": 101
+    }
+   },
+   "P3": {
+    "total": 1386,
+    "issues": 1386,
+    "by": {
+     "os": 1285,
+     "vulnerability": 101
+    }
+   },
+   "P4": {
+    "total": 1464,
+    "issues": 1430,
+    "by": {
+     "dependency": 62,
+     "os": 1292,
+     "vulnerability": 107,
+     "secret": 3
+    }
+   }
+  },
+  "jaccard": {
+   "P1|P2": 0.8380102040816326,
+   "P1|P3": 0.8079132099553287,
+   "P1|P4": 0.8482539682539683,
+   "P2|P3": 0.9658536585365853,
+   "P2|P4": 0.980191256830601,
+   "P3|P4": 0.9467213114754098
+  },
+  "top8_vs_cvss9": [
+   113,
+   113,
+   "113"
+  ],
+  "secret": {
+   "total": 3,
+   "nonprod": 2,
+   "sev": {
+    "HIGH": 3
+   },
+   "P1": 3,
+   "P4": "3",
+   "P1_nonprod": 2,
+   "P4_nonprod": 2
+  },
+  "code": {
+   "total": 67,
+   "nonprod": 0,
+   "sev": {
+    "HIGH": 15,
+    "MEDIUM": 36,
+    "LOW": 16
+   },
+   "P1": 15,
+   "P4": "0",
+   "P1_nonprod": 0,
+   "P4_nonprod": 0
+  }
+ },
+ "parse-server": {
+  "findings": 399,
+  "by_scanner": {
+   "semgrep": 144,
+   "npm-audit": 141,
+   "trivy": 105,
+   "trufflehog": 9
+  },
+  "by_type": {
+   "code": 144,
+   "dependency": 141,
+   "vulnerability": 105,
+   "secret": 9
+  },
+  "os_package_findings": 43,
+  "id_before": {
+   "NONE": 207,
+   "GHSA": 87,
+   "CVE": 105
+  },
+  "id_after": {
+   "NONE": 207,
+   "CVE": 167,
+   "GHSA": 25
+  },
+  "id_before_no_os": {
+   "NONE": 207,
+   "GHSA": 87,
+   "CVE": 62
+  },
+  "id_after_no_os": {
+   "NONE": 207,
+   "CVE": 124,
+   "GHSA": 25
+  },
+  "n_no_os": 356,
+  "ghsa": 87,
+  "ghsa_resolved": 62,
+  "ambiguous_alias": 0,
+  "distinct": 337,
+  "alias_pairs": 62,
+  "title_pairs": 14,
+  "title_confirmed": 13,
+  "severity": {
+   "app|agree": 80,
+   "app|cvss_higher": 6,
+   "app|cvss_lower": 7,
+   "os|agree": 36,
+   "os|cvss_higher": 6
+  },
+  "two_bands": 0,
+  "two_bands_ex": [],
+  "two_src": {},
+  "context": {
+   "sandbox": {
+    "rule_ge6": 2,
+    "model_ge6": 63,
+    "rule_mean": 4.230751879699247,
+    "model_mean": 5.077859273182952
+   },
+   "development": {
+    "rule_ge6": 76,
+    "model_ge6": 76,
+    "rule_mean": 5.147744360902255,
+    "model_mean": 5.1630745614035085
+   },
+   "staging": {
+    "rule_ge6": 160,
+    "model_ge6": 76,
+    "rule_mean": 5.878546365914788,
+    "model_mean": 5.18264197994987
+   },
+   "production": {
+    "rule_ge6": 314,
+    "model_ge6": 76,
+    "rule_mean": 6.934561403508772,
+    "model_mean": 5.238757393483706
+   }
+  },
+  "tau_model_vs_rule": 0.9879781058188793,
+  "default_ctx": [
+   [
+    5.0
+   ]
+  ],
+  "gate": {
+   "P1": {
+    "total": 121,
+    "issues": 87,
+    "by": {
+     "code": 9,
+     "dependency": 56,
+     "os": 13,
+     "vulnerability": 34,
+     "secret": 9
+    }
+   },
+   "P2": {
+    "total": 50,
+    "issues": 42,
+    "by": {
+     "dependency": 16,
+     "os": 16,
+     "vulnerability": 18
+    }
+   },
+   "P3": {
+    "total": 34,
+    "issues": 34,
+    "by": {
+     "os": 16,
+     "vulnerability": 18
+    }
+   },
+   "P4": {
+    "total": 76,
+    "issues": 61,
+    "by": {
+     "dependency": 27,
+     "os": 16,
+     "vulnerability": 24,
+     "secret": 9
+    }
+   }
+  },
+  "jaccard": {
+   "P1|P2": 0.3359375,
+   "P1|P3": 0.2204724409448819,
+   "P1|P4": 0.5390625,
+   "P2|P3": 0.68,
+   "P2|P4": 0.6578947368421053,
+   "P3|P4": 0.4473684210526316
+  },
+  "top8_vs_cvss9": [
+   1,
+   1,
+   "1"
+  ],
+  "secret": {
+   "total": 9,
+   "nonprod": 9,
+   "sev": {
+    "HIGH": 9
+   },
+   "P1": 9,
+   "P4": "9",
+   "P1_nonprod": 9,
+   "P4_nonprod": 9
+  },
+  "code": {
+   "total": 144,
+   "nonprod": 25,
+   "sev": {
+    "INFO": 2,
+    "MEDIUM": 118,
+    "HIGH": 9,
+    "LOW": 15
+   },
+   "P1": 9,
+   "P4": "0",
+   "P1_nonprod": 5,
+   "P4_nonprod": 0
+  }
+ },
+ "nightscout": {
+  "findings": 344,
+  "by_scanner": {
+   "semgrep": 91,
+   "npm-audit": 89,
+   "trivy": 157,
+   "trufflehog": 7
+  },
+  "by_type": {
+   "code": 91,
+   "dependency": 89,
+   "vulnerability": 157,
+   "secret": 7
+  },
+  "os_package_findings": 46,
+  "id_before": {
+   "NONE": 111,
+   "GHSA": 76,
+   "CVE": 157
+  },
+  "id_after": {
+   "NONE": 111,
+   "CVE": 224,
+   "GHSA": 9
+  },
+  "id_before_no_os": {
+   "NONE": 111,
+   "GHSA": 76,
+   "CVE": 111
+  },
+  "id_after_no_os": {
+   "NONE": 111,
+   "CVE": 178,
+   "GHSA": 9
+  },
+  "n_no_os": 298,
+  "ghsa": 76,
+  "ghsa_resolved": 67,
+  "ambiguous_alias": 0,
+  "distinct": 277,
+  "alias_pairs": 67,
+  "title_pairs": 17,
+  "title_confirmed": 16,
+  "severity": {
+   "app|agree": 134,
+   "app|cvss_higher": 8,
+   "app|cvss_lower": 11,
+   "os|agree": 39,
+   "os|cvss_higher": 6
+  },
+  "two_bands": 0,
+  "two_bands_ex": [],
+  "two_src": {},
+  "context": {
+   "sandbox": {
+    "rule_ge6": 0,
+    "model_ge6": 84,
+    "rule_mean": 4.2675,
+    "model_mean": 5.158468023255808
+   },
+   "development": {
+    "rule_ge6": 89,
+    "model_ge6": 89,
+    "rule_mean": 5.22046511627907,
+    "model_mean": 5.241215988372089
+   },
+   "staging": {
+    "rule_ge6": 166,
+    "model_ge6": 89,
+    "rule_mean": 5.977616279069768,
+    "model_mean": 5.254791860465111
+   },
+   "production": {
+    "rule_ge6": 298,
+    "model_ge6": 89,
+    "rule_mean": 7.091395348837211,
+    "model_mean": 5.272255523255809
+   }
+  },
+  "tau_model_vs_rule": 0.9865004746521562,
+  "default_ctx": [
+   [
+    5.0
+   ]
+  ],
+  "gate": {
+   "P1": {
+    "total": 118,
+    "issues": 93,
+    "by": {
+     "code": 5,
+     "dependency": 32,
+     "os": 16,
+     "vulnerability": 58,
+     "secret": 7
+    }
+   },
+   "P2": {
+    "total": 74,
+    "issues": 55,
+    "by": {
+     "dependency": 20,
+     "os": 19,
+     "vulnerability": 35
+    }
+   },
+   "P3": {
+    "total": 54,
+    "issues": 54,
+    "by": {
+     "os": 19,
+     "vulnerability": 35
+    }
+   },
+   "P4": {
+    "total": 89,
+    "issues": 68,
+    "by": {
+     "dependency": 22,
+     "os": 19,
+     "vulnerability": 41,
+     "secret": 7
+    }
+   }
+  },
+  "jaccard": {
+   "P1|P2": 0.5483870967741935,
+   "P1|P3": 0.3983739837398374,
+   "P1|P4": 0.6693548387096774,
+   "P2|P3": 0.7297297297297297,
+   "P2|P4": 0.8314606741573034,
+   "P3|P4": 0.6067415730337079
+  },
+  "top8_vs_cvss9": [
+   0,
+   0,
+   "0"
+  ],
+  "secret": {
+   "total": 7,
+   "nonprod": 6,
+   "sev": {
+    "HIGH": 7
+   },
+   "P1": 7,
+   "P4": "7",
+   "P1_nonprod": 6,
+   "P4_nonprod": 6
+  },
+  "code": {
+   "total": 91,
+   "nonprod": 10,
+   "sev": {
+    "MEDIUM": 63,
+    "INFO": 1,
+    "LOW": 22,
+    "HIGH": 5
+   },
+   "P1": 5,
+   "P4": "0",
+   "P1_nonprod": 1,
+   "P4_nonprod": 0
+  }
+ }
+}

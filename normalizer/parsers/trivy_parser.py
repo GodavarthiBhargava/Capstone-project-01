@@ -114,7 +114,9 @@ def parse_trivy(
                     name=pkg_name,
                     version=installed_ver,
                     ecosystem=ecosystem,
+                    fixed_version=fixed_ver,
                 ),
+                aliases=[g for g in v.get("VendorIDs") or [] if g.upper().startswith("GHSA-")],
                 severity=sev,
                 cvss=cvss_score,
                 confidence=0.95,  # Container package DB matching

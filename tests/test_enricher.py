@@ -7,8 +7,8 @@ from normalizer.enricher import run_enrichment
 from normalizer.schema import Finding
 
 
-def test_context_enrichment():
-    enriched_path = "scans/processed/enriched-findings.json"
+def test_context_enrichment(tmp_path):
+    enriched_path = str(tmp_path / "enriched-findings.json")   # never overwrite committed scans
     findings = run_enrichment(output_path=enriched_path)
 
     assert os.path.exists(enriched_path)

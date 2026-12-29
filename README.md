@@ -354,13 +354,14 @@ AI-DevSecOps/
 │   └── results/                       # JSON results and figures
 ├── docs/                              # Capstone reports and project explainer
 │
-└── tests/                             # 🧪 AUTOMATED TEST SUITE (109 TESTS)
+└── tests/                             # 🧪 AUTOMATED TEST SUITE (116 TESTS)
     ├── conftest.py                    # Isolated, seeded database for each test run
     ├── test_ai_risk_engine.py         # Feature extraction, validation, priority boundaries, model loading
     ├── test_backend_api.py            # FastAPI REST endpoints & query filters
     ├── test_crowd_funding_pipeline.py # End-to-end multi-tier pipeline validation
     ├── test_rescan_safety.py          # Asset naming and rescan replacement tests
     ├── test_release_gate.py           # Release gate policies, alias merging and input errors
+    ├── test_alias_merge.py            # GHSA-to-CVE merging in the pipeline
     ├── test_scan_engine.py            # URL validation, scanner output and scan API tests
     ├── test_enricher.py               # Operational context vector scoring tests
     ├── test_normalization.py          # Unified schema compliance tests
@@ -649,10 +650,11 @@ When multiple tools flag the same underlying issue, the deduplicator builds a te
 | Secret | file + line |
 | Code | rule ID + file + line |
 
-Findings with the same key are merged, taking the highest CVSS and confidence and combining references.
+Findings with the same key are merged, taking the highest CVSS, severity and confidence and combining references.
 
-**Known limitation:** CVE and GHSA IDs are not cross-referenced, so one advisory reported as a CVE by Trivy
-and as a GHSA by npm audit appears twice.
+**GHSA aliases:** the pipeline merges duplicates using the GHSA aliases that Trivy reports, so a CVE from Trivy
+and the matching GHSA from npm audit become one finding. A GHSA that maps to several CVEs is left unmerged.
+A merged finding is listed under Trivy in the dashboard, so filtering by npm audit does not show it.
 
 ### 3. Contextual Enrichment Vectors (`normalizer/enricher.py`)
 Standard CVSS is static. Our enricher attaches four operational context dimensions based on `normalizer/assets_config.json`:

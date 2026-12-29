@@ -23,6 +23,10 @@ def transform_finding_dict(raw: Dict[str, Any]) -> Dict[str, Any]:
     # Extract vulnerability ID (e.g. CVE-2026-..., CWE-..., rule ID)
     vuln_id = raw_source.get("original_id") or raw.get("finding_id")
 
+    # These have no column of their own, so they are kept in the raw_source JSON.
+    extra = {"aliases": raw.get("aliases"), "fixed_version": package.get("fixed_version")}
+    raw_source = {**raw_source, **{k: v for k, v in extra.items() if v}}
+
     return {
         "finding_id": raw["finding_id"],
         "vulnerability_id": str(vuln_id),

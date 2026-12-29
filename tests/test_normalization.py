@@ -8,18 +8,19 @@ from normalizer.main import run_normalization
 from normalizer.schema import Finding
 
 
-def test_full_normalization_pipeline():
-    output_path = "scans/processed/normalized-findings.json"
+def test_full_normalization_pipeline(tmp_path):
+    # Never write into scans/processed: it holds the committed results.
+    output_path = str(tmp_path / "normalized-findings.json")
     findings = run_normalization(output_path=output_path)
 
     assert os.path.exists(output_path)
-    assert len(findings) == 279
+    assert len(findings) == 223   # 279 before GHSA aliases were merged
 
     # Verify JSON file is valid and readable
     with open(output_path, "r", encoding="utf-8") as f:
         raw_data = json.load(f)
 
-    assert len(raw_data) == 279
+    assert len(raw_data) == 223
 
     # Validation criteria from Section 15
     for item in raw_data:
