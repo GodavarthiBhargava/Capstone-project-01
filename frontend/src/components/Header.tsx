@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
         <span className="text-phos-500">│</span>
         <span className="shrink-0">NODE: LOCALHOST:8000</span>
         <span className="text-phos-500">│</span>
-        <span className="shrink-0">ENGINE: RF_REGRESSOR R²=0.9956</span>
+        <span className="shrink-0">ENGINE: RF_REGRESSOR Rule-trained model</span>
         <span className="text-phos-500 hidden md:inline">│</span>
         <span className="hidden md:inline shrink-0">PROTO: HTTPS/GIT</span>
         <span className="ml-auto shrink-0 font-bold text-phos-400">UTC {clock}</span>

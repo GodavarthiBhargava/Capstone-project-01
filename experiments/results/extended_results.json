@@ -1,0 +1,728 @@
+{
+ "X1": {
+  "ghsa_only": 66,
+  "ghsa_unique": 66,
+  "ghsa_resolved": 56,
+  "ghsa_unique_resolved": 56,
+  "trivy_npm_vulns": 84,
+  "trivy_npm_with_ghsa": 73,
+  "coverage_after": {
+   "NONE": 96,
+   "GHSA": 10,
+   "CVE": 173
+  },
+  "coverage_cve_after": 0.6200716845878136,
+  "alias_groups": 56,
+  "alias_pairs": 56,
+  "alias_packages": 22,
+  "findings_after_merge": 223,
+  "removed": 56,
+  "heuristic_pairs": 37,
+  "both": 22,
+  "heuristic_only": 15,
+  "alias_only": 34,
+  "heuristic_contradicted": 6,
+  "heuristic_only_examples": [
+   [
+    "tar | GHSA-9ppj-qmqm-q256 | node-tar Symlink Path Traversal via Drive-Relative Linkpath",
+    "tar | CVE-2026-29786 | node-tar: hardlink path traversal via drive-relative linkpath"
+   ],
+   [
+    "moment | GHSA-87vv-r9j6-g5qv | Regular Expression Denial of Service in moment",
+    "moment | CVE-2016-4055 | moment.js: regular expression denial of service"
+   ],
+   [
+    "moment | GHSA-87vv-r9j6-g5qv | Regular Expression Denial of Service in moment",
+    "moment | CVE-2017-18214 | nodejs-moment: Regular expression denial of service"
+   ],
+   [
+    "moment | GHSA-446m-mv8f-q348 | Regular Expression Denial of Service in moment",
+    "moment | CVE-2016-4055 | moment.js: regular expression denial of service"
+   ],
+   [
+    "sanitize-html | GHSA-xc6g-ggrc-qq4r | Cross-Site Scripting in sanitize-html",
+    "sanitize-html | CVE-2019-25225 | sanitize-html: sanitize-html cross site scripting"
+   ],
+   [
+    "decompress | GHSA-h39j-r5qq-r9mm | decompress: Arbitrary File Write via Archive Extraction (Zip Slip)",
+    "decompress | CVE-2026-53486 | decompress: @xhmikosr/decompress: Decompress: Arbitrary file read/write via craf"
+   ],
+   [
+    "sanitize-html | GHSA-3j7m-hmh3-9jmp | Cross-Site Scripting in sanitize-html",
+    "sanitize-html | CVE-2017-16016 | Cross-Site Scripting in sanitize-html"
+   ],
+   [
+    "sanitize-html | GHSA-3j7m-hmh3-9jmp | Cross-Site Scripting in sanitize-html",
+    "sanitize-html | CVE-2019-25225 | sanitize-html: sanitize-html cross site scripting"
+   ],
+   [
+    "lodash | GHSA-4xc9-xhrj-v574 | Prototype Pollution in lodash",
+    "lodash | CVE-2018-16487 | lodash: Prototype pollution in utilities function"
+   ],
+   [
+    "lodash | GHSA-4xc9-xhrj-v574 | Prototype Pollution in lodash",
+    "lodash | CVE-2018-3721 | lodash: Prototype pollution in utilities function"
+   ],
+   [
+    "jws | GHSA-gjcw-v447-2w7q | Forgeable Public/Private Tokens in jws",
+    "jws | CVE-2016-1000223 | Forgeable Public/Private Tokens"
+   ],
+   [
+    "lodash | GHSA-jf85-cpcp-j695 | Prototype Pollution in lodash",
+    "lodash | CVE-2018-16487 | lodash: Prototype pollution in utilities function"
+   ],
+   [
+    "lodash | GHSA-jf85-cpcp-j695 | Prototype Pollution in lodash",
+    "lodash | CVE-2018-3721 | lodash: Prototype pollution in utilities function"
+   ],
+   [
+    "lodash | GHSA-fvqr-27wr-82fm | Prototype Pollution in lodash",
+    "lodash | CVE-2018-16487 | lodash: Prototype pollution in utilities function"
+   ],
+   [
+    "lodash | GHSA-fvqr-27wr-82fm | Prototype Pollution in lodash",
+    "lodash | CVE-2018-3721 | lodash: Prototype pollution in utilities function"
+   ]
+  ],
+  "alias_only_examples": [
+   [
+    "decompress | GHSA-jwp9-9v96-94mx | decompress allows arbitrary hardlink creation during archive extraction",
+    "decompress | CVE-2026-39243 | decompress: Decompress: File disclosure and corruption via arbitrary hardlink cr"
+   ],
+   [
+    "sanitize-html | GHSA-qhxp-v273-g94h | sanitize-html is vulnerable to XSS through incomprehensive sanitization",
+    "sanitize-html | CVE-2019-25225 | sanitize-html: sanitize-html cross site scripting"
+   ],
+   [
+    "tar | GHSA-r6q2-hw4h-h46w | Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on ",
+    "tar | CVE-2026-23950 | node-tar: tar: node-tar: Arbitrary file overwrite via Unicode path collision rac"
+   ],
+   [
+    "tar | GHSA-23hp-3jrh-7fpw | node-tar: Decompression/parse DoS via unlimited input",
+    "tar | CVE-2026-59873 | tar: node-tar: Denial of Service via crafted gzip bomb"
+   ],
+   [
+    "minimatch | GHSA-7r86-cg39-jmmj | minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adja",
+    "minimatch | CVE-2026-27903 | minimatch: minimatch: Denial of Service due to unbounded recursive backtracking "
+   ],
+   [
+    "uuid | GHSA-w5hq-g745-h8pq | uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+    "uuid | CVE-2026-41907 | uuid: uuid: Out-of-bounds write vulnerability impacts data integrity and confide"
+   ],
+   [
+    "tar | GHSA-8qq5-rm4j-mr97 | node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Ins",
+    "tar | CVE-2026-23745 | node-tar: tar: node-tar: Arbitrary file overwrite and symlink poisoning via unsa"
+   ],
+   [
+    "lodash | GHSA-f23m-r3pf-42rh | lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and ",
+    "lodash | CVE-2026-2950 | lodash: Lodash: Prototype pollution allows deletion of built-in prototype proper"
+   ],
+   [
+    "sanitize-html | GHSA-rjqq-98f6-6j3r | Improper Input Validation in sanitize-html",
+    "sanitize-html | CVE-2021-26539 | sanitize-html: improper handling of internationalized domain name (IDN) can lead"
+   ],
+   [
+    "socket.io-parser | GHSA-677m-j7p3-52f9 | socket.io allows an unbounded number of binary attachments",
+    "socket.io-parser | CVE-2026-33151 | socket.io: Socket.IO: Denial of Service due to excessive buffering of specially "
+   ],
+   [
+    "engine.io | GHSA-r635-g3xr-vw7x | Socket.IO: Engine.IO Polling Transport Connection Exhaustion",
+    "engine.io | CVE-2026-59725 | socket.io: engine.io: Socket.IO: Denial of Service via invalid binary POST reque"
+   ],
+   [
+    "engine.io | GHSA-r7qp-cfhv-p84w | Uncaught exception in engine.io",
+    "engine.io | CVE-2022-41940 | engine.io: Specially crafted HTTP request can trigger an uncaught exception"
+   ],
+   [
+    "sanitize-html | GHSA-rm97-x556-q36h | sanitize-html Information Exposure vulnerability",
+    "sanitize-html | CVE-2024-21501 | sanitize-html: Information Exposure when used on the backend"
+   ],
+   [
+    "decompress | GHSA-mp2f-45pm-3cg9 | Decompress: Archive extraction can create files and links outside of the target ",
+    "decompress | CVE-2026-53486 | decompress: @xhmikosr/decompress: Decompress: Arbitrary file read/write via craf"
+   ],
+   [
+    "tar | GHSA-r292-9mhp-454m | node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-",
+    "tar | CVE-2026-73566 | tar: node-tar: Denial of Service via crafted long-path tar archive"
+   ],
+   [
+    "tar | GHSA-w8wr-v893-vjvp | node-tar: Process crash via PAX numeric path type confusion",
+    "tar | CVE-2026-59871 | node-tar: node-tar: Denial of Service due to incorrect PAX path handling"
+   ],
+   [
+    "socket.io-parser | GHSA-cqmj-92xf-r6r9 | Insufficient validation when decoding a Socket.IO packet",
+    "socket.io-parser | CVE-2023-32695 | socket.io parser is a socket.io encoder and decoder written in JavaScr ..."
+   ],
+   [
+    "got | GHSA-pfrx-2q88-qq97 | Got allows a redirect to a UNIX socket",
+    "got | CVE-2022-33987 | nodejs-got: missing verification of requested URLs allows redirects to UNIX sock"
+   ],
+   [
+    "sanitize-html | GHSA-cgfm-xwp7-2cvr | Sanitize-html Vulnerable To REDoS Attacks",
+    "sanitize-html | CVE-2022-25887 | sanitize-html: insecure global regular expression replacement logic may lead to "
+   ],
+   [
+    "tar | GHSA-vmf3-w455-68vh | node-tar applies PAX size override to intermediary GNU long-name/long-link heade",
+    "tar | CVE-2026-53655 | node-tar: node-tar: File smuggling due to inconsistent tar archive parsing"
+   ],
+   [
+    "tar | GHSA-gvwx-54wh-qm9j | node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records",
+    "tar | CVE-2026-59875 | node-tar: node-tar: Denial of Service via crafted archive with NUL bytes in meta"
+   ],
+   [
+    "sanitize-html | GHSA-mjxr-4v3x-q3m4 | Improper Input Validation in sanitize-html",
+    "sanitize-html | CVE-2021-26540 | sanitize-html: improper validation of hostnames set by the \"allowedIframeHostnam"
+   ],
+   [
+    "http-cache-semantics | GHSA-ch52-4w7c-c8xp | http-cache-semantics max-stale handling can disclose cross-user cached responses",
+    "http-cache-semantics | CVE-2026-93748 | http-cache-semantics: http-cache-semantics: Information Disclosure via max-stale"
+   ],
+   [
+    "file-type | GHSA-5v7r-6r5c-r473 | file-type affected by infinite loop in ASF parser on malformed input with zero-s",
+    "file-type | CVE-2026-31808 | file-type: file-type: Denial of Service due to infinite loop in ASF file parsing"
+   ],
+   [
+    "tar | GHSA-83g3-92jg-28cx | Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in no",
+    "tar | CVE-2026-26960 | node-tar: node-tar: Arbitrary file read/write via malicious archive hardlink cre"
+   ],
+   [
+    "jsonwebtoken | GHSA-c7hr-j4mj-j2w6 | Verification Bypass in jsonwebtoken",
+    "jsonwebtoken | CVE-2015-9235 | nodejs-jsonwebtoken: verification step bypass with an altered token"
+   ],
+   [
+    "socket.io-parser | GHSA-2m8v-j782-fhvr | Socket.IO: Zero-attachment Memory Exhaustion",
+    "socket.io-parser | CVE-2026-69185 | socket.io-parser: Socket.IO: Denial of Service via memory exhaustion from crafte"
+   ],
+   [
+    "jws | GHSA-869p-cjfg-cm3x | auth0/node-jws Improperly Verifies HMAC Signature",
+    "jws | CVE-2025-65945 | node-jws: auth0/node-jws: Improper signature verification in HS256 algorithm"
+   ],
+   [
+    "minimatch | GHSA-23c5-xmqv-rm74 | minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regu",
+    "minimatch | CVE-2026-27904 | minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob ex"
+   ],
+   [
+    "tar | GHSA-8x88-c5mf-7j5w | node-tar: Negative tar entry size causes infinite loop in archive replace",
+    "tar | CVE-2026-59874 | tar: Node-tar: Denial of Service via malformed tar archive header"
+   ],
+   [
+    "ws | GHSA-96hv-2xvq-fx4p | ws: Memory exhaustion DoS from tiny fragments and data chunks",
+    "ws | CVE-2026-48779 | ws: ws: Denial of Service via memory exhaustion from small WebSocket fragments"
+   ],
+   [
+    "lodash | GHSA-jf85-cpcp-j695 | Prototype Pollution in lodash",
+    "lodash | CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying"
+   ],
+   [
+    "lodash | GHSA-35jh-r3h4-6jhm | Command Injection in lodash",
+    "lodash | CVE-2021-23337 | nodejs-lodash: command injection via template"
+   ],
+   [
+    "minimatch | GHSA-3ppc-4f35-3m26 | minimatch has a ReDoS via repeated wildcards with non-matching literal in patter",
+    "minimatch | CVE-2026-26996 | minimatch: minimatch: Denial of Service via specially crafted glob patterns"
+   ]
+  ]
+ },
+ "X2": {
+  "surrogate|uniform": {
+   "mean": {
+    "sandbox": 5.532804838709677,
+    "development": 5.636955913978495,
+    "staging": 5.665210215053763,
+    "production": 5.665210215053763
+   },
+   "high_or_above": {
+    "sandbox": 94,
+    "development": 111,
+    "staging": 111,
+    "production": 111
+   },
+   "critical": {
+    "sandbox": 12,
+    "development": 12,
+    "staging": 12,
+    "production": 12
+   },
+   "tau": {
+    "sandbox|development": 0.9663391943069294,
+    "sandbox|staging": 0.9591374613730125,
+    "sandbox|production": 0.9591374613730125,
+    "development|staging": 0.9928063304292223,
+    "development|production": 0.9928063304292223,
+    "staging|production": 1.0
+   },
+   "top": {
+    "10": 1.0,
+    "20": 1.0,
+    "50": 0.88
+   }
+  },
+  "surrogate|refined": {
+   "mean": {
+    "sandbox": 5.532804838709677,
+    "development": 5.623493906810036,
+    "staging": 5.654490322580646,
+    "production": 5.665210215053763
+   },
+   "high_or_above": {
+    "sandbox": 94,
+    "development": 105,
+    "staging": 111,
+    "production": 111
+   },
+   "critical": {
+    "sandbox": 12,
+    "development": 12,
+    "staging": 12,
+    "production": 12
+   },
+   "tau": {
+    "sandbox|development": 0.9605136029536036,
+    "sandbox|staging": 0.9545465359038755,
+    "sandbox|production": 0.9591374613730125,
+    "development|staging": 0.9819717814709498,
+    "development|production": 0.9701578546212523,
+    "staging|production": 0.985193859684781
+   },
+   "top": {
+    "10": 1.0,
+    "20": 1.0,
+    "50": 0.88
+   }
+  },
+  "composite|uniform": {
+   "mean": {
+    "sandbox": 4.657347670250896,
+    "development": 5.633978494623657,
+    "staging": 6.410609318996416,
+    "production": 7.550143369175628
+   },
+   "high_or_above": {
+    "sandbox": 12,
+    "development": 111,
+    "staging": 181,
+    "production": 271
+   },
+   "critical": {
+    "sandbox": 0,
+    "development": 12,
+    "staging": 12,
+    "production": 111
+   },
+   "tau": {
+    "sandbox|development": 0.9932952954763439,
+    "sandbox|staging": 0.9884848235815691,
+    "sandbox|production": 0.9695268364798028,
+    "development|staging": 0.9962359079614511,
+    "development|production": 0.9770521055045773,
+    "staging|production": 0.9840788308295785
+   },
+   "top": {
+    "10": 0.8,
+    "20": 0.9,
+    "50": 0.98
+   }
+  },
+  "composite|refined": {
+   "mean": {
+    "sandbox": 4.659498207885305,
+    "development": 5.619605734767025,
+    "staging": 6.387096774193547,
+    "production": 7.49741935483871
+   },
+   "high_or_above": {
+    "sandbox": 12,
+    "development": 105,
+    "staging": 178,
+    "production": 260
+   },
+   "critical": {
+    "sandbox": 0,
+    "development": 12,
+    "staging": 12,
+    "production": 103
+   },
+   "tau": {
+    "sandbox|development": 0.9692177646582206,
+    "sandbox|staging": 0.9470475121336437,
+    "sandbox|production": 0.9132696148418288,
+    "development|staging": 0.9783086417019519,
+    "development|production": 0.9437841196951976,
+    "staging|production": 0.9675419879248767
+   },
+   "top": {
+    "10": 0.8,
+    "20": 0.9,
+    "50": 0.98
+   }
+  },
+  "training_feature_values": {
+   "severity_cvss": [
+    0.0,
+    9.8
+   ],
+   "scanner_confidence": [
+    0.5,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+   ],
+   "asset_criticality": [
+    6.0
+   ],
+   "network_exposure": [
+    0.25,
+    0.35,
+    0.5,
+    0.6
+   ],
+   "threat_intelligence": [
+    0.2,
+    0.35,
+    0.4,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.8
+   ]
+  },
+  "importances": {
+   "severity_cvss": 0.8340801367567804,
+   "scanner_confidence": 0.010192511939281905,
+   "asset_criticality": 0.0,
+   "network_exposure": 0.00504582303321654,
+   "threat_intelligence": 0.15068152827072112
+  },
+  "surrogate_vs_composite_tau": 0.9507716851700435,
+  "retrained": {
+   "importances": {
+    "severity_cvss": 0.3599831361812037,
+    "scanner_confidence": 0.005950209347712569,
+    "asset_criticality": 0.030482078431786293,
+    "network_exposure": 0.535908794784735,
+    "threat_intelligence": 0.0676757812545624
+   },
+   "mean": {
+    "sandbox": 4.664483870967739,
+    "development": 5.6221137992831505,
+    "staging": 6.389843906810036,
+    "production": 7.496650716845872
+   },
+   "composite_mean": {
+    "sandbox": 4.659498207885305,
+    "development": 5.619605734767025,
+    "staging": 6.387096774193547,
+    "production": 7.49741935483871
+   },
+   "tau_heldout_vs_composite": 0.9869633064247525
+  }
+ },
+ "X3": {
+  "G1 scanner label >= HIGH": {
+   "blocking": 116,
+   "after_merge": 84,
+   "by_type": {
+    "code": 18,
+    "dependency": 46,
+    "vulnerability": 48,
+    "secret": 4
+   },
+   "no_identifier": 33,
+   "decision": "BLOCK"
+  },
+  "G2 CVSS >= 7.0": {
+   "blocking": 87,
+   "after_merge": 62,
+   "by_type": {
+    "dependency": 30,
+    "vulnerability": 57
+   },
+   "no_identifier": 0,
+   "decision": "BLOCK"
+  },
+  "G3 CVE-indexed, CVSS >= 7.0": {
+   "blocking": 57,
+   "after_merge": 57,
+   "by_type": {
+    "vulnerability": 57
+   },
+   "no_identifier": 0,
+   "decision": "BLOCK"
+  },
+  "G3a CVE-indexed after aliasing, CVSS >= 7.0": {
+   "blocking": 86,
+   "after_merge": 61,
+   "by_type": {
+    "dependency": 29,
+    "vulnerability": 57
+   },
+   "no_identifier": 0,
+   "decision": "BLOCK"
+  },
+  "G4 risk score >= 6.0": {
+   "blocking": 111,
+   "after_merge": 85,
+   "by_type": {
+    "code": 12,
+    "dependency": 38,
+    "vulnerability": 57,
+    "secret": 4
+   },
+   "no_identifier": 17,
+   "decision": "BLOCK"
+  },
+  "C1 scanner label = CRITICAL": {
+   "blocking": 16,
+   "after_merge": 9,
+   "by_type": {
+    "dependency": 9,
+    "vulnerability": 7
+   },
+   "no_identifier": 1,
+   "decision": "BLOCK"
+  },
+  "C2 CVSS >= 9.0": {
+   "blocking": 12,
+   "after_merge": 8,
+   "by_type": {
+    "dependency": 5,
+    "vulnerability": 7
+   },
+   "no_identifier": 0,
+   "decision": "BLOCK"
+  },
+  "C4 risk score >= 8.0": {
+   "blocking": 12,
+   "after_merge": 8,
+   "by_type": {
+    "dependency": 5,
+    "vulnerability": 7
+   },
+   "no_identifier": 0,
+   "decision": "BLOCK"
+  },
+  "G4' composite >= 6.0": {
+   "blocking": 154,
+   "after_merge": 118,
+   "by_type": {
+    "code": 15,
+    "dependency": 56,
+    "vulnerability": 77,
+    "secret": 6
+   },
+   "no_identifier": 32,
+   "decision": "BLOCK"
+  },
+  "jaccard": {
+   "G1|G2": 0.45,
+   "G1|G3": 0.26277372262773724,
+   "G1|G3a": 0.44285714285714284,
+   "G1|G4": 0.6214285714285714,
+   "G1|C1": 0.13793103448275862,
+   "G1|C2": 0.09401709401709402,
+   "G1|C4": 0.09401709401709402,
+   "G1|G4'": 0.656441717791411,
+   "G2|G3": 0.6551724137931034,
+   "G2|G3a": 0.9885057471264368,
+   "G2|G4": 0.7837837837837838,
+   "G2|C1": 0.14444444444444443,
+   "G2|C2": 0.13793103448275862,
+   "G2|C4": 0.13793103448275862,
+   "G2|G4'": 0.564935064935065,
+   "G3|G3a": 0.6627906976744186,
+   "G3|G4": 0.5135135135135135,
+   "G3|C1": 0.10606060606060606,
+   "G3|C2": 0.11290322580645161,
+   "G3|C4": 0.11290322580645161,
+   "G3|G4'": 0.37012987012987014,
+   "G3a|G4": 0.7747747747747747,
+   "G3a|C1": 0.14606741573033707,
+   "G3a|C2": 0.13953488372093023,
+   "G3a|C4": 0.13953488372093023,
+   "G3a|G4'": 0.5584415584415584,
+   "G4|C1": 0.14414414414414414,
+   "G4|C2": 0.10810810810810811,
+   "G4|C4": 0.10810810810810811,
+   "G4|G4'": 0.7207792207792207,
+   "C1|C2": 0.5555555555555556,
+   "C1|C4": 0.5555555555555556,
+   "C1|G4'": 0.1038961038961039,
+   "C2|C4": 1.0,
+   "C2|G4'": 0.07792207792207792,
+   "C4|G4'": 0.07792207792207792
+  },
+  "G1G2_exclusive": [
+   53,
+   24
+  ],
+  "G1notG2_nocvss": 43,
+  "secrets_total": "Counter({('secret', 2): 5, ('secret', 3): 4})",
+  "code_sev": "Counter({2: 45, 3: 18, 0: 2, 1: 2})",
+  "per_scope": {
+   "secret": {
+    "G1 scanner label >= HIGH": 4,
+    "G2 CVSS >= 7.0": 0,
+    "G3 CVE-indexed, CVSS >= 7.0": 0,
+    "G3a CVE-indexed after aliasing, CVSS >= 7.0": 0,
+    "G4 risk score >= 6.0": 4,
+    "C1 scanner label = CRITICAL": 0,
+    "C2 CVSS >= 9.0": 0,
+    "C4 risk score >= 8.0": 0,
+    "G4' composite >= 6.0": 6
+   },
+   "code": {
+    "G1 scanner label >= HIGH": 18,
+    "G2 CVSS >= 7.0": 0,
+    "G3 CVE-indexed, CVSS >= 7.0": 0,
+    "G3a CVE-indexed after aliasing, CVSS >= 7.0": 0,
+    "G4 risk score >= 6.0": 12,
+    "C1 scanner label = CRITICAL": 0,
+    "C2 CVSS >= 9.0": 0,
+    "C4 risk score >= 8.0": 0,
+    "G4' composite >= 6.0": 15
+   },
+   "dependency": {
+    "G1 scanner label >= HIGH": 46,
+    "G2 CVSS >= 7.0": 30,
+    "G3 CVE-indexed, CVSS >= 7.0": 0,
+    "G3a CVE-indexed after aliasing, CVSS >= 7.0": 29,
+    "G4 risk score >= 6.0": 38,
+    "C1 scanner label = CRITICAL": 9,
+    "C2 CVSS >= 9.0": 5,
+    "C4 risk score >= 8.0": 5,
+    "G4' composite >= 6.0": 56
+   },
+   "vulnerability": {
+    "G1 scanner label >= HIGH": 48,
+    "G2 CVSS >= 7.0": 57,
+    "G3 CVE-indexed, CVSS >= 7.0": 57,
+    "G3a CVE-indexed after aliasing, CVSS >= 7.0": 57,
+    "G4 risk score >= 6.0": 57,
+    "C1 scanner label = CRITICAL": 7,
+    "C2 CVSS >= 9.0": 7,
+    "C4 risk score >= 8.0": 7,
+    "G4' composite >= 6.0": 77
+   }
+  },
+  "threshold_sweep": {
+   "5.0": [
+    206,
+    155
+   ],
+   "5.5": [
+    145,
+    110
+   ],
+   "6.0": [
+    111,
+    85
+   ],
+   "6.5": [
+    32,
+    22
+   ],
+   "7.0": [
+    12,
+    8
+   ],
+   "7.5": [
+    12,
+    8
+   ],
+   "8.0": [
+    12,
+    8
+   ],
+   "8.5": [
+    0,
+    0
+   ],
+   "9.0": [
+    0,
+    0
+   ]
+  },
+  "context_gate": {
+   "surrogate|uniform": {
+    "sandbox": 94,
+    "development": 111,
+    "staging": 111,
+    "production": 111
+   },
+   "surrogate|refined": {
+    "sandbox": 94,
+    "development": 105,
+    "staging": 111,
+    "production": 111
+   },
+   "composite|uniform": {
+    "sandbox": 12,
+    "development": 111,
+    "staging": 181,
+    "production": 271
+   },
+   "composite|refined": {
+    "sandbox": 12,
+    "development": 105,
+    "staging": 178,
+    "production": 260
+   }
+  }
+ },
+ "X4": {
+  "by_source": {
+   "None|agree": 25,
+   "None|disagree": 10,
+   "debian|disagree": 7,
+   "ghsa|agree": 47,
+   "ghsa|disagree": 20,
+   "nodejs-security-wg|agree": 3,
+   "nodejs-security-wg|disagree": 2,
+   "npm-audit|agree": 46,
+   "npm-audit|disagree": 4,
+   "nvd|agree": 1
+  },
+  "severe": [
+   [
+    "CVE-2018-20796",
+    "libc6",
+    "LOW",
+    7.5,
+    "debian",
+    "('debian', {'cbl-mariner': 3, 'debian': 1, 'nvd': 3, 'redhat': 2})",
+    "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 "
+   ],
+   [
+    "CVE-2019-1010022",
+    "libc6",
+    "LOW",
+    9.8,
+    "debian",
+    "('debian', {'debian': 1, 'nvd': 4})",
+    "glibc: stack guard protection bypass"
+   ],
+   [
+    "CVE-2019-1010023",
+    "libc6",
+    "LOW",
+    8.8,
+    "debian",
+    "('debian', {'debian': 1, 'nvd': 3, 'redhat': 1})",
+    "glibc: running ldd on malicious ELF leads to code execution because of"
+   ],
+   [
+    "CVE-2019-9192",
+    "libc6",
+    "LOW",
+    7.5,
+    "debian",
+    "('debian', {'cbl-mariner': 3, 'debian': 1, 'nvd': 3, 'redhat': 1})",
+    "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 "
+   ]
+  ]
+ }
+}

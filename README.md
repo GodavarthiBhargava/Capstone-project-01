@@ -19,9 +19,9 @@ This repository implements a **production-grade, multi-target, AI-Driven DevSecO
 1. **Aggregates Multi-Modal Scans:** Integrates SAST (Semgrep), SCA (npm audit), Secret Scanning (TruffleHog), and Container/Vulnerability Scanning (Trivy).
 2. **Normalizes & Deduplicates:** Ingests heterogeneous scan files into a unified Pydantic schema and deduplicates overlapping reports.
 3. **Contextual Operational Enrichment:** Enriches each finding with operational vectors: Scanner Confidence ($C$), Asset Criticality ($A$), Network Exposure ($E$), and Threat Intelligence ($T$).
-4. **Machine Learning Risk Engine:** Uses a calibrated **Random Forest Regressor ($R^2 = 0.9956$)** to predict a realistic, continuous AI Risk Score ($0.0 - 10.0$) and categorizes vulnerabilities into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` priority tiers.
+4. **Machine Learning Risk Engine:** Uses a **Random Forest Regressor** to predict a continuous AI Risk Score ($0.0 - 10.0$) and categorizes vulnerabilities into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` priority tiers. The model is trained on a documented rule-based score, so fit statistics show how closely it copies that rule. They are not a measure of real-world accuracy.
 5. **Zero-Command Automation:** Paste any Git repository URL into the dashboard — the platform clones it, runs every available scanner, normalizes, enriches, risk-scores and publishes the results with live progress, no terminal commands required. (A CLI pipeline remains available for CI.)
-6. **Persistence & Presentation:** Stores enriched findings in PostgreSQL 16 (relational schema with 10 B-tree indexes), serves REST APIs via FastAPI, and visualizes security posture in a modern React + TypeScript + Tailwind CSS SOC Dashboard.
+6. **Persistence & Presentation:** Stores enriched findings in PostgreSQL 16 (relational schema with 11 B-tree indexes on the findings table, one of them unique), serves REST APIs via FastAPI, and visualizes security posture in a modern React + TypeScript + Tailwind CSS SOC Dashboard.
 
 ---
 
@@ -37,7 +37,7 @@ This repository implements a **production-grade, multi-target, AI-Driven DevSecO
 >     1) "juice-shop" (target-app/juice-shop): Node.js/Express/Angular application.
 >     2) "crowd-funding" (target-app/CROWD-FUNDING): Multi-tier Spring Boot 3.5.6 (Java 21) backend + React 19 / Vite frontend.
 > - Multi-Modal Scanners:
->     - SAST: Semgrep (rules: standard auto or custom target-app/CROWD-FUNDING/semgrep-rules.yml)
+>     - SAST: Semgrep (rules: auto in the CLI pipeline, p/default in the UI scan engine)
 >     - SCA: npm audit (package.json / package-lock.json)
 >     - Secrets: TruffleHog (filesystem / git credential scanner)
 >     - Container/CVE: Trivy (Docker container images and filesystem packages)
@@ -233,7 +233,8 @@ reuses exactly the same normalizer, enricher, AI risk engine and ingestion code.
 
 > [!NOTE]
 > A brand-new database now starts **empty** so the first thing you see reflects your own scans.
-> Set `SEED_DEMO_DATA=true` in `.env` to pre-load the bundled juice-shop and crowd-funding results.
+> On the SQLite fallback only, set `SEED_DEMO_DATA=true` in `.env` to pre-load the bundled juice-shop and
+> crowd-funding results into an empty database. It has no effect with PostgreSQL.
 
 ---
 
@@ -256,13 +257,7 @@ AI-DevSecOps/
 │   │   ├── package.json               # Root dependencies scanned by npm audit
 │   │   ├── routes/                    # Server endpoints scanned by Semgrep
 │   │   └── Dockerfile                 # Container packaging scanned by Trivy
-│   └── CROWD-FUNDING/                 # Target 2: Multi-tier Enterprise Web Application
-│       ├── BACKEND/                   # Spring Boot 3.5.6 (Java 21) REST API
-│       │   ├── pom.xml                # Maven project descriptor
-│       │   └── src/main/              # Java controllers, models, and services
-│       ├── FRONTEND/                  # React 19 + Vite client
-│       │   └── package.json           # Frontend dependencies scanned by npm audit
-│       └── semgrep-rules.yml          # Custom Semgrep SAST rules for Java & Spring Boot
+│   └── CROWD-FUNDING/                 # Target 2: source not included (empty after cloning)
 │
 ├── scans/                             # 🔍 WHERE SCANNING DATA & OUTPUTS ARE STORED
 │   ├── raw/                           # Raw scanner output files for Juice Shop
@@ -292,7 +287,7 @@ AI-DevSecOps/
 ├── normalizer/                        # 🔄 WHERE DATA NORMALIZATION & ENRICHMENT HAPPENS
 │   ├── assets_config.json             # Environmental asset definitions (Criticality, Exposure)
 │   ├── deduplicator.py                # Cross-scanner deduplication logic (fingerprint matching)
-│   ├── enricher.py                    # Contextual operational enricher (S, C, E, T vectors)
+│   ├── enricher.py                    # Contextual operational enricher (C, A, E, T vectors)
 │   ├── main.py                        # CLI entry point to normalize raw scans into unified schema
 │   ├── schema.py                      # Pydantic data contract (Finding, Asset, Location, Context)
 │   └── parsers/                       # Individual scanner parsers
@@ -305,7 +300,7 @@ AI-DevSecOps/
 │   ├── model/
 │   │   └── risk_model.joblib          # Trained Random Forest Regressor serialized model
 │   ├── baseline_target.py             # Ground-truth continuous risk formulation
-│   ├── feature_engineering.py         # Feature vector extraction X = [CVSS, S, C, E, T]
+│   ├── feature_engineering.py         # Feature vector extraction X = [CVSS, C, A, E, T]
 │   ├── priority.py                    # Deterministic priority categorization rules
 │   ├── score_findings.py              # Batch scoring script (computes AI Risk Score 0-10)
 │   ├── train_model.py                 # Synthetic corpus generator & training pipeline
@@ -313,7 +308,9 @@ AI-DevSecOps/
 │
 ├── scripts/                           # ⚡ AUTOMATION & INGESTION SCRIPTS
 │   ├── run_pipeline.py                # Single-command unified pipeline orchestrator
-│   └── ingest_findings.py             # PostgreSQL database loader (idempotent upsert)
+│   ├── ingest_findings.py             # PostgreSQL database loader (idempotent upsert)
+│   ├── release_gate.py                # CI/CD gate: admit or block on scored findings
+│   └── build_project_explainer_pdf.py # Builds the project explainer PDF
 │
 ├── backend/                           # 🌐 DAY 4 FASTAPI BACKEND SERVICE
 │   ├── Dockerfile                     # Production container definition for backend API
@@ -351,16 +348,19 @@ AI-DevSecOps/
 │   ├── env.py                         # Alembic migration environment
 │   └── versions/                      # Versioned schema revision scripts
 │
-├── experiments/                       # Paper experiments and their results
-├── paper/                             # Conference paper sources and PDF
-├── docs/                              # Capstone reports and paper review notes
+├── experiments/                       # Experiment scripts and their results
+│   ├── run_paper_experiments.py       # Base experiments
+│   ├── run_extended_experiments.py    # Alias merging, context profiles, gate replay
+│   └── results/                       # JSON results and figures
+├── docs/                              # Capstone reports and project explainer
 │
-└── tests/                             # 🧪 AUTOMATED TEST SUITE (83 TESTS)
+└── tests/                             # 🧪 AUTOMATED TEST SUITE (109 TESTS)
     ├── conftest.py                    # Isolated, seeded database for each test run
-    ├── test_ai_risk_engine.py         # Model accuracy, priority boundaries, feature integrity
+    ├── test_ai_risk_engine.py         # Feature extraction, validation, priority boundaries, model loading
     ├── test_backend_api.py            # FastAPI REST endpoints & query filters
     ├── test_crowd_funding_pipeline.py # End-to-end multi-tier pipeline validation
     ├── test_rescan_safety.py          # Asset naming and rescan replacement tests
+    ├── test_release_gate.py           # Release gate policies, alias merging and input errors
     ├── test_scan_engine.py            # URL validation, scanner output and scan API tests
     ├── test_enricher.py               # Operational context vector scoring tests
     ├── test_normalization.py          # Unified schema compliance tests
@@ -392,12 +392,6 @@ All target applications are located in `target-app/`:
   * **Backend:** Java 21, Spring Boot 3.5.6, Spring Data JPA, Hibernate, Maven (`BACKEND/`).
   * **Frontend:** React 19, TypeScript, Vite, Tailwind CSS (`FRONTEND/`).
 * **Architecture:** Enterprise Multi-Tier Portfolio Application.
-* **Custom SAST Rules (`target-app/CROWD-FUNDING/semgrep-rules.yml`):**
-  1. `spring-boot-permissive-cors-wildcard`: Detects dangerous `@CrossOrigin("*")` endpoints.
-  2. `spring-boot-unrestricted-multipart-upload`: Detects arbitrary file uploads without mime-type checks.
-  3. `spring-boot-plaintext-password-authentication`: Identifies unhashed password comparisons.
-  4. `spring-boot-missing-authorization-check`: Identifies unprotected administrative deletion endpoints.
-  5. `hardcoded-database-credentials-properties`: Identifies plaintext database passwords in properties files.
 
 ---
 
@@ -408,7 +402,7 @@ Data scanning operates on the source code, container images, and dependencies of
 | Scanner Tool | Security Modality | Target Scanned | What it Discovers | Output File |
 |:---|:---|:---|:---|:---|
 | **Semgrep** | SAST (Static Analysis) | Application source code (`.ts`, `.java`, `.js`, `.yml`) | Code-level flaws, SQLi, XSS, permissive CORS, missing auth checks | `semgrep.json` |
-| **npm audit** | SCA (Software Composition Analysis) | `package.json` & `package-lock.json` | Known CVEs in third-party JavaScript / TypeScript packages | `npm-audit.json` |
+| **npm audit** | SCA (Software Composition Analysis) | `package.json` & `package-lock.json` | Known advisories (GHSA IDs) in third-party JavaScript / TypeScript packages | `npm-audit.json` |
 | **TruffleHog** | Secret Detection | Git repository, filesystem, configuration files | Leaked private keys, JWT tokens, AWS keys, API credentials | `trufflehog.json` |
 | **Trivy** | Container & OS Security | Packaged container images and filesystem libraries | Operating system packages (Debian/Alpine) and package CVEs | `trivy.json` |
 
@@ -435,20 +429,19 @@ Semgrep parses the source code against security rule sets and produces a detaile
   ```
 
 #### For Crowd Funding (Spring Boot + React):
-* **Native CLI (Using Custom Java Rules + Auto Rules):**
+* **Native CLI:**
   ```bash
-  semgrep scan --config target-app/CROWD-FUNDING/semgrep-rules.yml --config auto --json -o scans/crowd-funding/raw/semgrep.json target-app/CROWD-FUNDING
+  semgrep scan --config auto --json -o scans/crowd-funding/raw/semgrep.json target-app/CROWD-FUNDING
   ```
 * **Docker Containerized:**
   ```bash
-  docker run --rm -v "${PWD}/target-app/CROWD-FUNDING:/src" returntocorp/semgrep semgrep scan --config /src/semgrep-rules.yml --json -o /src/semgrep.json
+  docker run --rm -v "${PWD}/target-app/CROWD-FUNDING:/src" returntocorp/semgrep semgrep scan --config auto --json -o /src/semgrep.json
   # Move output:
   mv target-app/CROWD-FUNDING/semgrep.json scans/crowd-funding/raw/semgrep.json
   ```
 
 * **Command Flags Breakdown:**
   * `--config auto`: Pulls curated, up-to-date OWASP security rules from Semgrep Registry.
-  * `--config <path>`: Loads target-specific rules (e.g., Spring Boot CORS, unhashed passwords).
   * `--json`: Emits findings in structured JSON format.
   * `-o <path>`: Specifies output file destination.
 
@@ -596,6 +589,40 @@ python scripts/run_pipeline.py --asset all --ingest
 
 ---
 
+## 🚦 Release Gate for CI/CD
+
+`scripts/release_gate.py` reads scored findings, applies one policy and returns an exit code that a
+deployment step can act on.
+
+```bash
+python scripts/release_gate.py --policy risk
+python scripts/release_gate.py --policy label --baseline previous-scored.json
+```
+
+| Policy | Blocks a finding when |
+|:---|:---|
+| `label` | the scanner severity is `HIGH` or `CRITICAL` |
+| `cvss` | CVSS is 7.0 or higher |
+| `cve` | the scanner's ID is a CVE and CVSS is 7.0 or higher |
+| `risk` (default) | the AI Risk Score is 6.0 or higher |
+
+| Exit code | Meaning |
+|:---|:---|
+| `0` | Admit |
+| `1` | Block |
+| `2` | Input error (unreadable file, wrong JSON shape or no findings): treat it as a block |
+
+An empty findings list gives exit code `2`, because it may mean the scan failed. Pass `--allow-empty`
+to admit it when zero findings is a real result. The shape check applies to `--findings`,
+`--baseline` and `--trivy`; an empty baseline list is allowed.
+
+It reads `scans/processed/risk-scored-findings.json` and `scans/raw/trivy.json` by default (change
+them with `--findings` and `--trivy`). The GHSA aliases in the Trivy report are used to count a CVE
+and a GHSA for the same package as one issue. With `--baseline`, issues already present in that
+scored file do not block.
+
+---
+
 ## 🔄 Normalization, Deduplication & Context Enrichment Layer
 
 This layer is implemented in `normalizer/`:
@@ -611,7 +638,7 @@ All raw findings are translated into a standardized `Finding` schema:
 * `finding_type`: Modality category (`code`, `dependency`, `secret`, `vulnerability`).
 * `location`: File path and line number.
 * `package`: Package name, installed version, and fixed version (if applicable).
-* `context`: Operational vectors ($S, C, E, T$).
+* `context`: Operational vectors ($C, A, E, T$).
 
 ### 2. Cross-Scanner Deduplication (`normalizer/deduplicator.py`)
 When multiple tools flag the same underlying issue, the deduplicator builds a text key per finding type:
@@ -647,14 +674,9 @@ $$\mathbf{x} = \begin{bmatrix} S & C & A & E & T \end{bmatrix}$$
 where $S$ is the CVSS score (0 – 10), or a severity midpoint when a scanner gives no CVSS.
 
 ### 2. Trained Random Forest Regressor
-A non-linear ensemble model (`RandomForestRegressor(n_estimators=200)`, unlimited depth) was trained and validated.
+A non-linear ensemble model (`RandomForestRegressor(n_estimators=200)`, unlimited depth) is used.
 There is no analyst triage data, so the training labels come from the weighted formula in
-`ai_risk_engine/baseline_target.py`. These metrics show how closely the forest reproduces that formula,
-not how accurately it predicts real-world exploitation:
-* **$R^2$ Score:** `0.9956` (Explains 99.56% of contextual risk variance)
-* **Mean Absolute Error (MAE):** `0.0264`
-* **Root Mean Squared Error (RMSE):** `0.0613`
-* **Pearson Correlation ($r$):** `0.9978`
+`ai_risk_engine/baseline_target.py`. The model is trained on a documented rule-based score, so fit statistics show how closely it copies that rule. They are not a measure of real-world accuracy.
 
 ### 3. Continuous AI Risk Score & Priority Mapping
 The model predicts a continuous score clipped to $[0.0, 10.0]$, which is mapped deterministically into priority tiers:
@@ -666,7 +688,7 @@ $$\text{Priority} = \begin{cases}
 \text{LOW} & \text{if } \text{AI Risk Score} < 4.0 
 \end{cases}$$
 
-### 4. Why AI Risk Score Outperforms CVSS
+### 4. How the AI Risk Score Differs from CVSS
 * **Context moves the score:** the same CVSS 9.8 finding (criticality 6, confidence 0.9) scores `8.25` (`CRITICAL`) with $T=0.6$ and `6.68` (`HIGH`) with $T=0.2$, both at $E=0.2$.
 * **Re-orders rather than suppresses:** every finding is kept and ranked. No reduction in false positives has been measured.
 
@@ -733,7 +755,7 @@ Summarizes portfolio metrics, score distributions, and top high-risk vulnerabili
     "LOW": 8
   },
   "score_statistics": {
-    "average_risk_score": 5.83,
+    "average_risk_score": 5.68,
     "max_risk_score": 8.42,
     "min_risk_score": 2.84
   }
@@ -872,7 +894,7 @@ To start from a clean slate, stop the backend and delete `devsecops.db` (SQLite)
 |:---|:---|:---|:---|:---|:---|:---|:---|
 | **OWASP Juice Shop** | Node.js / Angular Monolith | 279 | 12 (4.3%) | 99 (35.5%) | 161 (57.7%) | 7 (2.5%) | **5.65 / 10.0** |
 | **Crowd Funding** | Spring Boot 3.5.6 + React 19 | 113 | 3 (2.7%) | 48 (42.5%) | 61 (54.0%) | 1 (0.9%) | **5.76 / 10.0** |
-| **Combined Portfolio** | **Multi-Tier Portfolio** | **392** | **15 (3.8%)** | **147 (37.5%)** | **222 (56.6%)** | **8 (2.0%)** | **5.83 / 10.0** |
+| **Combined Portfolio** | **Multi-Tier Portfolio** | **392** | **15 (3.8%)** | **147 (37.5%)** | **222 (56.6%)** | **8 (2.0%)** | **5.68 / 10.0** |
 
 ---
 
