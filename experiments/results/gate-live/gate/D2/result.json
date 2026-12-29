@@ -1,0 +1,255 @@
+{
+  "case": "D2",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 8.33,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "minimist",
+            "CVE-2021-44906"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-350163d8f4b91fea",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimist: prototype pollution",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimist",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2021-44906",
+                "GHSA-XVCH-5GV4-984H"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 19.2,
+    "tests": 1.2,
+    "build": 5.2,
+    "trivy": 2.6,
+    "npm-audit": 0.4,
+    "semgrep": 4.3,
+    "trufflehog": 2.3,
+    "normalize": 0.2,
+    "save_image": 4.9,
+    "score": 0.2,
+    "gate": 0.19
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-350163d8f4b91fea",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "minimist: prototype pollution",
+      "severity": "CRITICAL",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimist",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2021-44906",
+        "GHSA-XVCH-5GV4-984H"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

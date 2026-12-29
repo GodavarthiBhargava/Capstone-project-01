@@ -1,0 +1,193 @@
+{
+  "case": "A5",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=1 decision=ADMIT\nWARNING: 1 finding(s) need manual REVIEW. They do not block, but a real key can be in a test file.\n  REVIEW src/tests/db-config.test.js:4 | Exposed MongoDB Secret\n",
+      "new_blocking_issues": [],
+      "review_items": [
+        {
+          "finding_id": "TRF-42e1516d5d3eb2d0",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed MongoDB Secret",
+          "severity": "HIGH",
+          "score": 8.16,
+          "file": "src/tests/db-config.test.js",
+          "line": 4,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-MONGODB"
+          ]
+        }
+      ]
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-42e1516d5d3eb2d0"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42e1516d5d3eb2d0",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed MongoDB Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/db-config.test.js",
+              "line": 4,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-MONGODB"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-42e1516d5d3eb2d0"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42e1516d5d3eb2d0",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed MongoDB Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/tests/db-config.test.js",
+              "line": 4,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-MONGODB"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-42e1516d5d3eb2d0"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42e1516d5d3eb2d0",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed MongoDB Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/db-config.test.js",
+              "line": 4,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-MONGODB"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 35.1,
+    "tests": 1.1,
+    "build": 9.1,
+    "trivy": 3.3,
+    "npm-audit": 0.3,
+    "semgrep": 3.7,
+    "trufflehog": 2.3,
+    "normalize": 0.1,
+    "save_image": 5.6,
+    "score": 0.2,
+    "gate": 0.21,
+    "deploy": 10.5
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRF-42e1516d5d3eb2d0",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed MongoDB Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/tests/db-config.test.js",
+      "line": 4,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-MONGODB"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": true,
+    "name": "staging deployment in the CI runner",
+    "healthy": true,
+    "status_code": 200,
+    "response": "{\"status\":\"ok\"}",
+    "seconds": 10.5
+  }
+}

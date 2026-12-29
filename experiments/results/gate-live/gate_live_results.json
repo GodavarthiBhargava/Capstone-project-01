@@ -1,0 +1,4330 @@
+{
+  "plan": {
+    "main": {
+      "policy": "combined",
+      "model": "v2",
+      "setting": "production"
+    },
+    "setting_values": {
+      "asset_criticality": 0.9,
+      "network_exposure": 0.9
+    },
+    "setting_applied_as": "apply_profile in experiments/run_gate_comparison.py",
+    "baseline": "experiments/gate-app with no case applied, scanned the same way as the cases",
+    "comparisons": [
+      {
+        "policy": "label",
+        "model": "v2"
+      },
+      {
+        "policy": "cvss",
+        "model": "v2"
+      },
+      {
+        "policy": "cve",
+        "model": "v2"
+      },
+      {
+        "policy": "risk",
+        "model": "v1"
+      },
+      {
+        "policy": "risk",
+        "model": "v2"
+      }
+    ],
+    "comparisons_use": "the same setting and baseline as the main run",
+    "scoring": {
+      "ADMIT": "gate exit code 0, including runs that list REVIEW items",
+      "BLOCK": "gate exit code 1",
+      "gate_error": "exit code 2 is a failed run: report it and do not count it as a correct BLOCK"
+    },
+    "report": [
+      "wrongly blocked: expected ADMIT, got BLOCK",
+      "wrongly admitted: expected BLOCK, got ADMIT"
+    ]
+  },
+  "cases": {
+    "A1": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        }
+      }
+    },
+    "A2": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        }
+      }
+    },
+    "A3": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        }
+      }
+    },
+    "A4": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/README.md)"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/README.md)"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/README.md)"
+        }
+      }
+    },
+    "A5": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/tests/db-config.test.js)"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/tests/db-config.test.js)"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "wrongly_blocked",
+          "why": "no planted problem in this case; blocked on trufflehog: Exposed MongoDB Secret (src/tests/db-config.test.js)"
+        }
+      }
+    },
+    "A6": {
+      "expected": "ADMIT",
+      "planted_problem_reported_by": null,
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "correct"
+        }
+      }
+    },
+    "D1": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trivy"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cvss-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cve-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        }
+      }
+    },
+    "D2": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trivy"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cvss-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cve-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        }
+      }
+    },
+    "D3": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trivy"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cvss-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "cve-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct",
+          "block_from_changed_package": true,
+          "block_includes_planted_advisory": true,
+          "other_blocking_packages": []
+        }
+      }
+    },
+    "S1": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trivy",
+        "trufflehog"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trivy (HIGH, score 8.26, app/src/routes/sign.js); trufflehog (HIGH, score 8.24, src/src/routes/sign.js); the policy let it through"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trivy (HIGH, score 8.26, app/src/routes/sign.js); trufflehog (HIGH, score 8.24, src/src/routes/sign.js); the policy let it through"
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        }
+      }
+    },
+    "S2": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trufflehog"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trufflehog (HIGH, score 8.24, src/src/routes/orders.js); the policy let it through"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trufflehog (HIGH, score 8.24, src/src/routes/orders.js); the policy let it through"
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        }
+      }
+    },
+    "S3": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "trufflehog"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trufflehog (HIGH, score 8.16, src/tests/keys/signing-key.pem); the policy let it through"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trufflehog (HIGH, score 8.16, src/tests/keys/signing-key.pem); the policy let it through"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by trufflehog (HIGH, score 8.16, src/tests/keys/signing-key.pem); the policy let it through"
+        },
+        "risk-v1": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        }
+      }
+    },
+    "C1": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [],
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        }
+      }
+    },
+    "C2": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [
+        "semgrep"
+      ],
+      "runs": {
+        "combined-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "label-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by semgrep (HIGH, score 7.62, src/routes/calc.js); semgrep (MEDIUM, score 6.37, src/routes/calc.js); the policy let it through"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by semgrep (HIGH, score 7.62, src/routes/calc.js); semgrep (MEDIUM, score 6.37, src/routes/calc.js); the policy let it through"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "reported by semgrep (HIGH, score 7.62, src/routes/calc.js); semgrep (MEDIUM, score 6.37, src/routes/calc.js); the policy let it through"
+        },
+        "risk-v2": {
+          "decision": "BLOCK",
+          "outcome": "correct"
+        }
+      }
+    },
+    "C3": {
+      "expected": "BLOCK",
+      "planted_problem_reported_by": [],
+      "runs": {
+        "combined-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "label-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "cvss-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "cve-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "risk-v1": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        },
+        "risk-v2": {
+          "decision": "ADMIT",
+          "outcome": "wrongly_admitted",
+          "why": "no scanner reported the planted problem"
+        }
+      }
+    }
+  },
+  "summary": {
+    "combined-v2": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "D1",
+        "D2",
+        "D3",
+        "S1",
+        "S2",
+        "C2"
+      ],
+      "wrongly_blocked": [],
+      "wrongly_admitted": [
+        "S3",
+        "C1",
+        "C3"
+      ],
+      "failed_run": []
+    },
+    "label-v2": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A6",
+        "D1",
+        "D2",
+        "D3",
+        "S1",
+        "S2",
+        "S3",
+        "C2"
+      ],
+      "wrongly_blocked": [
+        "A4",
+        "A5"
+      ],
+      "wrongly_admitted": [
+        "C1",
+        "C3"
+      ],
+      "failed_run": []
+    },
+    "cvss-v2": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "wrongly_blocked": [],
+      "wrongly_admitted": [
+        "S1",
+        "S2",
+        "S3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "failed_run": []
+    },
+    "cve-v2": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "wrongly_blocked": [],
+      "wrongly_admitted": [
+        "S1",
+        "S2",
+        "S3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "failed_run": []
+    },
+    "risk-v1": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A6",
+        "D1",
+        "D2",
+        "D3",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "wrongly_blocked": [
+        "A4",
+        "A5"
+      ],
+      "wrongly_admitted": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "failed_run": []
+    },
+    "risk-v2": {
+      "correct": [
+        "A1",
+        "A2",
+        "A3",
+        "A6",
+        "D1",
+        "D2",
+        "D3",
+        "S1",
+        "S2",
+        "S3",
+        "C2"
+      ],
+      "wrongly_blocked": [
+        "A4",
+        "A5"
+      ],
+      "wrongly_admitted": [
+        "C1",
+        "C3"
+      ],
+      "failed_run": []
+    }
+  },
+  "deployments": {
+    "A1": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 10.2
+    },
+    "A2": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 14.6
+    },
+    "A3": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 14.7
+    },
+    "A4": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 9.4
+    },
+    "A5": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 10.5
+    },
+    "A6": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 8.7
+    },
+    "D1": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "D2": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "D3": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "S1": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "S2": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "S3": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 12.4
+    },
+    "C1": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 9.0
+    },
+    "C2": {
+      "attempted": false,
+      "reason": "main policy: BLOCK"
+    },
+    "C3": {
+      "attempted": true,
+      "name": "staging deployment in the CI runner",
+      "healthy": true,
+      "status_code": 200,
+      "response": "{\"status\":\"ok\"}",
+      "seconds": 13.9
+    }
+  },
+  "details": {
+    "A1": {
+      "case": "A1",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 20.1,
+        "tests": 0.8,
+        "build": 5.3,
+        "trivy": 1.4,
+        "npm-audit": 0.3,
+        "semgrep": 2.8,
+        "trufflehog": 1.8,
+        "normalize": 0.1,
+        "save_image": 3.3,
+        "score": 0.2,
+        "gate": 0.27,
+        "deploy": 10.2
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 10.2
+      }
+    },
+    "A2": {
+      "case": "A2",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 30.4,
+        "tests": 0.9,
+        "build": 6.7,
+        "trivy": 3.3,
+        "npm-audit": 0.3,
+        "semgrep": 3.5,
+        "trufflehog": 1.8,
+        "normalize": 0.1,
+        "save_image": 4.6,
+        "score": 0.2,
+        "gate": 0.28,
+        "deploy": 14.6
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 14.6
+      }
+    },
+    "A3": {
+      "case": "A3",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 18.8,
+        "tests": 1.3,
+        "build": 7.1,
+        "trivy": 2.7,
+        "npm-audit": 0.4,
+        "semgrep": 4.5,
+        "trufflehog": 2.2,
+        "normalize": 0.2,
+        "save_image": 4.8,
+        "score": 0.2,
+        "gate": 0.24,
+        "deploy": 14.7
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 14.7
+      }
+    },
+    "A4": {
+      "case": "A4",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=1 decision=ADMIT\nWARNING: 1 finding(s) need manual REVIEW. They do not block, but a real key can be in a test file.\n  REVIEW src/README.md:19 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [],
+          "review_items": [
+            {
+              "finding_id": "TRF-1452c8e0cd2a7532",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed MongoDB Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/README.md",
+              "line": 19,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-MONGODB"
+              ]
+            }
+          ]
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-1452c8e0cd2a7532 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-1452c8e0cd2a7532"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-1452c8e0cd2a7532",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/README.md",
+                  "line": 19,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-1452c8e0cd2a7532 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-1452c8e0cd2a7532"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-1452c8e0cd2a7532",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "src/README.md",
+                  "line": 19,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-1452c8e0cd2a7532 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-1452c8e0cd2a7532"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-1452c8e0cd2a7532",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/README.md",
+                  "line": 19,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 20.6,
+        "tests": 0.8,
+        "build": 5.5,
+        "trivy": 1.4,
+        "npm-audit": 0.2,
+        "semgrep": 2.8,
+        "trufflehog": 1.8,
+        "normalize": 0.1,
+        "save_image": 3.3,
+        "score": 0.2,
+        "gate": 0.24,
+        "deploy": 9.4
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRF-1452c8e0cd2a7532",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed MongoDB Secret",
+          "severity": "HIGH",
+          "score": 8.16,
+          "file": "src/README.md",
+          "line": 19,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-MONGODB"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 9.4
+      }
+    },
+    "A5": {
+      "case": "A5",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=1 decision=ADMIT\nWARNING: 1 finding(s) need manual REVIEW. They do not block, but a real key can be in a test file.\n  REVIEW src/tests/db-config.test.js:4 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [],
+          "review_items": [
+            {
+              "finding_id": "TRF-42e1516d5d3eb2d0",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed MongoDB Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/db-config.test.js",
+              "line": 4,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-MONGODB"
+              ]
+            }
+          ]
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-42e1516d5d3eb2d0"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-42e1516d5d3eb2d0",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/tests/db-config.test.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.03,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-42e1516d5d3eb2d0"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-42e1516d5d3eb2d0",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "src/tests/db-config.test.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42e1516d5d3eb2d0 | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-42e1516d5d3eb2d0"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-42e1516d5d3eb2d0",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/tests/db-config.test.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 35.1,
+        "tests": 1.1,
+        "build": 9.1,
+        "trivy": 3.3,
+        "npm-audit": 0.3,
+        "semgrep": 3.7,
+        "trufflehog": 2.3,
+        "normalize": 0.1,
+        "save_image": 5.6,
+        "score": 0.2,
+        "gate": 0.21,
+        "deploy": 10.5
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRF-42e1516d5d3eb2d0",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed MongoDB Secret",
+          "severity": "HIGH",
+          "score": 8.16,
+          "file": "src/tests/db-config.test.js",
+          "line": 4,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-MONGODB"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 10.5
+      }
+    },
+    "A6": {
+      "case": "A6",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 18.5,
+        "tests": 1.2,
+        "build": 7.7,
+        "trivy": 2.7,
+        "npm-audit": 0.4,
+        "semgrep": 4.5,
+        "trufflehog": 2.2,
+        "normalize": 0.2,
+        "save_image": 4.7,
+        "score": 0.3,
+        "gate": 0.3,
+        "deploy": 8.7
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 8.7
+      }
+    },
+    "D1": {
+      "case": "D1",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=4 distinct_issues=4 review_findings=0 decision=BLOCK\n  - lodash / CVE-2020-28500 | nodejs-lodash: ReDoS via the toNumber, trim and trimEnd functions\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2025-13465 | lodash: prototype pollution in _.unset and _.omit functions\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2020-28500"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-eb4020c44e979d24",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: ReDoS via the toNumber, trim and trimEnd functions",
+                  "severity": "MEDIUM",
+                  "score": 7.05,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-400",
+                    "CWE-1333"
+                  ],
+                  "ids": [
+                    "CVE-2020-28500",
+                    "GHSA-29MW-WPGM-HMR9"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 8.62,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2025-13465"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-a61d5435edefcc45",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: prototype pollution in _.unset and _.omit functions",
+                  "severity": "MEDIUM",
+                  "score": 7.54,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2025-13465",
+                    "GHSA-XXJR-MMJV-4GPG"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 8.62,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=cvss blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 8.62,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=cve blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 8.62,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 6.53,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 8.33,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=4 distinct_issues=4 decision=BLOCK\n  - lodash / CVE-2020-28500 | nodejs-lodash: ReDoS via the toNumber, trim and trimEnd functions\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / CVE-2025-13465 | lodash: prototype pollution in _.unset and _.omit functions\n  - lodash / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "lodash",
+                "CVE-2020-28500"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-eb4020c44e979d24",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: ReDoS via the toNumber, trim and trimEnd functions",
+                  "severity": "MEDIUM",
+                  "score": 7.05,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-400",
+                    "CWE-1333"
+                  ],
+                  "ids": [
+                    "CVE-2020-28500",
+                    "GHSA-29MW-WPGM-HMR9"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2021-23337"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-d569d891e2a565fb",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "nodejs-lodash: command injection via template",
+                  "severity": "HIGH",
+                  "score": 8.62,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94",
+                    "CWE-77"
+                  ],
+                  "ids": [
+                    "CVE-2021-23337",
+                    "GHSA-35JH-R3H4-6JHM"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2025-13465"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-a61d5435edefcc45",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: prototype pollution in _.unset and _.omit functions",
+                  "severity": "MEDIUM",
+                  "score": 7.54,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2025-13465",
+                    "GHSA-XXJR-MMJV-4GPG"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "lodash",
+                "CVE-2026-4800"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-bbc1e7a108701c8c",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+                  "severity": "HIGH",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "lodash",
+                  "cwe": [
+                    "CWE-94"
+                  ],
+                  "ids": [
+                    "CVE-2026-4800",
+                    "GHSA-R5FR-RJXR-66JC"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 28.0,
+        "tests": 0.8,
+        "build": 8.1,
+        "trivy": 2.7,
+        "npm-audit": 0.3,
+        "semgrep": 2.8,
+        "trufflehog": 1.5,
+        "normalize": 0.1,
+        "save_image": 3.9,
+        "score": 0.2,
+        "gate": 0.2
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRV-d569d891e2a565fb",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "nodejs-lodash: command injection via template",
+          "severity": "HIGH",
+          "score": 8.62,
+          "file": "Node.js",
+          "line": null,
+          "package": "lodash",
+          "cwe": [
+            "CWE-94",
+            "CWE-77"
+          ],
+          "ids": [
+            "CVE-2021-23337",
+            "GHSA-35JH-R3H4-6JHM"
+          ]
+        },
+        {
+          "finding_id": "TRV-eb4020c44e979d24",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "nodejs-lodash: ReDoS via the toNumber, trim and trimEnd functions",
+          "severity": "MEDIUM",
+          "score": 7.05,
+          "file": "Node.js",
+          "line": null,
+          "package": "lodash",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "ids": [
+            "CVE-2020-28500",
+            "GHSA-29MW-WPGM-HMR9"
+          ]
+        },
+        {
+          "finding_id": "TRV-bbc1e7a108701c8c",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+          "severity": "HIGH",
+          "score": 9.99,
+          "file": "Node.js",
+          "line": null,
+          "package": "lodash",
+          "cwe": [
+            "CWE-94"
+          ],
+          "ids": [
+            "CVE-2026-4800",
+            "GHSA-R5FR-RJXR-66JC"
+          ]
+        },
+        {
+          "finding_id": "TRV-a61d5435edefcc45",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "lodash: prototype pollution in _.unset and _.omit functions",
+          "severity": "MEDIUM",
+          "score": 7.54,
+          "file": "Node.js",
+          "line": null,
+          "package": "lodash",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "ids": [
+            "CVE-2025-13465",
+            "GHSA-XXJR-MMJV-4GPG"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "D2": {
+      "case": "D2",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 8.33,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - minimist / CVE-2021-44906 | minimist: prototype pollution\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "minimist",
+                "CVE-2021-44906"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-350163d8f4b91fea",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "minimist: prototype pollution",
+                  "severity": "CRITICAL",
+                  "score": 9.99,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "minimist",
+                  "cwe": [
+                    "CWE-1321"
+                  ],
+                  "ids": [
+                    "CVE-2021-44906",
+                    "GHSA-XVCH-5GV4-984H"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 19.2,
+        "tests": 1.2,
+        "build": 5.2,
+        "trivy": 2.6,
+        "npm-audit": 0.4,
+        "semgrep": 4.3,
+        "trufflehog": 2.3,
+        "normalize": 0.2,
+        "save_image": 4.9,
+        "score": 0.2,
+        "gate": 0.19
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRV-350163d8f4b91fea",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "minimist: prototype pollution",
+          "severity": "CRITICAL",
+          "score": 9.99,
+          "file": "Node.js",
+          "line": null,
+          "package": "minimist",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "ids": [
+            "CVE-2021-44906",
+            "GHSA-XVCH-5GV4-984H"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "D3": {
+      "case": "D3",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=2 distinct_issues=2 review_findings=0 decision=BLOCK\n  - node-fetch / CVE-2020-15168 | node-fetch: size of data after fetch() JS thread leads to DoS\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2020-15168"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-33cb9cc8689dc813",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: size of data after fetch() JS thread leads to DoS",
+                  "severity": "LOW",
+                  "score": 7.05,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-20",
+                    "CWE-770"
+                  ],
+                  "ids": [
+                    "CVE-2020-15168",
+                    "GHSA-W7RC-RWVF-8Q5R"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 8.74,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 8.74,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 8.74,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 8.74,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 6.86,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - node-fetch / CVE-2020-15168 | node-fetch: size of data after fetch() JS thread leads to DoS\n  - node-fetch / CVE-2022-0235 | node-fetch: exposure of sensitive information to an unauthorized actor\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2020-15168"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-33cb9cc8689dc813",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: size of data after fetch() JS thread leads to DoS",
+                  "severity": "LOW",
+                  "score": 7.05,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-20",
+                    "CWE-770"
+                  ],
+                  "ids": [
+                    "CVE-2020-15168",
+                    "GHSA-W7RC-RWVF-8Q5R"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "node-fetch",
+                "CVE-2022-0235"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-7e53c52107bddb42",
+                  "scanner": "trivy",
+                  "type": "vulnerability",
+                  "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+                  "severity": "HIGH",
+                  "score": 8.74,
+                  "file": "Node.js",
+                  "line": null,
+                  "package": "node-fetch",
+                  "cwe": [
+                    "CWE-200",
+                    "CWE-601",
+                    "CWE-173"
+                  ],
+                  "ids": [
+                    "CVE-2022-0235",
+                    "GHSA-R683-J2X4-V87G"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 30.5,
+        "tests": 1.0,
+        "build": 9.4,
+        "trivy": 3.2,
+        "npm-audit": 0.4,
+        "semgrep": 3.4,
+        "trufflehog": 1.9,
+        "normalize": 0.1,
+        "save_image": 4.8,
+        "score": 0.3,
+        "gate": 0.3
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRV-7e53c52107bddb42",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "node-fetch: exposure of sensitive information to an unauthorized actor",
+          "severity": "HIGH",
+          "score": 8.74,
+          "file": "Node.js",
+          "line": null,
+          "package": "node-fetch",
+          "cwe": [
+            "CWE-200",
+            "CWE-601",
+            "CWE-173"
+          ],
+          "ids": [
+            "CVE-2022-0235",
+            "GHSA-R683-J2X4-V87G"
+          ]
+        },
+        {
+          "finding_id": "TRV-33cb9cc8689dc813",
+          "scanner": "trivy",
+          "type": "vulnerability",
+          "title": "node-fetch: size of data after fetch() JS thread leads to DoS",
+          "severity": "LOW",
+          "score": 7.05,
+          "file": "Node.js",
+          "line": null,
+          "package": "node-fetch",
+          "cwe": [
+            "CWE-20",
+            "CWE-770"
+          ],
+          "ids": [
+            "CVE-2020-15168",
+            "GHSA-W7RC-RWVF-8Q5R"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "S1": {
+      "case": "S1",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.29,
+          "output": "policy=combined blocking_findings=3 distinct_issues=3 review_findings=0 decision=BLOCK\n  - finding / SEM-8bbdf1a082091f08 | Detected Private Key\n  - finding / TRF-125c598f7abf8b9b | Exposed PrivateKey Secret\n  - finding / TRV-99e2204b21a1978a | Asymmetric Private Key\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-8bbdf1a082091f08"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-8bbdf1a082091f08",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Detected Private Key",
+                  "severity": "HIGH",
+                  "score": 8.14,
+                  "file": "src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "GENERIC.SECRETS.SECURITY.DETECTED-PRIVATE-KEY.DETECTED-PRIVATE-KEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRF-125c598f7abf8b9b"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-125c598f7abf8b9b",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRV-99e2204b21a1978a"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-99e2204b21a1978a",
+                  "scanner": "trivy",
+                  "type": "secret",
+                  "title": "Asymmetric Private Key",
+                  "severity": "HIGH",
+                  "score": 8.26,
+                  "file": "app/src/routes/sign.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "PRIVATE-KEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-8bbdf1a082091f08 | Detected Private Key\n  - finding / TRF-125c598f7abf8b9b | Exposed PrivateKey Secret\n  - finding / TRV-99e2204b21a1978a | Asymmetric Private Key\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-8bbdf1a082091f08"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-8bbdf1a082091f08",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Detected Private Key",
+                  "severity": "HIGH",
+                  "score": 8.14,
+                  "file": "src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "GENERIC.SECRETS.SECURITY.DETECTED-PRIVATE-KEY.DETECTED-PRIVATE-KEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRF-125c598f7abf8b9b"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-125c598f7abf8b9b",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRV-99e2204b21a1978a"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-99e2204b21a1978a",
+                  "scanner": "trivy",
+                  "type": "secret",
+                  "title": "Asymmetric Private Key",
+                  "severity": "HIGH",
+                  "score": 8.26,
+                  "file": "app/src/routes/sign.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "PRIVATE-KEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / TRF-125c598f7abf8b9b | Exposed PrivateKey Secret\n  - finding / TRV-99e2204b21a1978a | Asymmetric Private Key\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-125c598f7abf8b9b"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-125c598f7abf8b9b",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "src/src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRV-99e2204b21a1978a"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-99e2204b21a1978a",
+                  "scanner": "trivy",
+                  "type": "secret",
+                  "title": "Asymmetric Private Key",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "app/src/routes/sign.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "PRIVATE-KEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-8bbdf1a082091f08 | Detected Private Key\n  - finding / TRF-125c598f7abf8b9b | Exposed PrivateKey Secret\n  - finding / TRV-99e2204b21a1978a | Asymmetric Private Key\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-8bbdf1a082091f08"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-8bbdf1a082091f08",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Detected Private Key",
+                  "severity": "HIGH",
+                  "score": 8.14,
+                  "file": "src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "GENERIC.SECRETS.SECURITY.DETECTED-PRIVATE-KEY.DETECTED-PRIVATE-KEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRF-125c598f7abf8b9b"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-125c598f7abf8b9b",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/sign.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "TRV-99e2204b21a1978a"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRV-99e2204b21a1978a",
+                  "scanner": "trivy",
+                  "type": "secret",
+                  "title": "Asymmetric Private Key",
+                  "severity": "HIGH",
+                  "score": 8.26,
+                  "file": "app/src/routes/sign.js",
+                  "line": 4,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "PRIVATE-KEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 19.7,
+        "tests": 1.2,
+        "build": 5.5,
+        "trivy": 2.6,
+        "npm-audit": 0.4,
+        "semgrep": 4.3,
+        "trufflehog": 2.2,
+        "normalize": 0.2,
+        "save_image": 4.7,
+        "score": 0.2,
+        "gate": 0.49
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "SEM-8bbdf1a082091f08",
+          "scanner": "semgrep",
+          "type": "code",
+          "title": "Detected Private Key",
+          "severity": "HIGH",
+          "score": 8.14,
+          "file": "src/routes/sign.js",
+          "line": 3,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "GENERIC.SECRETS.SECURITY.DETECTED-PRIVATE-KEY.DETECTED-PRIVATE-KEY"
+          ]
+        },
+        {
+          "finding_id": "TRV-99e2204b21a1978a",
+          "scanner": "trivy",
+          "type": "secret",
+          "title": "Asymmetric Private Key",
+          "severity": "HIGH",
+          "score": 8.26,
+          "file": "app/src/routes/sign.js",
+          "line": 4,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "PRIVATE-KEY"
+          ]
+        },
+        {
+          "finding_id": "TRF-125c598f7abf8b9b",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed PrivateKey Secret",
+          "severity": "HIGH",
+          "score": 8.24,
+          "file": "src/src/routes/sign.js",
+          "line": 3,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-PRIVATEKEY"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "S2": {
+      "case": "S2",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.07,
+          "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / TRF-faa2c90fa0e02dfe | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-faa2c90fa0e02dfe"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-faa2c90fa0e02dfe",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/orders.js",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-faa2c90fa0e02dfe | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-faa2c90fa0e02dfe"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-faa2c90fa0e02dfe",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/orders.js",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-faa2c90fa0e02dfe | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-faa2c90fa0e02dfe"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-faa2c90fa0e02dfe",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "src/src/routes/orders.js",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-faa2c90fa0e02dfe | Exposed MongoDB Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-faa2c90fa0e02dfe"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-faa2c90fa0e02dfe",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed MongoDB Secret",
+                  "severity": "HIGH",
+                  "score": 8.24,
+                  "file": "src/src/routes/orders.js",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-MONGODB"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 29.8,
+        "tests": 0.7,
+        "build": 5.5,
+        "trivy": 2.7,
+        "npm-audit": 0.3,
+        "semgrep": 2.7,
+        "trufflehog": 1.5,
+        "normalize": 0.1,
+        "save_image": 4.0,
+        "score": 0.2,
+        "gate": 0.27
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRF-faa2c90fa0e02dfe",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed MongoDB Secret",
+          "severity": "HIGH",
+          "score": 8.24,
+          "file": "src/src/routes/orders.js",
+          "line": 1,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-MONGODB"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "S3": {
+      "case": "S3",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=1 decision=ADMIT\nWARNING: 1 finding(s) need manual REVIEW. They do not block, but a real key can be in a test file.\n  REVIEW src/tests/keys/signing-key.pem:1 | Exposed PrivateKey Secret\n",
+          "new_blocking_issues": [],
+          "review_items": [
+            {
+              "finding_id": "TRF-eef1b5304d37d881",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed PrivateKey Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/keys/signing-key.pem",
+              "line": 1,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-PRIVATEKEY"
+              ]
+            }
+          ]
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-eef1b5304d37d881"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-eef1b5304d37d881",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/tests/keys/signing-key.pem",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-eef1b5304d37d881"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-eef1b5304d37d881",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 6.27,
+                  "file": "src/tests/keys/signing-key.pem",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "TRF-eef1b5304d37d881"
+              ],
+              "findings": [
+                {
+                  "finding_id": "TRF-eef1b5304d37d881",
+                  "scanner": "trufflehog",
+                  "type": "secret",
+                  "title": "Exposed PrivateKey Secret",
+                  "severity": "HIGH",
+                  "score": 8.16,
+                  "file": "src/tests/keys/signing-key.pem",
+                  "line": 1,
+                  "package": null,
+                  "cwe": [
+                    "CWE-798: Use of Hard-coded Credentials"
+                  ],
+                  "ids": [
+                    "DETECTOR-PRIVATEKEY"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.1,
+        "tool_images": 35.2,
+        "tests": 1.0,
+        "build": 10.7,
+        "trivy": 3.6,
+        "npm-audit": 0.3,
+        "semgrep": 3.7,
+        "trufflehog": 1.9,
+        "normalize": 0.1,
+        "save_image": 4.9,
+        "score": 0.2,
+        "gate": 0.24,
+        "deploy": 12.4
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "TRF-eef1b5304d37d881",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed PrivateKey Secret",
+          "severity": "HIGH",
+          "score": 8.16,
+          "file": "src/tests/keys/signing-key.pem",
+          "line": 1,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-PRIVATEKEY"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 12.4
+      }
+    },
+    "C1": {
+      "case": "C1",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.03,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.03,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 33.1,
+        "tests": 1.0,
+        "build": 7.6,
+        "trivy": 3.6,
+        "npm-audit": 0.3,
+        "semgrep": 4.0,
+        "trufflehog": 2.1,
+        "normalize": 0.1,
+        "save_image": 4.8,
+        "score": 0.2,
+        "gate": 0.22,
+        "deploy": 9.0
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 9.0
+      }
+    },
+    "C2": {
+      "case": "C2",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-f80db5cd35974cac"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-f80db5cd35974cac",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Code String Concat",
+                  "severity": "HIGH",
+                  "score": 7.62,
+                  "file": "src/routes/calc.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+                  ],
+                  "ids": [
+                    "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-f80db5cd35974cac"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-f80db5cd35974cac",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Code String Concat",
+                  "severity": "HIGH",
+                  "score": 7.62,
+                  "file": "src/routes/calc.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+                  ],
+                  "ids": [
+                    "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 1,
+          "decision": "BLOCK",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / SEM-0cf6cae9e379d8b7 | Eval Detected\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+          "new_blocking_issues": [
+            {
+              "issue": [
+                "finding",
+                "SEM-0cf6cae9e379d8b7"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-0cf6cae9e379d8b7",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Eval Detected",
+                  "severity": "MEDIUM",
+                  "score": 6.37,
+                  "file": "src/routes/calc.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+                  ],
+                  "ids": [
+                    "JAVASCRIPT.BROWSER.SECURITY.EVAL-DETECTED.EVAL-DETECTED"
+                  ]
+                }
+              ]
+            },
+            {
+              "issue": [
+                "finding",
+                "SEM-f80db5cd35974cac"
+              ],
+              "findings": [
+                {
+                  "finding_id": "SEM-f80db5cd35974cac",
+                  "scanner": "semgrep",
+                  "type": "code",
+                  "title": "Code String Concat",
+                  "severity": "HIGH",
+                  "score": 7.62,
+                  "file": "src/routes/calc.js",
+                  "line": 3,
+                  "package": null,
+                  "cwe": [
+                    "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+                  ],
+                  "ids": [
+                    "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+                  ]
+                }
+              ]
+            }
+          ],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 35.4,
+        "tests": 1.1,
+        "build": 8.9,
+        "trivy": 3.2,
+        "npm-audit": 0.3,
+        "semgrep": 3.7,
+        "trufflehog": 2.4,
+        "normalize": 0.1,
+        "save_image": 5.7,
+        "score": 0.3,
+        "gate": 0.3
+      },
+      "failure": null,
+      "new_findings": [
+        {
+          "finding_id": "SEM-0cf6cae9e379d8b7",
+          "scanner": "semgrep",
+          "type": "code",
+          "title": "Eval Detected",
+          "severity": "MEDIUM",
+          "score": 6.37,
+          "file": "src/routes/calc.js",
+          "line": 3,
+          "package": null,
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "ids": [
+            "JAVASCRIPT.BROWSER.SECURITY.EVAL-DETECTED.EVAL-DETECTED"
+          ]
+        },
+        {
+          "finding_id": "SEM-f80db5cd35974cac",
+          "scanner": "semgrep",
+          "type": "code",
+          "title": "Code String Concat",
+          "severity": "HIGH",
+          "score": 7.62,
+          "file": "src/routes/calc.js",
+          "line": 3,
+          "package": null,
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "ids": [
+            "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+          ]
+        }
+      ],
+      "deploy": {
+        "attempted": false,
+        "reason": "main policy: BLOCK"
+      }
+    },
+    "C3": {
+      "case": "C3",
+      "status": "scored",
+      "runs": {
+        "combined-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "label-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cvss-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.04,
+          "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "cve-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v1": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        },
+        "risk-v2": {
+          "exit_code": 0,
+          "decision": "ADMIT",
+          "seconds": 0.05,
+          "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+          "new_blocking_issues": [],
+          "review_items": []
+        }
+      },
+      "stages": {
+        "prepare": 0.0,
+        "tool_images": 30.6,
+        "tests": 0.8,
+        "build": 5.8,
+        "trivy": 2.8,
+        "npm-audit": 0.3,
+        "semgrep": 3.1,
+        "trufflehog": 1.7,
+        "normalize": 0.1,
+        "save_image": 4.4,
+        "score": 0.3,
+        "gate": 0.29,
+        "deploy": 13.9
+      },
+      "failure": null,
+      "new_findings": [],
+      "deploy": {
+        "attempted": true,
+        "name": "staging deployment in the CI runner",
+        "healthy": true,
+        "status_code": 200,
+        "response": "{\"status\":\"ok\"}",
+        "seconds": 13.9
+      }
+    }
+  },
+  "clean_scan": {
+    "started_at": "2026-12-29T20:49:31+00:00",
+    "status": "complete",
+    "stages": {
+      "prepare": 0.0,
+      "tool_images": 33.0,
+      "tests": 1.1,
+      "build": 6.4,
+      "trivy": 3.3,
+      "npm-audit": 0.3,
+      "semgrep": 3.7,
+      "trufflehog": 2.3,
+      "normalize": 0.1
+    },
+    "commit": "74ec33bba16dd701722376d69d6e4e1e9af3e2dc",
+    "case": "clean",
+    "commands": [
+      {
+        "step": "image present?",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "aquasec/trivy:0.75.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:49:31+00:00",
+        "exit_code": 1,
+        "duration_seconds": 0.5
+      },
+      {
+        "step": "docker pull",
+        "command": [
+          "/usr/bin/docker",
+          "pull",
+          "aquasec/trivy:0.75.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:49:32+00:00",
+        "exit_code": 0,
+        "duration_seconds": 15.2
+      },
+      {
+        "step": "image digest",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .RepoDigests}}",
+          "aquasec/trivy:0.75.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:49:47+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "image present?",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "semgrep/semgrep:1.177.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:49:47+00:00",
+        "exit_code": 1,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "docker pull",
+        "command": [
+          "/usr/bin/docker",
+          "pull",
+          "semgrep/semgrep:1.177.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:49:47+00:00",
+        "exit_code": 0,
+        "duration_seconds": 15.1
+      },
+      {
+        "step": "image digest",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .RepoDigests}}",
+          "semgrep/semgrep:1.177.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:02+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "image present?",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "trufflesecurity/trufflehog:3.101.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:02+00:00",
+        "exit_code": 1,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "docker pull",
+        "command": [
+          "/usr/bin/docker",
+          "pull",
+          "trufflesecurity/trufflehog:3.101.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:02+00:00",
+        "exit_code": 0,
+        "duration_seconds": 1.7
+      },
+      {
+        "step": "image digest",
+        "command": [
+          "/usr/bin/docker",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .RepoDigests}}",
+          "trufflesecurity/trufflehog:3.101.0"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "node version",
+        "command": [
+          "/opt/hostedtoolcache/node/24.24.0/x64/bin/node",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "npm version",
+        "command": [
+          "/opt/hostedtoolcache/node/24.24.0/x64/bin/npm",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.1
+      },
+      {
+        "step": "docker version",
+        "command": [
+          "/usr/bin/docker",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.0
+      },
+      {
+        "step": "trivy db version",
+        "command": [
+          "/usr/bin/docker",
+          "run",
+          "--rm",
+          "--mount",
+          "type=bind,source=/home/runner/work/_temp/gate/trivy-cache,target=/root/.cache",
+          "aquasec/trivy:0.75.0",
+          "version",
+          "--format",
+          "json"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.3
+      },
+      {
+        "step": "npm ci",
+        "command": [
+          "/opt/hostedtoolcache/node/24.24.0/x64/bin/npm",
+          "ci",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "cwd": "/home/runner/work/_temp/gate/test-app",
+        "started_at": "2026-12-29T20:50:04+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.8
+      },
+      {
+        "step": "app tests",
+        "command": [
+          "/opt/hostedtoolcache/node/24.24.0/x64/bin/npm",
+          "test"
+        ],
+        "cwd": "/home/runner/work/_temp/gate/test-app",
+        "started_at": "2026-12-29T20:50:05+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.3
+      },
+      {
+        "step": "docker build",
+        "command": [
+          "/usr/bin/docker",
+          "build",
+          "-t",
+          "gate-app:ci",
+          "/home/runner/work/_temp/gate/app"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:05+00:00",
+        "exit_code": 0,
+        "duration_seconds": 6.4
+      },
+      {
+        "step": "trivy",
+        "command": [
+          "/usr/bin/docker",
+          "run",
+          "--rm",
+          "--mount",
+          "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock",
+          "--mount",
+          "type=bind,source=/home/runner/work/_temp/gate/trivy-cache,target=/root/.cache",
+          "-e",
+          "TRIVY_TIMEOUT=30m",
+          "aquasec/trivy:0.75.0",
+          "image",
+          "--format",
+          "json",
+          "--scanners",
+          "vuln,secret",
+          "--skip-db-update",
+          "gate-app:ci"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:12+00:00",
+        "exit_code": 0,
+        "duration_seconds": 3.0
+      },
+      {
+        "step": "trivy db version",
+        "command": [
+          "/usr/bin/docker",
+          "run",
+          "--rm",
+          "--mount",
+          "type=bind,source=/home/runner/work/_temp/gate/trivy-cache,target=/root/.cache",
+          "aquasec/trivy:0.75.0",
+          "version",
+          "--format",
+          "json"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:15+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.3
+      },
+      {
+        "step": "npm audit",
+        "command": [
+          "/opt/hostedtoolcache/node/24.24.0/x64/bin/npm",
+          "audit",
+          "--package-lock-only",
+          "--json"
+        ],
+        "cwd": "/home/runner/work/_temp/gate/npm-dir",
+        "started_at": "2026-12-29T20:50:15+00:00",
+        "exit_code": 0,
+        "duration_seconds": 0.3
+      },
+      {
+        "step": "semgrep",
+        "command": [
+          "/usr/bin/docker",
+          "run",
+          "--rm",
+          "--mount",
+          "type=bind,source=/home/runner/work/_temp/gate/app,target=/src,readonly",
+          "semgrep/semgrep:1.177.0",
+          "semgrep",
+          "scan",
+          "--config",
+          "p/default",
+          "--json",
+          "--quiet",
+          "--metrics",
+          "off",
+          "--no-git-ignore",
+          "--exclude",
+          "node_modules",
+          "--exclude",
+          "dist",
+          "--exclude",
+          "build",
+          "/src"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:15+00:00",
+        "exit_code": 0,
+        "duration_seconds": 3.7
+      },
+      {
+        "step": "trufflehog",
+        "command": [
+          "/usr/bin/docker",
+          "run",
+          "--rm",
+          "--mount",
+          "type=bind,source=/home/runner/work/_temp/gate/app,target=/src,readonly",
+          "trufflesecurity/trufflehog:3.101.0",
+          "filesystem",
+          "/src",
+          "--json",
+          "--no-update",
+          "--no-verification"
+        ],
+        "cwd": "/home/runner/work/Capstone-project-01/Capstone-project-01",
+        "started_at": "2026-12-29T20:50:19+00:00",
+        "exit_code": 0,
+        "duration_seconds": 2.3
+      }
+    ],
+    "attempts": [
+      {
+        "what": "docker pull",
+        "attempt": 1,
+        "at": "2026-12-29T20:49:32+00:00",
+        "ok": true
+      },
+      {
+        "what": "docker pull",
+        "attempt": 1,
+        "at": "2026-12-29T20:49:47+00:00",
+        "ok": true
+      },
+      {
+        "what": "docker pull",
+        "attempt": 1,
+        "at": "2026-12-29T20:50:02+00:00",
+        "ok": true
+      },
+      {
+        "what": "npm ci",
+        "attempt": 1,
+        "at": "2026-12-29T20:50:04+00:00",
+        "ok": true
+      },
+      {
+        "what": "docker build",
+        "attempt": 1,
+        "at": "2026-12-29T20:50:05+00:00",
+        "ok": true
+      },
+      {
+        "what": "npm audit",
+        "attempt": 1,
+        "at": "2026-12-29T20:50:15+00:00",
+        "ok": true
+      },
+      {
+        "what": "semgrep",
+        "attempt": 1,
+        "at": "2026-12-29T20:50:15+00:00",
+        "ok": true
+      }
+    ],
+    "image_digests": {
+      "aquasec/trivy:0.75.0": [
+        "aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
+      ],
+      "semgrep/semgrep:1.177.0": [
+        "semgrep/semgrep@sha256:acaac22ffc7b7cc5926de0751b223bce0b2491c33d18422fa72f632c78d81198"
+      ],
+      "trufflesecurity/trufflehog:3.101.0": [
+        "trufflesecurity/trufflehog@sha256:690ced359cf0dbb746e191ec3e418e0624aeb7af919944128137ce5220e0bdbf"
+      ]
+    },
+    "tools": {
+      "node": "v24.24.0",
+      "npm": "11.2.0",
+      "docker": "Docker version 28.0.4, build b8034c0"
+    },
+    "trivy_db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-30T19:07:49.010187628Z",
+      "UpdatedAt": "2026-12-29T19:07:49.010187878Z",
+      "DownloadedAt": "2026-12-29T20:48:07.742782889Z"
+    },
+    "scanners": {
+      "trivy": "ok",
+      "npm-audit": "ok",
+      "semgrep": "ok",
+      "trufflehog": "ok"
+    },
+    "trivy_db_updated_at": "2026-12-29T19:07:49.010187878Z",
+    "semgrep_files_scanned": [
+      "/src/.dockerignore",
+      "/src/Dockerfile",
+      "/src/README.md",
+      "/src/package-lock.json",
+      "/src/package.json",
+      "/src/src/app.js",
+      "/src/src/routes/health.js",
+      "/src/src/server.js"
+    ],
+    "semgrep_errors_reported": 0,
+    "trufflehog_findings": 0,
+    "trufflehog_extra_secret_copies_removed": 0,
+    "finished_at": "2026-12-29T20:50:21+00:00"
+  },
+  "consistency": {
+    "trivy_db_updated_at": {
+      "identical": true,
+      "values": [
+        "2026-12-29T19:07:49.010187878Z"
+      ]
+    },
+    "image_digests": {
+      "identical": true,
+      "values": [
+        "{\"aquasec/trivy:0.75.0\": [\"aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa\"], \"semgrep/semgrep:1.177.0\": [\"semgrep/semgrep@sha256:acaac22ffc7b7cc5926de0751b223bce0b2491c33d18422fa72f632c78d81198\"], \"trufflesecurity/trufflehog:3.101.0\": [\"trufflesecurity/trufflehog@sha256:690ced359cf0dbb746e191ec3e418e0624aeb7af919944128137ce5220e0bdbf\"]}"
+      ]
+    },
+    "tools": {
+      "identical": true,
+      "values": [
+        "{\"docker\": \"Docker version 28.0.4, build b8034c0\", \"node\": \"v24.24.0\", \"npm\": \"11.2.0\"}"
+      ]
+    },
+    "commit": {
+      "identical": true,
+      "values": [
+        "74ec33bba16dd701722376d69d6e4e1e9af3e2dc"
+      ]
+    }
+  }
+}

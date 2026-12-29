@@ -1,0 +1,212 @@
+{
+  "case": "C2",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-f80db5cd35974cac"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f80db5cd35974cac",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Code String Concat",
+              "severity": "HIGH",
+              "score": 7.62,
+              "file": "src/routes/calc.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-f80db5cd35974cac"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f80db5cd35974cac",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Code String Concat",
+              "severity": "HIGH",
+              "score": 7.62,
+              "file": "src/routes/calc.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / SEM-0cf6cae9e379d8b7 | Eval Detected\n  - finding / SEM-f80db5cd35974cac | Code String Concat\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-0cf6cae9e379d8b7"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-0cf6cae9e379d8b7",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Eval Detected",
+              "severity": "MEDIUM",
+              "score": 6.37,
+              "file": "src/routes/calc.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+              ],
+              "ids": [
+                "JAVASCRIPT.BROWSER.SECURITY.EVAL-DETECTED.EVAL-DETECTED"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "SEM-f80db5cd35974cac"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f80db5cd35974cac",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Code String Concat",
+              "severity": "HIGH",
+              "score": 7.62,
+              "file": "src/routes/calc.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 35.4,
+    "tests": 1.1,
+    "build": 8.9,
+    "trivy": 3.2,
+    "npm-audit": 0.3,
+    "semgrep": 3.7,
+    "trufflehog": 2.4,
+    "normalize": 0.1,
+    "save_image": 5.7,
+    "score": 0.3,
+    "gate": 0.3
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-0cf6cae9e379d8b7",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Eval Detected",
+      "severity": "MEDIUM",
+      "score": 6.37,
+      "file": "src/routes/calc.js",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+      ],
+      "ids": [
+        "JAVASCRIPT.BROWSER.SECURITY.EVAL-DETECTED.EVAL-DETECTED"
+      ]
+    },
+    {
+      "finding_id": "SEM-f80db5cd35974cac",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Code String Concat",
+      "severity": "HIGH",
+      "score": 7.62,
+      "file": "src/routes/calc.js",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+      ],
+      "ids": [
+        "JAVASCRIPT.LANG.SECURITY.AUDIT.CODE-STRING-CONCAT.CODE-STRING-CONCAT"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

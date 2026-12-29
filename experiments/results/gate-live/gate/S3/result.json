@@ -1,0 +1,193 @@
+{
+  "case": "S3",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=1 decision=ADMIT\nWARNING: 1 finding(s) need manual REVIEW. They do not block, but a real key can be in a test file.\n  REVIEW src/tests/keys/signing-key.pem:1 | Exposed PrivateKey Secret\n",
+      "new_blocking_issues": [],
+      "review_items": [
+        {
+          "finding_id": "TRF-eef1b5304d37d881",
+          "scanner": "trufflehog",
+          "type": "secret",
+          "title": "Exposed PrivateKey Secret",
+          "severity": "HIGH",
+          "score": 8.16,
+          "file": "src/tests/keys/signing-key.pem",
+          "line": 1,
+          "package": null,
+          "cwe": [
+            "CWE-798: Use of Hard-coded Credentials"
+          ],
+          "ids": [
+            "DETECTOR-PRIVATEKEY"
+          ]
+        }
+      ]
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-eef1b5304d37d881"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-eef1b5304d37d881",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed PrivateKey Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/keys/signing-key.pem",
+              "line": 1,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-PRIVATEKEY"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-eef1b5304d37d881"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-eef1b5304d37d881",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed PrivateKey Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/tests/keys/signing-key.pem",
+              "line": 1,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-PRIVATEKEY"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-eef1b5304d37d881 | Exposed PrivateKey Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-eef1b5304d37d881"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-eef1b5304d37d881",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed PrivateKey Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/tests/keys/signing-key.pem",
+              "line": 1,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-PRIVATEKEY"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.1,
+    "tool_images": 35.2,
+    "tests": 1.0,
+    "build": 10.7,
+    "trivy": 3.6,
+    "npm-audit": 0.3,
+    "semgrep": 3.7,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.9,
+    "score": 0.2,
+    "gate": 0.24,
+    "deploy": 12.4
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRF-eef1b5304d37d881",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed PrivateKey Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/tests/keys/signing-key.pem",
+      "line": 1,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-PRIVATEKEY"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": true,
+    "name": "staging deployment in the CI runner",
+    "healthy": true,
+    "status_code": 200,
+    "response": "{\"status\":\"ok\"}",
+    "seconds": 12.4
+  }
+}
