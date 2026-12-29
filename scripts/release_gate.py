@@ -7,6 +7,10 @@ findings (unless --allow-empty is given): treat it as a block.
 
   python scripts/release_gate.py --policy risk
   python scripts/release_gate.py --policy label --baseline previous-scored.json
+
+The "combined" policy also has a REVIEW outcome, for secrets in test, example and
+documentation files. REVIEW items never block and are always listed, including ones
+present in the baseline.
 """
 import argparse, json, re, sys
 
@@ -18,11 +22,34 @@ def original_id(f):
     return ((f.get("raw_source") or {}).get("original_id") or "").upper()
 
 
+NONPROD_FOLDERS = {"test", "tests", "spec", "specs", "__tests__", "fixtures", "example",
+                   "examples", "doc", "docs", "cypress", "e2e"}
+NONPROD_FILE = re.compile(r".*\.(test|spec)\..*|readme.*|.*\.md")
+FINDING_TYPES = {"vulnerability", "dependency", "code", "secret"}
+
+
+def is_nonprod(path):
+    *folders, name = (path or "").replace("\\", "/").lower().split("/")
+    return bool(NONPROD_FOLDERS.intersection(folders) or NONPROD_FILE.fullmatch(name))
+
+
+def combined_verdict(f):
+    """Return "BLOCK", "REVIEW" or None (admit) under the combined policy."""
+    kind = f.get("finding_type")
+    nonprod = is_nonprod((f.get("location") or {}).get("file"))
+    if kind == "secret":
+        return "REVIEW" if nonprod else "BLOCK"
+    if kind == "code":
+        return "BLOCK" if ORDER.get(f.get("severity"), 0) >= 3 and not nonprod else None
+    return "BLOCK" if f["ai_risk_score"] >= 6.0 else None
+
+
 POLICIES = {
     "label": lambda f: ORDER.get(f.get("severity"), 0) >= 3,
     "cvss": lambda f: (f.get("cvss") or 0) >= 7.0,
     "cve": lambda f: original_id(f).startswith("CVE-") and (f.get("cvss") or 0) >= 7.0,
     "risk": lambda f: f["ai_risk_score"] >= 6.0,
+    "combined": lambda f: combined_verdict(f) == "BLOCK",
 }
 
 
@@ -59,6 +86,14 @@ def check_findings(data, name):
         for key, field in (("raw_source", "original_id"), ("package", "name")):
             optional(optional(f, key, dict, name) or {}, field, str, f"{name}.{key}")
     return data
+
+
+def check_combined(findings):
+    """The combined policy also depends on the finding type and file path."""
+    for f in findings:
+        check(f.get("finding_type") in FINDING_TYPES, "findings.finding_type")
+        location = optional(f, "location", dict, "findings") or {}
+        optional(location, "file", str, "findings.location")
 
 
 def check_trivy(data):
@@ -115,17 +150,28 @@ def main():
         if not findings and not a.allow_empty:
             print("GATE ERROR (treated as block): no findings, scan may have failed")
             return 2
+        if a.policy == "combined":
+            check_combined(findings)
         aliases = alias_map(check_trivy(load(a.trivy)))
         baseline = check_findings(load(a.baseline), "baseline") if a.baseline else ()
         issues = evaluate(findings, a.policy, aliases, baseline)
+        review = ([f for f in findings if combined_verdict(f) == "REVIEW"]
+                  if a.policy == "combined" else [])
     except (OSError, ValueError, KeyError) as e:
         print(f"GATE ERROR (treated as block): {e!r}")
         return 2
     n = sum(map(len, issues.values()))
+    reviewed = f"review_findings={len(review)} " if a.policy == "combined" else ""
     print(f"policy={a.policy} blocking_findings={n} distinct_issues={len(issues)} "
-          f"decision={'BLOCK' if issues else 'ADMIT'}")
+          f"{reviewed}decision={'BLOCK' if issues else 'ADMIT'}")
     for k in sorted(issues, key=str)[:10]:
         print("  -", " / ".join(k), "|", issues[k][0]["title"][:70])
+    if review:
+        print(f"WARNING: {len(review)} finding(s) need manual REVIEW. They do not block, "
+              "but a real key can be in a test file.")
+        for f in review:
+            where = f.get("location") or {}
+            print(f"  REVIEW {where.get('file')}:{where.get('line')} | {f['title'][:70]}")
     return 1 if issues else 0
 
 

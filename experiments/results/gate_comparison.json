@@ -1,0 +1,1641 @@
+{
+  "note": "Not an independent test. The combined-policy rules were written after seeing the results of these four apps, and model v2 was trained on findings from the same apps.",
+  "profiles": {
+    "development": {
+      "asset_criticality": 0.5,
+      "network_exposure": 0.3
+    },
+    "production": {
+      "asset_criticality": 0.9,
+      "network_exposure": 0.9
+    }
+  },
+  "runs": {
+    "label": {
+      "policy": "label",
+      "model": "v2"
+    },
+    "cvss": {
+      "policy": "cvss",
+      "model": "v2"
+    },
+    "cve": {
+      "policy": "cve",
+      "model": "v2"
+    },
+    "risk": {
+      "policy": "risk",
+      "model": "v2"
+    },
+    "combined": {
+      "policy": "combined",
+      "model": "v2"
+    },
+    "risk_v1": {
+      "policy": "risk",
+      "model": "v1"
+    }
+  },
+  "apps": {
+    "juice-shop": {
+      "findings": 373,
+      "settings": {
+        "development": {
+          "label": {
+            "blocked_issues": 142,
+            "blocked_findings": 142,
+            "blocked_share_of_findings": 0.3806970509383378,
+            "by_type": {
+              "code": {
+                "issues": 18,
+                "findings": 18
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 109,
+                "findings": 109
+              },
+              "os_package": {
+                "issues": 8,
+                "findings": 8
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 106,
+            "blocked_findings": 106,
+            "blocked_share_of_findings": 0.28418230563002683,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 76,
+                "findings": 76
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 103,
+            "blocked_findings": 103,
+            "blocked_share_of_findings": 0.2761394101876676,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 73,
+                "findings": 73
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 142,
+            "blocked_findings": 142,
+            "blocked_share_of_findings": 0.3806970509383378,
+            "by_type": {
+              "code": {
+                "issues": 7,
+                "findings": 7
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 90,
+                "findings": 90
+              },
+              "os_package": {
+                "issues": 38,
+                "findings": 38
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 150,
+            "blocked_findings": 150,
+            "blocked_share_of_findings": 0.40214477211796246,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 90,
+                "findings": 90
+              },
+              "os_package": {
+                "issues": 38,
+                "findings": 38
+              }
+            },
+            "review_findings": 5,
+            "review_items": [
+              {
+                "finding_id": "TRV-3187a3d13d183d3c",
+                "scanner": "trivy",
+                "file": "frontend/src/app/app.guard.spec.ts",
+                "line": 46,
+                "title": "JWT token"
+              },
+              {
+                "finding_id": "TRV-fdabacc8d6be0da7",
+                "scanner": "trivy",
+                "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+                "line": 72,
+                "title": "JWT token"
+              },
+              {
+                "finding_id": "TRF-06463b37691fcf0d",
+                "scanner": "trufflehog",
+                "file": "src/test/api/user.test.ts",
+                "line": 280,
+                "title": "Exposed JWT Secret"
+              },
+              {
+                "finding_id": "TRF-88449d530f99d66b",
+                "scanner": "trufflehog",
+                "file": "src/test/cypress/e2e/forgedJwt.spec.ts",
+                "line": 38,
+                "title": "Exposed JWT Secret"
+              },
+              {
+                "finding_id": "TRF-b05e90a9a41bc637",
+                "scanner": "trufflehog",
+                "file": "src/test/server/currentUser.unit.test.ts",
+                "line": 31,
+                "title": "Exposed JWT Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 129,
+            "blocked_findings": 129,
+            "blocked_share_of_findings": 0.34584450402144773,
+            "by_type": {
+              "code": {
+                "issues": 6,
+                "findings": 6
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 86,
+                "findings": 86
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        },
+        "production": {
+          "label": {
+            "blocked_issues": 142,
+            "blocked_findings": 142,
+            "blocked_share_of_findings": 0.3806970509383378,
+            "by_type": {
+              "code": {
+                "issues": 18,
+                "findings": 18
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 109,
+                "findings": 109
+              },
+              "os_package": {
+                "issues": 8,
+                "findings": 8
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 106,
+            "blocked_findings": 106,
+            "blocked_share_of_findings": 0.28418230563002683,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 76,
+                "findings": 76
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 103,
+            "blocked_findings": 103,
+            "blocked_share_of_findings": 0.2761394101876676,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 73,
+                "findings": 73
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 356,
+            "blocked_findings": 356,
+            "blocked_share_of_findings": 0.9544235924932976,
+            "by_type": {
+              "code": {
+                "issues": 52,
+                "findings": 52
+              },
+              "secret": {
+                "issues": 12,
+                "findings": 12
+              },
+              "library": {
+                "issues": 187,
+                "findings": 187
+              },
+              "os_package": {
+                "issues": 105,
+                "findings": 105
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 314,
+            "blocked_findings": 314,
+            "blocked_share_of_findings": 0.8418230563002681,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 187,
+                "findings": 187
+              },
+              "os_package": {
+                "issues": 105,
+                "findings": 105
+              }
+            },
+            "review_findings": 5,
+            "review_items": [
+              {
+                "finding_id": "TRV-3187a3d13d183d3c",
+                "scanner": "trivy",
+                "file": "frontend/src/app/app.guard.spec.ts",
+                "line": 46,
+                "title": "JWT token"
+              },
+              {
+                "finding_id": "TRV-fdabacc8d6be0da7",
+                "scanner": "trivy",
+                "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+                "line": 72,
+                "title": "JWT token"
+              },
+              {
+                "finding_id": "TRF-06463b37691fcf0d",
+                "scanner": "trufflehog",
+                "file": "src/test/api/user.test.ts",
+                "line": 280,
+                "title": "Exposed JWT Secret"
+              },
+              {
+                "finding_id": "TRF-88449d530f99d66b",
+                "scanner": "trufflehog",
+                "file": "src/test/cypress/e2e/forgedJwt.spec.ts",
+                "line": 38,
+                "title": "Exposed JWT Secret"
+              },
+              {
+                "finding_id": "TRF-b05e90a9a41bc637",
+                "scanner": "trufflehog",
+                "file": "src/test/server/currentUser.unit.test.ts",
+                "line": 31,
+                "title": "Exposed JWT Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 135,
+            "blocked_findings": 135,
+            "blocked_share_of_findings": 0.36193029490616624,
+            "by_type": {
+              "code": {
+                "issues": 12,
+                "findings": 12
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 86,
+                "findings": 86
+              },
+              "os_package": {
+                "issues": 30,
+                "findings": 30
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        }
+      }
+    },
+    "uptime-kuma": {
+      "findings": 3305,
+      "settings": {
+        "development": {
+          "label": {
+            "blocked_issues": 1391,
+            "blocked_findings": 1391,
+            "blocked_share_of_findings": 0.42087745839636914,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 3,
+                "findings": 3
+              },
+              "library": {
+                "issues": 168,
+                "findings": 168
+              },
+              "os_package": {
+                "issues": 1205,
+                "findings": 1205
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 1409,
+            "blocked_findings": 1409,
+            "blocked_share_of_findings": 0.42632375189107413,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 124,
+                "findings": 124
+              },
+              "os_package": {
+                "issues": 1285,
+                "findings": 1285
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 1389,
+            "blocked_findings": 1389,
+            "blocked_share_of_findings": 0.42027231467473525,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 104,
+                "findings": 104
+              },
+              "os_package": {
+                "issues": 1285,
+                "findings": 1285
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 1458,
+            "blocked_findings": 1458,
+            "blocked_share_of_findings": 0.44114977307110437,
+            "by_type": {
+              "code": {
+                "issues": 9,
+                "findings": 9
+              },
+              "secret": {
+                "issues": 1,
+                "findings": 1
+              },
+              "library": {
+                "issues": 133,
+                "findings": 133
+              },
+              "os_package": {
+                "issues": 1315,
+                "findings": 1315
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 1464,
+            "blocked_findings": 1464,
+            "blocked_share_of_findings": 0.44296520423600605,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 1,
+                "findings": 1
+              },
+              "library": {
+                "issues": 133,
+                "findings": 133
+              },
+              "os_package": {
+                "issues": 1315,
+                "findings": 1315
+              }
+            },
+            "review_findings": 2,
+            "review_items": [
+              {
+                "finding_id": "TRF-13b1f1486963b0b4",
+                "scanner": "trufflehog",
+                "file": "src/test/backend-test/monitors/test-mssql.js",
+                "line": 56,
+                "title": "Exposed SQLServer Secret"
+              },
+              {
+                "finding_id": "TRF-9ce0ecfd638f64c3",
+                "scanner": "trufflehog",
+                "file": "src/test/manual-test-radius-tls/certs/redis.key",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 1426,
+            "blocked_findings": 1426,
+            "blocked_share_of_findings": 0.4314674735249622,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 3,
+                "findings": 3
+              },
+              "library": {
+                "issues": 131,
+                "findings": 131
+              },
+              "os_package": {
+                "issues": 1292,
+                "findings": 1292
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        },
+        "production": {
+          "label": {
+            "blocked_issues": 1391,
+            "blocked_findings": 1391,
+            "blocked_share_of_findings": 0.42087745839636914,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 3,
+                "findings": 3
+              },
+              "library": {
+                "issues": 168,
+                "findings": 168
+              },
+              "os_package": {
+                "issues": 1205,
+                "findings": 1205
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 1409,
+            "blocked_findings": 1409,
+            "blocked_share_of_findings": 0.42632375189107413,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 124,
+                "findings": 124
+              },
+              "os_package": {
+                "issues": 1285,
+                "findings": 1285
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 1389,
+            "blocked_findings": 1389,
+            "blocked_share_of_findings": 0.42027231467473525,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 104,
+                "findings": 104
+              },
+              "os_package": {
+                "issues": 1285,
+                "findings": 1285
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 3071,
+            "blocked_findings": 3071,
+            "blocked_share_of_findings": 0.9291981845688351,
+            "by_type": {
+              "code": {
+                "issues": 51,
+                "findings": 51
+              },
+              "secret": {
+                "issues": 3,
+                "findings": 3
+              },
+              "library": {
+                "issues": 337,
+                "findings": 337
+              },
+              "os_package": {
+                "issues": 2680,
+                "findings": 2680
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 3033,
+            "blocked_findings": 3033,
+            "blocked_share_of_findings": 0.9177004538577912,
+            "by_type": {
+              "code": {
+                "issues": 15,
+                "findings": 15
+              },
+              "secret": {
+                "issues": 1,
+                "findings": 1
+              },
+              "library": {
+                "issues": 337,
+                "findings": 337
+              },
+              "os_package": {
+                "issues": 2680,
+                "findings": 2680
+              }
+            },
+            "review_findings": 2,
+            "review_items": [
+              {
+                "finding_id": "TRF-13b1f1486963b0b4",
+                "scanner": "trufflehog",
+                "file": "src/test/backend-test/monitors/test-mssql.js",
+                "line": 56,
+                "title": "Exposed SQLServer Secret"
+              },
+              {
+                "finding_id": "TRF-9ce0ecfd638f64c3",
+                "scanner": "trufflehog",
+                "file": "src/test/manual-test-radius-tls/certs/redis.key",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 1428,
+            "blocked_findings": 1428,
+            "blocked_share_of_findings": 0.43207261724659607,
+            "by_type": {
+              "code": {
+                "issues": 2,
+                "findings": 2
+              },
+              "secret": {
+                "issues": 3,
+                "findings": 3
+              },
+              "library": {
+                "issues": 131,
+                "findings": 131
+              },
+              "os_package": {
+                "issues": 1292,
+                "findings": 1292
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        }
+      }
+    },
+    "parse-server": {
+      "findings": 337,
+      "settings": {
+        "development": {
+          "label": {
+            "blocked_issues": 87,
+            "blocked_findings": 87,
+            "blocked_share_of_findings": 0.258160237388724,
+            "by_type": {
+              "code": {
+                "issues": 9,
+                "findings": 9
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 56,
+                "findings": 56
+              },
+              "os_package": {
+                "issues": 13,
+                "findings": 13
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 42,
+            "blocked_findings": 42,
+            "blocked_share_of_findings": 0.12462908011869436,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 26,
+                "findings": 26
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 35,
+            "blocked_findings": 35,
+            "blocked_share_of_findings": 0.10385756676557864,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 19,
+                "findings": 19
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 68,
+            "blocked_findings": 68,
+            "blocked_share_of_findings": 0.20178041543026706,
+            "by_type": {
+              "code": {
+                "issues": 8,
+                "findings": 8
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 35,
+                "findings": 35
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 55,
+            "blocked_findings": 55,
+            "blocked_share_of_findings": 0.1632047477744807,
+            "by_type": {
+              "code": {
+                "issues": 4,
+                "findings": 4
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 35,
+                "findings": 35
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 9,
+            "review_items": [
+              {
+                "finding_id": "TRF-84965866c7924f9c",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 295,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-10401c85b7d18fd0",
+                "scanner": "trufflehog",
+                "file": "src/spec/AdapterLoader.spec.js",
+                "line": 114,
+                "title": "Exposed GCP Secret"
+              },
+              {
+                "finding_id": "TRF-b7a7c81650087c08",
+                "scanner": "trufflehog",
+                "file": "src/spec/AdapterLoader.spec.js",
+                "line": 113,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-f4aebd724f6a6a7e",
+                "scanner": "trufflehog",
+                "file": "src/spec/MongoStorageAdapter.spec.js",
+                "line": 52,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-44fecf9b29fb0409",
+                "scanner": "trufflehog",
+                "file": "src/spec/MongoStorageAdapter.spec.js",
+                "line": 1,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-267b5d947c59ae12",
+                "scanner": "trufflehog",
+                "file": "src/spec/index.spec.js",
+                "line": 70,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-923ed67d0cee9ade",
+                "scanner": "trufflehog",
+                "file": "src/spec/helper.js",
+                "line": 147,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-ab09e16955979bfa",
+                "scanner": "trufflehog",
+                "file": "src/spec/helper.js",
+                "line": 148,
+                "title": "Exposed GCP Secret"
+              },
+              {
+                "finding_id": "TRF-013f8b9b8fa42930",
+                "scanner": "trufflehog",
+                "file": "src/spec/support/cert/key.pem",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 59,
+            "blocked_findings": 59,
+            "blocked_share_of_findings": 0.17507418397626112,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 34,
+                "findings": 34
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        },
+        "production": {
+          "label": {
+            "blocked_issues": 87,
+            "blocked_findings": 87,
+            "blocked_share_of_findings": 0.258160237388724,
+            "by_type": {
+              "code": {
+                "issues": 9,
+                "findings": 9
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 56,
+                "findings": 56
+              },
+              "os_package": {
+                "issues": 13,
+                "findings": 13
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 42,
+            "blocked_findings": 42,
+            "blocked_share_of_findings": 0.12462908011869436,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 26,
+                "findings": 26
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 35,
+            "blocked_findings": 35,
+            "blocked_share_of_findings": 0.10385756676557864,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 19,
+                "findings": 19
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 252,
+            "blocked_findings": 252,
+            "blocked_share_of_findings": 0.7477744807121661,
+            "by_type": {
+              "code": {
+                "issues": 60,
+                "findings": 60
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 140,
+                "findings": 140
+              },
+              "os_package": {
+                "issues": 43,
+                "findings": 43
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 187,
+            "blocked_findings": 187,
+            "blocked_share_of_findings": 0.5548961424332344,
+            "by_type": {
+              "code": {
+                "issues": 4,
+                "findings": 4
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 140,
+                "findings": 140
+              },
+              "os_package": {
+                "issues": 43,
+                "findings": 43
+              }
+            },
+            "review_findings": 9,
+            "review_items": [
+              {
+                "finding_id": "TRF-84965866c7924f9c",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 295,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-10401c85b7d18fd0",
+                "scanner": "trufflehog",
+                "file": "src/spec/AdapterLoader.spec.js",
+                "line": 114,
+                "title": "Exposed GCP Secret"
+              },
+              {
+                "finding_id": "TRF-b7a7c81650087c08",
+                "scanner": "trufflehog",
+                "file": "src/spec/AdapterLoader.spec.js",
+                "line": 113,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-f4aebd724f6a6a7e",
+                "scanner": "trufflehog",
+                "file": "src/spec/MongoStorageAdapter.spec.js",
+                "line": 52,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-44fecf9b29fb0409",
+                "scanner": "trufflehog",
+                "file": "src/spec/MongoStorageAdapter.spec.js",
+                "line": 1,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-267b5d947c59ae12",
+                "scanner": "trufflehog",
+                "file": "src/spec/index.spec.js",
+                "line": 70,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-923ed67d0cee9ade",
+                "scanner": "trufflehog",
+                "file": "src/spec/helper.js",
+                "line": 147,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-ab09e16955979bfa",
+                "scanner": "trufflehog",
+                "file": "src/spec/helper.js",
+                "line": 148,
+                "title": "Exposed GCP Secret"
+              },
+              {
+                "finding_id": "TRF-013f8b9b8fa42930",
+                "scanner": "trufflehog",
+                "file": "src/spec/support/cert/key.pem",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 59,
+            "blocked_findings": 59,
+            "blocked_share_of_findings": 0.17507418397626112,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 9,
+                "findings": 9
+              },
+              "library": {
+                "issues": 34,
+                "findings": 34
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        }
+      }
+    },
+    "nightscout": {
+      "findings": 277,
+      "settings": {
+        "development": {
+          "label": {
+            "blocked_issues": 93,
+            "blocked_findings": 93,
+            "blocked_share_of_findings": 0.33574007220216606,
+            "by_type": {
+              "code": {
+                "issues": 5,
+                "findings": 5
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 65,
+                "findings": 65
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 55,
+            "blocked_findings": 55,
+            "blocked_share_of_findings": 0.19855595667870035,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 36,
+                "findings": 36
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 54,
+            "blocked_findings": 54,
+            "blocked_share_of_findings": 0.19494584837545126,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 35,
+                "findings": 35
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 69,
+            "blocked_findings": 69,
+            "blocked_share_of_findings": 0.2490974729241877,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 43,
+                "findings": 43
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 67,
+            "blocked_findings": 67,
+            "blocked_share_of_findings": 0.24187725631768953,
+            "by_type": {
+              "code": {
+                "issues": 4,
+                "findings": 4
+              },
+              "secret": {
+                "issues": 1,
+                "findings": 1
+              },
+              "library": {
+                "issues": 43,
+                "findings": 43
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 6,
+            "review_items": [
+              {
+                "finding_id": "TRF-e81dc20db33e6b87",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 858,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-bd93f2f7ec9d2c51",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 234,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-9d24f047fe064631",
+                "scanner": "trufflehog",
+                "file": "src/tests/fixtures/dummy_private_key.pem",
+                "line": 2,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-04bc7225431e5a18",
+                "scanner": "trufflehog",
+                "file": "src/tests/fixtures/localhost.key",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-038779b79127789a",
+                "scanner": "trufflehog",
+                "file": "src/tests/production-safety.test.js",
+                "line": 30,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-815a8532255f6887",
+                "scanner": "trufflehog",
+                "file": "src/tests/production-safety.test.js",
+                "line": 20,
+                "title": "Exposed MongoDB Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 68,
+            "blocked_findings": 68,
+            "blocked_share_of_findings": 0.24548736462093862,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 42,
+                "findings": 42
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        },
+        "production": {
+          "label": {
+            "blocked_issues": 93,
+            "blocked_findings": 93,
+            "blocked_share_of_findings": 0.33574007220216606,
+            "by_type": {
+              "code": {
+                "issues": 5,
+                "findings": 5
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 65,
+                "findings": 65
+              },
+              "os_package": {
+                "issues": 16,
+                "findings": 16
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cvss": {
+            "blocked_issues": 55,
+            "blocked_findings": 55,
+            "blocked_share_of_findings": 0.19855595667870035,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 36,
+                "findings": 36
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "cve": {
+            "blocked_issues": 54,
+            "blocked_findings": 54,
+            "blocked_share_of_findings": 0.19494584837545126,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 0,
+                "findings": 0
+              },
+              "library": {
+                "issues": 35,
+                "findings": 35
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "risk": {
+            "blocked_issues": 232,
+            "blocked_findings": 232,
+            "blocked_share_of_findings": 0.8375451263537906,
+            "by_type": {
+              "code": {
+                "issues": 50,
+                "findings": 50
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 129,
+                "findings": 129
+              },
+              "os_package": {
+                "issues": 46,
+                "findings": 46
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          },
+          "combined": {
+            "blocked_issues": 180,
+            "blocked_findings": 180,
+            "blocked_share_of_findings": 0.6498194945848376,
+            "by_type": {
+              "code": {
+                "issues": 4,
+                "findings": 4
+              },
+              "secret": {
+                "issues": 1,
+                "findings": 1
+              },
+              "library": {
+                "issues": 129,
+                "findings": 129
+              },
+              "os_package": {
+                "issues": 46,
+                "findings": 46
+              }
+            },
+            "review_findings": 6,
+            "review_items": [
+              {
+                "finding_id": "TRF-e81dc20db33e6b87",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 858,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-bd93f2f7ec9d2c51",
+                "scanner": "trufflehog",
+                "file": "src/README.md",
+                "line": 234,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-9d24f047fe064631",
+                "scanner": "trufflehog",
+                "file": "src/tests/fixtures/dummy_private_key.pem",
+                "line": 2,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-04bc7225431e5a18",
+                "scanner": "trufflehog",
+                "file": "src/tests/fixtures/localhost.key",
+                "line": 1,
+                "title": "Exposed PrivateKey Secret"
+              },
+              {
+                "finding_id": "TRF-038779b79127789a",
+                "scanner": "trufflehog",
+                "file": "src/tests/production-safety.test.js",
+                "line": 30,
+                "title": "Exposed MongoDB Secret"
+              },
+              {
+                "finding_id": "TRF-815a8532255f6887",
+                "scanner": "trufflehog",
+                "file": "src/tests/production-safety.test.js",
+                "line": 20,
+                "title": "Exposed MongoDB Secret"
+              }
+            ],
+            "decision": "BLOCK"
+          },
+          "risk_v1": {
+            "blocked_issues": 68,
+            "blocked_findings": 68,
+            "blocked_share_of_findings": 0.24548736462093862,
+            "by_type": {
+              "code": {
+                "issues": 0,
+                "findings": 0
+              },
+              "secret": {
+                "issues": 7,
+                "findings": 7
+              },
+              "library": {
+                "issues": 42,
+                "findings": 42
+              },
+              "os_package": {
+                "issues": 19,
+                "findings": 19
+              }
+            },
+            "review_findings": 0,
+            "review_items": [],
+            "decision": "BLOCK"
+          }
+        }
+      }
+    }
+  }
+}
