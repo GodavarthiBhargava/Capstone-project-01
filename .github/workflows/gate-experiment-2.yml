@@ -1,0 +1,180 @@
+name: gate-experiment-2
+
+# Runs the release gate on the clean test app and the 80 cases in experiments/gate-cases-2.
+# Plan: experiments/gate-live-2-plan.md. The answer key was committed before the first run.
+# It reuses scripts/gate_ci.py through scripts/gate2_ci.py. Differences from
+# gate-experiment.yml: each case is scanned, gated and deployed in one job, so no image is
+# uploaded; at most 20 jobs run at once; generated secrets are removed before upload.
+# Re-run a failed job only for a network or runner fault. A job can also fail after its
+# case was scored (an unhealthy staging deployment); the plan forbids re-running that one.
+
+on:
+  push:
+    branches: [gate-live-2]
+    paths: [.github/workflows/gate-experiment-2.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.13.5"
+  NODE_VERSION: "24.24.0"   # the version in the app's Dockerfile
+  NPM_VERSION: "11.2.0"     # the npm that ran npm audit in scans/study/manifest.json
+  PIP_PACKAGES: scikit-learn==1.9.1 numpy==2.6.0 scipy==1.18.1 joblib==1.6.0 pydantic==2.14.4
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Download the Trivy database once
+        run: python -u scripts/gate2_ci.py db --work "$RUNNER_TEMP/gate"
+      - name: Pack the database
+        run: |
+          sudo tar -C "$RUNNER_TEMP/gate" -cf "$RUNNER_TEMP/trivy-db.tar" trivy-cache db
+          sudo chown "$USER" "$RUNNER_TEMP/trivy-db.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-db
+          path: ${{ runner.temp }}/trivy-db.tar
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+
+  clean:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install tools
+        run: |
+          npm install --global "npm@$NPM_VERSION"
+          test "$(npm --version)" = "$NPM_VERSION"
+          pip install $PIP_PACKAGES
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trivy-db
+          path: ${{ runner.temp }}
+      - name: Unpack the shared database
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate"
+          sudo tar -C "$RUNNER_TEMP/gate" -xf "$RUNNER_TEMP/trivy-db.tar"
+      - name: Scan the clean app (the baseline)
+        run: python -u scripts/gate2_ci.py scan clean --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: scan-clean
+          path: ${{ runner.temp }}/gate/out/clean
+          overwrite: true
+
+  case:
+    needs: [prepare, clean]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, G15, G16, G17, G18, G19, G20, G21, G22, G23, G24, G25, G26, G27, G28, G29, G30, G31, G32, G33, G34, G35, G36, G37, G38, G39, G40, G41, G42, G43, G44, G45, G46, G47, G48, G49, G50, G51, G52, G53, G54, G55, G56, G57, G58, G59, G60, G61, G62, G63, G64, G65, G66, G67, G68, G69, G70, G71, G72, G73, G74, G75, G76, G77, G78, G79, G80]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install tools
+        run: |
+          npm install --global "npm@$NPM_VERSION"
+          test "$(npm --version)" = "$NPM_VERSION"
+          pip install $PIP_PACKAGES
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trivy-db
+          path: ${{ runner.temp }}
+      - name: Unpack the shared database
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate"
+          sudo tar -C "$RUNNER_TEMP/gate" -xf "$RUNNER_TEMP/trivy-db.tar"
+      # A missing artifact means a failed baseline. The gate step records a failed run.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: scan-clean
+          path: ${{ runner.temp }}/gate/out/clean
+      - name: Prepare, test, build, scan and normalize
+        run: python -u scripts/gate2_ci.py scan "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - name: Run every policy in the plan
+        if: ${{ !cancelled() }}
+        run: python -u scripts/gate2_ci.py gate "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - name: Staging deployment in the CI runner
+        run: python -u scripts/gate2_ci.py deploy "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      # Nothing is uploaded unless this succeeds.
+      - name: Remove generated secrets from the results
+        id: redact
+        if: ${{ !cancelled() }}
+        run: python -u scripts/gate2_ci.py redact "${{ matrix.case }}" --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.redact.outcome == 'success' }}
+        with:
+          name: case-${{ matrix.case }}
+          overwrite: true
+          path: |
+            ${{ runner.temp }}/gate/out/${{ matrix.case }}
+            ${{ runner.temp }}/gate/gate/${{ matrix.case }}
+
+  report:
+    needs: [clean, case]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install tools
+        run: pip install $PIP_PACKAGES
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: scan-clean
+          path: ${{ runner.temp }}/gate/out/clean
+      # Each case artifact holds out/<id> and gate/<id>, so they merge into one tree.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: case-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/gate
+      - name: Compare with expected.json and compute the planned statistics
+        run: python -u scripts/gate2_ci.py report --work "$RUNNER_TEMP/gate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-live-2-results
+          overwrite: true
+          path: ${{ runner.temp }}/gate/results
+          if-no-files-found: error
