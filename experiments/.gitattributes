@@ -1,3 +1,4 @@
 # Patches must apply byte for byte on every platform.
 gate-app/** text eol=lf
 gate-cases/** text eol=lf
+gate-cases-2/** text eol=lf

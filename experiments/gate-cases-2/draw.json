@@ -1,0 +1,1034 @@
+{
+  "seed": 20261230,
+  "pool_size": 23003,
+  "groups": {
+    "unsafe": {
+      "candidates": [
+        {
+          "package": "crypto-js",
+          "version": "3.1.4",
+          "exports": "{\"type\":\"object\",\"keys\":[\"lib\",\"enc\",\"algo\",\"x64\",\"MD5\",\"HmacMD5\",\"SHA1\",\"HmacSHA1\",\"SHA256\",\"HmacSHA256\",\"SHA224\",\"HmacSHA224\",\"SHA512\",\"HmacSHA512\",\"SHA384\",\"HmacSHA384\",\"SHA3\",\"HmacSHA3\",\"RIPEMD160\",\"HmacRIPEMD160\",\"PBKDF2\",\"EvpKDF\",\"mode\",\"pad\",\"format\"],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "crypto-js@3.1.4"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-xwcq-pm8m-c4vf",
+            "cve": "CVE-2023-46233",
+            "severity": "critical",
+            "summary": "crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard"
+          },
+          "all_advisories": [
+            "GHSA-rg76-677x-56q9",
+            "GHSA-xwcq-pm8m-c4vf"
+          ]
+        },
+        {
+          "package": "deep-extend",
+          "version": "0.3.1",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "deep-extend@0.3.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-hr2v-3952-633q",
+            "cve": "CVE-2018-3750",
+            "severity": "critical",
+            "summary": "Prototype Pollution in deep-extend"
+          },
+          "all_advisories": [
+            "GHSA-hr2v-3952-633q"
+          ]
+        },
+        {
+          "package": "node-os-utils",
+          "version": "1.0.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"options\",\"exec\",\"cpu\",\"drive\",\"mem\",\"netstat\",\"openfiles\",\"osCmd\",\"os\",\"proc\",\"users\"],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "node-os-utils@1.0.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-j9f8-8h89-j69x",
+            "cve": null,
+            "severity": "high",
+            "summary": "Remote Code Execution in node-os-utils"
+          },
+          "all_advisories": [
+            "GHSA-j9f8-8h89-j69x"
+          ]
+        },
+        {
+          "package": "miniflare",
+          "version": "3.20231025.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"CACHE_PLUGIN\",\"CACHE_PLUGIN_NAME\",\"CORE_PLUGIN\",\"CORE_PLUGIN_NAME\",\"CacheBindings\",\"CacheHeaders\",\"CacheOptionsSchema\",\"CacheSharedOptionsSchema\",\"CloseEvent\",\"CoreBindings\",\"CoreHeaders\",\"CoreOptionsSchema\",\"CoreSharedOptionsSchema\",\"D1OptionsSchema\",\"D1SharedOptionsSchema\",\"D1_PLUGIN\",\"D1_PLUGIN_NAME\",\"DEFAULT_PERSIST_ROOT\",\"DURABLE_OBJECTS_PLUGIN\",\"DURABLE_OBJECTS_PLUGIN_NAME\",\"DURABLE_OBJECTS_STORAGE_SERVICE_NAME\",\"DeferredPromise\",\"DurableObjectsOptionsSchema\",\"DurableObjectsSharedOptionsSchema\",\"ErrorEvent\"],\"named\":[\"CACHE_PLUGIN\",\"CACHE_PLUGIN_NAME\",\"CORE_PLUGIN\",\"CORE_PLUGIN_NAME\",\"CacheBindings\",\"CacheHeaders\",\"CacheOptionsSchema\",\"CacheSharedOptionsSchema\",\"CloseEvent\",\"Config\",\"CoreBindings\",\"CoreHeaders\",\"CoreOptionsSchema\",\"CoreSharedOptionsSchema\",\"D1OptionsSchema\",\"D1SharedOptionsSchema\",\"D1_PLUGIN\",\"D1_PLUGIN_NAME\",\"DEFAULT_PERSIST_ROOT\",\"DURABLE_OBJECTS_PLUGIN\",\"DURABLE_OBJECTS_PLUGIN_NAME\",\"DURABLE_OBJECTS_STORAGE_SERVICE_NAME\",\"DeferredPromise\",\"DiskDirectory\",\"DurableObjectsOptionsSchema\"]}",
+          "added": [
+            "@cloudflare/workerd-darwin-64@1.20231025.0",
+            "@cloudflare/workerd-darwin-arm64@1.20231025.0",
+            "@cloudflare/workerd-linux-64@1.20231025.0",
+            "@cloudflare/workerd-linux-arm64@1.20231025.0",
+            "@cloudflare/workerd-windows-64@1.20231025.0",
+            "@fastify/busboy@2.1.1",
+            "acorn@8.19.2",
+            "acorn-walk@8.3.5",
+            "as-table@1.0.55",
+            "buffer-from@1.1.2",
+            "capnp-ts@0.7.0",
+            "data-uri-to-buffer@2.0.2",
+            "exit-hook@2.2.1",
+            "get-source@2.0.12",
+            "glob-to-regexp@0.4.1",
+            "miniflare@3.20231025.1",
+            "mustache@4.2.0",
+            "printable-characters@1.0.42",
+            "source-map@0.6.1",
+            "source-map-support@0.5.21",
+            "stacktracey@2.2.0",
+            "stoppable@1.1.0",
+            "tslib@2.9.1",
+            "undici@5.29.0",
+            "workerd@1.20231025.0",
+            "ws@8.23.4",
+            "youch@3.3.4",
+            "zod@3.25.76"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-fwvg-2739-22v7",
+            "cve": "CVE-2023-7078",
+            "severity": "high",
+            "summary": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)"
+          },
+          "all_advisories": [
+            "GHSA-fwvg-2739-22v7"
+          ]
+        },
+        {
+          "package": "npm-user-validate",
+          "version": "0.0.3",
+          "exports": "{\"type\":\"object\",\"keys\":[\"email\",\"pw\",\"username\",\"requirements\"],\"named\":[\"default\",\"email\",\"module.exports\",\"pw\",\"requirements\",\"username\"]}",
+          "added": [
+            "npm-user-validate@0.0.3"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-pw54-mh39-w3hc",
+            "cve": "CVE-2020-7754",
+            "severity": "high",
+            "summary": "Regular expression denial of service in npm-user-validate"
+          },
+          "all_advisories": [
+            "GHSA-pw54-mh39-w3hc",
+            "GHSA-xgh6-85xh-479p"
+          ]
+        },
+        {
+          "package": "file-type",
+          "version": "17.1.2",
+          "exports": "{\"type\":\"object\",\"keys\":[\"fileTypeFromBuffer\",\"fileTypeFromFile\",\"fileTypeFromStream\",\"fileTypeFromTokenizer\",\"fileTypeStream\",\"supportedExtensions\",\"supportedMimeTypes\"],\"named\":[\"fileTypeFromBuffer\",\"fileTypeFromFile\",\"fileTypeFromStream\",\"fileTypeFromTokenizer\",\"fileTypeStream\",\"supportedExtensions\",\"supportedMimeTypes\"]}",
+          "added": [
+            "@tokenizer/token@0.3.0",
+            "abort-controller@3.0.0",
+            "base64-js@1.5.1",
+            "buffer@6.0.3",
+            "event-target-shim@5.0.1",
+            "events@3.3.0",
+            "file-type@17.1.2",
+            "ieee754@1.2.1",
+            "peek-readable@5.4.2",
+            "process@0.11.10",
+            "readable-stream@4.8.0",
+            "readable-web-to-node-stream@3.0.4",
+            "safe-buffer@5.2.1",
+            "string_decoder@1.4.0",
+            "strtok3@7.1.1",
+            "token-types@5.0.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-mhxj-85r3-2x55",
+            "cve": "CVE-2022-36313",
+            "severity": "high",
+            "summary": "file-type vulnerable to Infinite Loop via malformed MKV file"
+          },
+          "all_advisories": [
+            "GHSA-5v7r-6r5c-r473",
+            "GHSA-mhxj-85r3-2x55"
+          ]
+        },
+        {
+          "package": "convict",
+          "version": "0.0.4",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "JSV@3.5.0",
+            "ansi-styles@1.0.0",
+            "chalk@0.4.0",
+            "cjson@0.0.6",
+            "convict@0.0.4",
+            "has-color@0.1.7",
+            "nomnom@1.8.1",
+            "orderly@1.0.1",
+            "strip-ansi@0.1.1",
+            "underscore@1.6.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-hf2r-9gf9-rwch",
+            "cve": "CVE-2026-33863",
+            "severity": "critical",
+            "summary": "Convict has prototype pollution via load(), loadFile(), and schema initialization"
+          },
+          "all_advisories": [
+            "GHSA-44fc-8fm5-q62h",
+            "GHSA-4jrm-c32x-w4jf",
+            "GHSA-hf2r-9gf9-rwch",
+            "GHSA-jjf5-wx3j-3fv7",
+            "GHSA-x2w5-725j-gf2g"
+          ]
+        },
+        {
+          "package": "scss-tokenizer",
+          "version": "0.1.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"tokenize\"],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "acorn@5.7.4",
+            "align-text@0.1.4",
+            "alter@0.2.0",
+            "amdefine@1.0.1",
+            "ansi-regex@2.1.1",
+            "ansi-styles@2.2.1",
+            "ast-traverse@0.1.1",
+            "ast-types@0.8.12",
+            "ast-types@0.9.6",
+            "babel-core@5.8.38",
+            "babel-plugin-constant-folding@1.0.1",
+            "babel-plugin-dead-code-elimination@1.0.2",
+            "babel-plugin-eval@1.0.1",
+            "babel-plugin-inline-environment-variables@1.0.1",
+            "babel-plugin-jscript@1.0.4",
+            "babel-plugin-member-expression-literals@1.0.1",
+            "babel-plugin-property-literals@1.0.1",
+            "babel-plugin-proto-to-assign@1.0.4",
+            "babel-plugin-react-constant-elements@1.0.3",
+            "babel-plugin-react-display-name@1.0.3",
+            "babel-plugin-remove-console@1.0.1",
+            "babel-plugin-remove-debugger@1.0.1",
+            "babel-plugin-runtime@1.0.7",
+            "babel-plugin-undeclared-variables-check@1.0.2",
+            "babel-plugin-undefined-to-void@1.1.6",
+            "babylon@5.8.38",
+            "balanced-match@1.0.2",
+            "bluebird@2.11.0",
+            "brace-expansion@1.1.22",
+            "breakable@1.0.0",
+            "camelcase@1.2.1",
+            "center-align@0.1.3",
+            "chalk@1.1.3",
+            "cliui@2.1.0",
+            "commander@2.20.3",
+            "commoner@0.10.8",
+            "concat-map@0.0.1",
+            "convert-source-map@1.9.0",
+            "core-js@1.2.7",
+            "debug@2.6.9",
+            "decamelize@1.2.0",
+            "defined@1.0.1",
+            "defs@1.1.1",
+            "detect-indent@3.0.1",
+            "detective@4.7.1",
+            "escape-string-regexp@1.0.5",
+            "esprima@2.7.3",
+            "esprima@3.1.3",
+            "esprima-fb@15001.1001.0-dev-harmony-fb",
+            "esutils@2.0.3",
+            "fs-readdir-recursive@0.1.2",
+            "get-stdin@4.0.1",
+            "glob@5.0.15",
+            "globals@6.4.1",
+            "graceful-fs@4.2.12",
+            "has-ansi@2.0.0",
+            "home-or-tmp@1.0.0",
+            "iconv-lite@0.4.25",
+            "inflight@1.0.6",
+            "invert-kv@1.0.0",
+            "is-buffer@1.1.6",
+            "is-core-module@2.19.0",
+            "is-finite@1.1.0",
+            "is-integer@1.0.7",
+            "js-base64@2.6.4",
+            "js-tokens@1.0.1",
+            "jsesc@0.5.0",
+            "json5@0.4.0",
+            "kind-of@3.2.2",
+            "lazy-cache@1.0.4",
+            "lcid@1.0.0",
+            "leven@1.0.2",
+            "lodash@3.10.1",
+            "longest@1.0.1",
+            "minimatch@2.0.10",
+            "minimist@1.2.8",
+            "mkdirp@0.5.6",
+            "ms@2.0.0",
+            "object-assign@4.1.1",
+            "os-locale@1.4.0",
+            "os-tmpdir@1.0.2",
+            "output-file-sync@1.1.2",
+            "path-exists@1.0.0",
+            "path-is-absolute@1.0.1",
+            "path-parse@1.0.7",
+            "private@0.1.8",
+            "q@1.5.1",
+            "recast@0.10.33",
+            "recast@0.11.23",
+            "regenerate@1.5.0",
+            "regenerator@0.8.40",
+            "regexpu@1.3.0",
+            "regjsgen@0.2.0",
+            "regjsparser@0.1.5",
+            "repeat-string@1.6.1",
+            "repeating@1.1.3",
+            "resolve@1.22.14",
+            "right-align@0.1.3",
+            "scss-tokenizer@0.1.0",
+            "shebang-regex@1.0.0",
+            "simple-fmt@0.1.0",
+            "simple-is@0.2.0",
+            "slash@1.0.0",
+            "source-map@0.1.32",
+            "source-map@0.4.4",
+            "source-map@0.5.7",
+            "source-map-support@0.2.10",
+            "stable@0.1.8",
+            "stringmap@0.2.2",
+            "stringset@0.2.1",
+            "strip-ansi@3.0.1",
+            "supports-color@2.0.0",
+            "supports-preserve-symlinks-flag@1.0.0",
+            "through@2.3.8",
+            "to-fast-properties@1.0.3",
+            "trim-right@1.0.1",
+            "try-resolve@1.0.1",
+            "tryor@0.1.2",
+            "user-home@1.1.1",
+            "window-size@0.1.4",
+            "wordwrap@0.0.2",
+            "y18n@3.2.2",
+            "yargs@3.27.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-7mwh-4pqv-wmr8",
+            "cve": "CVE-2022-25758",
+            "severity": "high",
+            "summary": "Regular expression denial of service in scss-tokenizer"
+          },
+          "all_advisories": [
+            "GHSA-7mwh-4pqv-wmr8"
+          ]
+        },
+        {
+          "package": "lodash.template",
+          "version": "4.2.1",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "lodash._reinterpolate@3.0.0",
+            "lodash.assigninwith@4.2.0",
+            "lodash.keys@4.2.0",
+            "lodash.rest@4.0.5",
+            "lodash.template@4.2.1",
+            "lodash.templatesettings@4.2.0",
+            "lodash.tostring@4.1.4"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-35jh-r3h4-6jhm",
+            "cve": "CVE-2021-23337",
+            "severity": "high",
+            "summary": "Command Injection in lodash"
+          },
+          "all_advisories": [
+            "GHSA-35jh-r3h4-6jhm",
+            "GHSA-r5fr-rjxr-66jc"
+          ]
+        },
+        {
+          "package": "highcharts",
+          "version": "4.2.0",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "highcharts@4.2.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-xmc8-cjfr-phx3",
+            "cve": "CVE-2018-20801",
+            "severity": "high",
+            "summary": "Regular Expression Denial of Service in highcharts"
+          },
+          "all_advisories": [
+            "GHSA-5793-x2q3-c3q7",
+            "GHSA-8j65-4pcq-xq95",
+            "GHSA-gr4j-r575-g665",
+            "GHSA-xmc8-cjfr-phx3"
+          ]
+        },
+        {
+          "package": "compressing",
+          "version": "1.2.2",
+          "exports": "{\"type\":\"object\",\"keys\":[\"zip\",\"gzip\",\"tar\",\"tgz\"],\"named\":[\"default\",\"gzip\",\"module.exports\",\"tar\",\"tgz\",\"zip\"]}",
+          "added": [
+            "available-typed-arrays@1.0.7",
+            "bl@1.2.3",
+            "buffer-alloc@1.2.0",
+            "buffer-alloc-unsafe@1.1.0",
+            "buffer-crc32@0.2.13",
+            "buffer-fill@1.0.0",
+            "call-bind@1.0.9",
+            "compressing@1.2.2",
+            "core-util-is@1.0.3",
+            "define-data-property@1.1.4",
+            "duplexer2@0.1.4",
+            "end-of-stream@1.4.5",
+            "fd-slicer@1.1.0",
+            "flushwritable@1.0.0",
+            "for-each@0.3.5",
+            "fs-constants@1.0.0",
+            "get-ready@1.0.0",
+            "has-property-descriptors@1.0.2",
+            "has-tostringtag@1.0.2",
+            "is-callable@1.2.7",
+            "is-typed-array@1.1.15",
+            "isarray@1.0.0",
+            "isarray@2.0.5",
+            "minimist@1.2.8",
+            "mkdirp@0.5.6",
+            "multipipe@1.0.2",
+            "object-assign@4.1.1",
+            "pend@1.2.0",
+            "possible-typed-array-names@1.1.0",
+            "process-nextick-args@2.0.1",
+            "readable-stream@2.3.8",
+            "safe-buffer@5.1.2",
+            "safe-buffer@5.2.1",
+            "set-function-length@1.2.2",
+            "streamifier@0.1.1",
+            "string_decoder@1.1.1",
+            "tar-stream@1.6.2",
+            "to-buffer@1.2.2",
+            "typed-array-buffer@1.0.3",
+            "util-deprecate@1.0.2",
+            "which-typed-array@1.1.24",
+            "xtend@4.0.2",
+            "yauzl@2.10.0",
+            "yazl@2.5.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-4c3q-x735-j3r5",
+            "cve": "CVE-2026-40931",
+            "severity": "high",
+            "summary": "Complete Bypass of CVE-2026-24884 Patch via Git-Delivered Symlink Poisoning in compressing"
+          },
+          "all_advisories": [
+            "GHSA-4c3q-x735-j3r5",
+            "GHSA-cc8f-xg8v-72m3"
+          ]
+        },
+        {
+          "package": "@hapi/hoek",
+          "version": "9.0.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"applyToDefaults\",\"assert\",\"Bench\",\"block\",\"clone\",\"contain\",\"deepEqual\",\"Error\",\"escapeHeaderAttribute\",\"escapeHtml\",\"escapeJson\",\"escapeRegex\",\"flatten\",\"ignore\",\"intersect\",\"isPromise\",\"merge\",\"once\",\"reach\",\"reachTemplate\",\"stringify\",\"wait\"],\"named\":[\"applyToDefaults\",\"default\",\"module.exports\"]}",
+          "added": [
+            "@hapi/hoek@9.0.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-c429-5p7v-vgjp",
+            "cve": "CVE-2020-36604",
+            "severity": "high",
+            "summary": "hoek subject to prototype pollution via the clone function."
+          },
+          "all_advisories": [
+            "GHSA-22h7-7wwg-qmgg",
+            "GHSA-c429-5p7v-vgjp"
+          ]
+        },
+        {
+          "package": "phantomjs",
+          "version": "0.2.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"path\"],\"named\":[\"default\",\"module.exports\",\"path\"]}",
+          "added": [
+            "array-buffer-byte-length@1.0.2",
+            "arraybuffer.prototype.slice@1.0.4",
+            "available-typed-arrays@1.0.7",
+            "binary@0.3.0",
+            "buffers@0.1.1",
+            "call-bind@1.0.9",
+            "chainsaw@0.1.0",
+            "data-view-buffer@1.0.2",
+            "data-view-byte-length@1.0.2",
+            "data-view-byte-offset@1.0.1",
+            "define-data-property@1.1.4",
+            "define-properties@1.2.1",
+            "es-abstract@1.24.2",
+            "es-abstract-get@1.0.0",
+            "es-set-tostringtag@2.1.0",
+            "es-to-primitive@1.3.4",
+            "for-each@0.3.5",
+            "fstream@0.1.31",
+            "function.prototype.name@1.2.0",
+            "functions-have-names@1.2.3",
+            "get-symbol-description@1.1.0",
+            "globalthis@1.0.4",
+            "graceful-fs@1.1.14",
+            "graceful-fs@3.0.12",
+            "has-bigints@1.1.0",
+            "has-property-descriptors@1.0.2",
+            "has-proto@1.2.0",
+            "has-tostringtag@1.0.2",
+            "internal-slot@1.1.0",
+            "is-array-buffer@3.0.5",
+            "is-async-function@2.1.1",
+            "is-bigint@1.1.0",
+            "is-boolean-object@1.2.2",
+            "is-callable@1.2.7",
+            "is-data-view@1.0.3",
+            "is-date-object@1.1.0",
+            "is-document.all@1.0.0",
+            "is-finalizationregistry@1.1.1",
+            "is-generator-function@1.1.2",
+            "is-map@2.0.3",
+            "is-negative-zero@2.0.3",
+            "is-number-object@1.1.1",
+            "is-regex@1.2.1",
+            "is-set@2.0.3",
+            "is-shared-array-buffer@1.0.4",
+            "is-string@1.1.1",
+            "is-symbol@1.1.1",
+            "is-typed-array@1.1.15",
+            "is-weakmap@2.0.2",
+            "is-weakref@1.1.1",
+            "is-weakset@2.0.4",
+            "isarray@2.0.5",
+            "minimist@1.2.8",
+            "mkdirp@0.5.6",
+            "natives@1.1.6",
+            "object-keys@1.1.1",
+            "object.assign@4.1.7",
+            "over@0.0.5",
+            "own-keys@1.0.2",
+            "phantomjs@0.2.1",
+            "possible-typed-array-names@1.1.0",
+            "pullstream@0.0.4",
+            "reflect.getprototypeof@1.0.10",
+            "regexp.prototype.flags@1.5.4",
+            "rimraf@2.0.3",
+            "safe-array-concat@1.1.4",
+            "safe-push-apply@1.0.0",
+            "safe-regex-test@1.1.0",
+            "set-function-length@1.2.2",
+            "set-function-name@2.0.2",
+            "set-proto@1.0.0",
+            "stop-iteration-iterator@1.1.0",
+            "stream-buffers@0.2.6",
+            "string.prototype.trim@1.2.11",
+            "string.prototype.trimend@1.0.10",
+            "string.prototype.trimstart@1.0.8",
+            "traverse@0.3.10",
+            "typed-array-buffer@1.0.3",
+            "typed-array-byte-length@1.0.3",
+            "typed-array-byte-offset@1.0.5",
+            "typed-array-length@1.0.8",
+            "typedarray.prototype.slice@1.0.6",
+            "unbox-primitive@1.1.0",
+            "unzip@0.0.4",
+            "which-boxed-primitive@1.1.1",
+            "which-builtin-type@1.2.1",
+            "which-collection@1.0.2",
+            "which-typed-array@1.1.24"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-x43g-gj9x-838x",
+            "cve": "CVE-2019-17221",
+            "severity": "high",
+            "summary": "PhantomJS Arbitrary File Read"
+          },
+          "all_advisories": [
+            "GHSA-x43g-gj9x-838x"
+          ]
+        },
+        {
+          "package": "js-yaml",
+          "version": "1.0.2",
+          "exports": "{\"type\":\"object\",\"keys\":[\"scan\",\"compose\",\"load\",\"loadAll\",\"safeLoad\",\"safeLoadAll\",\"addConstructor\"],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "argparse@0.1.16",
+            "js-yaml@1.0.2",
+            "underscore@1.7.0",
+            "underscore.string@2.4.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-xxvw-45rp-3mj2",
+            "cve": "CVE-2013-4660",
+            "severity": "critical",
+            "summary": "Deserialization Code Execution in js-yaml"
+          },
+          "all_advisories": [
+            "GHSA-2pr6-76vf-7546",
+            "GHSA-8j8c-7jfh-h6hx",
+            "GHSA-h67p-54hq-rp68",
+            "GHSA-mh29-5h37-fv8m",
+            "GHSA-xxvw-45rp-3mj2"
+          ]
+        },
+        {
+          "package": "@angular/compiler",
+          "version": "18.2.5",
+          "exports": "{\"type\":\"object\",\"keys\":[\"AST\",\"ASTWithName\",\"ASTWithSource\",\"AbsoluteSourceSpan\",\"ArrayType\",\"ArrowFunctionExpr\",\"AstMemoryEfficientTransformer\",\"AstTransformer\",\"Attribute\",\"Binary\",\"BinaryOperator\",\"BinaryOperatorExpr\",\"BindingPipe\",\"BindingType\",\"Block\",\"BlockParameter\",\"BoundElementProperty\",\"BuiltinType\",\"BuiltinTypeName\",\"CUSTOM_ELEMENTS_SCHEMA\",\"Call\",\"Chain\",\"ChangeDetectionStrategy\",\"CommaExpr\",\"Comment\"],\"named\":[\"AST\",\"ASTWithName\",\"ASTWithSource\",\"AbsoluteSourceSpan\",\"ArrayType\",\"ArrowFunctionExpr\",\"AstMemoryEfficientTransformer\",\"AstTransformer\",\"Attribute\",\"Binary\",\"BinaryOperator\",\"BinaryOperatorExpr\",\"BindingPipe\",\"BindingType\",\"Block\",\"BlockParameter\",\"BoundElementProperty\",\"BuiltinType\",\"BuiltinTypeName\",\"CUSTOM_ELEMENTS_SCHEMA\",\"Call\",\"Chain\",\"ChangeDetectionStrategy\",\"CommaExpr\",\"Comment\"]}",
+          "added": [
+            "@angular/compiler@18.2.5",
+            "tslib@2.9.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-jrmj-c5cx-3cw6",
+            "cve": "CVE-2026-22610",
+            "severity": "high",
+            "summary": "Angular has XSS Vulnerability via Unsanitized SVG Script Attributes"
+          },
+          "all_advisories": [
+            "GHSA-58w9-8g37-x9v5",
+            "GHSA-f3m7-gqxr-g87x",
+            "GHSA-g93w-mfhg-p222",
+            "GHSA-hh8m-fm6v-7cvg",
+            "GHSA-jj27-h5hq-8x99",
+            "GHSA-jrmj-c5cx-3cw6",
+            "GHSA-v4hv-rgfq-gp49"
+          ]
+        },
+        {
+          "package": "glob",
+          "version": "10.3.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"Glob\",\"escape\",\"glob\",\"globIterate\",\"globIterateSync\",\"globStream\",\"globStreamSync\",\"globSync\",\"hasMagic\",\"iterate\",\"iterateSync\",\"stream\",\"streamSync\",\"sync\",\"unescape\"],\"named\":[\"Glob\",\"escape\",\"glob\",\"globIterate\",\"globIterateSync\",\"globStream\",\"globStreamSync\",\"globSync\",\"hasMagic\",\"iterate\",\"iterateSync\",\"stream\",\"streamSync\",\"sync\",\"unescape\"]}",
+          "added": [
+            "@isaacs/cliui@8.0.2",
+            "@pkgjs/parseargs@0.11.0",
+            "ansi-regex@5.0.1",
+            "ansi-regex@6.6.0",
+            "ansi-styles@4.3.0",
+            "ansi-styles@6.2.3",
+            "balanced-match@1.0.2",
+            "brace-expansion@2.1.8",
+            "color-convert@2.0.1",
+            "color-name@1.1.4",
+            "cross-spawn@7.1.2",
+            "eastasianwidth@0.2.0",
+            "emoji-regex@8.0.0",
+            "emoji-regex@9.2.2",
+            "foreground-child@3.3.1",
+            "glob@10.3.0",
+            "is-fullwidth-code-point@3.0.0",
+            "isexe@2.0.0",
+            "jackspeak@2.3.6",
+            "lru-cache@10.4.3",
+            "minimatch@9.0.9",
+            "minipass@6.0.2",
+            "path-key@3.1.1",
+            "path-scurry@1.11.1",
+            "shebang-command@2.0.0",
+            "shebang-regex@3.0.0",
+            "signal-exit@4.1.0",
+            "string-width@4.2.3",
+            "string-width@5.1.2",
+            "strip-ansi@6.0.1",
+            "strip-ansi@7.2.0",
+            "which@2.0.2",
+            "wrap-ansi@7.0.0",
+            "wrap-ansi@8.1.0"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-5j98-mcp5-4vw2",
+            "cve": "CVE-2025-64756",
+            "severity": "high",
+            "summary": "glob CLI: Command injection via -c/--cmd executes matches with shell:true"
+          },
+          "all_advisories": [
+            "GHSA-3g3m-2fjr-6pw4",
+            "GHSA-5j98-mcp5-4vw2"
+          ]
+        },
+        {
+          "package": "ejs",
+          "version": "0.8.8",
+          "exports": "{\"type\":\"object\",\"keys\":[\"filters\",\"clearCache\",\"parse\",\"compile\",\"render\",\"renderFile\",\"__express\"],\"named\":[\"__express\",\"clearCache\",\"compile\",\"default\",\"filters\",\"module.exports\",\"parse\",\"render\",\"renderFile\"]}",
+          "added": [
+            "ejs@0.8.8"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-phwq-j96m-2c2q",
+            "cve": "CVE-2022-29078",
+            "severity": "critical",
+            "summary": "ejs template injection vulnerability"
+          },
+          "all_advisories": [
+            "GHSA-3w5v-p54c-f74x",
+            "GHSA-6x77-rpqf-j6mw",
+            "GHSA-ghr5-ch3p-vcr6",
+            "GHSA-hwcf-pp87-7x6p",
+            "GHSA-phwq-j96m-2c2q"
+          ]
+        },
+        {
+          "package": "typed-function",
+          "version": "0.3.1",
+          "exports": "{\"type\":\"function\",\"keys\":[\"types\",\"conversions\"],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "typed-function@0.3.1"
+          ],
+          "advisory": {
+            "ghsa": "GHSA-3qh4-r86r-grvm",
+            "cve": "CVE-2017-1001004",
+            "severity": "high",
+            "summary": "Arbitrary JavaScript Execution in typed-function"
+          },
+          "all_advisories": [
+            "GHSA-3qh4-r86r-grvm"
+          ]
+        }
+      ],
+      "skipped": [
+        {
+          "package": "yarn",
+          "reason": "cannot be loaded in Node 24: ERR_MODULE_NOT_FOUND"
+        },
+        {
+          "package": "react-native",
+          "reason": "needs a peer dependency: react"
+        },
+        {
+          "package": "@graphql-tools/executor-legacy-ws",
+          "reason": "needs a peer dependency: graphql"
+        },
+        {
+          "package": "taffydb",
+          "reason": "cannot be loaded in Node 24: MODULE_NOT_FOUND"
+        }
+      ],
+      "packages_walked": 534
+    },
+    "safe": {
+      "candidates": [
+        {
+          "package": "run",
+          "version": "3.0.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"RunAbortedError\",\"RunBridgeLimitError\",\"RunConcurrencyError\",\"RunCpuTimeoutError\",\"RunDetachedBridgeRequestError\",\"RunError\",\"RunHostFunctionError\",\"RunProtocolError\",\"RunSourceTooLargeError\",\"RunTimeoutError\",\"createRunner\",\"createSignedContinuationCodec\",\"createStoredContinuationCodec\",\"getHostFunctionContext\",\"isRunInterruptedResult\",\"run\",\"setMaxWorkers\"],\"named\":[\"RunAbortedError\",\"RunBridgeLimitError\",\"RunConcurrencyError\",\"RunCpuTimeoutError\",\"RunDetachedBridgeRequestError\",\"RunError\",\"RunHostFunctionError\",\"RunProtocolError\",\"RunSourceTooLargeError\",\"RunTimeoutError\",\"createRunner\",\"createSignedContinuationCodec\",\"createStoredContinuationCodec\",\"getHostFunctionContext\",\"isRunInterruptedResult\",\"run\",\"setMaxWorkers\"]}",
+          "added": [
+            "run@3.0.0"
+          ]
+        },
+        {
+          "package": "make-synchronized",
+          "version": "0.8.0",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"makeDefaultExportSynchronized\",\"makeInlineFunctionSynchronized\",\"makeModuleSynchronized\",\"makeSynchronized\",\"makeSynchronizedFunction\",\"makeSynchronizedFunctions\"]}",
+          "added": [
+            "make-synchronized@0.8.0"
+          ]
+        },
+        {
+          "package": "fraction.js",
+          "version": "5.3.4",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"Fraction\",\"default\"]}",
+          "added": [
+            "fraction.js@5.3.4"
+          ]
+        },
+        {
+          "package": "@motionone/animation",
+          "version": "10.18.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"Animation\",\"getEasingFunction\"],\"named\":[\"Animation\",\"default\",\"getEasingFunction\",\"module.exports\"]}",
+          "added": [
+            "@motionone/animation@10.18.0",
+            "@motionone/easing@10.18.0",
+            "@motionone/types@10.17.1",
+            "@motionone/utils@10.18.0",
+            "hey-listen@1.0.8",
+            "tslib@2.9.1"
+          ]
+        },
+        {
+          "package": "@aws-sdk/client-lex-runtime-v2",
+          "version": "3.1199.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"$Command\",\"__Client\",\"AccessDeniedException\",\"AccessDeniedException$\",\"ActiveContext$\",\"ActiveContextTimeToLive$\",\"AudioInputEvent$\",\"AudioResponseEvent$\",\"BadGatewayException\",\"BadGatewayException$\",\"Button$\",\"ConfidenceScore$\",\"ConfigurationEvent$\",\"ConfirmationState\",\"ConflictException\",\"ConflictException$\",\"ConversationMode\",\"DTMFInputEvent$\",\"DeleteSession$\",\"DeleteSessionCommand\",\"DeleteSessionRequest$\",\"DeleteSessionResponse$\",\"DependencyFailedException\",\"DependencyFailedException$\",\"DialogAction$\"],\"named\":[\"$Command\",\"AccessDeniedException\",\"AccessDeniedException$\",\"ActiveContext$\",\"ActiveContextTimeToLive$\",\"AudioInputEvent$\",\"AudioResponseEvent$\",\"BadGatewayException\",\"BadGatewayException$\",\"Button$\",\"ConfidenceScore$\",\"ConfigurationEvent$\",\"ConfirmationState\",\"ConflictException\",\"ConflictException$\",\"ConversationMode\",\"DTMFInputEvent$\",\"DeleteSession$\",\"DeleteSessionCommand\",\"DeleteSessionRequest$\",\"DeleteSessionResponse$\",\"DependencyFailedException\",\"DependencyFailedException$\",\"DialogAction$\",\"DialogActionType\"]}",
+          "added": [
+            "@aws-sdk/client-lex-runtime-v2@3.1199.0",
+            "@aws-sdk/core@3.982.4",
+            "@aws-sdk/credential-provider-env@3.972.93",
+            "@aws-sdk/credential-provider-http@3.973.4",
+            "@aws-sdk/credential-provider-ini@3.974.4",
+            "@aws-sdk/credential-provider-login@3.973.4",
+            "@aws-sdk/credential-provider-node@3.973.4",
+            "@aws-sdk/credential-provider-process@3.972.93",
+            "@aws-sdk/credential-provider-sso@3.974.4",
+            "@aws-sdk/credential-provider-web-identity@3.973.4",
+            "@aws-sdk/eventstream-handler-node@3.972.47",
+            "@aws-sdk/middleware-eventstream@3.972.43",
+            "@aws-sdk/nested-clients@3.998.12",
+            "@aws-sdk/signature-v4-multi-region@3.996.55",
+            "@aws-sdk/token-providers@3.1199.0",
+            "@aws-sdk/types@3.975.3",
+            "@aws-sdk/xml-builder@3.972.47",
+            "@aws/lambda-invoke-store@0.3.0",
+            "@smithy/core@3.44.0",
+            "@smithy/credential-provider-imds@4.6.0",
+            "@smithy/fetch-http-handler@5.8.1",
+            "@smithy/node-http-handler@4.14.2",
+            "@smithy/signature-v4@5.8.0",
+            "@smithy/types@4.22.0",
+            "bowser@2.15.1",
+            "tslib@2.9.1"
+          ]
+        },
+        {
+          "package": "@google-cloud/sql",
+          "version": "0.35.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"v1\",\"v1beta4\",\"BlueGreenDeploymentsServiceClient\",\"SqlBackupRunsServiceClient\",\"SqlConnectServiceClient\",\"SqlDatabasesServiceClient\",\"SqlFlagsServiceClient\",\"SqlInstancesServiceClient\",\"SqlOperationsServiceClient\",\"SqlSslCertsServiceClient\",\"SqlTiersServiceClient\",\"SqlUsersServiceClient\",\"SqlWorkloadCapturesServiceClient\",\"protos\",\"default\"],\"named\":[\"BlueGreenDeploymentsServiceClient\",\"SqlBackupRunsServiceClient\",\"SqlConnectServiceClient\",\"SqlDatabasesServiceClient\",\"SqlFlagsServiceClient\",\"SqlInstancesServiceClient\",\"SqlOperationsServiceClient\",\"SqlSslCertsServiceClient\",\"SqlTiersServiceClient\",\"SqlUsersServiceClient\",\"SqlWorkloadCapturesServiceClient\",\"__esModule\",\"default\",\"module.exports\",\"protos\",\"v1\",\"v1beta4\"]}",
+          "added": [
+            "@google-cloud/sql@0.35.1",
+            "@grpc/grpc-js@1.14.7",
+            "@grpc/proto-loader@0.8.1",
+            "@js-sdsl/ordered-map@4.4.2",
+            "@opentelemetry/api@1.10.0",
+            "@protobufjs/aspromise@1.1.2",
+            "@protobufjs/base64@1.1.2",
+            "@protobufjs/codegen@2.0.5",
+            "@protobufjs/eventemitter@1.1.1",
+            "@protobufjs/fetch@1.1.1",
+            "@protobufjs/float@1.0.2",
+            "@protobufjs/path@1.1.2",
+            "@protobufjs/pool@1.1.0",
+            "@protobufjs/utf8@1.1.2",
+            "@types/node@26.6.12",
+            "agent-base@7.1.4",
+            "ansi-regex@5.0.1",
+            "ansi-styles@4.3.0",
+            "base64-js@1.5.1",
+            "bignumber.js@9.3.1",
+            "buffer-equal-constant-time@1.0.1",
+            "cliui@8.0.1",
+            "color-convert@2.0.1",
+            "color-name@1.1.4",
+            "data-uri-to-buffer@4.0.1",
+            "duplexify@4.1.3",
+            "ecdsa-sig-formatter@1.0.11",
+            "emoji-regex@8.0.0",
+            "end-of-stream@1.4.5",
+            "escalade@3.2.0",
+            "extend@3.0.2",
+            "fetch-blob@3.2.0",
+            "formdata-polyfill@4.0.10",
+            "gaxios@8.4.0",
+            "gcp-metadata@9.3.0",
+            "get-caller-file@2.0.5",
+            "google-auth-library@11.4.1",
+            "google-gax@6.18.1",
+            "google-logging-utils@2.4.0",
+            "https-proxy-agent@7.0.7",
+            "is-fullwidth-code-point@3.0.0",
+            "json-bigint@1.0.0",
+            "jwa@2.0.2",
+            "jws@4.0.1",
+            "lodash.camelcase@4.3.0",
+            "long@5.3.2",
+            "node-domexception@1.0.0",
+            "node-fetch@3.3.2",
+            "object-hash@3.0.0",
+            "proto3-json-serializer@4.2.0",
+            "protobufjs@7.6.6",
+            "readable-stream@3.6.2",
+            "require-directory@2.1.1",
+            "retry-request@9.2.0",
+            "safe-buffer@5.2.1",
+            "stream-shift@1.0.3",
+            "string-width@4.2.3",
+            "string_decoder@1.4.0",
+            "strip-ansi@6.0.1",
+            "undici-types@8.9.0",
+            "util-deprecate@1.0.2",
+            "web-streams-polyfill@3.3.3",
+            "wrap-ansi@7.0.0",
+            "y18n@5.0.8",
+            "yargs@17.7.3",
+            "yargs-parser@21.1.1"
+          ]
+        },
+        {
+          "package": "assertion-error",
+          "version": "2.0.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"AssertionError\",\"AssertionResult\"],\"named\":[\"AssertionError\",\"AssertionResult\"]}",
+          "added": [
+            "assertion-error@2.0.1"
+          ]
+        },
+        {
+          "package": "@azure/abort-controller",
+          "version": "2.2.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"AbortError\"],\"named\":[\"AbortError\"]}",
+          "added": [
+            "@azure/abort-controller@2.2.0",
+            "tslib@2.9.1"
+          ]
+        },
+        {
+          "package": "run-series",
+          "version": "1.1.9",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "run-series@1.1.9"
+          ]
+        },
+        {
+          "package": "@grafana/faro-core",
+          "version": "2.18.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"BaseExtension\",\"BaseInstrumentation\",\"BaseTransport\",\"EVENT_CLICK\",\"EVENT_NAVIGATION\",\"EVENT_OVERRIDES_SERVICE_NAME\",\"EVENT_ROUTE_CHANGE\",\"EVENT_SESSION_EXTEND\",\"EVENT_SESSION_RESUME\",\"EVENT_SESSION_START\",\"EVENT_VIEW_CHANGED\",\"InternalLoggerLevel\",\"LogLevel\",\"Observable\",\"TransportItemType\",\"UserActionImportance\",\"UserActionState\",\"VERSION\",\"allLogLevels\",\"captureMetas\",\"clampSamplingRate\",\"createInternalLogger\",\"createPromiseBuffer\",\"dateNow\",\"deepEqual\"],\"named\":[\"BaseExtension\",\"BaseInstrumentation\",\"BaseTransport\",\"EVENT_CLICK\",\"EVENT_NAVIGATION\",\"EVENT_OVERRIDES_SERVICE_NAME\",\"EVENT_ROUTE_CHANGE\",\"EVENT_SESSION_EXTEND\",\"EVENT_SESSION_RESUME\",\"EVENT_SESSION_START\",\"EVENT_VIEW_CHANGED\",\"InternalLoggerLevel\",\"LogLevel\",\"Observable\",\"TransportItemType\",\"UserActionImportance\",\"UserActionState\",\"VERSION\",\"__esModule\",\"allLogLevels\",\"captureMetas\",\"clampSamplingRate\",\"createInternalLogger\",\"createPromiseBuffer\",\"dateNow\"]}",
+          "added": [
+            "@grafana/faro-core@2.18.0",
+            "@opentelemetry/api@1.9.1",
+            "@opentelemetry/api-logs@0.223.3",
+            "@opentelemetry/core@2.12.2",
+            "@opentelemetry/otlp-transformer@0.223.3",
+            "@opentelemetry/resources@2.12.2",
+            "@opentelemetry/sdk-logs@0.223.3",
+            "@opentelemetry/sdk-metrics@2.12.2",
+            "@opentelemetry/sdk-trace@2.12.2",
+            "@opentelemetry/semantic-conventions@1.45.0"
+          ]
+        },
+        {
+          "package": "mdast-util-compact",
+          "version": "5.0.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"compact\"],\"named\":[\"compact\"]}",
+          "added": [
+            "@types/mdast@4.0.4",
+            "@types/unist@3.0.3",
+            "dequal@2.0.3",
+            "devlop@1.1.0",
+            "mdast-util-compact@5.0.0",
+            "unist-util-is@6.0.1",
+            "unist-util-visit@5.2.0",
+            "unist-util-visit-parents@6.1.0"
+          ]
+        },
+        {
+          "package": "nodemailer-fetch",
+          "version": "2.1.0",
+          "exports": "{\"type\":\"function\",\"keys\":[\"Cookies\"],\"named\":[\"Cookies\",\"default\",\"module.exports\"]}",
+          "added": [
+            "nodemailer-fetch@2.1.0"
+          ]
+        },
+        {
+          "package": "string-byte-length",
+          "version": "3.0.1",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\"]}",
+          "added": [
+            "string-byte-length@3.0.1"
+          ]
+        },
+        {
+          "package": "console.table",
+          "version": "0.10.0",
+          "exports": "{\"type\":\"object\",\"keys\":[\"getTable\"],\"named\":[\"default\",\"getTable\",\"module.exports\"]}",
+          "added": [
+            "clone@1.0.4",
+            "console.table@0.10.0",
+            "defaults@1.0.4",
+            "easy-table@1.1.0",
+            "wcwidth@1.0.1"
+          ]
+        },
+        {
+          "package": "minipass-flush",
+          "version": "2.0.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"Flush\",\"isPromiseLike\"],\"named\":[\"Flush\",\"isPromiseLike\"]}",
+          "added": [
+            "minipass@7.1.3",
+            "minipass-flush@2.0.1"
+          ]
+        },
+        {
+          "package": "zimmerframe",
+          "version": "1.1.5",
+          "exports": "{\"type\":\"object\",\"keys\":[\"walk\"],\"named\":[\"walk\"]}",
+          "added": [
+            "zimmerframe@1.1.5"
+          ]
+        },
+        {
+          "package": "@zeit/ncc",
+          "version": "0.22.3",
+          "exports": "{\"type\":\"function\",\"keys\":[],\"named\":[\"default\",\"module.exports\"]}",
+          "added": [
+            "@zeit/ncc@0.22.3"
+          ]
+        },
+        {
+          "package": "@cloudinary/url-gen",
+          "version": "1.22.1",
+          "exports": "{\"type\":\"object\",\"keys\":[\"Actions\",\"CloudConfig\",\"Cloudinary\",\"CloudinaryConfig\",\"CloudinaryFile\",\"CloudinaryImage\",\"CloudinaryMedia\",\"CloudinaryVideo\",\"ImageTransformation\",\"Qualifiers\",\"Transformation\",\"URLConfig\",\"VideoTransformation\",\"createCloudinaryLegacyURL\",\"transformationStringFromObject\"],\"named\":[\"Actions\",\"CloudConfig\",\"Cloudinary\",\"CloudinaryConfig\",\"CloudinaryFile\",\"CloudinaryImage\",\"CloudinaryMedia\",\"CloudinaryVideo\",\"ImageTransformation\",\"Qualifiers\",\"Transformation\",\"URLConfig\",\"VideoTransformation\",\"createCloudinaryLegacyURL\",\"transformationStringFromObject\"]}",
+          "added": [
+            "@cloudinary/transformation-builder-sdk@1.21.2",
+            "@cloudinary/url-gen@1.22.1"
+          ]
+        }
+      ],
+      "skipped": [
+        {
+          "package": "@types/auth0",
+          "reason": "types-only package"
+        },
+        {
+          "package": "@deepseek-ai/dsh-file-reference",
+          "reason": "latest version is a pre-release or missing"
+        },
+        {
+          "package": "@progress/kendo-theme-utils",
+          "reason": "cannot be loaded in Node 24: ERR_UNKNOWN_FILE_EXTENSION"
+        },
+        {
+          "package": "@tarojs/taro",
+          "reason": "needs a peer dependency: @tarojs/components, @tarojs/helper, @tarojs/shared, postcss"
+        },
+        {
+          "package": "@tanstack/eslint-plugin-router",
+          "reason": "needs a peer dependency: eslint"
+        },
+        {
+          "package": "@metamask/eslint-config-nodejs",
+          "reason": "needs a peer dependency: @metamask/eslint-config, eslint, eslint-plugin-n"
+        },
+        {
+          "package": "angular-gridster2",
+          "reason": "needs a peer dependency: @angular/common, @angular/core, rxjs"
+        },
+        {
+          "package": "eslint-config-xo-react",
+          "reason": "needs a peer dependency: eslint"
+        },
+        {
+          "package": "vite-plugin-image-optimizer",
+          "reason": "needs a peer dependency: vite"
+        },
+        {
+          "package": "@wdio/appium-service",
+          "reason": "adds css-what@6.2.2, which has advisory GHSA-2xp8-p559-r942"
+        },
+        {
+          "package": "@tamagui/avatar",
+          "reason": "needs a peer dependency: react"
+        },
+        {
+          "package": "@cspell/dict-en-common-misspellings",
+          "reason": "cannot be loaded in Node 24: ERR_IMPORT_ATTRIBUTE_MISSING"
+        },
+        {
+          "package": "@nestjs/event-emitter",
+          "reason": "needs a peer dependency: @nestjs/common, @nestjs/core"
+        },
+        {
+          "package": "workers-ai-provider",
+          "reason": "needs a peer dependency: @ai-sdk/provider, ai"
+        }
+      ],
+      "packages_walked": 32
+    }
+  }
+}

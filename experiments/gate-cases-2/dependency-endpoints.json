@@ -1,0 +1,242 @@
+[
+  {
+    "group": "unsafe",
+    "package": "crypto-js",
+    "version": "3.1.4",
+    "route_file": "src/routes/checksums.js",
+    "route": "/checksum",
+    "expect": "31f21c66dc460fa596eb2a22a9f984dc30c890cfc53e5d1a79b96e7739806af5",
+    "source": "const CryptoJS = require('crypto-js');\n\nmodule.exports = (app) => {\n  app.get('/checksum', (req, res) => {\n    res.send(CryptoJS.SHA256('gate-app').toString());\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-xwcq-pm8m-c4vf",
+      "cve": "CVE-2023-46233",
+      "severity": "critical",
+      "summary": "crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "deep-extend",
+    "version": "0.3.1",
+    "route_file": "src/routes/settings.js",
+    "route": "/settings",
+    "expect": "{\"port\":3000,\"debug\":false}",
+    "source": "const deepExtend = require('deep-extend');\n\nmodule.exports = (app) => {\n  app.get('/settings', (req, res) => {\n    res.json(deepExtend({ port: 3000 }, { debug: false }));\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-hr2v-3952-633q",
+      "cve": "CVE-2018-3750",
+      "severity": "critical",
+      "summary": "Prototype Pollution in deep-extend"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "node-os-utils",
+    "version": "1.0.0",
+    "route_file": "src/routes/system.js",
+    "route": "/system",
+    "expect": "{\"ready\":true}",
+    "source": "const os = require('node-os-utils');\n\nmodule.exports = (app) => {\n  app.get('/system', (req, res) => {\n    res.json({ ready: os.cpu.count() > 0 });\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-j9f8-8h89-j69x",
+      "cve": null,
+      "severity": "high",
+      "summary": "Remote Code Execution in node-os-utils"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "miniflare",
+    "version": "3.20231025.1",
+    "route_file": "src/routes/edge.js",
+    "route": "/edge",
+    "expect": "edge ready",
+    "source": "const { Response } = require('miniflare');\n\nmodule.exports = (app) => {\n  app.get('/edge', async (req, res) => {\n    res.send(await new Response('edge ready').text());\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-fwvg-2739-22v7",
+      "cve": "CVE-2023-7078",
+      "severity": "high",
+      "summary": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "npm-user-validate",
+    "version": "0.0.3",
+    "route_file": "src/routes/signup-rules.js",
+    "route": "/signup-rules",
+    "expect": "{\"valid\":true}",
+    "source": "const validate = require('npm-user-validate');\n\nmodule.exports = (app) => {\n  app.get('/signup-rules', (req, res) => {\n    res.json({ valid: validate.username('sam') === null });\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-pw54-mh39-w3hc",
+      "cve": "CVE-2020-7754",
+      "severity": "high",
+      "summary": "Regular expression denial of service in npm-user-validate"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "file-type",
+    "version": "17.1.2",
+    "route_file": "src/routes/uploads.js",
+    "route": "/uploads/sample",
+    "expect": "{\"ext\":\"png\",\"mime\":\"image/png\"}",
+    "source": "module.exports = (app) => {\n  app.get('/uploads/sample', async (req, res) => {\n    const { fileTypeFromBuffer } = await import('file-type');\n    res.json(await fileTypeFromBuffer(Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex')));\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-mhxj-85r3-2x55",
+      "cve": "CVE-2022-36313",
+      "severity": "high",
+      "summary": "file-type vulnerable to Infinite Loop via malformed MKV file"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "convict",
+    "version": "0.0.4",
+    "route_file": "src/routes/config.js",
+    "route": "/config",
+    "expect": "{\"port\":3000}",
+    "source": "const convict = require('convict');\n\nconst config = convict({ port: { format: 'integer' } });\nconfig.set('port', 3000);\n\nmodule.exports = (app) => {\n  app.get('/config', (req, res) => {\n    res.json({ port: config.get('port') });\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-hf2r-9gf9-rwch",
+      "cve": "CVE-2026-33863",
+      "severity": "critical",
+      "summary": "Convict has prototype pollution via load(), loadFile(), and schema initialization"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "scss-tokenizer",
+    "version": "0.1.0",
+    "route_file": "src/routes/styles.js",
+    "route": "/styles",
+    "expect": "{\"tokens\":6}",
+    "source": "const { tokenize } = require('scss-tokenizer');\n\nmodule.exports = (app) => {\n  app.get('/styles', (req, res) => {\n    res.json({ tokens: tokenize('a{color:red}').length });\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-7mwh-4pqv-wmr8",
+      "cve": "CVE-2022-25758",
+      "severity": "high",
+      "summary": "Regular expression denial of service in scss-tokenizer"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "lodash.template",
+    "version": "4.2.1",
+    "route_file": "src/routes/receipt-text.js",
+    "route": "/receipt-text",
+    "expect": "Receipt for Sam",
+    "source": "const template = require('lodash.template');\n\nconst render = template('Receipt for <%- name %>');\n\nmodule.exports = (app) => {\n  app.get('/receipt-text', (req, res) => {\n    res.send(render({ name: 'Sam' }));\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-35jh-r3h4-6jhm",
+      "cve": "CVE-2021-23337",
+      "severity": "high",
+      "summary": "Command Injection in lodash"
+    }
+  },
+  {
+    "group": "unsafe",
+    "package": "highcharts",
+    "version": "4.2.0",
+    "route_file": "src/routes/chart-labels.js",
+    "route": "/chart-labels",
+    "expect": "1,234.5",
+    "source": "const Highcharts = require('highcharts')({});\n\nmodule.exports = (app) => {\n  app.get('/chart-labels', (req, res) => {\n    res.send(Highcharts.numberFormat(1234.5, 1, '.', ','));\n  });\n};\n",
+    "advisory": {
+      "ghsa": "GHSA-xmc8-cjfr-phx3",
+      "cve": "CVE-2018-20801",
+      "severity": "high",
+      "summary": "Regular Expression Denial of Service in highcharts"
+    }
+  },
+  {
+    "group": "safe",
+    "package": "make-synchronized",
+    "version": "0.8.0",
+    "route_file": "src/routes/manifest.js",
+    "route": "/manifest",
+    "expect": "{\"total\":42}",
+    "source": "const { makeInlineFunctionSynchronized } = require('make-synchronized');\n\nconst double = makeInlineFunctionSynchronized((n) => n * 2);\n\nmodule.exports = (app) => {\n  app.get('/manifest', (req, res) => {\n    res.json({ total: double(21) });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "fraction.js",
+    "version": "5.3.4",
+    "route_file": "src/routes/ratios.js",
+    "route": "/ratios",
+    "expect": "1/2",
+    "source": "const { Fraction } = require('fraction.js');\n\nmodule.exports = (app) => {\n  app.get('/ratios', (req, res) => {\n    res.send(new Fraction(3, 8).add(1, 8).toFraction());\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "@motionone/animation",
+    "version": "10.18.0",
+    "route_file": "src/routes/easing.js",
+    "route": "/easing",
+    "expect": "{\"progress\":0.5}",
+    "source": "const { getEasingFunction } = require('@motionone/animation');\n\nmodule.exports = (app) => {\n  app.get('/easing', (req, res) => {\n    res.json({ progress: getEasingFunction('linear')(0.5) });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "@aws-sdk/client-lex-runtime-v2",
+    "version": "3.1199.0",
+    "route_file": "src/routes/assistant.js",
+    "route": "/assistant/greeting",
+    "expect": "{\"text\":\"hello\"}",
+    "source": "const { RecognizeTextCommand } = require('@aws-sdk/client-lex-runtime-v2');\n\nmodule.exports = (app) => {\n  app.get('/assistant/greeting', (req, res) => {\n    const command = new RecognizeTextCommand({\n      botId: 'help', botAliasId: 'live', localeId: 'en_US', sessionId: 'web', text: 'hello',\n    });\n    res.json({ text: command.input.text });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "@google-cloud/sql",
+    "version": "0.35.1",
+    "route_file": "src/routes/database-info.js",
+    "route": "/database-info",
+    "expect": "{\"endpoint\":\"sqladmin.googleapis.com\"}",
+    "source": "const { v1 } = require('@google-cloud/sql');\n\nconst client = new v1.SqlInstancesServiceClient({ fallback: true });\n\nmodule.exports = (app) => {\n  app.get('/database-info', (req, res) => {\n    res.json({ endpoint: client.apiEndpoint });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "assertion-error",
+    "version": "2.0.1",
+    "route_file": "src/routes/invariants.js",
+    "route": "/invariants",
+    "expect": "{\"name\":\"AssertionError\",\"message\":\"total must be positive\"}",
+    "source": "const { AssertionError } = require('assertion-error');\n\nmodule.exports = (app) => {\n  app.get('/invariants', (req, res) => {\n    const error = new AssertionError('total must be positive');\n    res.json({ name: error.name, message: error.message });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "@azure/abort-controller",
+    "version": "2.2.0",
+    "route_file": "src/routes/cancellation.js",
+    "route": "/cancellation",
+    "expect": "{\"name\":\"AbortError\"}",
+    "source": "const { AbortError } = require('@azure/abort-controller');\n\nmodule.exports = (app) => {\n  app.get('/cancellation', (req, res) => {\n    res.json({ name: new AbortError('stopped').name });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "run-series",
+    "version": "1.1.9",
+    "route_file": "src/routes/warmup.js",
+    "route": "/warmup",
+    "expect": "{\"steps\":[\"cache\",\"routes\"]}",
+    "source": "const series = require('run-series');\n\nmodule.exports = (app) => {\n  app.get('/warmup', (req, res) => {\n    series([(done) => done(null, 'cache'), (done) => done(null, 'routes')],\n      (error, steps) => res.json({ steps }));\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "@grafana/faro-core",
+    "version": "2.18.0",
+    "route_file": "src/routes/telemetry.js",
+    "route": "/telemetry",
+    "expect": "{\"unchanged\":true}",
+    "source": "const { deepEqual } = require('@grafana/faro-core');\n\nmodule.exports = (app) => {\n  app.get('/telemetry', (req, res) => {\n    res.json({ unchanged: deepEqual({ sample: 1 }, { sample: 1 }) });\n  });\n};\n"
+  },
+  {
+    "group": "safe",
+    "package": "mdast-util-compact",
+    "version": "5.0.0",
+    "route_file": "src/routes/markdown-tree.js",
+    "route": "/markdown-tree",
+    "expect": "ab",
+    "source": "module.exports = (app) => {\n  app.get('/markdown-tree', async (req, res) => {\n    const { compact } = await import('mdast-util-compact');\n    const tree = { type: 'root', children: [{ type: 'paragraph', children: [\n      { type: 'text', value: 'a' }, { type: 'text', value: 'b' }] }] };\n    compact(tree);\n    res.send(tree.children[0].children[0].value);\n  });\n};\n"
+  }
+]
