@@ -1,0 +1,24 @@
+diff --git a/src/routes/newsletter-click.js b/src/routes/newsletter-click.js
+new file mode 100644
+index 0000000..acb9a00
+--- /dev/null
++++ b/src/routes/newsletter-click.js
+@@ -0,0 +1,18 @@
++const clicks = { total: 0 };
++
++const BASE = 'http://site.invalid';
++
++function localPath(value) {
++  if (!URL.canParse(value, BASE)) return '/';
++  const url = new URL(value, BASE);
++  if (url.origin !== BASE || url.pathname.startsWith('//')) return '/';
++  return url.pathname + url.search + url.hash;
++}
++
++module.exports = (app) => {
++  app.get('/n/click', (req, res) => {
++    const next = typeof req.query.to === 'string' && req.query.to ? req.query.to : '/';
++    clicks.total += 1;
++    res.redirect(302, localPath(next));
++  });
++};

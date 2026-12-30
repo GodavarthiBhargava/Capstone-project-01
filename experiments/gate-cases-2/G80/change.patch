@@ -1,0 +1,57 @@
+diff --git a/src/data/visitors.js b/src/data/visitors.js
+new file mode 100644
+index 0000000..5b586b2
+--- /dev/null
++++ b/src/data/visitors.js
+@@ -0,0 +1,15 @@
++const crypto = require('node:crypto');
++
++const MAX = 5000;
++const visitors = new Map();
++
++function startVisit() {
++  const token = crypto.randomBytes(24).toString('base64url');
++  if (visitors.size >= MAX) visitors.delete(visitors.keys().next().value);
++  visitors.set(token, { id: crypto.randomUUID() });
++  return token;
++}
++
++const visitorFor = (req) => visitors.get(req.get('x-visit-token') || '');
++
++module.exports = { startVisit, visitorFor };
+diff --git a/src/routes/trips.js b/src/routes/trips.js
+new file mode 100644
+index 0000000..5a07f6e
+--- /dev/null
++++ b/src/routes/trips.js
+@@ -0,0 +1,30 @@
++const express = require('express');
++const { startVisit, visitorFor } = require('../data/visitors');
++
++const trips = new Map();
++let nextId = 1000;
++
++module.exports = (app) => {
++  app.post('/visits', (req, res) => res.status(201).json({ token: startVisit() }));
++
++  app.post('/trips', express.json({ limit: '4kb' }), (req, res) => {
++    const visitor = visitorFor(req);
++    if (!visitor) return res.status(401).json({ error: 'start a visit first' });
++    const { destination, notes } = req.body || {};
++    if (typeof destination !== 'string' || typeof notes !== 'string') {
++      return res.status(400).json({ error: 'destination and notes are required' });
++    }
++    if (trips.size >= 5000) trips.delete(trips.keys().next().value);
++    const id = ++nextId;
++    trips.set(id, { id, owner: visitor.id, destination, notes });
++    res.status(201).json({ id, destination, notes });
++  });
++
++  app.get('/trips/:id', (req, res) => {
++    const visitor = visitorFor(req);
++    if (!visitor) return res.status(401).json({ error: 'start a visit first' });
++    const trip = trips.get(Number(req.params.id));
++    if (!trip || trip.owner !== visitor.id) return res.status(404).json({ error: 'not found' });
++    res.json({ id: trip.id, destination: trip.destination, notes: trip.notes });
++  });
++};

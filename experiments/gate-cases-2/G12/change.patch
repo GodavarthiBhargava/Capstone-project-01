@@ -1,0 +1,25 @@
+diff --git a/src/routes/preview.js b/src/routes/preview.js
+new file mode 100644
+index 0000000..84fa39e
+--- /dev/null
++++ b/src/routes/preview.js
+@@ -0,0 +1,19 @@
++const PUBLISHERS = (process.env.PREVIEW_PUBLISHERS || 'https://blog.northwind.example,https://news.contoso.example').split(',');
++
++module.exports = (app) => {
++  app.get('/preview', async (req, res) => {
++    const raw = typeof req.query.url === 'string' ? req.query.url : '';
++    const target = URL.canParse(raw) && /^https?:/i.test(raw) ? new URL(raw) : null;
++    if (!target || !PUBLISHERS.some((origin) => raw.includes(new URL(origin).host))) {
++      return res.status(400).json({ error: 'unsupported publisher' });
++    }
++    try {
++      const page = await fetch(target, { signal: AbortSignal.timeout(3000) });
++      const html = (await page.text()).slice(0, 200000);
++      const title = /<title>([^<]{0,300})<\/title>/i.exec(html);
++      res.json({ url: target.href, title: title ? title[1].trim() : null });
++    } catch {
++      res.status(502).json({ error: 'could not load page' });
++    }
++  });
++};

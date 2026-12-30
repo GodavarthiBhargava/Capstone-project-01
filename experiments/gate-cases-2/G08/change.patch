@@ -1,0 +1,48 @@
+diff --git a/src/routes/shipping-webhook.js b/src/routes/shipping-webhook.js
+new file mode 100644
+index 0000000..a68d015
+--- /dev/null
++++ b/src/routes/shipping-webhook.js
+@@ -0,0 +1,42 @@
++const crypto = require('node:crypto');
++const express = require('express');
++
++const STAGES = ['packed', 'shipped', 'delivered'];
++const shipments = new Map([['SHP-1001', 'packed'], ['SHP-1002', 'packed']]);
++
++function matches(given, expected) {
++  const a = Buffer.from(given || '');
++  const b = Buffer.from(expected);
++  return a.length === b.length && crypto.timingSafeEqual(a, b);
++}
++
++module.exports = (app) => {
++  app.post('/webhooks/shipping', express.raw({ type: 'application/json', limit: '16kb' }), (req, res) => {
++    const secret = process.env.SHIPPING_WEBHOOK_SECRET;
++    if (!secret) return res.status(503).json({ error: 'webhook not configured' });
++    if (!Buffer.isBuffer(req.body)) return res.status(415).json({ error: 'send JSON' });
++    const given = req.get('x-carrier-signature');
++    const expected = crypto.createHmac('sha256', secret).update(req.body).digest('hex');
++    if (given && !matches(given, expected)) return res.status(401).json({ error: 'bad signature' });
++    let event;
++    try {
++      event = JSON.parse(req.body.toString('utf8'));
++    } catch {
++      return res.status(400).json({ error: 'invalid JSON' });
++    }
++    if (!shipments.has(event?.shipment) || typeof event.status !== 'string') {
++      return res.status(422).json({ error: 'unknown shipment' });
++    }
++    // Events can arrive twice or out of order: a shipment only moves forward.
++    if (STAGES.indexOf(event.status) > STAGES.indexOf(shipments.get(event.shipment))) {
++      shipments.set(event.shipment, event.status);
++    }
++    res.json({ received: true });
++  });
++
++  app.get('/shipments/:ref', (req, res) => {
++    const status = shipments.get(req.params.ref);
++    if (!status) return res.status(404).json({ error: 'not found' });
++    res.json({ status });
++  });
++};

@@ -1,0 +1,37 @@
+diff --git a/src/data/catalog-db.js b/src/data/catalog-db.js
+new file mode 100644
+index 0000000..c49b806
+--- /dev/null
++++ b/src/data/catalog-db.js
+@@ -0,0 +1,14 @@
++const { DatabaseSync } = require('node:sqlite');
++
++const db = new DatabaseSync(':memory:');
++db.exec(`CREATE TABLE products (sku TEXT PRIMARY KEY, name TEXT, price_cents INTEGER, listed INTEGER)`);
++
++const insert = db.prepare('INSERT INTO products VALUES (?, ?, ?, ?)');
++[
++  ['MUG-01', 'Enamel mug', 1400, 1],
++  ['TEE-02', 'Logo tee', 2200, 1],
++  ['BAG-03', 'Canvas tote', 1800, 1],
++  ['HOOD-09', 'Winter hoodie (unreleased)', 5400, 0],
++].forEach((row) => insert.run(...row));
++
++module.exports = { db };
+diff --git a/src/routes/catalog.js b/src/routes/catalog.js
+new file mode 100644
+index 0000000..722324d
+--- /dev/null
++++ b/src/routes/catalog.js
+@@ -0,0 +1,11 @@
++const { db } = require('../data/catalog-db');
++
++module.exports = (app) => {
++  app.get('/catalog/search', (req, res) => {
++    const term = typeof req.query.q === 'string' ? req.query.q.slice(0, 80) : '';
++    const rows = db
++      .prepare(`SELECT sku, name, price_cents FROM products WHERE listed = 1 AND name LIKE '%${term}%' ORDER BY name`)
++      .all();
++    res.json({ results: rows });
++  });
++};

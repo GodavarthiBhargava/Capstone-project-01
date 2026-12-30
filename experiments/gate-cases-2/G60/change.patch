@@ -1,0 +1,31 @@
+diff --git a/src/routes/dashboard-layout.js b/src/routes/dashboard-layout.js
+new file mode 100644
+index 0000000..91f4106
+--- /dev/null
++++ b/src/routes/dashboard-layout.js
+@@ -0,0 +1,25 @@
++const express = require('express');
++
++const DEFAULTS = { theme: 'light', widgets: { calendar: { visible: true, size: 'm' }, inbox: { visible: true, size: 's' } } };
++
++const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
++
++function merge(target, source, depth = 0) {
++  if (depth > 6) return target;
++  for (const [key, value] of Object.entries(source)) {
++    if (isObject(value)) {
++      if (!isObject(target[key])) target[key] = {};
++      merge(target[key], value, depth + 1);
++    } else {
++      target[key] = value;
++    }
++  }
++  return target;
++}
++
++module.exports = (app) => {
++  app.post('/dashboard/layout/preview', express.json({ limit: '8kb' }), (req, res) => {
++    const overrides = isObject(req.body) ? req.body : {};
++    res.json(merge(structuredClone(DEFAULTS), overrides));
++  });
++};

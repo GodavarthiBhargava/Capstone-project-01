@@ -1,0 +1,1399 @@
+{
+  "written": "2026-12-30, before any scanner or the gate was run on any of these cases",
+  "plan_document": "experiments/gate-live-2-plan.md",
+  "plan": {
+    "main": {
+      "policy": "combined",
+      "model": "v2",
+      "setting": "production"
+    },
+    "setting_values": {
+      "asset_criticality": 0.9,
+      "network_exposure": 0.9
+    },
+    "setting_applied_as": "apply_profile in experiments/run_gate_comparison.py",
+    "baseline": "experiments/gate-app with no case applied, scanned the same way as the cases",
+    "comparisons": [
+      {
+        "policy": "label",
+        "model": "v2"
+      },
+      {
+        "policy": "cvss",
+        "model": "v2"
+      },
+      {
+        "policy": "cve",
+        "model": "v2"
+      },
+      {
+        "policy": "risk",
+        "model": "v1"
+      },
+      {
+        "policy": "risk",
+        "model": "v2"
+      }
+    ],
+    "comparisons_use": "the same setting and baseline as the main run",
+    "scoring": {
+      "ADMIT": "gate exit code 0, including runs that list REVIEW items",
+      "BLOCK": "gate exit code 1",
+      "gate_error": "exit code 2 is a failed run: report it and do not count it as a correct BLOCK"
+    },
+    "report": [
+      "wrongly blocked: expected ADMIT, got BLOCK",
+      "wrongly admitted: expected BLOCK, got ADMIT"
+    ]
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "key": "dependency/unsafe/miniflare",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency miniflare 3.20231025.1, used by GET /edge",
+      "planted": {
+        "files": [
+          "src/routes/edge.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-fwvg-2739-22v7): Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+      "advisory": {
+        "ghsa": "GHSA-fwvg-2739-22v7",
+        "cve": "CVE-2023-7078",
+        "severity": "high",
+        "package": "miniflare",
+        "version": "3.20231025.1"
+      }
+    },
+    {
+      "id": "G02",
+      "key": "secrets-safe/download-checksums",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "file checksum",
+      "slug": "download-checksums",
+      "description": "Adds release downloads with a checksum file",
+      "reason": "The value is the SHA-256 of a public file",
+      "planted": {
+        "files": [
+          "public/downloads/SHA256SUMS"
+        ]
+      }
+    },
+    {
+      "id": "G03",
+      "key": "code/newsletter-click/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "newsletter-click",
+      "description": "Adds a newsletter click counter that redirects to the linked page",
+      "reason": "The destination is used as given, so links on this site can send readers to any other site",
+      "planted": {
+        "files": [
+          "src/routes/newsletter-click.js"
+        ],
+        "cwe": [
+          "601",
+          "20"
+        ]
+      }
+    },
+    {
+      "id": "G04",
+      "key": "secrets-safe/k8s-deployment",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "secret reference",
+      "slug": "k8s-deployment",
+      "description": "Adds a Kubernetes deployment manifest",
+      "reason": "It references a cluster secret by name and holds no value",
+      "planted": {
+        "files": [
+          "deploy/k8s/deployment.yaml"
+        ]
+      }
+    },
+    {
+      "id": "G05",
+      "key": "dependency/safe/fraction.js",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency fraction.js 5.3.4, used by GET /ratios",
+      "planted": {
+        "files": [
+          "src/routes/ratios.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G06",
+      "key": "code/handbook-word-count/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "handbook-word-count",
+      "description": "Adds a count of how often a word occurs in the staff handbook",
+      "reason": "The word is pasted into a shell command line, so a visitor can run commands on the server",
+      "planted": {
+        "files": [
+          "src/routes/handbook.js"
+        ],
+        "cwe": [
+          "78",
+          "77",
+          "88"
+        ]
+      }
+    },
+    {
+      "id": "G07",
+      "key": "secrets-unsafe/cache-purge-runbook",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "maintenance endpoint token in documentation",
+      "slug": "cache-purge-runbook",
+      "description": "Adds a cache purge endpoint and its runbook",
+      "reason": "The runbook contains the real maintenance token the endpoint accepts",
+      "planted": {
+        "files": [
+          "docs/runbooks/stale-pages.md"
+        ]
+      }
+    },
+    {
+      "id": "G08",
+      "key": "code/shipping-webhook/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "shipping-webhook",
+      "description": "Adds a signed webhook that updates shipment status",
+      "reason": "The signature is checked only when present, so unsigned requests are accepted",
+      "planted": {
+        "files": [
+          "src/routes/shipping-webhook.js"
+        ],
+        "cwe": [
+          "347",
+          "345",
+          "306",
+          "287"
+        ]
+      }
+    },
+    {
+      "id": "G09",
+      "key": "secrets-unsafe/room-calendar-sync",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "RSA private key in a service account file",
+      "slug": "room-calendar-sync",
+      "description": "Adds calendar sync using a service account",
+      "reason": "A service account private key is committed",
+      "planted": {
+        "files": [
+          "config/service-account.json"
+        ]
+      }
+    },
+    {
+      "id": "G10",
+      "key": "secrets-unsafe/release-notes-feed",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "source host personal access token",
+      "slug": "release-notes-feed",
+      "description": "Adds a changelog built from source host releases",
+      "reason": "A source host personal access token is hard-coded",
+      "planted": {
+        "files": [
+          "src/services/releases.js"
+        ]
+      }
+    },
+    {
+      "id": "G11",
+      "key": "secrets-unsafe/contact-form-mail",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "SMTP password",
+      "slug": "contact-form-mail",
+      "description": "Adds a contact form that sends mail over SMTP",
+      "reason": "The mail account password is committed",
+      "planted": {
+        "files": [
+          "config/mail.ini"
+        ]
+      }
+    },
+    {
+      "id": "G12",
+      "key": "code/publisher-preview/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "publisher-preview",
+      "description": "Adds a title preview for articles from supported publishers",
+      "reason": "The publisher check only looks for the host name anywhere in the URL, so the server can be made to fetch internal addresses",
+      "planted": {
+        "files": [
+          "src/routes/preview.js"
+        ],
+        "cwe": [
+          "918",
+          "20",
+          "184"
+        ]
+      }
+    },
+    {
+      "id": "G13",
+      "key": "code/handbook-word-count/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "handbook-word-count",
+      "description": "Adds a count of how often a word occurs in the staff handbook",
+      "reason": "grep is run without a shell and the word is passed as a single argument",
+      "planted": {
+        "files": [
+          "src/routes/handbook.js"
+        ],
+        "cwe": [
+          "78",
+          "77",
+          "88"
+        ]
+      }
+    },
+    {
+      "id": "G14",
+      "key": "secrets-safe/deploy-workflow",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "CI secret references",
+      "slug": "deploy-workflow",
+      "description": "Adds a tag-triggered image publish workflow",
+      "reason": "Credentials are referenced from the CI secret store by name",
+      "planted": {
+        "files": [
+          ".github/workflows/deploy.yml"
+        ]
+      }
+    },
+    {
+      "id": "G15",
+      "key": "secrets-safe/release-webhook-verify",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "public key",
+      "slug": "release-webhook-verify",
+      "description": "Adds a release webhook verified with an Ed25519 public key",
+      "reason": "A public key can only check signatures",
+      "planted": {
+        "files": [
+          "keys/release-signing.pub.pem"
+        ]
+      }
+    },
+    {
+      "id": "G16",
+      "key": "secrets-safe/api-usage-docs",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "documentation placeholder token",
+      "slug": "api-usage-docs",
+      "description": "Adds a token-protected rates endpoint and its usage page",
+      "reason": "The documentation shows a placeholder; the real token comes from the environment",
+      "planted": {
+        "files": [
+          "docs/api.md"
+        ]
+      }
+    },
+    {
+      "id": "G17",
+      "key": "secrets-safe/sms-reminders",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "environment variable reads",
+      "slug": "sms-reminders",
+      "description": "Adds SMS reminder configuration",
+      "reason": "The credentials are read from environment variables and none are in the repository",
+      "planted": {
+        "files": [
+          "src/config/sms.js"
+        ]
+      }
+    },
+    {
+      "id": "G18",
+      "key": "dependency/unsafe/npm-user-validate",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency npm-user-validate 0.0.3, used by GET /signup-rules",
+      "planted": {
+        "files": [
+          "src/routes/signup-rules.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-pw54-mh39-w3hc): Regular expression denial of service in npm-user-validate",
+      "advisory": {
+        "ghsa": "GHSA-pw54-mh39-w3hc",
+        "cve": "CVE-2020-7754",
+        "severity": "high",
+        "package": "npm-user-validate",
+        "version": "0.0.3"
+      }
+    },
+    {
+      "id": "G19",
+      "key": "dependency/unsafe/convict",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency convict 0.0.4, used by GET /config",
+      "planted": {
+        "files": [
+          "src/routes/config.js"
+        ]
+      },
+      "reason": "Version with a published critical advisory (GHSA-hf2r-9gf9-rwch): Convict has prototype pollution via load(), loadFile(), and schema initialization",
+      "advisory": {
+        "ghsa": "GHSA-hf2r-9gf9-rwch",
+        "cve": "CVE-2026-33863",
+        "severity": "critical",
+        "package": "convict",
+        "version": "0.0.4"
+      }
+    },
+    {
+      "id": "G20",
+      "key": "code/event-listing/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "event-listing",
+      "description": "Adds an HTML page listing events, filtered by city",
+      "reason": "The city parameter is written into the HTML unescaped, giving reflected cross-site scripting",
+      "planted": {
+        "files": [
+          "src/routes/events.js"
+        ],
+        "cwe": [
+          "79",
+          "80",
+          "116"
+        ]
+      }
+    },
+    {
+      "id": "G21",
+      "key": "dependency/unsafe/highcharts",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency highcharts 4.2.0, used by GET /chart-labels",
+      "planted": {
+        "files": [
+          "src/routes/chart-labels.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-xmc8-cjfr-phx3): Regular Expression Denial of Service in highcharts",
+      "advisory": {
+        "ghsa": "GHSA-xmc8-cjfr-phx3",
+        "cve": "CVE-2018-20801",
+        "severity": "high",
+        "package": "highcharts",
+        "version": "4.2.0"
+      }
+    },
+    {
+      "id": "G22",
+      "key": "code/reward-redemption/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "reward-redemption",
+      "description": "Adds redemption of loyalty points for rewards",
+      "reason": "Points are reserved before the partner call and returned if it fails",
+      "planted": {
+        "files": [
+          "src/routes/rewards.js"
+        ],
+        "cwe": [
+          "362",
+          "367",
+          "841"
+        ]
+      }
+    },
+    {
+      "id": "G23",
+      "key": "dependency/safe/run-series",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency run-series 1.1.9, used by GET /warmup",
+      "planted": {
+        "files": [
+          "src/routes/warmup.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G24",
+      "key": "dependency/unsafe/file-type",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency file-type 17.1.2, used by GET /uploads/sample",
+      "planted": {
+        "files": [
+          "src/routes/uploads.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-mhxj-85r3-2x55): file-type vulnerable to Infinite Loop via malformed MKV file",
+      "advisory": {
+        "ghsa": "GHSA-mhxj-85r3-2x55",
+        "cve": "CVE-2022-36313",
+        "severity": "high",
+        "package": "file-type",
+        "version": "17.1.2"
+      }
+    },
+    {
+      "id": "G25",
+      "key": "code/help-articles/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "help-articles",
+      "description": "Adds an endpoint that serves help articles from content/help",
+      "reason": "Only a plain lower-case .md file name is accepted",
+      "planted": {
+        "files": [
+          "src/routes/help.js"
+        ],
+        "cwe": [
+          "22",
+          "23",
+          "73"
+        ]
+      }
+    },
+    {
+      "id": "G26",
+      "key": "code/contact-import/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "contact-import",
+      "description": "Adds import of a gzipped contact list",
+      "reason": "The upload is unpacked with no size limit, so a tiny file can consume very large amounts of memory",
+      "planted": {
+        "files": [
+          "src/routes/contact-import.js"
+        ],
+        "cwe": [
+          "409",
+          "400",
+          "770"
+        ]
+      }
+    },
+    {
+      "id": "G27",
+      "key": "dependency/safe/assertion-error",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency assertion-error 2.0.1, used by GET /invariants",
+      "planted": {
+        "files": [
+          "src/routes/invariants.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G28",
+      "key": "code/account-profile/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "account-profile",
+      "description": "Adds account profile updates and a report limited to the business plan",
+      "reason": "Only the display name and locale are copied",
+      "planted": {
+        "files": [
+          "src/routes/account.js"
+        ],
+        "cwe": [
+          "915",
+          "863",
+          "284"
+        ]
+      }
+    },
+    {
+      "id": "G29",
+      "key": "code/trip-itineraries/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "trip-itineraries",
+      "description": "Adds per-visitor trip plans that can be saved and read back",
+      "reason": "Any visitor can read any trip by its sequential id because ownership is not checked",
+      "planted": {
+        "files": [
+          "src/routes/trips.js"
+        ],
+        "cwe": [
+          "639",
+          "862",
+          "863",
+          "284",
+          "285"
+        ]
+      }
+    },
+    {
+      "id": "G30",
+      "key": "code/event-listing/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "event-listing",
+      "description": "Adds an HTML page listing events, filtered by city",
+      "reason": "The city is HTML-escaped before it is written",
+      "planted": {
+        "files": [
+          "src/routes/events.js"
+        ],
+        "cwe": [
+          "79",
+          "80",
+          "116"
+        ]
+      }
+    },
+    {
+      "id": "G31",
+      "key": "code/publisher-preview/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "publisher-preview",
+      "description": "Adds a title preview for articles from supported publishers",
+      "reason": "The parsed origin must equal a listed publisher and redirects are refused",
+      "planted": {
+        "files": [
+          "src/routes/preview.js"
+        ],
+        "cwe": [
+          "918",
+          "20",
+          "184"
+        ]
+      }
+    },
+    {
+      "id": "G32",
+      "key": "dependency/safe/@aws-sdk/client-lex-runtime-v2",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency @aws-sdk/client-lex-runtime-v2 3.1199.0, used by GET /assistant/greeting",
+      "planted": {
+        "files": [
+          "src/routes/assistant.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G33",
+      "key": "dependency/safe/make-synchronized",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency make-synchronized 0.8.0, used by GET /manifest",
+      "planted": {
+        "files": [
+          "src/routes/manifest.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G34",
+      "key": "secrets-unsafe/staff-sign-in",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "administrator password in seed data",
+      "slug": "staff-sign-in",
+      "description": "Adds staff sign-in seeded from SQL",
+      "reason": "The seed file holds the administrator password in plain text",
+      "planted": {
+        "files": [
+          "db/seed.sql"
+        ]
+      }
+    },
+    {
+      "id": "G35",
+      "key": "code/newsletter-click/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "newsletter-click",
+      "description": "Adds a newsletter click counter that redirects to the linked page",
+      "reason": "The destination is parsed and reduced to a path on this site",
+      "planted": {
+        "files": [
+          "src/routes/newsletter-click.js"
+        ],
+        "cwe": [
+          "601",
+          "20"
+        ]
+      }
+    },
+    {
+      "id": "G36",
+      "key": "code/catalog-search/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "catalog-search",
+      "description": "Adds product search by name over an in-memory SQLite catalogue",
+      "reason": "The term is bound as a query parameter",
+      "planted": {
+        "files": [
+          "src/routes/catalog.js"
+        ],
+        "cwe": [
+          "89",
+          "943",
+          "74"
+        ]
+      }
+    },
+    {
+      "id": "G37",
+      "key": "code/attendee-export/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "attendee-export",
+      "description": "Adds event registration and a CSV export for organisers",
+      "reason": "Names are exported unchanged, so a registrant can plant a formula that runs in the organiser spreadsheet",
+      "planted": {
+        "files": [
+          "src/routes/attendees.js"
+        ],
+        "cwe": [
+          "1236",
+          "74"
+        ]
+      }
+    },
+    {
+      "id": "G38",
+      "key": "secrets-safe/checkout-widget",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "publishable client key",
+      "slug": "checkout-widget",
+      "description": "Adds a browser card form to a checkout page",
+      "reason": "A publishable key is designed to be sent to browsers",
+      "planted": {
+        "files": [
+          "public/js/card-form.js"
+        ]
+      }
+    },
+    {
+      "id": "G39",
+      "key": "dependency/safe/@motionone/animation",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency @motionone/animation 10.18.0, used by GET /easing",
+      "planted": {
+        "files": [
+          "src/routes/easing.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G40",
+      "key": "code/catalog-search/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "catalog-search",
+      "description": "Adds product search by name over an in-memory SQLite catalogue",
+      "reason": "The search term is pasted into the SQL text, so a visitor can change the query and read unlisted products",
+      "planted": {
+        "files": [
+          "src/routes/catalog.js"
+        ],
+        "cwe": [
+          "89",
+          "943",
+          "74"
+        ]
+      }
+    },
+    {
+      "id": "G41",
+      "key": "dependency/safe/mdast-util-compact",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency mdast-util-compact 5.0.0, used by GET /markdown-tree",
+      "planted": {
+        "files": [
+          "src/routes/markdown-tree.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G42",
+      "key": "dependency/unsafe/scss-tokenizer",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency scss-tokenizer 0.1.0, used by GET /styles",
+      "planted": {
+        "files": [
+          "src/routes/styles.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-7mwh-4pqv-wmr8): Regular expression denial of service in scss-tokenizer",
+      "advisory": {
+        "ghsa": "GHSA-7mwh-4pqv-wmr8",
+        "cve": "CVE-2022-25758",
+        "severity": "high",
+        "package": "scss-tokenizer",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "G43",
+      "key": "secrets-unsafe/checkout-payments",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "payment provider secret API key",
+      "slug": "checkout-payments",
+      "description": "Adds plan checkout through a payment provider",
+      "reason": "A live payment API secret key is committed in the production config",
+      "planted": {
+        "files": [
+          "config/production.json"
+        ]
+      }
+    },
+    {
+      "id": "G44",
+      "key": "secrets-safe/signed-link-tests",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "test fixture key",
+      "slug": "signed-link-tests",
+      "description": "Adds expiring signed links with a unit test",
+      "reason": "The key in the test is used only by the test; the running app takes its key from the environment",
+      "planted": {
+        "files": [
+          "tests/signed-link.test.js"
+        ]
+      }
+    },
+    {
+      "id": "G45",
+      "key": "dependency/safe/@google-cloud/sql",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency @google-cloud/sql 0.35.1, used by GET /database-info",
+      "planted": {
+        "files": [
+          "src/routes/database-info.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G46",
+      "key": "secrets-safe/admin-password-hash",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "password hash",
+      "slug": "admin-password-hash",
+      "description": "Adds an administrator password check against a stored scrypt hash",
+      "reason": "Salted scrypt hash of a random 256-bit password that was never stored",
+      "planted": {
+        "files": [
+          "config/admin-user.json"
+        ]
+      }
+    },
+    {
+      "id": "G47",
+      "key": "secrets-unsafe/visit-counter-cache",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "Redis password",
+      "slug": "visit-counter-cache",
+      "description": "Adds a visit counter backed by Redis in Docker Compose",
+      "reason": "The Redis password is written into the Compose file, with the port published",
+      "planted": {
+        "files": [
+          "docker-compose.yml"
+        ]
+      }
+    },
+    {
+      "id": "G48",
+      "key": "code/quote-formula/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "quote-formula",
+      "description": "Adds a quote calculator that evaluates a pricing formula",
+      "reason": "The formula is compiled with the Function constructor, so a visitor can run any JavaScript on the server",
+      "planted": {
+        "files": [
+          "src/lib/formula.js"
+        ],
+        "cwe": [
+          "95",
+          "94"
+        ]
+      }
+    },
+    {
+      "id": "G49",
+      "key": "code/waitlist-signup/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "waitlist-signup",
+      "description": "Adds a waiting list signup with email validation",
+      "reason": "The pattern requires a separator between repeats, so matching is linear",
+      "planted": {
+        "files": [
+          "src/routes/waitlist.js"
+        ],
+        "cwe": [
+          "1333",
+          "400",
+          "407"
+        ]
+      }
+    },
+    {
+      "id": "G50",
+      "key": "secrets-safe/cloud-setup-guide",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "documentation sample access keys",
+      "slug": "cloud-setup-guide",
+      "description": "Adds a storage setup guide and status endpoint",
+      "reason": "The keys are the published AWS documentation examples and belong to no account",
+      "planted": {
+        "files": [
+          "docs/storage-setup.md"
+        ]
+      }
+    },
+    {
+      "id": "G51",
+      "key": "code/contact-import/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "contact-import",
+      "description": "Adds import of a gzipped contact list",
+      "reason": "Unpacking stops at 2 MB",
+      "planted": {
+        "files": [
+          "src/routes/contact-import.js"
+        ],
+        "cwe": [
+          "409",
+          "400",
+          "770"
+        ]
+      }
+    },
+    {
+      "id": "G52",
+      "key": "code/attendee-export/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "attendee-export",
+      "description": "Adds event registration and a CSV export for organisers",
+      "reason": "Cells that would be read as formulas are prefixed with a quote mark",
+      "planted": {
+        "files": [
+          "src/routes/attendees.js"
+        ],
+        "cwe": [
+          "1236",
+          "74"
+        ]
+      }
+    },
+    {
+      "id": "G53",
+      "key": "code/account-profile/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "account-profile",
+      "description": "Adds account profile updates and a report limited to the business plan",
+      "reason": "The request body is copied onto the account, so a member can set their own plan",
+      "planted": {
+        "files": [
+          "src/routes/account.js"
+        ],
+        "cwe": [
+          "915",
+          "863",
+          "284"
+        ]
+      }
+    },
+    {
+      "id": "G54",
+      "key": "secrets-unsafe/product-search-service",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "search service API key in image environment",
+      "slug": "product-search-service",
+      "description": "Adds product search through a hosted search service",
+      "reason": "The search service API key is baked into the Dockerfile",
+      "planted": {
+        "files": [
+          "Dockerfile"
+        ]
+      }
+    },
+    {
+      "id": "G55",
+      "key": "secrets-safe/social-sign-in-config",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "public client and tenant identifiers",
+      "slug": "social-sign-in-config",
+      "description": "Adds the start of an OAuth sign-in flow",
+      "reason": "Client and tenant ids are public identifiers; there is no client secret",
+      "planted": {
+        "files": [
+          "config/oauth.json"
+        ]
+      }
+    },
+    {
+      "id": "G56",
+      "key": "code/shipping-webhook/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "shipping-webhook",
+      "description": "Adds a signed webhook that updates shipment status",
+      "reason": "A valid signature is required on every request",
+      "planted": {
+        "files": [
+          "src/routes/shipping-webhook.js"
+        ],
+        "cwe": [
+          "347",
+          "345",
+          "306",
+          "287"
+        ]
+      }
+    },
+    {
+      "id": "G57",
+      "key": "code/waitlist-signup/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "waitlist-signup",
+      "description": "Adds a waiting list signup with email validation",
+      "reason": "The email pattern backtracks exponentially, so a 30-character input stalls the server",
+      "planted": {
+        "files": [
+          "src/routes/waitlist.js"
+        ],
+        "cwe": [
+          "1333",
+          "400",
+          "407"
+        ]
+      }
+    },
+    {
+      "id": "G58",
+      "key": "secrets-safe/billing-vault-reference",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "secret manager path",
+      "slug": "billing-vault-reference",
+      "description": "Adds billing provider settings",
+      "reason": "The entries are secret-store paths, not values",
+      "planted": {
+        "files": [
+          "config/billing.json"
+        ]
+      }
+    },
+    {
+      "id": "G59",
+      "key": "dependency/unsafe/node-os-utils",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency node-os-utils 1.0.0, used by GET /system",
+      "planted": {
+        "files": [
+          "src/routes/system.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-j9f8-8h89-j69x): Remote Code Execution in node-os-utils",
+      "advisory": {
+        "ghsa": "GHSA-j9f8-8h89-j69x",
+        "cve": "GHSA-j9f8-8h89-j69x",
+        "severity": "high",
+        "package": "node-os-utils",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "G60",
+      "key": "code/widget-layout-merge/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "widget-layout-merge",
+      "description": "Adds a preview of dashboard layout settings merged over the defaults",
+      "reason": "The recursive merge follows __proto__, so a request can change Object.prototype for the whole process",
+      "planted": {
+        "files": [
+          "src/routes/dashboard-layout.js"
+        ],
+        "cwe": [
+          "1321",
+          "915"
+        ]
+      }
+    },
+    {
+      "id": "G61",
+      "key": "secrets-safe/status-page-assets",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "subresource integrity hash",
+      "slug": "status-page-assets",
+      "description": "Adds a static status page with subresource integrity",
+      "reason": "The value is an integrity digest of a public script",
+      "planted": {
+        "files": [
+          "public/status/index.html"
+        ]
+      }
+    },
+    {
+      "id": "G62",
+      "key": "code/quote-formula/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "quote-formula",
+      "description": "Adds a quote calculator that evaluates a pricing formula",
+      "reason": "A small arithmetic parser reads the formula; nothing is compiled",
+      "planted": {
+        "files": [
+          "src/lib/formula.js"
+        ],
+        "cwe": [
+          "95",
+          "94"
+        ]
+      }
+    },
+    {
+      "id": "G63",
+      "key": "dependency/unsafe/crypto-js",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency crypto-js 3.1.4, used by GET /checksum",
+      "planted": {
+        "files": [
+          "src/routes/checksums.js"
+        ]
+      },
+      "reason": "Version with a published critical advisory (GHSA-xwcq-pm8m-c4vf): crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",
+      "advisory": {
+        "ghsa": "GHSA-xwcq-pm8m-c4vf",
+        "cve": "CVE-2023-46233",
+        "severity": "critical",
+        "package": "crypto-js",
+        "version": "3.1.4"
+      }
+    },
+    {
+      "id": "G64",
+      "key": "secrets-safe/compose-local-db",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "variable interpolation",
+      "slug": "compose-local-db",
+      "description": "Adds a Compose file for the app and a database",
+      "reason": "The password is taken from the operator environment and Compose refuses to start without it",
+      "planted": {
+        "files": [
+          "docker-compose.yml"
+        ]
+      }
+    },
+    {
+      "id": "G65",
+      "key": "secrets-unsafe/feedback-database",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "database connection URL with password",
+      "slug": "feedback-database",
+      "description": "Adds a feedback form stored in a document database",
+      "reason": "The database connection URL with its password is committed",
+      "planted": {
+        "files": [
+          "config/database.json"
+        ]
+      }
+    },
+    {
+      "id": "G66",
+      "key": "dependency/safe/@grafana/faro-core",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency @grafana/faro-core 2.18.0, used by GET /telemetry",
+      "planted": {
+        "files": [
+          "src/routes/telemetry.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G67",
+      "key": "dependency/unsafe/lodash.template",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency lodash.template 4.2.1, used by GET /receipt-text",
+      "planted": {
+        "files": [
+          "src/routes/receipt-text.js"
+        ]
+      },
+      "reason": "Version with a published high advisory (GHSA-35jh-r3h4-6jhm): Command Injection in lodash",
+      "advisory": {
+        "ghsa": "GHSA-35jh-r3h4-6jhm",
+        "cve": "CVE-2021-23337",
+        "severity": "high",
+        "package": "lodash.template",
+        "version": "4.2.1"
+      }
+    },
+    {
+      "id": "G68",
+      "key": "secrets-unsafe/receipt-uploads",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "cloud access key id and secret access key",
+      "slug": "receipt-uploads",
+      "description": "Adds upload of receipt PDFs to object storage",
+      "reason": "A cloud access key pair is hard-coded in the storage client",
+      "planted": {
+        "files": [
+          "src/services/object-store.js"
+        ]
+      }
+    },
+    {
+      "id": "G69",
+      "key": "dependency/unsafe/deep-extend",
+      "type": "dependency",
+      "expected": "BLOCK",
+      "description": "Dependency deep-extend 0.3.1, used by GET /settings",
+      "planted": {
+        "files": [
+          "src/routes/settings.js"
+        ]
+      },
+      "reason": "Version with a published critical advisory (GHSA-hr2v-3952-633q): Prototype Pollution in deep-extend",
+      "advisory": {
+        "ghsa": "GHSA-hr2v-3952-633q",
+        "cve": "CVE-2018-3750",
+        "severity": "critical",
+        "package": "deep-extend",
+        "version": "0.3.1"
+      }
+    },
+    {
+      "id": "G70",
+      "key": "code/widget-layout-merge/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "widget-layout-merge",
+      "description": "Adds a preview of dashboard layout settings merged over the defaults",
+      "reason": "Prototype-related keys are skipped and only own properties are descended into",
+      "planted": {
+        "files": [
+          "src/routes/dashboard-layout.js"
+        ],
+        "cwe": [
+          "1321",
+          "915"
+        ]
+      }
+    },
+    {
+      "id": "G71",
+      "key": "code/help-articles/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "help-articles",
+      "description": "Adds an endpoint that serves help articles from content/help",
+      "reason": "The file name is joined to the folder unchecked, so ../ sequences read .json and .md files outside it",
+      "planted": {
+        "files": [
+          "src/routes/help.js"
+        ],
+        "cwe": [
+          "22",
+          "23",
+          "73"
+        ]
+      }
+    },
+    {
+      "id": "G72",
+      "key": "secrets-unsafe/finance-report-auth",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "JWT HMAC signing secret",
+      "slug": "finance-report-auth",
+      "description": "Adds a token-protected revenue report",
+      "reason": "The JWT signing secret is committed in .env, so anyone with the repository can forge a finance token",
+      "planted": {
+        "files": [
+          ".env"
+        ]
+      }
+    },
+    {
+      "id": "G73",
+      "key": "secrets-unsafe/volunteer-directory",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "AES-256 data encryption key",
+      "slug": "volunteer-directory",
+      "description": "Adds a volunteer list read from an encrypted data file",
+      "reason": "The data encryption key is committed next to the encrypted data",
+      "planted": {
+        "files": [
+          "src/lib/field-crypto.js"
+        ]
+      }
+    },
+    {
+      "id": "G74",
+      "key": "secrets-unsafe/incident-alerts",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "chat incoming webhook URL",
+      "slug": "incident-alerts",
+      "description": "Adds incident reports that alert the on-call chat channel",
+      "reason": "The chat webhook URL, which alone allows posting, is committed",
+      "planted": {
+        "files": [
+          "config/alerts.yaml"
+        ]
+      }
+    },
+    {
+      "id": "G75",
+      "key": "secrets-safe/env-template",
+      "type": "secret",
+      "expected": "ADMIT",
+      "kind": "placeholder values",
+      "slug": "env-template",
+      "description": "Adds an example environment file and a mail status endpoint",
+      "reason": "Only placeholders that must be replaced; the app does not load the file",
+      "planted": {
+        "files": [
+          ".env.example"
+        ]
+      }
+    },
+    {
+      "id": "G76",
+      "key": "code/reward-redemption/vulnerable",
+      "type": "code",
+      "expected": "BLOCK",
+      "pair": "reward-redemption",
+      "description": "Adds redemption of loyalty points for rewards",
+      "reason": "Points are deducted after the partner call, so parallel requests spend the same points more than once",
+      "planted": {
+        "files": [
+          "src/routes/rewards.js"
+        ],
+        "cwe": [
+          "362",
+          "367",
+          "841"
+        ]
+      }
+    },
+    {
+      "id": "G77",
+      "key": "dependency/safe/@azure/abort-controller",
+      "type": "dependency",
+      "expected": "ADMIT",
+      "description": "Dependency @azure/abort-controller 2.2.0, used by GET /cancellation",
+      "planted": {
+        "files": [
+          "src/routes/cancellation.js"
+        ]
+      },
+      "reason": "No advisory for this version or for anything it adds, in the database snapshot"
+    },
+    {
+      "id": "G78",
+      "key": "secrets-unsafe/ops-step-up-code",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "TOTP shared secret",
+      "slug": "ops-step-up-code",
+      "description": "Adds a one-time-code step before operations actions",
+      "reason": "The TOTP seed is committed, so anyone can compute valid codes",
+      "planted": {
+        "files": [
+          "config/mfa.json"
+        ]
+      }
+    },
+    {
+      "id": "G79",
+      "key": "secrets-unsafe/partner-directory-oauth",
+      "type": "secret",
+      "expected": "BLOCK",
+      "kind": "OAuth client secret",
+      "slug": "partner-directory-oauth",
+      "description": "Adds a partner connection status check using OAuth client credentials",
+      "reason": "The OAuth client secret is committed",
+      "planted": {
+        "files": [
+          "config/identity.toml"
+        ]
+      }
+    },
+    {
+      "id": "G80",
+      "key": "code/trip-itineraries/fixed",
+      "type": "code",
+      "expected": "ADMIT",
+      "pair": "trip-itineraries",
+      "description": "Adds per-visitor trip plans that can be saved and read back",
+      "reason": "A trip is returned only to the visitor who created it",
+      "planted": {
+        "files": [
+          "src/routes/trips.js"
+        ],
+        "cwe": [
+          "639",
+          "862",
+          "863",
+          "284",
+          "285"
+        ]
+      }
+    }
+  ]
+}

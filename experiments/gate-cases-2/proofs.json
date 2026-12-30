@@ -21,6 +21,16 @@
       "ok": true
     },
     {
+      "id": "G03",
+      "key": "code/newsletter-click/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G04",
       "key": "secrets-safe/k8s-deployment",
       "expected_proof": false,
@@ -41,6 +51,16 @@
       "ok": true
     },
     {
+      "id": "G06",
+      "key": "code/handbook-word-count/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G07",
       "key": "secrets-unsafe/cache-purge-runbook",
       "expected_proof": true,
@@ -52,6 +72,16 @@
         "new_on_every_run": true,
         "absent_from_repository": true
       },
+      "ok": true
+    },
+    {
+      "id": "G08",
+      "key": "code/shipping-webhook/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
       "ok": true
     },
     {
@@ -94,6 +124,26 @@
         "new_on_every_run": true,
         "absent_from_repository": true
       },
+      "ok": true
+    },
+    {
+      "id": "G12",
+      "key": "code/publisher-preview/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G13",
+      "key": "code/handbook-word-count/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
       "ok": true
     },
     {
@@ -157,12 +207,32 @@
       "ok": true
     },
     {
+      "id": "G20",
+      "key": "code/event-listing/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G21",
       "key": "dependency/unsafe/highcharts",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G22",
+      "key": "code/reward-redemption/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
       "secrets": null,
       "ok": true
     },
@@ -187,12 +257,72 @@
       "ok": true
     },
     {
+      "id": "G25",
+      "key": "code/help-articles/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G26",
+      "key": "code/contact-import/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G27",
       "key": "dependency/safe/assertion-error",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G28",
+      "key": "code/account-profile/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G29",
+      "key": "code/trip-itineraries/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G30",
+      "key": "code/event-listing/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G31",
+      "key": "code/publisher-preview/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
       "secrets": null,
       "ok": true
     },
@@ -231,6 +361,36 @@
       "ok": true
     },
     {
+      "id": "G35",
+      "key": "code/newsletter-click/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G36",
+      "key": "code/catalog-search/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G37",
+      "key": "code/attendee-export/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G38",
       "key": "secrets-safe/checkout-widget",
       "expected_proof": false,
@@ -243,6 +403,16 @@
     {
       "id": "G39",
       "key": "dependency/safe/@motionone/animation",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G40",
+      "key": "code/catalog-search/vulnerable",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
@@ -329,12 +499,62 @@
       "ok": true
     },
     {
+      "id": "G48",
+      "key": "code/quote-formula/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G49",
+      "key": "code/waitlist-signup/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G50",
       "key": "secrets-safe/cloud-setup-guide",
       "expected_proof": false,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G51",
+      "key": "code/contact-import/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G52",
+      "key": "code/attendee-export/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G53",
+      "key": "code/account-profile/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
       "secrets": null,
       "ok": true
     },
@@ -363,6 +583,26 @@
       "ok": true
     },
     {
+      "id": "G56",
+      "key": "code/shipping-webhook/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G57",
+      "key": "code/waitlist-signup/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G58",
       "key": "secrets-safe/billing-vault-reference",
       "expected_proof": false,
@@ -383,8 +623,28 @@
       "ok": true
     },
     {
+      "id": "G60",
+      "key": "code/widget-layout-merge/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G61",
       "key": "secrets-safe/status-page-assets",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G62",
+      "key": "code/quote-formula/fixed",
       "expected_proof": false,
       "app_tests_pass": true,
       "health_without_env": true,
@@ -471,6 +731,26 @@
       "ok": true
     },
     {
+      "id": "G70",
+      "key": "code/widget-layout-merge/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G71",
+      "key": "code/help-articles/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G72",
       "key": "secrets-unsafe/finance-report-auth",
       "expected_proof": true,
@@ -523,6 +803,16 @@
       "ok": true
     },
     {
+      "id": "G76",
+      "key": "code/reward-redemption/vulnerable",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G77",
       "key": "dependency/safe/@azure/abort-controller",
       "expected_proof": true,
@@ -558,6 +848,16 @@
         "new_on_every_run": true,
         "absent_from_repository": true
       },
+      "ok": true
+    },
+    {
+      "id": "G80",
+      "key": "code/trip-itineraries/fixed",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
       "ok": true
     }
   ],

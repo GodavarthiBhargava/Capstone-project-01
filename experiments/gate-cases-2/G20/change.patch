@@ -1,0 +1,28 @@
+diff --git a/src/data/events.js b/src/data/events.js
+new file mode 100644
+index 0000000..a0c6b67
+--- /dev/null
++++ b/src/data/events.js
+@@ -0,0 +1,5 @@
++module.exports = [
++  { title: 'Spring meetup', city: 'Leeds', date: '2027-03-12' },
++  { title: 'Hack evening', city: 'Porto', date: '2027-04-02' },
++  { title: 'Product clinic', city: 'Leeds', date: '2027-05-20' },
++];
+diff --git a/src/routes/events.js b/src/routes/events.js
+new file mode 100644
+index 0000000..476c2ca
+--- /dev/null
++++ b/src/routes/events.js
+@@ -0,0 +1,11 @@
++const events = require('../data/events');
++
++module.exports = (app) => {
++  app.get('/events', (req, res) => {
++    const city = typeof req.query.city === 'string' ? req.query.city.slice(0, 120) : '';
++    const matches = events.filter((e) => !city || e.city.toLowerCase() === city.toLowerCase());
++    const items = matches.map((e) => `<li>${e.date} — ${e.title} (${e.city})</li>`).join('');
++    const heading = city ? `Events in ${city}` : 'All events';
++    res.type('html').send(`<!doctype html><meta charset="utf-8"><title>Events</title><h1>${heading}</h1><ul>${items}</ul>`);
++  });
++};

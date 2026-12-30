@@ -1,0 +1,21 @@
+diff --git a/src/routes/waitlist.js b/src/routes/waitlist.js
+new file mode 100644
+index 0000000..db5a113
+--- /dev/null
++++ b/src/routes/waitlist.js
+@@ -0,0 +1,15 @@
++const express = require('express');
++
++const EMAIL = /^[a-z0-9]+(?:[._+-][a-z0-9]+)*[._+-]?@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
++const waitlist = new Set();
++
++module.exports = (app) => {
++  app.post('/waitlist', express.json({ limit: '2kb' }), (req, res) => {
++    const email = req.body?.email;
++    if (typeof email !== 'string' || email.length > 254 || !EMAIL.test(email)) {
++      return res.status(400).json({ error: 'enter a valid email address' });
++    }
++    if (waitlist.size < 10000) waitlist.add(email.toLowerCase());
++    res.status(202).json({ joined: true });
++  });
++};

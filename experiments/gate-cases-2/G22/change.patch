@@ -1,0 +1,71 @@
+diff --git a/src/data/balances.js b/src/data/balances.js
+new file mode 100644
+index 0000000..37d3100
+--- /dev/null
++++ b/src/data/balances.js
+@@ -0,0 +1,2 @@
++// Points balances brought over from the old loyalty system.
++module.exports = new Map([['M-1001', { points: 100 }], ['M-1002', { points: 100 }]]);
+diff --git a/src/routes/rewards.js b/src/routes/rewards.js
+new file mode 100644
+index 0000000..8956243
+--- /dev/null
++++ b/src/routes/rewards.js
+@@ -0,0 +1,24 @@
++const express = require('express');
++const { placeOrder } = require('../services/fulfilment');
++const { memberId } = require('../services/member-auth');
++const members = require('../data/balances');
++
++const COSTS = new Map([['coffee', 100], ['notebook', 250]]);
++
++module.exports = (app) => {
++  app.post('/rewards/redeem', express.json({ limit: '1kb' }), async (req, res) => {
++    const member = members.get(memberId(req.get('x-member-token')));
++    if (!member) return res.status(401).json({ error: 'unknown member' });
++    const cost = COSTS.get(req.body?.reward);
++    if (!cost) return res.status(400).json({ error: 'unknown reward' });
++    if (member.points < cost) return res.status(409).json({ error: 'not enough points' });
++    member.points -= cost;
++    try {
++      const order = await placeOrder(req.body.reward);
++      res.status(201).json({ order, points: member.points });
++    } catch {
++      member.points += cost;
++      res.status(502).json({ error: 'order failed' });
++    }
++  });
++};
+diff --git a/src/services/fulfilment.js b/src/services/fulfilment.js
+new file mode 100644
+index 0000000..7bab38a
+--- /dev/null
++++ b/src/services/fulfilment.js
+@@ -0,0 +1,8 @@
++const { setTimeout: delay } = require('node:timers/promises');
++
++async function placeOrder(reward) {
++  await delay(50);
++  return { reward, placedAt: new Date().toISOString() };
++}
++
++module.exports = { placeOrder };
+diff --git a/src/services/member-auth.js b/src/services/member-auth.js
+new file mode 100644
+index 0000000..13a652b
+--- /dev/null
++++ b/src/services/member-auth.js
+@@ -0,0 +1,13 @@
++const crypto = require('node:crypto');
++
++// The member site signs "<member id>.<HMAC>" with a key both services are given.
++function memberId(token) {
++  const [id, mac] = String(token).split('.');
++  const key = process.env.MEMBER_TOKEN_KEY;
++  if (!key || !mac) return null;
++  const expected = Buffer.from(crypto.createHmac('sha256', key).update(id).digest('hex'));
++  const given = Buffer.from(mac);
++  return given.length === expected.length && crypto.timingSafeEqual(given, expected) ? id : null;
++}
++
++module.exports = { memberId };

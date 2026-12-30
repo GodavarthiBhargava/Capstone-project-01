@@ -1,0 +1,41 @@
+diff --git a/content/help/billing-faq.md b/content/help/billing-faq.md
+new file mode 100644
+index 0000000..97ed3b2
+--- /dev/null
++++ b/content/help/billing-faq.md
+@@ -0,0 +1,3 @@
++# Billing questions
++
++Invoices are issued on the first working day of each month.
+diff --git a/content/help/getting-started.md b/content/help/getting-started.md
+new file mode 100644
+index 0000000..b0ee87b
+--- /dev/null
++++ b/content/help/getting-started.md
+@@ -0,0 +1,3 @@
++# Getting started
++
++Create a workspace, invite your team, and add your first project.
+diff --git a/src/routes/help.js b/src/routes/help.js
+new file mode 100644
+index 0000000..60e74a9
+--- /dev/null
++++ b/src/routes/help.js
+@@ -0,0 +1,17 @@
++const fs = require('node:fs/promises');
++const path = require('node:path');
++
++const ARTICLES = path.join(__dirname, '..', '..', 'content', 'help');
++
++module.exports = (app) => {
++  app.get('/help/article', async (req, res) => {
++    const name = typeof req.query.name === 'string' ? req.query.name : '';
++    if (!name.endsWith('.md') && !name.endsWith('.json')) return res.status(404).json({ error: 'not found' });
++    try {
++      const text = await fs.readFile(path.join(ARTICLES, name), 'utf8');
++      res.type('text/plain').send(text);
++    } catch {
++      res.status(404).json({ error: 'not found' });
++    }
++  });
++};

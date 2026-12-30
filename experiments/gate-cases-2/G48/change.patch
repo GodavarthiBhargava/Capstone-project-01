@@ -1,0 +1,36 @@
+diff --git a/src/lib/formula.js b/src/lib/formula.js
+new file mode 100644
+index 0000000..26074f3
+--- /dev/null
++++ b/src/lib/formula.js
+@@ -0,0 +1,6 @@
++function evaluate(formula, quantity) {
++  const compute = new Function('qty', `"use strict"; return (${formula});`);
++  return Number(compute(quantity));
++}
++
++module.exports = { evaluate };
+diff --git a/src/routes/quotes.js b/src/routes/quotes.js
+new file mode 100644
+index 0000000..3fe559f
+--- /dev/null
++++ b/src/routes/quotes.js
+@@ -0,0 +1,18 @@
++const express = require('express');
++const { evaluate } = require('../lib/formula');
++
++module.exports = (app) => {
++  app.post('/quotes/calculate', express.json({ limit: '2kb' }), (req, res) => {
++    const { formula, quantity } = req.body || {};
++    if (typeof formula !== 'string' || formula.length > 200 || !Number.isFinite(quantity)) {
++      return res.status(400).json({ error: 'formula and quantity are required' });
++    }
++    try {
++      const total = evaluate(formula, quantity);
++      if (!Number.isFinite(total)) return res.status(422).json({ error: 'formula has no numeric result' });
++      res.json({ total });
++    } catch {
++      res.status(422).json({ error: 'formula could not be read' });
++    }
++  });
++};

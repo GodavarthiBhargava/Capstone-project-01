@@ -1,0 +1,26 @@
+diff --git a/src/routes/contact-import.js b/src/routes/contact-import.js
+new file mode 100644
+index 0000000..892b851
+--- /dev/null
++++ b/src/routes/contact-import.js
+@@ -0,0 +1,20 @@
++const zlib = require('node:zlib');
++const express = require('express');
++
++module.exports = (app) => {
++  app.post('/contacts/import', express.raw({ type: 'application/gzip', limit: '256kb' }), (req, res) => {
++    if (!Buffer.isBuffer(req.body)) return res.status(415).json({ error: 'send a gzipped CSV file' });
++    let text;
++    try {
++      text = zlib.gunzipSync(req.body).toString('utf8');
++    } catch {
++      return res.status(422).json({ error: 'file is damaged or too large' });
++    }
++    let rows = 0;
++    for (let start = 0; start < text.length; rows += 1) {
++      const end = text.indexOf('\n', start);
++      start = end === -1 ? text.length : end + 1;
++    }
++    res.json({ rows, characters: text.length });
++  });
++};

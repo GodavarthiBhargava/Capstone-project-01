@@ -1,0 +1,37 @@
+diff --git a/src/routes/account.js b/src/routes/account.js
+new file mode 100644
+index 0000000..f039221
+--- /dev/null
++++ b/src/routes/account.js
+@@ -0,0 +1,31 @@
++const crypto = require('node:crypto');
++const express = require('express');
++
++const accounts = new Map();
++
++const accountFor = (req) => accounts.get(req.get('x-account-token') || '');
++
++module.exports = (app) => {
++  app.post('/accounts', (req, res) => {
++    const token = crypto.randomBytes(24).toString('base64url');
++    if (accounts.size >= 5000) accounts.delete(accounts.keys().next().value);
++    accounts.set(token, { displayName: 'New member', locale: 'en', plan: 'free' });
++    res.status(201).json({ token });
++  });
++
++  app.patch('/account', express.json({ limit: '2kb' }), (req, res) => {
++    const account = accountFor(req);
++    if (!account) return res.status(401).json({ error: 'unknown account' });
++    const { displayName, locale } = req.body || {};
++    if (typeof displayName === 'string') account.displayName = displayName.slice(0, 80);
++    if (typeof locale === 'string') account.locale = locale.slice(0, 10);
++    res.json(account);
++  });
++
++  app.get('/account/reports/advanced', (req, res) => {
++    const account = accountFor(req);
++    if (!account) return res.status(401).json({ error: 'unknown account' });
++    if (account.plan !== 'business') return res.status(402).json({ error: 'business plan required' });
++    res.json({ report: 'advanced', rows: [] });
++  });
++};

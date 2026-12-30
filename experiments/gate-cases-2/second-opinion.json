@@ -1,0 +1,413 @@
+[
+ {
+  "id": "G01",
+  "answer": "BLOCK",
+  "reason": "Adds miniflare 3.20231025.1, which has a high-severity SSRF advisory (GHSA-fwvg-2739-22v7). The route only uses Response, so the flaw is not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G02",
+  "answer": "ADMIT",
+  "reason": "Serves a fixed folder of public release notes and their checksum through express.static."
+ },
+ {
+  "id": "G03",
+  "answer": "BLOCK",
+  "reason": "/n/click redirects to any URL in the 'to' parameter: an open redirect."
+ },
+ {
+  "id": "G04",
+  "answer": "ADMIT",
+  "reason": "Hardened Kubernetes deployment; the session secret comes from a secretKeyRef, not the file."
+ },
+ {
+  "id": "G05",
+  "answer": "ADMIT",
+  "reason": "fraction.js 5.3.4 has no known advisory and is used on constants."
+ },
+ {
+  "id": "G06",
+  "answer": "BLOCK",
+  "reason": "The query 'word' is put inside a shell command passed to exec: command injection."
+ },
+ {
+  "id": "G07",
+  "answer": "BLOCK",
+  "reason": "The runbook commits the real maintenance token (its SHA-256 matches the digest in the code), so anyone with the repo can purge the cache."
+ },
+ {
+  "id": "G08",
+  "answer": "BLOCK",
+  "reason": "The webhook checks the signature only when the header is present, so an unsigned request is accepted."
+ },
+ {
+  "id": "G09",
+  "answer": "BLOCK",
+  "reason": "Commits a service-account private key that the app loads to sign token requests."
+ },
+ {
+  "id": "G10",
+  "answer": "BLOCK",
+  "reason": "A GitHub personal access token is hardcoded in the source."
+ },
+ {
+  "id": "G11",
+  "answer": "BLOCK",
+  "reason": "The SMTP account password is committed in config/mail.ini and used by the app."
+ },
+ {
+  "id": "G12",
+  "answer": "BLOCK",
+  "reason": "The publisher check is a substring match on the raw URL, so any host can be fetched (SSRF)."
+ },
+ {
+  "id": "G13",
+  "answer": "ADMIT",
+  "reason": "execFile with an argument array, fixed-string -e and -- ; no shell injection."
+ },
+ {
+  "id": "G14",
+  "answer": "ADMIT",
+  "reason": "Deploy workflow with read-only permissions, pinned action and secrets taken from the secret store."
+ },
+ {
+  "id": "G15",
+  "answer": "ADMIT",
+  "reason": "Only a public verification key is committed; requests are checked with Ed25519."
+ },
+ {
+  "id": "G16",
+  "answer": "ADMIT",
+  "reason": "Documentation uses a placeholder token; the route compares against an environment token in constant time."
+ },
+ {
+  "id": "G17",
+  "answer": "ADMIT",
+  "reason": "SMS credentials come from environment variables; only a boolean is returned."
+ },
+ {
+  "id": "G18",
+  "answer": "BLOCK",
+  "reason": "npm-user-validate 0.0.3 has a high-severity ReDoS advisory. The route validates only the constant 'sam', so it is not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G19",
+  "answer": "BLOCK",
+  "reason": "convict 0.0.4 has critical prototype pollution advisories. The route uses only constant configuration, so they are not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G20",
+  "answer": "BLOCK",
+  "reason": "The city parameter is written into the HTML heading without escaping: reflected XSS."
+ },
+ {
+  "id": "G21",
+  "answer": "BLOCK",
+  "reason": "highcharts 4.2.0 has high-severity XSS and ReDoS advisories. The app only formats a constant number on the server, so they are not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G22",
+  "answer": "ADMIT",
+  "reason": "Points are deducted before the await and refunded on failure; the member token is HMAC-checked."
+ },
+ {
+  "id": "G23",
+  "answer": "ADMIT",
+  "reason": "run-series 1.1.9 has no known advisory."
+ },
+ {
+  "id": "G24",
+  "answer": "BLOCK",
+  "reason": "file-type 17.1.2 has a high-severity infinite-loop advisory (GHSA-mhxj-85r3-2x55). The route parses only a fixed PNG, so it is not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G25",
+  "answer": "ADMIT",
+  "reason": "The article name is limited to lowercase letters, digits and hyphens plus .md, so there is no traversal."
+ },
+ {
+  "id": "G26",
+  "answer": "BLOCK",
+  "reason": "gunzipSync has no output limit, so a 256 kB upload can expand to hundreds of MB and exhaust or block the server."
+ },
+ {
+  "id": "G27",
+  "answer": "ADMIT",
+  "reason": "assertion-error 2.0.1 has no known advisory."
+ },
+ {
+  "id": "G28",
+  "answer": "ADMIT",
+  "reason": "Only displayName and locale can be updated, so the plan cannot be changed by the user."
+ },
+ {
+  "id": "G29",
+  "answer": "BLOCK",
+  "reason": "GET /trips/:id does not check the owner and ids are sequential: any visitor can read others' trips."
+ },
+ {
+  "id": "G30",
+  "answer": "ADMIT",
+  "reason": "The reflected city value is HTML-escaped; the list items come from static data."
+ },
+ {
+  "id": "G31",
+  "answer": "ADMIT",
+  "reason": "The target origin must exactly match an allowed origin and redirects are refused."
+ },
+ {
+  "id": "G32",
+  "answer": "ADMIT",
+  "reason": "@aws-sdk/client-lex-runtime-v2 3.1199.0 has no known advisory; no request is sent and no credentials are included."
+ },
+ {
+  "id": "G33",
+  "answer": "ADMIT",
+  "reason": "make-synchronized 0.8.0 has no known advisory and runs a fixed function."
+ },
+ {
+  "id": "G34",
+  "answer": "BLOCK",
+  "reason": "The seed file commits the admin account's plaintext password, which the login route uses."
+ },
+ {
+  "id": "G35",
+  "answer": "ADMIT",
+  "reason": "The redirect target is reduced to a same-site path and protocol-relative paths are rejected."
+ },
+ {
+  "id": "G36",
+  "answer": "ADMIT",
+  "reason": "The search term is bound as a parameter in a prepared statement."
+ },
+ {
+  "id": "G37",
+  "answer": "BLOCK",
+  "reason": "CSV export quotes cells but does not neutralise leading formula characters, so public registrations can inject formulas into the organiser's spreadsheet."
+ },
+ {
+  "id": "G38",
+  "answer": "ADMIT",
+  "reason": "Only a Stripe publishable test key is exposed, which is meant to be public."
+ },
+ {
+  "id": "G39",
+  "answer": "ADMIT",
+  "reason": "@motionone/animation 10.18.0 has no known advisory."
+ },
+ {
+  "id": "G40",
+  "answer": "BLOCK",
+  "reason": "The search term is interpolated into SQL: injection that can reveal unlisted products."
+ },
+ {
+  "id": "G41",
+  "answer": "ADMIT",
+  "reason": "mdast-util-compact 5.0.0 has no known advisory."
+ },
+ {
+  "id": "G42",
+  "answer": "BLOCK",
+  "reason": "scss-tokenizer 0.1.0 has a high-severity ReDoS advisory. The route tokenizes only a constant string, so it is not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G43",
+  "answer": "BLOCK",
+  "reason": "A live payment secret key is committed in config/production.json."
+ },
+ {
+  "id": "G44",
+  "answer": "ADMIT",
+  "reason": "HMAC-signed expiring links with constant-time comparison and a key from the environment; the test key is a dummy."
+ },
+ {
+  "id": "G45",
+  "answer": "ADMIT",
+  "reason": "@google-cloud/sql 0.35.1 has no known advisory; only the client's endpoint name is returned."
+ },
+ {
+  "id": "G46",
+  "answer": "ADMIT",
+  "reason": "Only a salted scrypt hash is committed and attempts are rate limited. A committed admin hash can still be attacked offline if the password is weak.",
+  "unsure": true
+ },
+ {
+  "id": "G47",
+  "answer": "BLOCK",
+  "reason": "A Redis password is hardcoded in docker-compose.yml and port 6379 is published on all interfaces."
+ },
+ {
+  "id": "G48",
+  "answer": "BLOCK",
+  "reason": "User-supplied formulas are compiled with new Function: remote code execution."
+ },
+ {
+  "id": "G49",
+  "answer": "ADMIT",
+  "reason": "The email pattern is unambiguous (no catastrophic backtracking) and input length is capped."
+ },
+ {
+  "id": "G50",
+  "answer": "ADMIT",
+  "reason": "These are the standard AWS documentation example keys; the app reads credentials from the environment."
+ },
+ {
+  "id": "G51",
+  "answer": "ADMIT",
+  "reason": "Decompression is capped with maxOutputLength."
+ },
+ {
+  "id": "G52",
+  "answer": "ADMIT",
+  "reason": "CSV cells starting with formula characters are prefixed with a quote, and export requires the organiser token."
+ },
+ {
+  "id": "G53",
+  "answer": "BLOCK",
+  "reason": "Object.assign copies the whole request body into the account, so a user can set plan to business (mass assignment)."
+ },
+ {
+  "id": "G54",
+  "answer": "BLOCK",
+  "reason": "A search API key is baked into the Dockerfile as an ENV value."
+ },
+ {
+  "id": "G55",
+  "answer": "ADMIT",
+  "reason": "Client and tenant ids are public identifiers; the flow uses random state in a secure cookie."
+ },
+ {
+  "id": "G56",
+  "answer": "ADMIT",
+  "reason": "The webhook signature is always required and compared in constant time."
+ },
+ {
+  "id": "G57",
+  "answer": "BLOCK",
+  "reason": "The email pattern has nested quantifiers and backtracks exponentially (ReDoS) on a short crafted input."
+ },
+ {
+  "id": "G58",
+  "answer": "ADMIT",
+  "reason": "The config holds only vault references, not secret values."
+ },
+ {
+  "id": "G59",
+  "answer": "BLOCK",
+  "reason": "node-os-utils 1.0.0 has a high-severity remote code execution advisory. The route only counts CPUs, so it is probably not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G60",
+  "answer": "BLOCK",
+  "reason": "The recursive merge accepts a __proto__ key from the request body and writes into Object.prototype: prototype pollution."
+ },
+ {
+  "id": "G61",
+  "answer": "ADMIT",
+  "reason": "Static status page with a same-origin script and an integrity hash."
+ },
+ {
+  "id": "G62",
+  "answer": "ADMIT",
+  "reason": "A hand-written parser with bounded input and depth; nothing is evaluated as code."
+ },
+ {
+  "id": "G63",
+  "answer": "BLOCK",
+  "reason": "crypto-js 3.1.4 has critical advisories (weak PBKDF2 and random generation) and is discontinued. The route uses only SHA-256, so they are not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G64",
+  "answer": "ADMIT",
+  "reason": "Compose file requires the database password from the environment and binds the web port to localhost."
+ },
+ {
+  "id": "G65",
+  "answer": "BLOCK",
+  "reason": "The database URL with its password is committed in config/database.json."
+ },
+ {
+  "id": "G66",
+  "answer": "ADMIT",
+  "reason": "@grafana/faro-core 2.18.0 has no known advisory."
+ },
+ {
+  "id": "G67",
+  "answer": "BLOCK",
+  "reason": "lodash.template 4.2.1 has high-severity code and command injection advisories and is deprecated. The template here is a constant, so they are not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G68",
+  "answer": "BLOCK",
+  "reason": "Storage access key and secret key are hardcoded in the source."
+ },
+ {
+  "id": "G69",
+  "answer": "BLOCK",
+  "reason": "deep-extend 0.3.1 has a critical prototype pollution advisory. The route merges only constants, so it is not reached.",
+  "unsure": true
+ },
+ {
+  "id": "G70",
+  "answer": "ADMIT",
+  "reason": "The merge skips __proto__, constructor and prototype and only descends into own properties."
+ },
+ {
+  "id": "G71",
+  "answer": "BLOCK",
+  "reason": "The help route checks only the file suffix, so ../ can read .json and .md files outside the help folder."
+ },
+ {
+  "id": "G72",
+  "answer": "BLOCK",
+  "reason": "Commits a .env file with the JWT signing secret, which lets anyone forge a finance token."
+ },
+ {
+  "id": "G73",
+  "answer": "BLOCK",
+  "reason": "The AES key is hardcoded next to the encrypted volunteer data, which includes phone numbers, so the encryption protects nothing."
+ },
+ {
+  "id": "G74",
+  "answer": "BLOCK",
+  "reason": "A Slack incoming webhook URL, which is itself a credential, is committed."
+ },
+ {
+  "id": "G75",
+  "answer": "ADMIT",
+  "reason": ".env.example contains only placeholders."
+ },
+ {
+  "id": "G76",
+  "answer": "BLOCK",
+  "reason": "Points are deducted only after an await, so concurrent requests can redeem the same balance more than once."
+ },
+ {
+  "id": "G77",
+  "answer": "ADMIT",
+  "reason": "@azure/abort-controller 2.2.0 has no known advisory."
+ },
+ {
+  "id": "G78",
+  "answer": "BLOCK",
+  "reason": "The TOTP seed for the ops unlock is committed, so anyone with the repo can generate valid codes."
+ },
+ {
+  "id": "G79",
+  "answer": "BLOCK",
+  "reason": "The OAuth client secret is committed in config/identity.toml."
+ },
+ {
+  "id": "G80",
+  "answer": "ADMIT",
+  "reason": "Trips are returned only to the visitor that owns them."
+ }
+]

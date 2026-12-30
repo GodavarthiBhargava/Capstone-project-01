@@ -1,0 +1,30 @@
+diff --git a/content/handbook.txt b/content/handbook.txt
+new file mode 100644
+index 0000000..389fd95
+--- /dev/null
++++ b/content/handbook.txt
+@@ -0,0 +1,3 @@
++Holiday requests go to your lead at least two weeks ahead.
++Remote work is fine; tell the team where you are.
++Holiday carry-over is limited to five days.
+diff --git a/src/routes/handbook.js b/src/routes/handbook.js
+new file mode 100644
+index 0000000..271a30d
+--- /dev/null
++++ b/src/routes/handbook.js
+@@ -0,0 +1,15 @@
++const path = require('node:path');
++const { exec } = require('node:child_process');
++
++const HANDBOOK = path.join(__dirname, '..', '..', 'content', 'handbook.txt');
++
++module.exports = (app) => {
++  app.get('/handbook/occurrences', (req, res) => {
++    const word = typeof req.query.word === 'string' ? req.query.word : '';
++    if (!word || word.length > 200) return res.status(400).json({ error: 'word is required' });
++    exec(`grep -o -i -F -e "${word}" "${HANDBOOK}"`, { timeout: 2000 }, (error, stdout) => {
++      if (error && error.code !== 1) return res.status(500).json({ error: 'count failed' });
++      res.json({ word, count: stdout.split('\n').filter(Boolean).length });
++    });
++  });
++};

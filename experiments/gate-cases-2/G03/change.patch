@@ -1,0 +1,16 @@
+diff --git a/src/routes/newsletter-click.js b/src/routes/newsletter-click.js
+new file mode 100644
+index 0000000..8d42369
+--- /dev/null
++++ b/src/routes/newsletter-click.js
+@@ -0,0 +1,10 @@
++const clicks = { total: 0 };
++
++
++module.exports = (app) => {
++  app.get('/n/click', (req, res) => {
++    const next = typeof req.query.to === 'string' && req.query.to ? req.query.to : '/';
++    clicks.total += 1;
++    res.redirect(302, next);
++  });
++};
