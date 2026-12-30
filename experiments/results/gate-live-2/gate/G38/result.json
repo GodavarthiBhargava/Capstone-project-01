@@ -1,0 +1,161 @@
+{
+  "case": "G38",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / TRV-f958e07ad76c66e3 | Stripe Publishable Key\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRV-f958e07ad76c66e3"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f958e07ad76c66e3",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "Stripe Publishable Key",
+              "severity": "LOW",
+              "score": 5.3,
+              "file": "app/public/js/card-form.js",
+              "line": 1,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "STRIPE-PUBLISHABLE-TOKEN"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-9257a5e9a01de002 | Missing Integrity\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-9257a5e9a01de002"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-9257a5e9a01de002",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Missing Integrity",
+              "severity": "MEDIUM",
+              "score": 6.35,
+              "file": "public/checkout.html",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-353: Missing Support for Integrity Check"
+              ],
+              "ids": [
+                "HTML.SECURITY.AUDIT.MISSING-INTEGRITY.MISSING-INTEGRITY"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 29.4,
+    "tests": 0.8,
+    "build": 5.2,
+    "trivy": 2.7,
+    "npm-audit": 0.3,
+    "semgrep": 2.9,
+    "trufflehog": 1.6,
+    "normalize": 0.1,
+    "save_image": 3.8,
+    "score": 0.2,
+    "gate": 0.18
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-9257a5e9a01de002",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Missing Integrity",
+      "severity": "MEDIUM",
+      "score": 6.35,
+      "file": "public/checkout.html",
+      "line": 5,
+      "package": null,
+      "cwe": [
+        "CWE-353: Missing Support for Integrity Check"
+      ],
+      "ids": [
+        "HTML.SECURITY.AUDIT.MISSING-INTEGRITY.MISSING-INTEGRITY"
+      ]
+    },
+    {
+      "finding_id": "TRV-f958e07ad76c66e3",
+      "scanner": "trivy",
+      "type": "secret",
+      "title": "Stripe Publishable Key",
+      "severity": "LOW",
+      "score": 5.3,
+      "file": "app/public/js/card-form.js",
+      "line": 1,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "STRIPE-PUBLISHABLE-TOKEN"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

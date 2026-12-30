@@ -1,0 +1,170 @@
+{
+  "case": "G73",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / SEM-4c942fd404600105 | Gcm No Tag Length\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-4c942fd404600105"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-4c942fd404600105",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Gcm No Tag Length",
+              "severity": "HIGH",
+              "score": 7.53,
+              "file": "src/lib/field-crypto.js",
+              "line": 7,
+              "package": null,
+              "cwe": [
+                "CWE-310: CWE CATEGORY: Cryptographic Issues"
+              ],
+              "ids": [
+                "JAVASCRIPT.NODE-CRYPTO.SECURITY.GCM-NO-TAG-LENGTH.GCM-NO-TAG-LENGTH"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-4c942fd404600105 | Gcm No Tag Length\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-4c942fd404600105"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-4c942fd404600105",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Gcm No Tag Length",
+              "severity": "HIGH",
+              "score": 7.53,
+              "file": "src/lib/field-crypto.js",
+              "line": 7,
+              "package": null,
+              "cwe": [
+                "CWE-310: CWE CATEGORY: Cryptographic Issues"
+              ],
+              "ids": [
+                "JAVASCRIPT.NODE-CRYPTO.SECURITY.GCM-NO-TAG-LENGTH.GCM-NO-TAG-LENGTH"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-4c942fd404600105 | Gcm No Tag Length\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-4c942fd404600105"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-4c942fd404600105",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Gcm No Tag Length",
+              "severity": "HIGH",
+              "score": 7.53,
+              "file": "src/lib/field-crypto.js",
+              "line": 7,
+              "package": null,
+              "cwe": [
+                "CWE-310: CWE CATEGORY: Cryptographic Issues"
+              ],
+              "ids": [
+                "JAVASCRIPT.NODE-CRYPTO.SECURITY.GCM-NO-TAG-LENGTH.GCM-NO-TAG-LENGTH"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 29.9,
+    "tests": 0.9,
+    "build": 5.7,
+    "trivy": 2.8,
+    "npm-audit": 0.3,
+    "semgrep": 3.0,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 4.6,
+    "score": 0.2,
+    "gate": 0.21
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-4c942fd404600105",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Gcm No Tag Length",
+      "severity": "HIGH",
+      "score": 7.53,
+      "file": "src/lib/field-crypto.js",
+      "line": 7,
+      "package": null,
+      "cwe": [
+        "CWE-310: CWE CATEGORY: Cryptographic Issues"
+      ],
+      "ids": [
+        "JAVASCRIPT.NODE-CRYPTO.SECURITY.GCM-NO-TAG-LENGTH.GCM-NO-TAG-LENGTH"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

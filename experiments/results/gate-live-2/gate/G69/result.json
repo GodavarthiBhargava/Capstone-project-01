@@ -1,0 +1,270 @@
+{
+  "case": "G69",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 8.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - deep-extend / CVE-2018-3750 | nodejs-deep-extend: Prototype pollution can allow attackers to modify \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "deep-extend",
+            "CVE-2018-3750"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b7324caee4fdd606",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "deep-extend",
+              "cwe": [
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2018-3750",
+                "GHSA-HR2V-3952-633Q"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 30.5,
+    "tests": 1.0,
+    "build": 7.6,
+    "trivy": 3.8,
+    "npm-audit": 0.3,
+    "semgrep": 3.6,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.6,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-b7324caee4fdd606",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-deep-extend: Prototype pollution can allow attackers to modify object properties",
+      "severity": "CRITICAL",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "deep-extend",
+      "cwe": [
+        "CWE-20"
+      ],
+      "ids": [
+        "CVE-2018-3750",
+        "GHSA-HR2V-3952-633Q"
+      ]
+    },
+    {
+      "finding_id": "TRV-22b5063cbedfae3d",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "deep-extend prototype pollution",
+      "severity": "LOW",
+      "score": 5.49,
+      "file": "Node.js",
+      "line": null,
+      "package": "deep-extend",
+      "cwe": [],
+      "ids": [
+        "NSWG-ECO-408"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

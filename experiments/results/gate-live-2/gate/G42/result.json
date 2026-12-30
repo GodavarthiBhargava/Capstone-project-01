@@ -1,0 +1,2409 @@
+{
+  "case": "G42",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=17 distinct_issues=17 review_findings=0 decision=BLOCK\n  - finding / NPM-47c3174f79fad632 | Transitive dependency vulnerability in babel-plugin-proto-to-assign vi\n  - finding / NPM-5eb15fd1aa9f279c | Transitive dependency vulnerability in babel-core via babel-plugin-pro\n  - finding / TRV-bf5699063e29ee3d | Regular Expression Denial of Service\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2018-16487 | lodash: Prototype pollution in utilities function\n  - lodash / CVE-2018-3721 | lodash: Prototype pollution in utilities function\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / GHSA-4XC9-XHRJ-V574 | Prototype Pollution in lodash\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "NPM-47c3174f79fad632"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-47c3174f79fad632",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in babel-plugin-proto-to-assign via lodash",
+              "severity": "MEDIUM",
+              "score": 6.69,
+              "file": "node_modules/babel-plugin-proto-to-assign",
+              "line": null,
+              "package": "babel-plugin-proto-to-assign",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-BABEL-PLUGIN-PROTO-TO-ASSIGN"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-5eb15fd1aa9f279c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-5eb15fd1aa9f279c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in babel-core via babel-plugin-proto-to-assign, json5, lodash, minimatch",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/babel-core",
+              "line": null,
+              "package": "babel-core",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-BABEL-CORE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-bf5699063e29ee3d"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bf5699063e29ee3d",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service",
+              "severity": "HIGH",
+              "score": 7.55,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [],
+              "ids": [
+                "NSWG-ECO-118"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 8.74,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2018-16487"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-033b30377c04ef27",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: Prototype pollution in utilities function",
+              "severity": "HIGH",
+              "score": 7.1,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2018-16487"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2018-3721"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-94a7fbc1d3d7ac44",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: Prototype pollution in utilities function",
+              "severity": "LOW",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-471",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2018-3721"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "GHSA-4XC9-XHRJ-V574"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-33fd96a1fac45a4e",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Prototype Pollution in lodash",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/lodash",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "GHSA-4XC9-XHRJ-V574"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "GHSA-FVQR-27WR-82FM"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-d7d11e06191b6fea",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Prototype Pollution in lodash",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "node_modules/lodash",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-471",
+                "CWE-1321"
+              ],
+              "ids": [
+                "GHSA-FVQR-27WR-82FM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=14 distinct_issues=14 decision=BLOCK\n  - finding / NPM-5eb15fd1aa9f279c | Transitive dependency vulnerability in babel-core via babel-plugin-pro\n  - finding / TRV-bf5699063e29ee3d | Regular Expression Denial of Service\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2018-16487 | lodash: Prototype pollution in utilities function\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / GHSA-4XC9-XHRJ-V574 | Prototype Pollution in lodash\n  - minimatch / CVE-2016-10540 | Minimatch is a minimal matching utility that works by converting glob \n  - minimatch / CVE-2022-3517 | nodejs-minimatch: ReDoS via the braceExpand function\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "NPM-5eb15fd1aa9f279c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-5eb15fd1aa9f279c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in babel-core via babel-plugin-proto-to-assign, json5, lodash, minimatch",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/babel-core",
+              "line": null,
+              "package": "babel-core",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-BABEL-CORE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-bf5699063e29ee3d"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bf5699063e29ee3d",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service",
+              "severity": "HIGH",
+              "score": 7.55,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [],
+              "ids": [
+                "NSWG-ECO-118"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 8.74,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2018-16487"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-033b30377c04ef27",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: Prototype pollution in utilities function",
+              "severity": "HIGH",
+              "score": 7.1,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2018-16487"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "GHSA-4XC9-XHRJ-V574"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-33fd96a1fac45a4e",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Prototype Pollution in lodash",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/lodash",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "GHSA-4XC9-XHRJ-V574"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=10 distinct_issues=10 decision=BLOCK\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - minimatch / CVE-2016-10540 | Minimatch is a minimal matching utility that works by converting glob \n  - minimatch / CVE-2022-3517 | nodejs-minimatch: ReDoS via the braceExpand function\n  - minimatch / CVE-2026-26996 | minimatch: minimatch: Denial of Service via specially crafted glob pat\n  - minimatch / CVE-2026-27903 | minimatch: minimatch: Denial of Service due to unbounded recursive bac\n  - minimatch / CVE-2026-27904 | minimatch: Minimatch: Denial of Service via catastrophic backtracking \n  - scss-tokenizer / CVE-2022-25758 | scss-tokenizer: Regular expression denial of service in scss-tokenizer\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 8.74,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=10 distinct_issues=10 decision=BLOCK\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - minimatch / CVE-2016-10540 | Minimatch is a minimal matching utility that works by converting glob \n  - minimatch / CVE-2022-3517 | nodejs-minimatch: ReDoS via the braceExpand function\n  - minimatch / CVE-2026-26996 | minimatch: minimatch: Denial of Service via specially crafted glob pat\n  - minimatch / CVE-2026-27903 | minimatch: minimatch: Denial of Service due to unbounded recursive bac\n  - minimatch / CVE-2026-27904 | minimatch: Minimatch: Denial of Service via catastrophic backtracking \n  - scss-tokenizer / CVE-2022-25758 | scss-tokenizer: Regular expression denial of service in scss-tokenizer\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 8.74,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=10 distinct_issues=10 decision=BLOCK\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - minimatch / CVE-2016-10540 | Minimatch is a minimal matching utility that works by converting glob \n  - minimatch / CVE-2022-3517 | nodejs-minimatch: ReDoS via the braceExpand function\n  - minimatch / CVE-2026-26996 | minimatch: minimatch: Denial of Service via specially crafted glob pat\n  - minimatch / CVE-2026-27903 | minimatch: minimatch: Denial of Service due to unbounded recursive bac\n  - minimatch / CVE-2026-27904 | minimatch: Minimatch: Denial of Service via catastrophic backtracking \n  - scss-tokenizer / CVE-2022-25758 | scss-tokenizer: Regular expression denial of service in scss-tokenizer\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 6.86,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 8.14,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 6.25,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 6.53,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=17 distinct_issues=17 decision=BLOCK\n  - finding / NPM-47c3174f79fad632 | Transitive dependency vulnerability in babel-plugin-proto-to-assign vi\n  - finding / NPM-5eb15fd1aa9f279c | Transitive dependency vulnerability in babel-core via babel-plugin-pro\n  - finding / TRV-bf5699063e29ee3d | Regular Expression Denial of Service\n  - json5 / CVE-2022-46175 | json5: Prototype Pollution in JSON5 via Parse Method\n  - lodash / CVE-2018-16487 | lodash: Prototype pollution in utilities function\n  - lodash / CVE-2018-3721 | lodash: Prototype pollution in utilities function\n  - lodash / CVE-2019-10744 | nodejs-lodash: prototype pollution in defaultsDeep function leading to\n  - lodash / CVE-2020-8203 | nodejs-lodash: prototype pollution in zipObjectDeep function\n  - lodash / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash / GHSA-4XC9-XHRJ-V574 | Prototype Pollution in lodash\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "NPM-47c3174f79fad632"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-47c3174f79fad632",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in babel-plugin-proto-to-assign via lodash",
+              "severity": "MEDIUM",
+              "score": 6.69,
+              "file": "node_modules/babel-plugin-proto-to-assign",
+              "line": null,
+              "package": "babel-plugin-proto-to-assign",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-BABEL-PLUGIN-PROTO-TO-ASSIGN"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-5eb15fd1aa9f279c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-5eb15fd1aa9f279c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in babel-core via babel-plugin-proto-to-assign, json5, lodash, minimatch",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/babel-core",
+              "line": null,
+              "package": "babel-core",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-BABEL-CORE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-bf5699063e29ee3d"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bf5699063e29ee3d",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service",
+              "severity": "HIGH",
+              "score": 7.55,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [],
+              "ids": [
+                "NSWG-ECO-118"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "json5",
+            "CVE-2022-46175"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6c88f899f424cfb0",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+              "severity": "HIGH",
+              "score": 8.74,
+              "file": "Node.js",
+              "line": null,
+              "package": "json5",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-46175",
+                "GHSA-9C47-M6QQ-7P4H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2018-16487"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-033b30377c04ef27",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: Prototype pollution in utilities function",
+              "severity": "HIGH",
+              "score": 7.1,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2018-16487"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2018-3721"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-94a7fbc1d3d7ac44",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: Prototype pollution in utilities function",
+              "severity": "LOW",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-471",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2018-3721"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2019-10744"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-748f5e1bc4ebc133",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+              "severity": "CRITICAL",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-1321",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2019-10744",
+                "GHSA-JF85-CPCP-J695"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2020-8203"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3624c5cac0bdc543",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-770",
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2020-8203",
+                "GHSA-P6MC-M468-83GW"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-000740b5be45fdb9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "GHSA-4XC9-XHRJ-V574"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-33fd96a1fac45a4e",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Prototype Pollution in lodash",
+              "severity": "HIGH",
+              "score": 7.54,
+              "file": "node_modules/lodash",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "GHSA-4XC9-XHRJ-V574"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash",
+            "GHSA-FVQR-27WR-82FM"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-d7d11e06191b6fea",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Prototype Pollution in lodash",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "node_modules/lodash",
+              "line": null,
+              "package": "lodash",
+              "cwe": [
+                "CWE-471",
+                "CWE-1321"
+              ],
+              "ids": [
+                "GHSA-FVQR-27WR-82FM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2016-10540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eee6e8619ec7cf56",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-20"
+              ],
+              "ids": [
+                "CVE-2016-10540",
+                "GHSA-HXM2-R34F-QMC5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2022-3517"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c5267273b254ec50",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-400",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-3517",
+                "GHSA-F8Q6-P94X-37V3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-26996"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eb28b3a14e133377",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-26996",
+                "GHSA-3PPC-4F35-3M26"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27903"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a3692fbe8aee9e38",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-407"
+              ],
+              "ids": [
+                "CVE-2026-27903",
+                "GHSA-7R86-CG39-JMMJ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "minimatch",
+            "CVE-2026-27904"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0143617e28131833",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "minimatch",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2026-27904",
+                "GHSA-23C5-XMQV-RM74"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "scss-tokenizer",
+            "CVE-2022-25758"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bd03a0d807ca1514",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "scss-tokenizer",
+              "cwe": [
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2022-25758",
+                "GHSA-7MWH-4PQV-WMR8"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 28.5,
+    "tests": 1.9,
+    "build": 7.5,
+    "trivy": 3.5,
+    "npm-audit": 0.6,
+    "semgrep": 3.5,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 5.0,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "NPM-5eb15fd1aa9f279c",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Transitive dependency vulnerability in babel-core via babel-plugin-proto-to-assign, json5, lodash, minimatch",
+      "severity": "HIGH",
+      "score": 7.54,
+      "file": "node_modules/babel-core",
+      "line": null,
+      "package": "babel-core",
+      "cwe": [],
+      "ids": [
+        "NPM-TRANSITIVE-BABEL-CORE"
+      ]
+    },
+    {
+      "finding_id": "NPM-47c3174f79fad632",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Transitive dependency vulnerability in babel-plugin-proto-to-assign via lodash",
+      "severity": "MEDIUM",
+      "score": 6.69,
+      "file": "node_modules/babel-plugin-proto-to-assign",
+      "line": null,
+      "package": "babel-plugin-proto-to-assign",
+      "cwe": [],
+      "ids": [
+        "NPM-TRANSITIVE-BABEL-PLUGIN-PROTO-TO-ASSIGN"
+      ]
+    },
+    {
+      "finding_id": "TRV-6c88f899f424cfb0",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "json5: Prototype Pollution in JSON5 via Parse Method",
+      "severity": "HIGH",
+      "score": 8.74,
+      "file": "Node.js",
+      "line": null,
+      "package": "json5",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2022-46175",
+        "GHSA-9C47-M6QQ-7P4H"
+      ]
+    },
+    {
+      "finding_id": "NPM-d7d11e06191b6fea",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Prototype Pollution in lodash",
+      "severity": "MEDIUM",
+      "score": 7.54,
+      "file": "node_modules/lodash",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-471",
+        "CWE-1321"
+      ],
+      "ids": [
+        "GHSA-FVQR-27WR-82FM"
+      ]
+    },
+    {
+      "finding_id": "TRV-000740b5be45fdb9",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-lodash: command injection via template",
+      "severity": "HIGH",
+      "score": 8.62,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-94",
+        "CWE-77"
+      ],
+      "ids": [
+        "CVE-2021-23337",
+        "GHSA-35JH-R3H4-6JHM"
+      ]
+    },
+    {
+      "finding_id": "NPM-33fd96a1fac45a4e",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Prototype Pollution in lodash",
+      "severity": "HIGH",
+      "score": 7.54,
+      "file": "node_modules/lodash",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-400"
+      ],
+      "ids": [
+        "GHSA-4XC9-XHRJ-V574"
+      ]
+    },
+    {
+      "finding_id": "TRV-748f5e1bc4ebc133",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties",
+      "severity": "CRITICAL",
+      "score": 9.72,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-1321",
+        "CWE-20"
+      ],
+      "ids": [
+        "CVE-2019-10744",
+        "GHSA-JF85-CPCP-J695"
+      ]
+    },
+    {
+      "finding_id": "TRV-3624c5cac0bdc543",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-lodash: prototype pollution in zipObjectDeep function",
+      "severity": "HIGH",
+      "score": 8.18,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-770",
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2020-8203",
+        "GHSA-P6MC-M468-83GW"
+      ]
+    },
+    {
+      "finding_id": "TRV-eee6e8619ec7cf56",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Minimatch is a minimal matching utility that works by converting glob  ...",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [
+        "CWE-400",
+        "CWE-20"
+      ],
+      "ids": [
+        "CVE-2016-10540",
+        "GHSA-HXM2-R34F-QMC5"
+      ]
+    },
+    {
+      "finding_id": "TRV-c5267273b254ec50",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-minimatch: ReDoS via the braceExpand function",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [
+        "CWE-400",
+        "CWE-1333"
+      ],
+      "ids": [
+        "CVE-2022-3517",
+        "GHSA-F8Q6-P94X-37V3"
+      ]
+    },
+    {
+      "finding_id": "TRV-eb28b3a14e133377",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "minimatch: minimatch: Denial of Service via specially crafted glob patterns",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "ids": [
+        "CVE-2026-26996",
+        "GHSA-3PPC-4F35-3M26"
+      ]
+    },
+    {
+      "finding_id": "TRV-a3692fbe8aee9e38",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "minimatch: minimatch: Denial of Service due to unbounded recursive backtracking via crafted glob patterns",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [
+        "CWE-407"
+      ],
+      "ids": [
+        "CVE-2026-27903",
+        "GHSA-7R86-CG39-JMMJ"
+      ]
+    },
+    {
+      "finding_id": "TRV-0143617e28131833",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "minimatch: Minimatch: Denial of Service via catastrophic backtracking in glob expressions",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "ids": [
+        "CVE-2026-27904",
+        "GHSA-23C5-XMQV-RM74"
+      ]
+    },
+    {
+      "finding_id": "TRV-bd03a0d807ca1514",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "scss-tokenizer: Regular expression denial of service in scss-tokenizer",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "scss-tokenizer",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "ids": [
+        "CVE-2022-25758",
+        "GHSA-7MWH-4PQV-WMR8"
+      ]
+    },
+    {
+      "finding_id": "TRV-033b30377c04ef27",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "lodash: Prototype pollution in utilities function",
+      "severity": "HIGH",
+      "score": 7.1,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-400"
+      ],
+      "ids": [
+        "CVE-2018-16487"
+      ]
+    },
+    {
+      "finding_id": "TRV-94a7fbc1d3d7ac44",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "lodash: Prototype pollution in utilities function",
+      "severity": "LOW",
+      "score": 7.54,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash",
+      "cwe": [
+        "CWE-471",
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2018-3721"
+      ]
+    },
+    {
+      "finding_id": "TRV-bf5699063e29ee3d",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Regular Expression Denial of Service",
+      "severity": "HIGH",
+      "score": 7.55,
+      "file": "Node.js",
+      "line": null,
+      "package": "minimatch",
+      "cwe": [],
+      "ids": [
+        "NSWG-ECO-118"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

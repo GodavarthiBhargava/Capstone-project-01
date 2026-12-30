@@ -1,0 +1,405 @@
+{
+  "case": "G10",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=3 distinct_issues=3 review_findings=0 decision=BLOCK\n  - finding / SEM-102fdad5ae9196d5 | Detected Github Token\n  - finding / TRF-5c68b2dff48e388b | Exposed Github Secret\n  - finding / TRV-3e899e07cf70b6f5 | GitHub Personal Access Token\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-102fdad5ae9196d5"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-102fdad5ae9196d5",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Github Token",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GITHUB-TOKEN.DETECTED-GITHUB-TOKEN"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-5c68b2dff48e388b"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-5c68b2dff48e388b",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed Github Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-GITHUB"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-3e899e07cf70b6f5"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3e899e07cf70b6f5",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "GitHub Personal Access Token",
+              "severity": "CRITICAL",
+              "score": 9.74,
+              "file": "app/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GITHUB-PAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-102fdad5ae9196d5 | Detected Github Token\n  - finding / TRF-5c68b2dff48e388b | Exposed Github Secret\n  - finding / TRV-3e899e07cf70b6f5 | GitHub Personal Access Token\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-102fdad5ae9196d5"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-102fdad5ae9196d5",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Github Token",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GITHUB-TOKEN.DETECTED-GITHUB-TOKEN"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-5c68b2dff48e388b"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-5c68b2dff48e388b",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed Github Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-GITHUB"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-3e899e07cf70b6f5"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3e899e07cf70b6f5",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "GitHub Personal Access Token",
+              "severity": "CRITICAL",
+              "score": 9.74,
+              "file": "app/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GITHUB-PAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / TRF-5c68b2dff48e388b | Exposed Github Secret\n  - finding / TRV-3e899e07cf70b6f5 | GitHub Personal Access Token\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-5c68b2dff48e388b"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-5c68b2dff48e388b",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed Github Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-GITHUB"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-3e899e07cf70b6f5"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3e899e07cf70b6f5",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "GitHub Personal Access Token",
+              "severity": "CRITICAL",
+              "score": 8.16,
+              "file": "app/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GITHUB-PAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-102fdad5ae9196d5 | Detected Github Token\n  - finding / TRF-5c68b2dff48e388b | Exposed Github Secret\n  - finding / TRV-3e899e07cf70b6f5 | GitHub Personal Access Token\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-102fdad5ae9196d5"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-102fdad5ae9196d5",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Github Token",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GITHUB-TOKEN.DETECTED-GITHUB-TOKEN"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-5c68b2dff48e388b"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-5c68b2dff48e388b",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed Github Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-GITHUB"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-3e899e07cf70b6f5"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3e899e07cf70b6f5",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "GitHub Personal Access Token",
+              "severity": "CRITICAL",
+              "score": 9.74,
+              "file": "app/src/services/releases.js",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GITHUB-PAT"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 17.8,
+    "tests": 1.2,
+    "build": 5.3,
+    "trivy": 2.6,
+    "npm-audit": 0.4,
+    "semgrep": 4.3,
+    "trufflehog": 2.2,
+    "normalize": 0.2,
+    "save_image": 4.6,
+    "score": 0.3,
+    "gate": 0.3
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-102fdad5ae9196d5",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detected Github Token",
+      "severity": "HIGH",
+      "score": 8.08,
+      "file": "src/services/releases.js",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GENERIC.SECRETS.SECURITY.DETECTED-GITHUB-TOKEN.DETECTED-GITHUB-TOKEN"
+      ]
+    },
+    {
+      "finding_id": "TRV-3e899e07cf70b6f5",
+      "scanner": "trivy",
+      "type": "secret",
+      "title": "GitHub Personal Access Token",
+      "severity": "CRITICAL",
+      "score": 9.74,
+      "file": "app/src/services/releases.js",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GITHUB-PAT"
+      ]
+    },
+    {
+      "finding_id": "TRF-5c68b2dff48e388b",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed Github Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/src/services/releases.js",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-GITHUB"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

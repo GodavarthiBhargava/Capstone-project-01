@@ -1,0 +1,330 @@
+{
+  "case": "G68",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=2 distinct_issues=2 review_findings=0 decision=BLOCK\n  - finding / SEM-e9df29c1c5832214 | Detected Aws Access Key Id Value\n  - finding / TRF-7b8d41fb5d664a1e | Exposed AWS Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-e9df29c1c5832214"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-e9df29c1c5832214",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Aws Access Key Id Value",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-AWS-ACCESS-KEY-ID-VALUE.DETECTED-AWS-ACCESS-KEY-ID-VALUE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-7b8d41fb5d664a1e"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-7b8d41fb5d664a1e",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed AWS Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-AWS"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / SEM-e9df29c1c5832214 | Detected Aws Access Key Id Value\n  - finding / TRF-7b8d41fb5d664a1e | Exposed AWS Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-e9df29c1c5832214"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-e9df29c1c5832214",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Aws Access Key Id Value",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-AWS-ACCESS-KEY-ID-VALUE.DETECTED-AWS-ACCESS-KEY-ID-VALUE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-7b8d41fb5d664a1e"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-7b8d41fb5d664a1e",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed AWS Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-AWS"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-7b8d41fb5d664a1e | Exposed AWS Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-7b8d41fb5d664a1e"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-7b8d41fb5d664a1e",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed AWS Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-AWS"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-684f1a5e3817a1d0 | Hardcoded Hmac Key\n  - finding / SEM-e9df29c1c5832214 | Detected Aws Access Key Id Value\n  - finding / TRF-7b8d41fb5d664a1e | Exposed AWS Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-684f1a5e3817a1d0"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-684f1a5e3817a1d0",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Hardcoded Hmac Key",
+              "severity": "MEDIUM",
+              "score": 6.99,
+              "file": "src/services/object-store.js",
+              "line": 11,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.HARDCODED-HMAC-KEY.HARDCODED-HMAC-KEY"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "SEM-e9df29c1c5832214"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-e9df29c1c5832214",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Aws Access Key Id Value",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-AWS-ACCESS-KEY-ID-VALUE.DETECTED-AWS-ACCESS-KEY-ID-VALUE"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-7b8d41fb5d664a1e"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-7b8d41fb5d664a1e",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed AWS Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/src/services/object-store.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-AWS"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 34.6,
+    "tests": 1.0,
+    "build": 9.7,
+    "trivy": 4.1,
+    "npm-audit": 0.3,
+    "semgrep": 3.7,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.7,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-e9df29c1c5832214",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detected Aws Access Key Id Value",
+      "severity": "HIGH",
+      "score": 8.08,
+      "file": "src/services/object-store.js",
+      "line": 5,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GENERIC.SECRETS.SECURITY.DETECTED-AWS-ACCESS-KEY-ID-VALUE.DETECTED-AWS-ACCESS-KEY-ID-VALUE"
+      ]
+    },
+    {
+      "finding_id": "SEM-684f1a5e3817a1d0",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Hardcoded Hmac Key",
+      "severity": "MEDIUM",
+      "score": 6.99,
+      "file": "src/services/object-store.js",
+      "line": 11,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "JAVASCRIPT.LANG.SECURITY.AUDIT.HARDCODED-HMAC-KEY.HARDCODED-HMAC-KEY"
+      ]
+    },
+    {
+      "finding_id": "TRF-7b8d41fb5d664a1e",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed AWS Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/src/services/object-store.js",
+      "line": 5,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-AWS"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

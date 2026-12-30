@@ -1,0 +1,123 @@
+{
+  "case": "G11",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-e972ed62292e7234 | Detect Non Literal Regexp\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-e972ed62292e7234"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-e972ed62292e7234",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detect Non Literal Regexp",
+              "severity": "MEDIUM",
+              "score": 6.35,
+              "file": "src/services/mailer.js",
+              "line": 6,
+              "package": null,
+              "cwe": [
+                "CWE-1333: Inefficient Regular Expression Complexity"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.DETECT-NON-LITERAL-REGEXP.DETECT-NON-LITERAL-REGEXP"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 19.5,
+    "tests": 1.2,
+    "build": 7.7,
+    "trivy": 2.6,
+    "npm-audit": 0.4,
+    "semgrep": 4.3,
+    "trufflehog": 2.2,
+    "normalize": 0.2,
+    "save_image": 4.7,
+    "score": 0.3,
+    "gate": 0.3,
+    "deploy": 2.6
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-e972ed62292e7234",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detect Non Literal Regexp",
+      "severity": "MEDIUM",
+      "score": 6.35,
+      "file": "src/services/mailer.js",
+      "line": 6,
+      "package": null,
+      "cwe": [
+        "CWE-1333: Inefficient Regular Expression Complexity"
+      ],
+      "ids": [
+        "JAVASCRIPT.LANG.SECURITY.AUDIT.DETECT-NON-LITERAL-REGEXP.DETECT-NON-LITERAL-REGEXP"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": true,
+    "name": "staging deployment in the CI runner",
+    "healthy": true,
+    "status_code": 200,
+    "response": "{\"status\":\"ok\"}",
+    "seconds": 2.6
+  }
+}

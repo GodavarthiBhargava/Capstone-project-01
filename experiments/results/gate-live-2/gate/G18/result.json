@@ -1,0 +1,270 @@
+{
+  "case": "G18",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.06,
+      "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - npm-user-validate / CVE-2020-7754 | nodejs-npm-user-validate: improper input validation when validating us\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "npm-user-validate",
+            "CVE-2020-7754"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-01647829d7909554",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "npm-user-validate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "ids": [
+                "CVE-2020-7754",
+                "GHSA-PW54-MH39-W3HC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 26.9,
+    "tests": 0.7,
+    "build": 8.3,
+    "trivy": 2.7,
+    "npm-audit": 0.3,
+    "semgrep": 2.5,
+    "trufflehog": 1.5,
+    "normalize": 0.1,
+    "save_image": 4.1,
+    "score": 0.1,
+    "gate": 0.22
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "NPM-2d906022ef30568f",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Regular Expression Denial of Service in npm-user-validate",
+      "severity": "LOW",
+      "score": 5.49,
+      "file": "node_modules/npm-user-validate",
+      "line": null,
+      "package": "npm-user-validate",
+      "cwe": [],
+      "ids": [
+        "GHSA-XGH6-85XH-479P"
+      ]
+    },
+    {
+      "finding_id": "TRV-01647829d7909554",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-npm-user-validate: improper input validation when validating user emails leads to ReDoS",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "npm-user-validate",
+      "cwe": [
+        "CWE-400"
+      ],
+      "ids": [
+        "CVE-2020-7754",
+        "GHSA-PW54-MH39-W3HC"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

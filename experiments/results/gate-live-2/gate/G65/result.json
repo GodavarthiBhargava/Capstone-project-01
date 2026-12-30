@@ -1,0 +1,196 @@
+{
+  "case": "G65",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / TRF-d73a24a3f4cb5475 | Exposed URI Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-d73a24a3f4cb5475"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-d73a24a3f4cb5475",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed URI Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/database.json",
+              "line": 2,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-URI"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-d73a24a3f4cb5475 | Exposed URI Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-d73a24a3f4cb5475"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-d73a24a3f4cb5475",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed URI Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/database.json",
+              "line": 2,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-URI"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.06,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-d73a24a3f4cb5475 | Exposed URI Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-d73a24a3f4cb5475"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-d73a24a3f4cb5475",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed URI Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/config/database.json",
+              "line": 2,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-URI"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-d73a24a3f4cb5475 | Exposed URI Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-d73a24a3f4cb5475"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-d73a24a3f4cb5475",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed URI Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/database.json",
+              "line": 2,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-URI"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 28.1,
+    "tests": 0.8,
+    "build": 5.7,
+    "trivy": 2.8,
+    "npm-audit": 0.3,
+    "semgrep": 2.9,
+    "trufflehog": 1.5,
+    "normalize": 0.1,
+    "save_image": 4.0,
+    "score": 0.2,
+    "gate": 0.23
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRF-d73a24a3f4cb5475",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed URI Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/config/database.json",
+      "line": 2,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-URI"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

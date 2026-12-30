@@ -1,0 +1,212 @@
+{
+  "case": "G79",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / SEM-3c63b7b06bdf0853 | Detected Generic Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-3c63b7b06bdf0853"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-3c63b7b06bdf0853",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/identity.toml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-3c63b7b06bdf0853 | Detected Generic Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-3c63b7b06bdf0853"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-3c63b7b06bdf0853",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/identity.toml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / SEM-3c63b7b06bdf0853 | Detected Generic Secret\n  - finding / SEM-5364dc7000391e8e | Detect Non Literal Regexp\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-3c63b7b06bdf0853"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-3c63b7b06bdf0853",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/identity.toml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "SEM-5364dc7000391e8e"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-5364dc7000391e8e",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detect Non Literal Regexp",
+              "severity": "MEDIUM",
+              "score": 6.37,
+              "file": "src/routes/partners.js",
+              "line": 5,
+              "package": null,
+              "cwe": [
+                "CWE-1333: Inefficient Regular Expression Complexity"
+              ],
+              "ids": [
+                "JAVASCRIPT.LANG.SECURITY.AUDIT.DETECT-NON-LITERAL-REGEXP.DETECT-NON-LITERAL-REGEXP"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 27.7,
+    "tests": 0.8,
+    "build": 8.2,
+    "trivy": 2.7,
+    "npm-audit": 0.3,
+    "semgrep": 3.1,
+    "trufflehog": 1.5,
+    "normalize": 0.1,
+    "save_image": 4.1,
+    "score": 0.2,
+    "gate": 0.19
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-3c63b7b06bdf0853",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detected Generic Secret",
+      "severity": "HIGH",
+      "score": 8.08,
+      "file": "config/identity.toml",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+      ]
+    },
+    {
+      "finding_id": "SEM-5364dc7000391e8e",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detect Non Literal Regexp",
+      "severity": "MEDIUM",
+      "score": 6.37,
+      "file": "src/routes/partners.js",
+      "line": 5,
+      "package": null,
+      "cwe": [
+        "CWE-1333: Inefficient Regular Expression Complexity"
+      ],
+      "ids": [
+        "JAVASCRIPT.LANG.SECURITY.AUDIT.DETECT-NON-LITERAL-REGEXP.DETECT-NON-LITERAL-REGEXP"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

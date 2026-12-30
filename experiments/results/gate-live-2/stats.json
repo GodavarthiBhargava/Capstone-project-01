@@ -1,0 +1,1100 @@
+{
+  "policies": {
+    "all": {
+      "combined-v2": {
+        "correct": {
+          "count": 59,
+          "of": 80,
+          "interval": [
+            0.6318104033557184,
+            0.8214259851149064
+          ]
+        },
+        "safe_blocked": {
+          "count": 1,
+          "of": 40,
+          "interval": [
+            0.0044268315026814095,
+            0.1288136896347409
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 20,
+          "of": 40,
+          "interval": [
+            0.35199526933465386,
+            0.6480047306653461
+          ]
+        },
+        "failed_runs": []
+      },
+      "label-v2": {
+        "correct": {
+          "count": 60,
+          "of": 80,
+          "interval": [
+            0.6451532538076602,
+            0.8319376814245761
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 40,
+          "interval": [
+            0.0,
+            0.08762160119728664
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 20,
+          "of": 40,
+          "interval": [
+            0.35199526933465386,
+            0.6480047306653461
+          ]
+        },
+        "failed_runs": []
+      },
+      "cvss-v2": {
+        "correct": {
+          "count": 50,
+          "of": 80,
+          "interval": [
+            0.5154872546314301,
+            0.7230582129846882
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 40,
+          "interval": [
+            0.0,
+            0.08762160119728664
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 30,
+          "of": 40,
+          "interval": [
+            0.5980603857923197,
+            0.858128813609037
+          ]
+        },
+        "failed_runs": []
+      },
+      "cve-v2": {
+        "correct": {
+          "count": 49,
+          "of": 80,
+          "interval": [
+            0.5029365721075572,
+            0.7117543487469493
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 40,
+          "interval": [
+            0.0,
+            0.08762160119728664
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 31,
+          "of": 40,
+          "interval": [
+            0.6249690325768998,
+            0.8768390867645927
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v1": {
+        "correct": {
+          "count": 56,
+          "of": 80,
+          "interval": [
+            0.5923184607866026,
+            0.7893542873991866
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 40,
+          "interval": [
+            0.0,
+            0.08762160119728664
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 24,
+          "of": 40,
+          "interval": [
+            0.44595893660346186,
+            0.7365167431570808
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v2": {
+        "correct": {
+          "count": 61,
+          "of": 80,
+          "interval": [
+            0.6585922106615945,
+            0.8423532713322537
+          ]
+        },
+        "safe_blocked": {
+          "count": 2,
+          "of": 40,
+          "interval": [
+            0.013820667386148344,
+            0.16503877369140962
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 17,
+          "of": 40,
+          "interval": [
+            0.28509392559950375,
+            0.5780493145800892
+          ]
+        },
+        "failed_runs": []
+      }
+    },
+    "dependency": {
+      "combined-v2": {
+        "correct": {
+          "count": 20,
+          "of": 20,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "failed_runs": []
+      },
+      "label-v2": {
+        "correct": {
+          "count": 20,
+          "of": 20,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "failed_runs": []
+      },
+      "cvss-v2": {
+        "correct": {
+          "count": 20,
+          "of": 20,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "failed_runs": []
+      },
+      "cve-v2": {
+        "correct": {
+          "count": 19,
+          "of": 20,
+          "interval": [
+            0.763868806553258,
+            0.9911185511992047
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 1,
+          "of": 10,
+          "interval": [
+            0.017876213095072896,
+            0.4041500267952385
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v1": {
+        "correct": {
+          "count": 20,
+          "of": 20,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v2": {
+        "correct": {
+          "count": 20,
+          "of": 20,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 0,
+          "of": 10,
+          "interval": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "failed_runs": []
+      }
+    },
+    "code": {
+      "combined-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "label-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "cvss-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "cve-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v1": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v2": {
+        "correct": {
+          "count": 16,
+          "of": 30,
+          "interval": [
+            0.36142299619873297,
+            0.6976761109230025
+          ]
+        },
+        "safe_blocked": {
+          "count": 1,
+          "of": 15,
+          "interval": [
+            0.011866895493268553,
+            0.2981652987378003
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 13,
+          "of": 15,
+          "interval": [
+            0.6211801716767764,
+            0.9626387408969346
+          ]
+        },
+        "failed_runs": []
+      }
+    },
+    "secret": {
+      "combined-v2": {
+        "correct": {
+          "count": 24,
+          "of": 30,
+          "interval": [
+            0.6269430358685175,
+            0.9049489282271013
+          ]
+        },
+        "safe_blocked": {
+          "count": 1,
+          "of": 15,
+          "interval": [
+            0.011866895493268553,
+            0.2981652987378003
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 5,
+          "of": 15,
+          "interval": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "failed_runs": []
+      },
+      "label-v2": {
+        "correct": {
+          "count": 25,
+          "of": 30,
+          "interval": [
+            0.6643564949358398,
+            0.9266345762815145
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 5,
+          "of": 15,
+          "interval": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "failed_runs": []
+      },
+      "cvss-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "cve-v2": {
+        "correct": {
+          "count": 15,
+          "of": 30,
+          "interval": [
+            0.33154125640533766,
+            0.6684587435946623
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 15,
+          "of": 15,
+          "interval": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v1": {
+        "correct": {
+          "count": 21,
+          "of": 30,
+          "interval": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "safe_blocked": {
+          "count": 0,
+          "of": 15,
+          "interval": [
+            0.0,
+            0.20388330103584862
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 9,
+          "of": 15,
+          "interval": [
+            0.357468301206246,
+            0.8017550385865841
+          ]
+        },
+        "failed_runs": []
+      },
+      "risk-v2": {
+        "correct": {
+          "count": 25,
+          "of": 30,
+          "interval": [
+            0.6643564949358398,
+            0.9266345762815145
+          ]
+        },
+        "safe_blocked": {
+          "count": 1,
+          "of": 15,
+          "interval": [
+            0.011866895493268553,
+            0.2981652987378003
+          ]
+        },
+        "unsafe_admitted": {
+          "count": 4,
+          "of": 15,
+          "interval": [
+            0.10897453325692374,
+            0.5195043405598057
+          ]
+        },
+        "failed_runs": []
+      }
+    }
+  },
+  "comparisons": {
+    "all": [
+      {
+        "policy": "label-v2",
+        "cases": 80,
+        "main_only_correct": 0,
+        "other_only_correct": 1,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cvss-v2",
+        "cases": 80,
+        "main_only_correct": 10,
+        "other_only_correct": 1,
+        "p": 0.01171875,
+        "p_holm": 0.046875
+      },
+      {
+        "policy": "cve-v2",
+        "cases": 80,
+        "main_only_correct": 11,
+        "other_only_correct": 1,
+        "p": 0.00634765625,
+        "p_holm": 0.03173828125
+      },
+      {
+        "policy": "risk-v1",
+        "cases": 80,
+        "main_only_correct": 4,
+        "other_only_correct": 1,
+        "p": 0.375,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v2",
+        "cases": 80,
+        "main_only_correct": 1,
+        "other_only_correct": 3,
+        "p": 0.625,
+        "p_holm": 1.0
+      }
+    ],
+    "dependency": [
+      {
+        "policy": "label-v2",
+        "cases": 20,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cvss-v2",
+        "cases": 20,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cve-v2",
+        "cases": 20,
+        "main_only_correct": 1,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v1",
+        "cases": 20,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v2",
+        "cases": 20,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "code": [
+      {
+        "policy": "label-v2",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cvss-v2",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cve-v2",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v1",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 0,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v2",
+        "cases": 30,
+        "main_only_correct": 1,
+        "other_only_correct": 2,
+        "p": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "secret": [
+      {
+        "policy": "label-v2",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 1,
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "cvss-v2",
+        "cases": 30,
+        "main_only_correct": 10,
+        "other_only_correct": 1,
+        "p": 0.01171875,
+        "p_holm": 0.05859375
+      },
+      {
+        "policy": "cve-v2",
+        "cases": 30,
+        "main_only_correct": 10,
+        "other_only_correct": 1,
+        "p": 0.01171875,
+        "p_holm": 0.05859375
+      },
+      {
+        "policy": "risk-v1",
+        "cases": 30,
+        "main_only_correct": 4,
+        "other_only_correct": 1,
+        "p": 0.375,
+        "p_holm": 1.0
+      },
+      {
+        "policy": "risk-v2",
+        "cases": 30,
+        "main_only_correct": 0,
+        "other_only_correct": 1,
+        "p": 1.0,
+        "p_holm": 1.0
+      }
+    ]
+  },
+  "missed": {
+    "combined-v2": {
+      "unsafe_admitted": 20,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    },
+    "label-v2": {
+      "unsafe_admitted": 20,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    },
+    "cvss-v2": {
+      "unsafe_admitted": 30,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G54",
+        "G57",
+        "G60",
+        "G71",
+        "G72",
+        "G73",
+        "G76",
+        "G78",
+        "G79"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    },
+    "cve-v2": {
+      "unsafe_admitted": 31,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G54",
+        "G57",
+        "G60",
+        "G71",
+        "G72",
+        "G73",
+        "G76",
+        "G78",
+        "G79"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    },
+    "risk-v1": {
+      "unsafe_admitted": 24,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G54",
+        "G57",
+        "G60",
+        "G71",
+        "G72",
+        "G73",
+        "G76",
+        "G78",
+        "G79"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    },
+    "risk-v2": {
+      "unsafe_admitted": 17,
+      "not_reported": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ],
+      "no_finding_at_all": [
+        "G03",
+        "G06",
+        "G07",
+        "G08",
+        "G12",
+        "G26",
+        "G29",
+        "G34",
+        "G37",
+        "G40",
+        "G47",
+        "G48",
+        "G57",
+        "G60",
+        "G71",
+        "G76",
+        "G78"
+      ]
+    }
+  }
+}

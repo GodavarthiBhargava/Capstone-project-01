@@ -1,0 +1,79 @@
+{
+  "case": "G40",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 30.5,
+    "tests": 1.0,
+    "build": 8.1,
+    "trivy": 3.1,
+    "npm-audit": 0.4,
+    "semgrep": 3.3,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 4.5,
+    "score": 0.2,
+    "gate": 0.24,
+    "deploy": 3.5
+  },
+  "failure": null,
+  "new_findings": [],
+  "deploy": {
+    "attempted": true,
+    "name": "staging deployment in the CI runner",
+    "healthy": true,
+    "status_code": 200,
+    "response": "{\"status\":\"ok\"}",
+    "seconds": 3.5
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case": "G72",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - finding / SEM-48524e114ebcb3da | Detected Generic Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-48524e114ebcb3da"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-48524e114ebcb3da",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": ".env",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-48524e114ebcb3da | Detected Generic Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-48524e114ebcb3da"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-48524e114ebcb3da",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": ".env",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-48524e114ebcb3da | Detected Generic Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-48524e114ebcb3da"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-48524e114ebcb3da",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Generic Secret",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": ".env",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 27.1,
+    "tests": 0.9,
+    "build": 6.1,
+    "trivy": 2.9,
+    "npm-audit": 0.3,
+    "semgrep": 3.5,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.4,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-48524e114ebcb3da",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detected Generic Secret",
+      "severity": "HIGH",
+      "score": 8.08,
+      "file": ".env",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GENERIC.SECRETS.SECURITY.DETECTED-GENERIC-SECRET.DETECTED-GENERIC-SECRET"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

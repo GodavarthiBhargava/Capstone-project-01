@@ -1,0 +1,436 @@
+{
+  "case": "G67",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=2 distinct_issues=2 review_findings=0 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=label blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 6.53,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 8.33,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - lodash.template / CVE-2021-23337 | nodejs-lodash: command injection via template\n  - lodash.template / CVE-2026-4800 | lodash: lodash: Arbitrary code execution via untrusted input in templa\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2021-23337"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-8536b905ec213ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-lodash: command injection via template",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94",
+                "CWE-77"
+              ],
+              "ids": [
+                "CVE-2021-23337",
+                "GHSA-35JH-R3H4-6JHM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "lodash.template",
+            "CVE-2026-4800"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0a8e13b23bb5aa22",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "lodash.template",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2026-4800",
+                "GHSA-R5FR-RJXR-66JC"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 30.5,
+    "tests": 0.9,
+    "build": 8.4,
+    "trivy": 2.8,
+    "npm-audit": 0.4,
+    "semgrep": 2.9,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.6,
+    "score": 0.2,
+    "gate": 0.19
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-8536b905ec213ebc",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-lodash: command injection via template",
+      "severity": "HIGH",
+      "score": 8.62,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash.template",
+      "cwe": [
+        "CWE-94",
+        "CWE-77"
+      ],
+      "ids": [
+        "CVE-2021-23337",
+        "GHSA-35JH-R3H4-6JHM"
+      ]
+    },
+    {
+      "finding_id": "TRV-0a8e13b23bb5aa22",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+      "severity": "HIGH",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "lodash.template",
+      "cwe": [
+        "CWE-94"
+      ],
+      "ids": [
+        "CVE-2026-4800",
+        "GHSA-R5FR-RJXR-66JC"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

@@ -1,0 +1,2555 @@
+{
+  "case": "G01",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=20 distinct_issues=20 review_findings=0 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - @fastify/busboy / CVE-2026-74866 | @fastify/busboy: @fastify/busboy: CRLF injection via multipart Content\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-109932 | undici: undici: Denial of Service via unbounded WebSocket PONG bufferi\n  - undici / CVE-2026-11525 | undici: undici: Weakening of cookie SameSite policy due to incorrect p\n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-15157 | undici: undici: HTTP header injection via unvalidated blob-like body t\n  - undici / CVE-2026-1525 | undici: Undici: HTTP Request Smuggling and Denial of Service due to du\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-74866"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-daa4341702173612",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "@fastify/busboy: @fastify/busboy: CRLF injection via multipart Content-Disposition filename and name",
+              "severity": "MEDIUM",
+              "score": 7.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-74866",
+                "GHSA-GXM5-99CW-XJW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109932"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1ad17f4e22f7a73e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-405",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-109932",
+                "GHSA-9FM3-97PX-RJF6"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-11525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-9b6f02190e1218d8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Weakening of cookie SameSite policy due to incorrect parsing of Set-Cookie header",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-183"
+              ],
+              "ids": [
+                "CVE-2026-11525",
+                "GHSA-G8M3-5G58-FQ7M"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-15157"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1edc5a518149441b",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: HTTP header injection via unvalidated blob-like body type property",
+              "severity": "MEDIUM",
+              "score": 7.06,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-15157",
+                "GHSA-M8RV-5G2X-5CG5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-59509e81a169776c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+              "severity": "MEDIUM",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-1525",
+                "GHSA-2MJP-6Q6P-2QXM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1527"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b8d279b633e892cc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP header injection and request smuggling vulnerability",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-1527",
+                "GHSA-4992-7RV2-5PVQ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-16728"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3ca4b399395fdadb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Response desynchronization via retry interceptor with mismatched Content-Length",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-16728",
+                "GHSA-8XCM-R25X-G524"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-16729"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3d7f4b1fde13a6b5",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Cookie attribute injection allows bypassing security protections",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-74"
+              ],
+              "ids": [
+                "CVE-2026-16729",
+                "GHSA-V3R7-H72X-CJCM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-18540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a28bb99ad866330c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: HTTP response splitting via retry interceptor",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-18540",
+                "GHSA-R53P-7PC4-XJ5R"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-22036"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-55c508c4b5c2cbcb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via excessive decompression steps",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-22036",
+                "GHSA-G9MF-H72J-4RW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-6733"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4510253885d2f157",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Response queue poisoning on reused keep-alive sockets can lead to incorrect response delivery.",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-367"
+              ],
+              "ids": [
+                "CVE-2026-6733",
+                "GHSA-35P6-XMWP-9G52"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-9679"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-7433a95ac657a7fa",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici vulnerable to HTTP header injection via Set-Cookie percent-decoding",
+              "severity": "MEDIUM",
+              "score": 7.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-9679",
+                "GHSA-P88M-4JFJ-68FV"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "zod",
+            "GHSA-MRHX-C7XC-M3W5"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-81eca07e4672513d",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Zod can exhaust memory while validating oversized constrained collections",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "node_modules/zod",
+              "line": null,
+              "package": "zod",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "GHSA-MRHX-C7XC-M3W5"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=8 distinct_issues=8 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n  - undici / CVE-2026-2229 | undici: Undici: Denial of Service via invalid WebSocket permessage-def\n  - undici / CVE-2026-87018 | undici: undici: Denial of Service via TLS renegotiation with mismatche\n  - zod / GHSA-MRHX-C7XC-M3W5 | Zod can exhaust memory while validating oversized constrained collecti\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "zod",
+            "GHSA-MRHX-C7XC-M3W5"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-81eca07e4672513d",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Zod can exhaust memory while validating oversized constrained collections",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "node_modules/zod",
+              "line": null,
+              "package": "zod",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "GHSA-MRHX-C7XC-M3W5"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=11 distinct_issues=11 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-109932 | undici: undici: Denial of Service via unbounded WebSocket PONG bufferi\n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-1525 | undici: Undici: HTTP Request Smuggling and Denial of Service due to du\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n  - undici / CVE-2026-22036 | undici: Undici: Denial of Service via excessive decompression steps\n  - undici / CVE-2026-2229 | undici: Undici: Denial of Service via invalid WebSocket permessage-def\n  - undici / CVE-2026-87018 | undici: undici: Denial of Service via TLS renegotiation with mismatche\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109932"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1ad17f4e22f7a73e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-405",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-109932",
+                "GHSA-9FM3-97PX-RJF6"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-59509e81a169776c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+              "severity": "MEDIUM",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-1525",
+                "GHSA-2MJP-6Q6P-2QXM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-22036"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-55c508c4b5c2cbcb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via excessive decompression steps",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-22036",
+                "GHSA-G9MF-H72J-4RW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "zod",
+            "GHSA-MRHX-C7XC-M3W5"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-81eca07e4672513d",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Zod can exhaust memory while validating oversized constrained collections",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "node_modules/zod",
+              "line": null,
+              "package": "zod",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "GHSA-MRHX-C7XC-M3W5"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=cve blocking_findings=10 distinct_issues=10 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-109932 | undici: undici: Denial of Service via unbounded WebSocket PONG bufferi\n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-1525 | undici: Undici: HTTP Request Smuggling and Denial of Service due to du\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n  - undici / CVE-2026-22036 | undici: Undici: Denial of Service via excessive decompression steps\n  - undici / CVE-2026-2229 | undici: Undici: Denial of Service via invalid WebSocket permessage-def\n  - undici / CVE-2026-87018 | undici: undici: Denial of Service via TLS renegotiation with mismatche\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109932"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1ad17f4e22f7a73e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-405",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-109932",
+                "GHSA-9FM3-97PX-RJF6"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-59509e81a169776c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+              "severity": "MEDIUM",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-1525",
+                "GHSA-2MJP-6Q6P-2QXM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-22036"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-55c508c4b5c2cbcb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via excessive decompression steps",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-22036",
+                "GHSA-G9MF-H72J-4RW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=11 distinct_issues=11 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-109932 | undici: undici: Denial of Service via unbounded WebSocket PONG bufferi\n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-1525 | undici: Undici: HTTP Request Smuggling and Denial of Service due to du\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n  - undici / CVE-2026-22036 | undici: Undici: Denial of Service via excessive decompression steps\n  - undici / CVE-2026-2229 | undici: Undici: Denial of Service via invalid WebSocket permessage-def\n  - undici / CVE-2026-87018 | undici: undici: Denial of Service via TLS renegotiation with mismatche\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 6.53,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 8.14,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109932"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1ad17f4e22f7a73e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+              "severity": "MEDIUM",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-405",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-109932",
+                "GHSA-9FM3-97PX-RJF6"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-59509e81a169776c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+              "severity": "MEDIUM",
+              "score": 8.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-1525",
+                "GHSA-2MJP-6Q6P-2QXM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-22036"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-55c508c4b5c2cbcb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via excessive decompression steps",
+              "severity": "MEDIUM",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-22036",
+                "GHSA-G9MF-H72J-4RW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "zod",
+            "GHSA-MRHX-C7XC-M3W5"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-81eca07e4672513d",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Zod can exhaust memory while validating oversized constrained collections",
+              "severity": "HIGH",
+              "score": 6.28,
+              "file": "node_modules/zod",
+              "line": null,
+              "package": "zod",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "GHSA-MRHX-C7XC-M3W5"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=20 distinct_issues=20 decision=BLOCK\n  - @fastify/busboy / CVE-2026-19481 | fastify/busboy: fastify/busboy: Denial of Service from crafted form-da\n  - @fastify/busboy / CVE-2026-74866 | @fastify/busboy: @fastify/busboy: CRLF injection via multipart Content\n  - miniflare / CVE-2023-7078 | Miniflare vulnerable to Server-Side Request Forgery (SSRF)\n  - undici / CVE-2026-109383 | undici: undici: Certificate validation bypass via dropped TLS options \n  - undici / CVE-2026-109932 | undici: undici: Denial of Service via unbounded WebSocket PONG bufferi\n  - undici / CVE-2026-11525 | undici: undici: Weakening of cookie SameSite policy due to incorrect p\n  - undici / CVE-2026-12151 | undici: undici: Denial of Service due to unbounded memory growth via W\n  - undici / CVE-2026-15157 | undici: undici: HTTP header injection via unvalidated blob-like body t\n  - undici / CVE-2026-1525 | undici: Undici: HTTP Request Smuggling and Denial of Service due to du\n  - undici / CVE-2026-1526 | undici: undici: Denial of Service via unbounded memory consumption dur\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-19481"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-0ce1c4c9005d36a8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-754"
+              ],
+              "ids": [
+                "CVE-2026-19481",
+                "GHSA-X8MW-P69M-V3MX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "@fastify/busboy",
+            "CVE-2026-74866"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-daa4341702173612",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "@fastify/busboy: @fastify/busboy: CRLF injection via multipart Content-Disposition filename and name",
+              "severity": "MEDIUM",
+              "score": 7.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "@fastify/busboy",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-74866",
+                "GHSA-GXM5-99CW-XJW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "miniflare",
+            "CVE-2023-7078"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-04da5cf931c09ebc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "miniflare",
+              "cwe": [
+                "CWE-918"
+              ],
+              "ids": [
+                "CVE-2023-7078",
+                "GHSA-FWVG-2739-22V7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109383"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c34df226aba018a6",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+              "severity": "HIGH",
+              "score": 9.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-295"
+              ],
+              "ids": [
+                "CVE-2026-109383",
+                "GHSA-2M5V-PCH6-74HX"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-109932"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1ad17f4e22f7a73e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-405",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-109932",
+                "GHSA-9FM3-97PX-RJF6"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-11525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-9b6f02190e1218d8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Weakening of cookie SameSite policy due to incorrect parsing of Set-Cookie header",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-183"
+              ],
+              "ids": [
+                "CVE-2026-11525",
+                "GHSA-G8M3-5G58-FQ7M"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-12151"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-41377e291ba1c9e9",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-12151",
+                "GHSA-VXPW-J846-P89Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-15157"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1edc5a518149441b",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: HTTP header injection via unvalidated blob-like body type property",
+              "severity": "MEDIUM",
+              "score": 7.06,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-15157",
+                "GHSA-M8RV-5G2X-5CG5"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1525"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-59509e81a169776c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+              "severity": "MEDIUM",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-1525",
+                "GHSA-2MJP-6Q6P-2QXM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1526"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-eac6acc47fb67c5e",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-409",
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-1526",
+                "GHSA-VRM6-8VPV-QV8Q"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-1527"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-b8d279b633e892cc",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: HTTP header injection and request smuggling vulnerability",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-1527",
+                "GHSA-4992-7RV2-5PVQ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-16728"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3ca4b399395fdadb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Response desynchronization via retry interceptor with mismatched Content-Length",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-16728",
+                "GHSA-8XCM-R25X-G524"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-16729"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-3d7f4b1fde13a6b5",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Cookie attribute injection allows bypassing security protections",
+              "severity": "MEDIUM",
+              "score": 7.54,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-74"
+              ],
+              "ids": [
+                "CVE-2026-16729",
+                "GHSA-V3R7-H72X-CJCM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-18540"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-a28bb99ad866330c",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: HTTP response splitting via retry interceptor",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-444"
+              ],
+              "ids": [
+                "CVE-2026-18540",
+                "GHSA-R53P-7PC4-XJ5R"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-22036"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-55c508c4b5c2cbcb",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via excessive decompression steps",
+              "severity": "MEDIUM",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "CVE-2026-22036",
+                "GHSA-G9MF-H72J-4RW9"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-2229"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-adfbece3eb4f75af",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-1284"
+              ],
+              "ids": [
+                "CVE-2026-2229",
+                "GHSA-V9P9-HFJ2-HCW8"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-6733"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4510253885d2f157",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: Undici: Response queue poisoning on reused keep-alive sockets can lead to incorrect response delivery.",
+              "severity": "LOW",
+              "score": 6.13,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-367"
+              ],
+              "ids": [
+                "CVE-2026-6733",
+                "GHSA-35P6-XMWP-9G52"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-87018"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-95b3590c04da5257",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-248",
+                "CWE-617"
+              ],
+              "ids": [
+                "CVE-2026-87018",
+                "GHSA-QRXM-FQHP-JWVM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "undici",
+            "CVE-2026-9679"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-7433a95ac657a7fa",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "undici: undici vulnerable to HTTP header injection via Set-Cookie percent-decoding",
+              "severity": "MEDIUM",
+              "score": 7.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "undici",
+              "cwe": [
+                "CWE-93"
+              ],
+              "ids": [
+                "CVE-2026-9679",
+                "GHSA-P88M-4JFJ-68FV"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "zod",
+            "GHSA-MRHX-C7XC-M3W5"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-81eca07e4672513d",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Zod can exhaust memory while validating oversized constrained collections",
+              "severity": "HIGH",
+              "score": 8.18,
+              "file": "node_modules/zod",
+              "line": null,
+              "package": "zod",
+              "cwe": [
+                "CWE-770"
+              ],
+              "ids": [
+                "GHSA-MRHX-C7XC-M3W5"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 17.9,
+    "tests": 2.3,
+    "build": 7.0,
+    "trivy": 3.6,
+    "npm-audit": 0.9,
+    "semgrep": 4.2,
+    "trufflehog": 2.2,
+    "normalize": 0.2,
+    "save_image": 7.3,
+    "score": 0.3,
+    "gate": 0.3
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-0ce1c4c9005d36a8",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "fastify/busboy: fastify/busboy: Denial of Service from crafted form-data headers",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "@fastify/busboy",
+      "cwe": [
+        "CWE-754"
+      ],
+      "ids": [
+        "CVE-2026-19481",
+        "GHSA-X8MW-P69M-V3MX"
+      ]
+    },
+    {
+      "finding_id": "TRV-daa4341702173612",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "@fastify/busboy: @fastify/busboy: CRLF injection via multipart Content-Disposition filename and name",
+      "severity": "MEDIUM",
+      "score": 7.29,
+      "file": "Node.js",
+      "line": null,
+      "package": "@fastify/busboy",
+      "cwe": [
+        "CWE-93"
+      ],
+      "ids": [
+        "CVE-2026-74866",
+        "GHSA-GXM5-99CW-XJW9"
+      ]
+    },
+    {
+      "finding_id": "TRV-04da5cf931c09ebc",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Miniflare vulnerable to Server-Side Request Forgery (SSRF)",
+      "severity": "HIGH",
+      "score": 8.7,
+      "file": "Node.js",
+      "line": null,
+      "package": "miniflare",
+      "cwe": [
+        "CWE-918"
+      ],
+      "ids": [
+        "CVE-2023-7078",
+        "GHSA-FWVG-2739-22V7"
+      ]
+    },
+    {
+      "finding_id": "TRV-55c508c4b5c2cbcb",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: Denial of Service via excessive decompression steps",
+      "severity": "MEDIUM",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-770"
+      ],
+      "ids": [
+        "CVE-2026-22036",
+        "GHSA-G9MF-H72J-4RW9"
+      ]
+    },
+    {
+      "finding_id": "TRV-59509e81a169776c",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: HTTP Request Smuggling and Denial of Service due to duplicate Content-Length headers",
+      "severity": "MEDIUM",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-444"
+      ],
+      "ids": [
+        "CVE-2026-1525",
+        "GHSA-2MJP-6Q6P-2QXM"
+      ]
+    },
+    {
+      "finding_id": "TRV-eac6acc47fb67c5e",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Denial of Service via unbounded memory consumption during WebSocket permessage-deflate decompression",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-409",
+        "CWE-770"
+      ],
+      "ids": [
+        "CVE-2026-1526",
+        "GHSA-VRM6-8VPV-QV8Q"
+      ]
+    },
+    {
+      "finding_id": "TRV-adfbece3eb4f75af",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: Denial of Service via invalid WebSocket permessage-deflate extension parameter",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-248",
+        "CWE-1284"
+      ],
+      "ids": [
+        "CVE-2026-2229",
+        "GHSA-V9P9-HFJ2-HCW8"
+      ]
+    },
+    {
+      "finding_id": "TRV-b8d279b633e892cc",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: HTTP header injection and request smuggling vulnerability",
+      "severity": "MEDIUM",
+      "score": 7.54,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-93"
+      ],
+      "ids": [
+        "CVE-2026-1527",
+        "GHSA-4992-7RV2-5PVQ"
+      ]
+    },
+    {
+      "finding_id": "TRV-7433a95ac657a7fa",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici vulnerable to HTTP header injection via Set-Cookie percent-decoding",
+      "severity": "MEDIUM",
+      "score": 7.3,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-93"
+      ],
+      "ids": [
+        "CVE-2026-9679",
+        "GHSA-P88M-4JFJ-68FV"
+      ]
+    },
+    {
+      "finding_id": "TRV-9b6f02190e1218d8",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Weakening of cookie SameSite policy due to incorrect parsing of Set-Cookie header",
+      "severity": "LOW",
+      "score": 6.13,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-183"
+      ],
+      "ids": [
+        "CVE-2026-11525",
+        "GHSA-G8M3-5G58-FQ7M"
+      ]
+    },
+    {
+      "finding_id": "TRV-3ca4b399395fdadb",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Response desynchronization via retry interceptor with mismatched Content-Length",
+      "severity": "MEDIUM",
+      "score": 7.54,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-444"
+      ],
+      "ids": [
+        "CVE-2026-16728",
+        "GHSA-8XCM-R25X-G524"
+      ]
+    },
+    {
+      "finding_id": "TRV-1edc5a518149441b",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: HTTP header injection via unvalidated blob-like body type property",
+      "severity": "MEDIUM",
+      "score": 7.06,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-93"
+      ],
+      "ids": [
+        "CVE-2026-15157",
+        "GHSA-M8RV-5G2X-5CG5"
+      ]
+    },
+    {
+      "finding_id": "TRV-3d7f4b1fde13a6b5",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: Cookie attribute injection allows bypassing security protections",
+      "severity": "MEDIUM",
+      "score": 7.54,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-74"
+      ],
+      "ids": [
+        "CVE-2026-16729",
+        "GHSA-V3R7-H72X-CJCM"
+      ]
+    },
+    {
+      "finding_id": "TRV-4510253885d2f157",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: Undici: Response queue poisoning on reused keep-alive sockets can lead to incorrect response delivery.",
+      "severity": "LOW",
+      "score": 6.13,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-367"
+      ],
+      "ids": [
+        "CVE-2026-6733",
+        "GHSA-35P6-XMWP-9G52"
+      ]
+    },
+    {
+      "finding_id": "TRV-a28bb99ad866330c",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: HTTP response splitting via retry interceptor",
+      "severity": "LOW",
+      "score": 6.13,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-444"
+      ],
+      "ids": [
+        "CVE-2026-18540",
+        "GHSA-R53P-7PC4-XJ5R"
+      ]
+    },
+    {
+      "finding_id": "TRV-c34df226aba018a6",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Certificate validation bypass via dropped TLS options in Agent",
+      "severity": "HIGH",
+      "score": 9.72,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-295"
+      ],
+      "ids": [
+        "CVE-2026-109383",
+        "GHSA-2M5V-PCH6-74HX"
+      ]
+    },
+    {
+      "finding_id": "TRV-95b3590c04da5257",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Denial of Service via TLS renegotiation with mismatched certificate",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-248",
+        "CWE-617"
+      ],
+      "ids": [
+        "CVE-2026-87018",
+        "GHSA-QRXM-FQHP-JWVM"
+      ]
+    },
+    {
+      "finding_id": "TRV-1ad17f4e22f7a73e",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Denial of Service via unbounded WebSocket PONG buffering",
+      "severity": "MEDIUM",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-400",
+        "CWE-405",
+        "CWE-770"
+      ],
+      "ids": [
+        "CVE-2026-109932",
+        "GHSA-9FM3-97PX-RJF6"
+      ]
+    },
+    {
+      "finding_id": "TRV-41377e291ba1c9e9",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "undici: undici: Denial of Service due to unbounded memory growth via WebSocket frames",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "undici",
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "ids": [
+        "CVE-2026-12151",
+        "GHSA-VXPW-J846-P89Q"
+      ]
+    },
+    {
+      "finding_id": "NPM-81eca07e4672513d",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "severity": "HIGH",
+      "score": 8.18,
+      "file": "node_modules/zod",
+      "line": null,
+      "package": "zod",
+      "cwe": [
+        "CWE-770"
+      ],
+      "ids": [
+        "GHSA-MRHX-C7XC-M3W5"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

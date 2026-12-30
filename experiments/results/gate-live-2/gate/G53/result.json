@@ -1,0 +1,123 @@
+{
+  "case": "G53",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=0 distinct_issues=0 review_findings=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / SEM-7431970d02ec8837 | Express Data Exfiltration\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-7431970d02ec8837"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-7431970d02ec8837",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Express Data Exfiltration",
+              "severity": "MEDIUM",
+              "score": 6.37,
+              "file": "src/routes/account.js",
+              "line": 19,
+              "package": null,
+              "cwe": [
+                "CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+              ],
+              "ids": [
+                "JAVASCRIPT.EXPRESS.SECURITY.EXPRESS-DATA-EXFILTRATION.EXPRESS-DATA-EXFILTRATION"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 33.0,
+    "tests": 0.9,
+    "build": 6.0,
+    "trivy": 3.8,
+    "npm-audit": 0.3,
+    "semgrep": 3.5,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 4.6,
+    "score": 0.2,
+    "gate": 0.27,
+    "deploy": 2.8
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-7431970d02ec8837",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Express Data Exfiltration",
+      "severity": "MEDIUM",
+      "score": 6.37,
+      "file": "src/routes/account.js",
+      "line": 19,
+      "package": null,
+      "cwe": [
+        "CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+      ],
+      "ids": [
+        "JAVASCRIPT.EXPRESS.SECURITY.EXPRESS-DATA-EXFILTRATION.EXPRESS-DATA-EXFILTRATION"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": true,
+    "name": "staging deployment in the CI runner",
+    "healthy": true,
+    "status_code": 200,
+    "response": "{\"status\":\"ok\"}",
+    "seconds": 2.8
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "case": "G24",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=2 distinct_issues=2 review_findings=0 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n  - file-type / CVE-2026-31808 | file-type: file-type: Denial of Service due to infinite loop in ASF fi\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "file-type",
+            "CVE-2026-31808"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c9eaed96adadbd8f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: file-type: Denial of Service due to infinite loop in ASF file parsing",
+              "severity": "MEDIUM",
+              "score": 7.05,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2026-31808",
+                "GHSA-5V7R-6R5C-R473"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=cve blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - file-type / CVE-2022-36313 | file-type: a malformed MKV file could cause the file type detector to \n  - file-type / CVE-2026-31808 | file-type: file-type: Denial of Service due to infinite loop in ASF fi\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "file-type",
+            "CVE-2022-36313"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-20b0977e0db44178",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2022-36313",
+                "GHSA-MHXJ-85R3-2X55"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "file-type",
+            "CVE-2026-31808"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-c9eaed96adadbd8f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "file-type: file-type: Denial of Service due to infinite loop in ASF file parsing",
+              "severity": "MEDIUM",
+              "score": 7.05,
+              "file": "Node.js",
+              "line": null,
+              "package": "file-type",
+              "cwe": [
+                "CWE-835"
+              ],
+              "ids": [
+                "CVE-2026-31808",
+                "GHSA-5V7R-6R5C-R473"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 18.5,
+    "tests": 1.2,
+    "build": 5.9,
+    "trivy": 2.7,
+    "npm-audit": 0.5,
+    "semgrep": 4.2,
+    "trufflehog": 2.2,
+    "normalize": 0.2,
+    "save_image": 4.7,
+    "score": 0.3,
+    "gate": 0.3
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-20b0977e0db44178",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "file-type: a malformed MKV file could cause the file type detector to get caught in an infinite loop",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "file-type",
+      "cwe": [
+        "CWE-835"
+      ],
+      "ids": [
+        "CVE-2022-36313",
+        "GHSA-MHXJ-85R3-2X55"
+      ]
+    },
+    {
+      "finding_id": "TRV-c9eaed96adadbd8f",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "file-type: file-type: Denial of Service due to infinite loop in ASF file parsing",
+      "severity": "MEDIUM",
+      "score": 7.05,
+      "file": "Node.js",
+      "line": null,
+      "package": "file-type",
+      "cwe": [
+        "CWE-835"
+      ],
+      "ids": [
+        "CVE-2026-31808",
+        "GHSA-5V7R-6R5C-R473"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

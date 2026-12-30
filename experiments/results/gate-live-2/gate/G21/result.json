@@ -1,0 +1,674 @@
+{
+  "case": "G21",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=4 distinct_issues=4 review_findings=0 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n  - highcharts / CVE-2026-118251 | highcharts: Highcharts: Cross-site scripting via unvalidated credits l\n  - highcharts / GHSA-GR4J-R575-G665 | Cross-Site Scripting in highcharts\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 8.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2026-118251"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-fac0db74fed8d01a",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "highcharts: Highcharts: Cross-site scripting via unvalidated credits link",
+              "severity": "HIGH",
+              "score": 7.06,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2026-118251",
+                "GHSA-5793-X2Q3-C3Q7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "GHSA-GR4J-R575-G665"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-54f1f39b9f4d51b9",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Cross-Site Scripting in highcharts",
+              "severity": "HIGH",
+              "score": 8.72,
+              "file": "node_modules/highcharts",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "GHSA-GR4J-R575-G665"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=4 distinct_issues=4 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n  - highcharts / CVE-2026-118251 | highcharts: Highcharts: Cross-site scripting via unvalidated credits l\n  - highcharts / GHSA-GR4J-R575-G665 | Cross-Site Scripting in highcharts\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 8.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2026-118251"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-fac0db74fed8d01a",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "highcharts: Highcharts: Cross-site scripting via unvalidated credits link",
+              "severity": "HIGH",
+              "score": 7.06,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2026-118251",
+                "GHSA-5793-X2Q3-C3Q7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "GHSA-GR4J-R575-G665"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-54f1f39b9f4d51b9",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Cross-Site Scripting in highcharts",
+              "severity": "HIGH",
+              "score": 8.72,
+              "file": "node_modules/highcharts",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "GHSA-GR4J-R575-G665"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cvss blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n  - highcharts / GHSA-GR4J-R575-G665 | Cross-Site Scripting in highcharts\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 8.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "GHSA-GR4J-R575-G665"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-54f1f39b9f4d51b9",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Cross-Site Scripting in highcharts",
+              "severity": "HIGH",
+              "score": 8.72,
+              "file": "node_modules/highcharts",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "GHSA-GR4J-R575-G665"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=cve blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 8.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n  - highcharts / GHSA-GR4J-R575-G665 | Cross-Site Scripting in highcharts\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 6.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 6.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "GHSA-GR4J-R575-G665"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-54f1f39b9f4d51b9",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Cross-Site Scripting in highcharts",
+              "severity": "HIGH",
+              "score": 6.86,
+              "file": "node_modules/highcharts",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "GHSA-GR4J-R575-G665"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.03,
+      "output": "policy=risk blocking_findings=4 distinct_issues=4 decision=BLOCK\n  - highcharts / CVE-2018-20801 | Regular Expression Denial of Service in highcharts\n  - highcharts / CVE-2021-29489 | Options structure open to Cross-site Scripting if passed unfiltered\n  - highcharts / CVE-2026-118251 | highcharts: Highcharts: Cross-site scripting via unvalidated credits l\n  - highcharts / GHSA-GR4J-R575-G665 | Cross-Site Scripting in highcharts\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2018-20801"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-f25a6169f990ce49",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Regular Expression Denial of Service in highcharts",
+              "severity": "HIGH",
+              "score": 8.23,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-185",
+                "CWE-1333"
+              ],
+              "ids": [
+                "CVE-2018-20801",
+                "GHSA-XMC8-CJFR-PHX3"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2021-29489"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-69c3bc1962b8d08f",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+              "severity": "HIGH",
+              "score": 8.31,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2021-29489",
+                "GHSA-8J65-4PCQ-XQ95"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "CVE-2026-118251"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-fac0db74fed8d01a",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "highcharts: Highcharts: Cross-site scripting via unvalidated credits link",
+              "severity": "HIGH",
+              "score": 7.06,
+              "file": "Node.js",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "CVE-2026-118251",
+                "GHSA-5793-X2Q3-C3Q7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "highcharts",
+            "GHSA-GR4J-R575-G665"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-54f1f39b9f4d51b9",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Cross-Site Scripting in highcharts",
+              "severity": "HIGH",
+              "score": 8.72,
+              "file": "node_modules/highcharts",
+              "line": null,
+              "package": "highcharts",
+              "cwe": [
+                "CWE-79"
+              ],
+              "ids": [
+                "GHSA-GR4J-R575-G665"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 19.2,
+    "tests": 0.8,
+    "build": 7.0,
+    "trivy": 1.5,
+    "npm-audit": 0.3,
+    "semgrep": 2.8,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 3.5,
+    "score": 0.2,
+    "gate": 0.2
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-69c3bc1962b8d08f",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Options structure open to Cross-site Scripting if passed unfiltered",
+      "severity": "HIGH",
+      "score": 8.31,
+      "file": "Node.js",
+      "line": null,
+      "package": "highcharts",
+      "cwe": [
+        "CWE-79"
+      ],
+      "ids": [
+        "CVE-2021-29489",
+        "GHSA-8J65-4PCQ-XQ95"
+      ]
+    },
+    {
+      "finding_id": "TRV-f25a6169f990ce49",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Regular Expression Denial of Service in highcharts",
+      "severity": "HIGH",
+      "score": 8.23,
+      "file": "Node.js",
+      "line": null,
+      "package": "highcharts",
+      "cwe": [
+        "CWE-185",
+        "CWE-1333"
+      ],
+      "ids": [
+        "CVE-2018-20801",
+        "GHSA-XMC8-CJFR-PHX3"
+      ]
+    },
+    {
+      "finding_id": "NPM-54f1f39b9f4d51b9",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Cross-Site Scripting in highcharts",
+      "severity": "HIGH",
+      "score": 8.72,
+      "file": "node_modules/highcharts",
+      "line": null,
+      "package": "highcharts",
+      "cwe": [
+        "CWE-79"
+      ],
+      "ids": [
+        "GHSA-GR4J-R575-G665"
+      ]
+    },
+    {
+      "finding_id": "TRV-fac0db74fed8d01a",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "highcharts: Highcharts: Cross-site scripting via unvalidated credits link",
+      "severity": "HIGH",
+      "score": 7.06,
+      "file": "Node.js",
+      "line": null,
+      "package": "highcharts",
+      "cwe": [
+        "CWE-79"
+      ],
+      "ids": [
+        "CVE-2026-118251",
+        "GHSA-5793-X2Q3-C3Q7"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

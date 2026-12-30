@@ -1,0 +1,1228 @@
+{
+  "case": "G19",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=8 distinct_issues=8 review_findings=0 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - convict / CVE-2026-33863 | Convict has prototype pollution via load(), loadFile(), and schema ini\n  - convict / CVE-2026-33864 | Convict has Prototype Pollution via startsWith() function\n  - finding / NPM-7421c8ec9b53f62c | Transitive dependency vulnerability in nomnom via underscore\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n  - underscore / CVE-2026-27601 | Underscore.js: Underscore.js: Denial of Service via recursive data str\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33863"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-d74990efc31748ab",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has prototype pollution via load(), loadFile(), and schema initialization",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33863",
+                "GHSA-HF2R-9GF9-RWCH"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33864"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6082945c9c81fec8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has Prototype Pollution via startsWith() function",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33864",
+                "GHSA-44FC-8FM5-Q62H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-7421c8ec9b53f62c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-7421c8ec9b53f62c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in nomnom via underscore",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "node_modules/nomnom",
+              "line": null,
+              "package": "nomnom",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-NOMNOM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2026-27601"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-37640504951ac3f2",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Underscore.js: Underscore.js: Denial of Service via recursive data structures in flatten and isEqual functions",
+              "severity": "HIGH",
+              "score": 7.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-770",
+                "CWE-674"
+              ],
+              "ids": [
+                "CVE-2026-27601",
+                "GHSA-QPX9-HPMF-5GMW"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=8 distinct_issues=8 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - convict / CVE-2026-33863 | Convict has prototype pollution via load(), loadFile(), and schema ini\n  - convict / CVE-2026-33864 | Convict has Prototype Pollution via startsWith() function\n  - finding / NPM-7421c8ec9b53f62c | Transitive dependency vulnerability in nomnom via underscore\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n  - underscore / CVE-2026-27601 | Underscore.js: Underscore.js: Denial of Service via recursive data str\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33863"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-d74990efc31748ab",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has prototype pollution via load(), loadFile(), and schema initialization",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33863",
+                "GHSA-HF2R-9GF9-RWCH"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33864"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6082945c9c81fec8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has Prototype Pollution via startsWith() function",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33864",
+                "GHSA-44FC-8FM5-Q62H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-7421c8ec9b53f62c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-7421c8ec9b53f62c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in nomnom via underscore",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "node_modules/nomnom",
+              "line": null,
+              "package": "nomnom",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-NOMNOM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2026-27601"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-37640504951ac3f2",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Underscore.js: Underscore.js: Denial of Service via recursive data structures in flatten and isEqual functions",
+              "severity": "HIGH",
+              "score": 7.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-770",
+                "CWE-674"
+              ],
+              "ids": [
+                "CVE-2026-27601",
+                "GHSA-QPX9-HPMF-5GMW"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=4 distinct_issues=4 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=4 distinct_issues=4 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=7 distinct_issues=7 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - convict / CVE-2026-33863 | Convict has prototype pollution via load(), loadFile(), and schema ini\n  - convict / CVE-2026-33864 | Convict has Prototype Pollution via startsWith() function\n  - finding / NPM-7421c8ec9b53f62c | Transitive dependency vulnerability in nomnom via underscore\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 8.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 8.29,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 6.61,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33863"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-d74990efc31748ab",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has prototype pollution via load(), loadFile(), and schema initialization",
+              "severity": "CRITICAL",
+              "score": 6.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33863",
+                "GHSA-HF2R-9GF9-RWCH"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33864"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6082945c9c81fec8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has Prototype Pollution via startsWith() function",
+              "severity": "CRITICAL",
+              "score": 6.72,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33864",
+                "GHSA-44FC-8FM5-Q62H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-7421c8ec9b53f62c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-7421c8ec9b53f62c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in nomnom via underscore",
+              "severity": "CRITICAL",
+              "score": 6.61,
+              "file": "node_modules/nomnom",
+              "line": null,
+              "package": "nomnom",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-NOMNOM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 8.33,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=8 distinct_issues=8 decision=BLOCK\n  - convict / CVE-2022-21190 | convict: A Prototype Pollution Vulnerbility in convict\n  - convict / CVE-2022-22143 | convict: Prototype Pollution in convict\n  - convict / CVE-2023-0163 | convict vulnerable to Prototype Pollution\n  - convict / CVE-2026-33863 | Convict has prototype pollution via load(), loadFile(), and schema ini\n  - convict / CVE-2026-33864 | Convict has Prototype Pollution via startsWith() function\n  - finding / NPM-7421c8ec9b53f62c | Transitive dependency vulnerability in nomnom via underscore\n  - underscore / CVE-2021-23358 | nodejs-underscore: Arbitrary code execution via the template function\n  - underscore / CVE-2026-27601 | Underscore.js: Underscore.js: Denial of Service via recursive data str\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-21190"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-4545d55acfef3a29",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: A Prototype Pollution Vulnerbility in convict",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-21190",
+                "GHSA-JJF5-WX3J-3FV7"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2022-22143"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-af1e4de6cdaa6329",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict: Prototype Pollution in convict",
+              "severity": "HIGH",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2022-22143",
+                "GHSA-X2W5-725J-GF2G"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2023-0163"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-248f34fbcfe47d35",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "convict vulnerable to Prototype Pollution",
+              "severity": "HIGH",
+              "score": 8.7,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2023-0163",
+                "GHSA-4JRM-C32X-W4JF"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33863"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-d74990efc31748ab",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has prototype pollution via load(), loadFile(), and schema initialization",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33863",
+                "GHSA-HF2R-9GF9-RWCH"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "convict",
+            "CVE-2026-33864"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-6082945c9c81fec8",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Convict has Prototype Pollution via startsWith() function",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "Node.js",
+              "line": null,
+              "package": "convict",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "ids": [
+                "CVE-2026-33864",
+                "GHSA-44FC-8FM5-Q62H"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "NPM-7421c8ec9b53f62c"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-7421c8ec9b53f62c",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Transitive dependency vulnerability in nomnom via underscore",
+              "severity": "CRITICAL",
+              "score": 8.46,
+              "file": "node_modules/nomnom",
+              "line": null,
+              "package": "nomnom",
+              "cwe": [],
+              "ids": [
+                "NPM-TRANSITIVE-NOMNOM"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2021-23358"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-1e3e8005d7b1c3ad",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "nodejs-underscore: Arbitrary code execution via the template function",
+              "severity": "CRITICAL",
+              "score": 9.99,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "CVE-2021-23358",
+                "GHSA-CF4H-3JHX-XVHQ"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "underscore",
+            "CVE-2026-27601"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-37640504951ac3f2",
+              "scanner": "trivy",
+              "type": "vulnerability",
+              "title": "Underscore.js: Underscore.js: Denial of Service via recursive data structures in flatten and isEqual functions",
+              "severity": "HIGH",
+              "score": 7.3,
+              "file": "Node.js",
+              "line": null,
+              "package": "underscore",
+              "cwe": [
+                "CWE-770",
+                "CWE-674"
+              ],
+              "ids": [
+                "CVE-2026-27601",
+                "GHSA-QPX9-HPMF-5GMW"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 19.2,
+    "tests": 1.0,
+    "build": 4.6,
+    "trivy": 18.9,
+    "npm-audit": 0.5,
+    "semgrep": 2.9,
+    "trufflehog": 1.8,
+    "normalize": 0.1,
+    "save_image": 3.5,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "TRV-af1e4de6cdaa6329",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "convict: Prototype Pollution in convict",
+      "severity": "HIGH",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "convict",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2022-22143",
+        "GHSA-X2W5-725J-GF2G"
+      ]
+    },
+    {
+      "finding_id": "TRV-4545d55acfef3a29",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "convict: A Prototype Pollution Vulnerbility in convict",
+      "severity": "CRITICAL",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "convict",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2022-21190",
+        "GHSA-JJF5-WX3J-3FV7"
+      ]
+    },
+    {
+      "finding_id": "TRV-248f34fbcfe47d35",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "convict vulnerable to Prototype Pollution",
+      "severity": "HIGH",
+      "score": 8.7,
+      "file": "Node.js",
+      "line": null,
+      "package": "convict",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2023-0163",
+        "GHSA-4JRM-C32X-W4JF"
+      ]
+    },
+    {
+      "finding_id": "TRV-6082945c9c81fec8",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Convict has Prototype Pollution via startsWith() function",
+      "severity": "CRITICAL",
+      "score": 8.46,
+      "file": "Node.js",
+      "line": null,
+      "package": "convict",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2026-33864",
+        "GHSA-44FC-8FM5-Q62H"
+      ]
+    },
+    {
+      "finding_id": "TRV-d74990efc31748ab",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Convict has prototype pollution via load(), loadFile(), and schema initialization",
+      "severity": "CRITICAL",
+      "score": 8.46,
+      "file": "Node.js",
+      "line": null,
+      "package": "convict",
+      "cwe": [
+        "CWE-1321"
+      ],
+      "ids": [
+        "CVE-2026-33863",
+        "GHSA-HF2R-9GF9-RWCH"
+      ]
+    },
+    {
+      "finding_id": "NPM-7421c8ec9b53f62c",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Transitive dependency vulnerability in nomnom via underscore",
+      "severity": "CRITICAL",
+      "score": 8.46,
+      "file": "node_modules/nomnom",
+      "line": null,
+      "package": "nomnom",
+      "cwe": [],
+      "ids": [
+        "NPM-TRANSITIVE-NOMNOM"
+      ]
+    },
+    {
+      "finding_id": "TRV-1e3e8005d7b1c3ad",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "nodejs-underscore: Arbitrary code execution via the template function",
+      "severity": "CRITICAL",
+      "score": 9.99,
+      "file": "Node.js",
+      "line": null,
+      "package": "underscore",
+      "cwe": [
+        "CWE-94"
+      ],
+      "ids": [
+        "CVE-2021-23358",
+        "GHSA-CF4H-3JHX-XVHQ"
+      ]
+    },
+    {
+      "finding_id": "TRV-37640504951ac3f2",
+      "scanner": "trivy",
+      "type": "vulnerability",
+      "title": "Underscore.js: Underscore.js: Denial of Service via recursive data structures in flatten and isEqual functions",
+      "severity": "HIGH",
+      "score": 7.3,
+      "file": "Node.js",
+      "line": null,
+      "package": "underscore",
+      "cwe": [
+        "CWE-770",
+        "CWE-674"
+      ],
+      "ids": [
+        "CVE-2026-27601",
+        "GHSA-QPX9-HPMF-5GMW"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

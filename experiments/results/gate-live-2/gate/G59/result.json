@@ -1,0 +1,222 @@
+{
+  "case": "G59",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=combined blocking_findings=1 distinct_issues=1 review_findings=0 decision=BLOCK\n  - node-os-utils / GHSA-J9F8-8H89-J69X | Remote Code Execution in node-os-utils\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "node-os-utils",
+            "GHSA-J9F8-8H89-J69X"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-87c6916c6ff11a1f",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Remote Code Execution in node-os-utils",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "node_modules/node-os-utils",
+              "line": null,
+              "package": "node-os-utils",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "GHSA-J9F8-8H89-J69X"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=label blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-os-utils / GHSA-J9F8-8H89-J69X | Remote Code Execution in node-os-utils\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "node-os-utils",
+            "GHSA-J9F8-8H89-J69X"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-87c6916c6ff11a1f",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Remote Code Execution in node-os-utils",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "node_modules/node-os-utils",
+              "line": null,
+              "package": "node-os-utils",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "GHSA-J9F8-8H89-J69X"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-os-utils / GHSA-J9F8-8H89-J69X | Remote Code Execution in node-os-utils\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "node-os-utils",
+            "GHSA-J9F8-8H89-J69X"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-87c6916c6ff11a1f",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Remote Code Execution in node-os-utils",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "node_modules/node-os-utils",
+              "line": null,
+              "package": "node-os-utils",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "GHSA-J9F8-8H89-J69X"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-os-utils / GHSA-J9F8-8H89-J69X | Remote Code Execution in node-os-utils\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "node-os-utils",
+            "GHSA-J9F8-8H89-J69X"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-87c6916c6ff11a1f",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Remote Code Execution in node-os-utils",
+              "severity": "HIGH",
+              "score": 6.54,
+              "file": "node_modules/node-os-utils",
+              "line": null,
+              "package": "node-os-utils",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "GHSA-J9F8-8H89-J69X"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.04,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - node-os-utils / GHSA-J9F8-8H89-J69X | Remote Code Execution in node-os-utils\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "node-os-utils",
+            "GHSA-J9F8-8H89-J69X"
+          ],
+          "findings": [
+            {
+              "finding_id": "NPM-87c6916c6ff11a1f",
+              "scanner": "npm-audit",
+              "type": "dependency",
+              "title": "Remote Code Execution in node-os-utils",
+              "severity": "HIGH",
+              "score": 8.62,
+              "file": "node_modules/node-os-utils",
+              "line": null,
+              "package": "node-os-utils",
+              "cwe": [
+                "CWE-94"
+              ],
+              "ids": [
+                "GHSA-J9F8-8H89-J69X"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 29.9,
+    "tests": 1.0,
+    "build": 6.4,
+    "trivy": 3.3,
+    "npm-audit": 0.4,
+    "semgrep": 3.5,
+    "trufflehog": 1.9,
+    "normalize": 0.1,
+    "save_image": 4.5,
+    "score": 0.2,
+    "gate": 0.24
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "NPM-87c6916c6ff11a1f",
+      "scanner": "npm-audit",
+      "type": "dependency",
+      "title": "Remote Code Execution in node-os-utils",
+      "severity": "HIGH",
+      "score": 8.62,
+      "file": "node_modules/node-os-utils",
+      "line": null,
+      "package": "node-os-utils",
+      "cwe": [
+        "CWE-94"
+      ],
+      "ids": [
+        "GHSA-J9F8-8H89-J69X"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}

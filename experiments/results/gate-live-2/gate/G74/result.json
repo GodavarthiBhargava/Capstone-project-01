@@ -1,0 +1,355 @@
+{
+  "case": "G74",
+  "status": "scored",
+  "runs": {
+    "combined-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=combined blocking_findings=3 distinct_issues=3 review_findings=0 decision=BLOCK\n  - finding / SEM-f2ef658ab39fa03a | Detected Slack Webhook\n  - finding / TRF-42bc508b5ed49ed6 | Exposed SlackWebhook Secret\n  - finding / TRV-bb4f94bb3a2c988d | Slack Webhook\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-f2ef658ab39fa03a"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f2ef658ab39fa03a",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Slack Webhook",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-SLACK-WEBHOOK.DETECTED-SLACK-WEBHOOK"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-42bc508b5ed49ed6"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42bc508b5ed49ed6",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed SlackWebhook Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-SLACKWEBHOOK"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-bb4f94bb3a2c988d"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bb4f94bb3a2c988d",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "Slack Webhook",
+              "severity": "MEDIUM",
+              "score": 7.05,
+              "file": "app/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "SLACK-WEB-HOOK"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "label-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=label blocking_findings=2 distinct_issues=2 decision=BLOCK\n  - finding / SEM-f2ef658ab39fa03a | Detected Slack Webhook\n  - finding / TRF-42bc508b5ed49ed6 | Exposed SlackWebhook Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-f2ef658ab39fa03a"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f2ef658ab39fa03a",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Slack Webhook",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-SLACK-WEBHOOK.DETECTED-SLACK-WEBHOOK"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-42bc508b5ed49ed6"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42bc508b5ed49ed6",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed SlackWebhook Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-SLACKWEBHOOK"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "cvss-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cvss blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "cve-v2": {
+      "exit_code": 0,
+      "decision": "ADMIT",
+      "seconds": 0.04,
+      "output": "policy=cve blocking_findings=0 distinct_issues=0 decision=ADMIT\n",
+      "new_blocking_issues": [],
+      "review_items": []
+    },
+    "risk-v1": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=1 distinct_issues=1 decision=BLOCK\n  - finding / TRF-42bc508b5ed49ed6 | Exposed SlackWebhook Secret\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "TRF-42bc508b5ed49ed6"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42bc508b5ed49ed6",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed SlackWebhook Secret",
+              "severity": "HIGH",
+              "score": 6.27,
+              "file": "src/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-SLACKWEBHOOK"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    },
+    "risk-v2": {
+      "exit_code": 1,
+      "decision": "BLOCK",
+      "seconds": 0.05,
+      "output": "policy=risk blocking_findings=3 distinct_issues=3 decision=BLOCK\n  - finding / SEM-f2ef658ab39fa03a | Detected Slack Webhook\n  - finding / TRF-42bc508b5ed49ed6 | Exposed SlackWebhook Secret\n  - finding / TRV-bb4f94bb3a2c988d | Slack Webhook\n",
+      "new_blocking_issues": [
+        {
+          "issue": [
+            "finding",
+            "SEM-f2ef658ab39fa03a"
+          ],
+          "findings": [
+            {
+              "finding_id": "SEM-f2ef658ab39fa03a",
+              "scanner": "semgrep",
+              "type": "code",
+              "title": "Detected Slack Webhook",
+              "severity": "HIGH",
+              "score": 8.08,
+              "file": "config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "GENERIC.SECRETS.SECURITY.DETECTED-SLACK-WEBHOOK.DETECTED-SLACK-WEBHOOK"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRF-42bc508b5ed49ed6"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRF-42bc508b5ed49ed6",
+              "scanner": "trufflehog",
+              "type": "secret",
+              "title": "Exposed SlackWebhook Secret",
+              "severity": "HIGH",
+              "score": 8.16,
+              "file": "src/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "DETECTOR-SLACKWEBHOOK"
+              ]
+            }
+          ]
+        },
+        {
+          "issue": [
+            "finding",
+            "TRV-bb4f94bb3a2c988d"
+          ],
+          "findings": [
+            {
+              "finding_id": "TRV-bb4f94bb3a2c988d",
+              "scanner": "trivy",
+              "type": "secret",
+              "title": "Slack Webhook",
+              "severity": "MEDIUM",
+              "score": 7.05,
+              "file": "app/config/alerts.yaml",
+              "line": 3,
+              "package": null,
+              "cwe": [
+                "CWE-798: Use of Hard-coded Credentials"
+              ],
+              "ids": [
+                "SLACK-WEB-HOOK"
+              ]
+            }
+          ]
+        }
+      ],
+      "review_items": []
+    }
+  },
+  "stages": {
+    "prepare": 0.0,
+    "tool_images": 34.2,
+    "tests": 1.1,
+    "build": 7.3,
+    "trivy": 3.5,
+    "npm-audit": 0.4,
+    "semgrep": 3.8,
+    "trufflehog": 2.4,
+    "normalize": 0.1,
+    "save_image": 5.4,
+    "score": 0.2,
+    "gate": 0.28
+  },
+  "failure": null,
+  "new_findings": [
+    {
+      "finding_id": "SEM-f2ef658ab39fa03a",
+      "scanner": "semgrep",
+      "type": "code",
+      "title": "Detected Slack Webhook",
+      "severity": "HIGH",
+      "score": 8.08,
+      "file": "config/alerts.yaml",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "GENERIC.SECRETS.SECURITY.DETECTED-SLACK-WEBHOOK.DETECTED-SLACK-WEBHOOK"
+      ]
+    },
+    {
+      "finding_id": "TRV-bb4f94bb3a2c988d",
+      "scanner": "trivy",
+      "type": "secret",
+      "title": "Slack Webhook",
+      "severity": "MEDIUM",
+      "score": 7.05,
+      "file": "app/config/alerts.yaml",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "SLACK-WEB-HOOK"
+      ]
+    },
+    {
+      "finding_id": "TRF-42bc508b5ed49ed6",
+      "scanner": "trufflehog",
+      "type": "secret",
+      "title": "Exposed SlackWebhook Secret",
+      "severity": "HIGH",
+      "score": 8.16,
+      "file": "src/config/alerts.yaml",
+      "line": 3,
+      "package": null,
+      "cwe": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "ids": [
+        "DETECTOR-SLACKWEBHOOK"
+      ]
+    }
+  ],
+  "deploy": {
+    "attempted": false,
+    "reason": "main policy: BLOCK"
+  }
+}
