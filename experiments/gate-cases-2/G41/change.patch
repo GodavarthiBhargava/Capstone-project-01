@@ -1,0 +1,162 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..296f6f1 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,12 +8,28 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
+-        "express": "5.3.0"
++        "express": "5.3.0",
++        "mdast-util-compact": "5.0.0"
+       },
+       "engines": {
+         "node": ">=24"
+       }
+     },
++    "node_modules/@types/mdast": {
++      "version": "4.0.4",
++      "resolved": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
++      "integrity": "sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "*"
++      }
++    },
++    "node_modules/@types/unist": {
++      "version": "3.0.3",
++      "resolved": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
++      "integrity": "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==",
++      "license": "MIT"
++    },
+     "node_modules/accepts": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz",
+@@ -177,6 +193,28 @@
+         "node": ">= 0.8"
+       }
+     },
++    "node_modules/dequal": {
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz",
++      "integrity": "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=6"
++      }
++    },
++    "node_modules/devlop": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/devlop/-/devlop-1.1.0.tgz",
++      "integrity": "sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==",
++      "license": "MIT",
++      "dependencies": {
++        "dequal": "^2.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
+     "node_modules/dunder-proto": {
+       "version": "1.0.1",
+       "resolved": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+@@ -497,6 +535,21 @@
+         "node": ">= 0.4"
+       }
+     },
++    "node_modules/mdast-util-compact": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-compact/-/mdast-util-compact-5.0.0.tgz",
++      "integrity": "sha512-Ss1dkGVDFPNaGR4nN1ohe1I1FWZjb8QBsDSh0YmmlF+/SfU4JaMWcNRDl63fmw0x06FXLpNxu9DiWdkORWziZw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "unist-util-visit": "^5.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/media-typer": {
+       "version": "1.1.1",
+       "resolved": "https://registry.npmjs.org/media-typer/-/media-typer-1.1.1.tgz",
+@@ -871,6 +924,48 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/unist-util-is": {
++      "version": "6.0.1",
++      "resolved": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz",
++      "integrity": "sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-visit": {
++      "version": "5.2.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz",
++      "integrity": "sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0",
++        "unist-util-visit-parents": "^6.1.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-visit-parents": {
++      "version": "6.1.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz",
++      "integrity": "sha512-vKXxz6O38sKDj1mtx/k2cWvkkFBuYGx6uGrlzBkVeWCRF/F8sdI0j3Wbkz/5rVNRRuVc8UrgRdbCxNhmYXgP3w==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/unpipe": {
+       "version": "1.0.0",
+       "resolved": "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..149d417 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
+-    "express": "5.3.0"
++    "express": "5.3.0",
++    "mdast-util-compact": "5.0.0"
+   }
+ }
+diff --git a/src/routes/markdown-tree.js b/src/routes/markdown-tree.js
+new file mode 100644
+index 0000000..8294005
+--- /dev/null
++++ b/src/routes/markdown-tree.js
+@@ -0,0 +1,9 @@
++module.exports = (app) => {
++  app.get('/markdown-tree', async (req, res) => {
++    const { compact } = await import('mdast-util-compact');
++    const tree = { type: 'root', children: [{ type: 'paragraph', children: [
++      { type: 'text', value: 'a' }, { type: 'text', value: 'b' }] }] };
++    compact(tree);
++    res.send(tree.children[0].children[0].value);
++  });
++};

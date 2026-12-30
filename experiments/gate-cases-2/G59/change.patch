@@ -1,0 +1,53 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..d29797b 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,7 +8,8 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
+-        "express": "5.3.0"
++        "express": "5.3.0",
++        "node-os-utils": "1.0.0"
+       },
+       "engines": {
+         "node": ">=24"
+@@ -569,6 +570,12 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/node-os-utils": {
++      "version": "1.0.0",
++      "resolved": "https://registry.npmjs.org/node-os-utils/-/node-os-utils-1.0.0.tgz",
++      "integrity": "sha512-SRKxTDKuL5HIqxNPJmMhfzOXNChiUGmvz8XsoJpt3YGYqsruIwVsMuFO6Idjo9JgrYgSCDkOW4+3Ee84OzOf8g==",
++      "license": "MIT"
++    },
+     "node_modules/object-inspect": {
+       "version": "1.14.0",
+       "resolved": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.14.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..7300c08 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
+-    "express": "5.3.0"
++    "express": "5.3.0",
++    "node-os-utils": "1.0.0"
+   }
+ }
+diff --git a/src/routes/system.js b/src/routes/system.js
+new file mode 100644
+index 0000000..5247495
+--- /dev/null
++++ b/src/routes/system.js
+@@ -0,0 +1,7 @@
++const os = require('node-os-utils');
++
++module.exports = (app) => {
++  app.get('/system', (req, res) => {
++    res.json({ ready: os.cpu.count() > 0 });
++  });
++};

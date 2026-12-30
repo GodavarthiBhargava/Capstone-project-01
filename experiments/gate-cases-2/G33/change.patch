@@ -1,0 +1,58 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..bdb0617 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,7 +8,8 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
+-        "express": "5.3.0"
++        "express": "5.3.0",
++        "make-synchronized": "0.8.0"
+       },
+       "engines": {
+         "node": ">=24"
+@@ -488,6 +489,15 @@
+       "integrity": "sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==",
+       "license": "MIT"
+     },
++    "node_modules/make-synchronized": {
++      "version": "0.8.0",
++      "resolved": "https://registry.npmjs.org/make-synchronized/-/make-synchronized-0.8.0.tgz",
++      "integrity": "sha512-DZu4lwc0ffoFz581BSQa/BJl+1ZqIkoRQ+VejMlH0VrP4E86StAODnZujZ4sepumQj8rcP7wUnUBGM8Gu+zKUA==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/fisker/make-synchronized?sponsor=1"
++      }
++    },
+     "node_modules/math-intrinsics": {
+       "version": "1.1.0",
+       "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..a72207c 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
+-    "express": "5.3.0"
++    "express": "5.3.0",
++    "make-synchronized": "0.8.0"
+   }
+ }
+diff --git a/src/routes/manifest.js b/src/routes/manifest.js
+new file mode 100644
+index 0000000..d3a16ae
+--- /dev/null
++++ b/src/routes/manifest.js
+@@ -0,0 +1,9 @@
++const { makeInlineFunctionSynchronized } = require('make-synchronized');
++
++const double = makeInlineFunctionSynchronized((n) => n * 2);
++
++module.exports = (app) => {
++  app.get('/manifest', (req, res) => {
++    res.json({ total: double(21) });
++  });
++};

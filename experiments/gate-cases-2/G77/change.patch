@@ -1,0 +1,68 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..bb0e253 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,12 +8,25 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
++        "@azure/abort-controller": "2.2.0",
+         "express": "5.3.0"
+       },
+       "engines": {
+         "node": ">=24"
+       }
+     },
++    "node_modules/@azure/abort-controller": {
++      "version": "2.2.0",
++      "resolved": "https://registry.npmjs.org/@azure/abort-controller/-/abort-controller-2.2.0.tgz",
++      "integrity": "sha512-fNAjWnA/nZ2jz31kxR/AqRaUT8ewHBw/WuBIosK0moMy1C9e5ValbDfFdIxJzVOOYaYkV/b2F1S4H/aHiqfVQg==",
++      "license": "MIT",
++      "dependencies": {
++        "tslib": "^2.6.2"
++      },
++      "engines": {
++        "node": ">=22.0.0"
++      }
++    },
+     "node_modules/accepts": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz",
+@@ -853,6 +866,12 @@
+         "node": ">=0.6"
+       }
+     },
++    "node_modules/tslib": {
++      "version": "2.9.1",
++      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
++      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
++      "license": "0BSD"
++    },
+     "node_modules/type-is": {
+       "version": "2.1.0",
+       "resolved": "https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..795ae85 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
++    "@azure/abort-controller": "2.2.0",
+     "express": "5.3.0"
+   }
+ }
+diff --git a/src/routes/cancellation.js b/src/routes/cancellation.js
+new file mode 100644
+index 0000000..df7cc52
+--- /dev/null
++++ b/src/routes/cancellation.js
+@@ -0,0 +1,7 @@
++const { AbortError } = require('@azure/abort-controller');
++
++module.exports = (app) => {
++  app.get('/cancellation', (req, res) => {
++    res.json({ name: new AbortError('stopped').name });
++  });
++};

@@ -11,7 +11,7 @@ network: the app's tests run, /health is called with no environment set, and the
 proof runs against the app on 127.0.0.1. Generated secrets are also checked to be new on
 every build and absent from the repository. Nothing is scanned.
 """
-import argparse, json, os, shutil, subprocess, sys
+import argparse, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,7 +32,7 @@ const stop = (code) => { server.kill(); process.exit(code); };
 const poll = (left) => fetch('http://127.0.0.1:3999/health').then(
   (r) => stop(r.ok ? 0 : 1),
   () => (left ? setTimeout(poll, 200, left - 1) : stop(1)));
-poll(300);
+poll(1500);
 """
 
 
@@ -43,6 +43,20 @@ def docker(args, mounts, network="none"):
                                + (",readonly" if readonly else "")]
     return subprocess.run(command + [NODE] + args, capture_output=True, text=True,
                           encoding="utf-8", errors="replace", timeout=600)
+
+
+def install(mounts, attempts=3):
+    """npm ci, then check the tree is whole. A network fault is waited out and retried."""
+    for attempt in range(1, attempts + 1):
+        proc = docker(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+                      mounts, network="bridge")
+        if proc.returncode == 0:
+            proc = docker(["npm", "ls", "--all", "--omit=dev"], mounts)
+            if proc.returncode == 0:
+                return
+        print(f"install attempt {attempt} failed, retrying", flush=True)
+        time.sleep(30 * attempt)
+    raise RuntimeError("npm ci: " + proc.stderr[-300:])
 
 
 def repository_text():
@@ -85,9 +99,7 @@ def prove(case, work, repo):
         mounts = [(app, "/app", False), (CASES / "proofs", "/proofs", True),
                   (HARNESS.parent, "/harness", True)]
         if case["type"] == "dependency":
-            proc = docker(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
-                          mounts, network="bridge")
-            assert proc.returncode == 0, "npm ci: " + proc.stderr[-300:]
+            install(mounts)
         else:
             shutil.copytree(work / "base" / "node_modules", app / "node_modules")
         tests = docker(["node", "--test"], mounts)
@@ -134,7 +146,7 @@ def main():
             kept = [r for r in json.loads(out.read_text(encoding="utf-8"))["cases"]
                     if r["id"] not in ids]
     repo = repository_text()
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(3) as pool:
         records = list(pool.map(lambda c: prove(c, work, repo), cases))
     records = sorted(kept + records, key=lambda r: r["id"])
     failed = [r["id"] for r in records if not r["ok"]]

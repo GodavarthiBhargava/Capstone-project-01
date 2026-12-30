@@ -1,0 +1,50 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..420e993 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,6 +8,7 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
++        "crypto-js": "3.1.4",
+         "express": "5.3.0"
+       },
+       "engines": {
+@@ -151,6 +152,12 @@
+         "node": ">=6.6.0"
+       }
+     },
++    "node_modules/crypto-js": {
++      "version": "3.1.4",
++      "resolved": "https://registry.npmjs.org/crypto-js/-/crypto-js-3.1.4.tgz",
++      "integrity": "sha512-IcCHDxrYPdd7aG7tavEPoVww4WU0rQ2CPuzgbOLW/9Gkwbz7k65D2rkGyaD+xvK0AWkPSQCFQy5i1jBqLn0pUw==",
++      "deprecated": "Active development of CryptoJS has been discontinued. This library is no longer maintained."
++    },
+     "node_modules/debug": {
+       "version": "4.4.3",
+       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..d36aa01 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
++    "crypto-js": "3.1.4",
+     "express": "5.3.0"
+   }
+ }
+diff --git a/src/routes/checksums.js b/src/routes/checksums.js
+new file mode 100644
+index 0000000..e135be2
+--- /dev/null
++++ b/src/routes/checksums.js
+@@ -0,0 +1,7 @@
++const CryptoJS = require('crypto-js');
++
++module.exports = (app) => {
++  app.get('/checksum', (req, res) => {
++    res.send(CryptoJS.SHA256('gate-app').toString());
++  });
++};

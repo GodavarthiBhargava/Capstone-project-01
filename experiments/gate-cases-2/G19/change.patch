@@ -1,0 +1,205 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..8c9e7d3 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,6 +8,7 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
++        "convict": "0.0.4",
+         "express": "5.3.0"
+       },
+       "engines": {
+@@ -27,6 +28,15 @@
+         "node": ">= 0.6"
+       }
+     },
++    "node_modules/ansi-styles": {
++      "version": "1.0.0",
++      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-1.0.0.tgz",
++      "integrity": "sha512-3iF4FIKdxaVYT3JqQuY3Wat/T2t7TRbbQ94Fu50ZUCbLy4TFbTzr90NOHQodQkNqmeEGCw8WbeP78WNi6SKYUA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.8.0"
++      }
++    },
+     "node_modules/async-function": {
+       "version": "1.0.0",
+       "resolved": "https://registry.npmjs.org/async-function/-/async-function-1.0.0.tgz",
+@@ -107,6 +117,28 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/chalk": {
++      "version": "0.4.0",
++      "resolved": "https://registry.npmjs.org/chalk/-/chalk-0.4.0.tgz",
++      "integrity": "sha512-sQfYDlfv2DGVtjdoQqxS0cEZDroyG8h6TamA6rvxwlrU5BaSLDx9xhatBYl2pxZ7gmpNaPFVwBtdGdu5rQ+tYQ==",
++      "license": "MIT",
++      "dependencies": {
++        "ansi-styles": "~1.0.0",
++        "has-color": "~0.1.0",
++        "strip-ansi": "~0.1.0"
++      },
++      "engines": {
++        "node": ">=0.8.0"
++      }
++    },
++    "node_modules/cjson": {
++      "version": "0.0.6",
++      "resolved": "https://registry.npmjs.org/cjson/-/cjson-0.0.6.tgz",
++      "integrity": "sha512-3qYOpMkIJQiZUiUWSCKPsVUE/79hvDa7TA+E/PrRpCbrz0AedFRbP0eo+IwqmXB2wiSSxX0zTOrAjomlcisdqQ==",
++      "engines": {
++        "node": ">= 0.3.0"
++      }
++    },
+     "node_modules/content-disposition": {
+       "version": "2.0.1",
+       "resolved": "https://registry.npmjs.org/content-disposition/-/content-disposition-2.0.1.tgz",
+@@ -133,6 +165,19 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/convict": {
++      "version": "0.0.4",
++      "resolved": "https://registry.npmjs.org/convict/-/convict-0.0.4.tgz",
++      "integrity": "sha512-a/FEAKcD5QZc9DDQ5Oszubx1okNsZdohuOl7qPMGjT68oBHD9CTZmOMTQnw37aMfwIXODoExLezGJTj2yUsMUg==",
++      "dependencies": {
++        "cjson": "0.0.6",
++        "JSV": "3.5.0",
++        "orderly": "1.0.1"
++      },
++      "engines": {
++        "node": ">=0.4.7"
++      }
++    },
+     "node_modules/cookie": {
+       "version": "0.7.2",
+       "resolved": "https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz",
+@@ -407,6 +452,15 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/has-color": {
++      "version": "0.1.7",
++      "resolved": "https://registry.npmjs.org/has-color/-/has-color-0.1.7.tgz",
++      "integrity": "sha512-kaNz5OTAYYmt646Hkqw50/qyxP2vFnTVu5AQ1Zmk22Kk5+4Qx6BpO8+u7IKsML5fOsFk0ZT0AcCJNYwcvaLBvw==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
+     "node_modules/has-symbols": {
+       "version": "1.1.0",
+       "resolved": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+@@ -488,6 +542,14 @@
+       "integrity": "sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==",
+       "license": "MIT"
+     },
++    "node_modules/JSV": {
++      "version": "3.5.0",
++      "resolved": "https://registry.npmjs.org/JSV/-/JSV-3.5.0.tgz",
++      "integrity": "sha512-Pf3yCqcNQ2B+VaTA0Gr2pvvjNxaSTEM+H1WTHIcVGOT6sAqtnHgUXF2Eav5Q89jEXBMpo365gOYqlJ/Aa7PuIQ==",
++      "engines": {
++        "node": "*"
++      }
++    },
+     "node_modules/math-intrinsics": {
+       "version": "1.1.0",
+       "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+@@ -569,6 +631,16 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/nomnom": {
++      "version": "1.8.1",
++      "resolved": "https://registry.npmjs.org/nomnom/-/nomnom-1.8.1.tgz",
++      "integrity": "sha512-5s0JxqhDx9/rksG2BTMVN1enjWSvPidpoSgViZU4ZXULyTe+7jxcCRLB6f42Z0l1xYJpleCBtSyY6Lwg3uu5CQ==",
++      "deprecated": "Package no longer supported. Contact support@npmjs.com for more info.",
++      "dependencies": {
++        "chalk": "~0.4.0",
++        "underscore": "~1.6.0"
++      }
++    },
+     "node_modules/object-inspect": {
+       "version": "1.14.0",
+       "resolved": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.14.0.tgz",
+@@ -606,6 +678,20 @@
+         "wrappy": "1"
+       }
+     },
++    "node_modules/orderly": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/orderly/-/orderly-1.0.1.tgz",
++      "integrity": "sha512-3glrHFm6SPOhFdawMNfSydtl086jvhWjyngTQpIjDWRdsJ7B4+QacDnqDGZlC25d1rSB0ZF5r0sSyBG49q6yMA==",
++      "dependencies": {
++        "nomnom": ">= 0.4.3"
++      },
++      "bin": {
++        "orderly": "dist/cli.js"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
+     "node_modules/parseurl": {
+       "version": "1.3.3",
+       "resolved": "https://registry.npmjs.org/parseurl/-/parseurl-1.3.3.tgz",
+@@ -844,6 +930,18 @@
+         "node": ">= 0.8"
+       }
+     },
++    "node_modules/strip-ansi": {
++      "version": "0.1.1",
++      "resolved": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-0.1.1.tgz",
++      "integrity": "sha512-behete+3uqxecWlDAm5lmskaSaISA+ThQ4oNNBDTBJt0x2ppR6IPqfZNuj6BLaLJ/Sji4TPZlcRyOis8wXQTLg==",
++      "license": "MIT",
++      "bin": {
++        "strip-ansi": "cli.js"
++      },
++      "engines": {
++        "node": ">=0.8.0"
++      }
++    },
+     "node_modules/toidentifier": {
+       "version": "1.0.1",
+       "resolved": "https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz",
+@@ -871,6 +969,11 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/underscore": {
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/underscore/-/underscore-1.6.0.tgz",
++      "integrity": "sha512-z4o1fvKUojIWh9XuaVLUDdf86RQiq13AC1dmHbTpoyuu+bquHms76v16CjycCbec87J7z0k//SiQVk0sMdFmpQ=="
++    },
+     "node_modules/unpipe": {
+       "version": "1.0.0",
+       "resolved": "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..0cf7892 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
++    "convict": "0.0.4",
+     "express": "5.3.0"
+   }
+ }
+diff --git a/src/routes/config.js b/src/routes/config.js
+new file mode 100644
+index 0000000..a416e05
+--- /dev/null
++++ b/src/routes/config.js
+@@ -0,0 +1,10 @@
++const convict = require('convict');
++
++const config = convict({ port: { format: 'integer' } });
++config.set('port', 3000);
++
++module.exports = (app) => {
++  app.get('/config', (req, res) => {
++    res.json({ port: config.get('port') });
++  });
++};

@@ -1,0 +1,53 @@
+diff --git a/package-lock.json b/package-lock.json
+index c55e29c..2c250a8 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,7 +8,8 @@
+       "name": "gate-app",
+       "version": "1.0.0",
+       "dependencies": {
+-        "express": "5.3.0"
++        "express": "5.3.0",
++        "npm-user-validate": "0.0.3"
+       },
+       "engines": {
+         "node": ">=24"
+@@ -569,6 +570,12 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/npm-user-validate": {
++      "version": "0.0.3",
++      "resolved": "https://registry.npmjs.org/npm-user-validate/-/npm-user-validate-0.0.3.tgz",
++      "integrity": "sha512-z1E8NWJneFV6HxNmMMzwF37XTgo2PlcFzWThEsOa1FVvYtxG4fyn05Wa00LNpp/55EF8ecOIoSApg9rR1STJ5A==",
++      "license": "BSD"
++    },
+     "node_modules/object-inspect": {
+       "version": "1.14.0",
+       "resolved": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.14.0.tgz",
+diff --git a/package.json b/package.json
+index 74ae636..9dcd04d 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
+-    "express": "5.3.0"
++    "express": "5.3.0",
++    "npm-user-validate": "0.0.3"
+   }
+ }
+diff --git a/src/routes/signup-rules.js b/src/routes/signup-rules.js
+new file mode 100644
+index 0000000..dee4564
+--- /dev/null
++++ b/src/routes/signup-rules.js
+@@ -0,0 +1,7 @@
++const validate = require('npm-user-validate');
++
++module.exports = (app) => {
++  app.get('/signup-rules', (req, res) => {
++    res.json({ valid: validate.username('sam') === null });
++  });
++};

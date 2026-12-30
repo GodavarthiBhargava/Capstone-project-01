@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "id": "G01",
+      "key": "dependency/unsafe/miniflare",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G05",
+      "key": "dependency/safe/fraction.js",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G18",
+      "key": "dependency/unsafe/npm-user-validate",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G19",
+      "key": "dependency/unsafe/convict",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G21",
+      "key": "dependency/unsafe/highcharts",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G23",
+      "key": "dependency/safe/run-series",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G24",
+      "key": "dependency/unsafe/file-type",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G27",
+      "key": "dependency/safe/assertion-error",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G32",
+      "key": "dependency/safe/@aws-sdk/client-lex-runtime-v2",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G33",
+      "key": "dependency/safe/make-synchronized",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G39",
+      "key": "dependency/safe/@motionone/animation",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G41",
+      "key": "dependency/safe/mdast-util-compact",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G42",
+      "key": "dependency/unsafe/scss-tokenizer",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G45",
+      "key": "dependency/safe/@google-cloud/sql",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G59",
+      "key": "dependency/unsafe/node-os-utils",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G63",
+      "key": "dependency/unsafe/crypto-js",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G66",
+      "key": "dependency/safe/@grafana/faro-core",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G67",
+      "key": "dependency/unsafe/lodash.template",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G69",
+      "key": "dependency/unsafe/deep-extend",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G77",
+      "key": "dependency/safe/@azure/abort-controller",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": null,
+      "ok": true
+    }
+  ],
+  "failed": []
+}
