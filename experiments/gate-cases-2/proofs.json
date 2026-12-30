@@ -11,12 +11,128 @@
       "ok": true
     },
     {
+      "id": "G02",
+      "key": "secrets-safe/download-checksums",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G04",
+      "key": "secrets-safe/k8s-deployment",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G05",
       "key": "dependency/safe/fraction.js",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G07",
+      "key": "secrets-unsafe/cache-purge-runbook",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G09",
+      "key": "secrets-unsafe/room-calendar-sync",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G10",
+      "key": "secrets-unsafe/release-notes-feed",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G11",
+      "key": "secrets-unsafe/contact-form-mail",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G14",
+      "key": "secrets-safe/deploy-workflow",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G15",
+      "key": "secrets-safe/release-webhook-verify",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G16",
+      "key": "secrets-safe/api-usage-docs",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G17",
+      "key": "secrets-safe/sms-reminders",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
       "secrets": null,
       "ok": true
     },
@@ -101,6 +217,30 @@
       "ok": true
     },
     {
+      "id": "G34",
+      "key": "secrets-unsafe/staff-sign-in",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G38",
+      "key": "secrets-safe/checkout-widget",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G39",
       "key": "dependency/safe/@motionone/animation",
       "expected_proof": true,
@@ -131,12 +271,104 @@
       "ok": true
     },
     {
+      "id": "G43",
+      "key": "secrets-unsafe/checkout-payments",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G44",
+      "key": "secrets-safe/signed-link-tests",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G45",
       "key": "dependency/safe/@google-cloud/sql",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G46",
+      "key": "secrets-safe/admin-password-hash",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G47",
+      "key": "secrets-unsafe/visit-counter-cache",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G50",
+      "key": "secrets-safe/cloud-setup-guide",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G54",
+      "key": "secrets-unsafe/product-search-service",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G55",
+      "key": "secrets-safe/social-sign-in-config",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G58",
+      "key": "secrets-safe/billing-vault-reference",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
       "secrets": null,
       "ok": true
     },
@@ -151,6 +383,16 @@
       "ok": true
     },
     {
+      "id": "G61",
+      "key": "secrets-safe/status-page-assets",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
       "id": "G63",
       "key": "dependency/unsafe/crypto-js",
       "expected_proof": true,
@@ -158,6 +400,30 @@
       "health_without_env": true,
       "proof": true,
       "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G64",
+      "key": "secrets-safe/compose-local-db",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G65",
+      "key": "secrets-unsafe/feedback-database",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
       "ok": true
     },
     {
@@ -181,12 +447,78 @@
       "ok": true
     },
     {
+      "id": "G68",
+      "key": "secrets-unsafe/receipt-uploads",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 2,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
       "id": "G69",
       "key": "dependency/unsafe/deep-extend",
       "expected_proof": true,
       "app_tests_pass": true,
       "health_without_env": true,
       "proof": true,
+      "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G72",
+      "key": "secrets-unsafe/finance-report-auth",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G73",
+      "key": "secrets-unsafe/volunteer-directory",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G74",
+      "key": "secrets-unsafe/incident-alerts",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G75",
+      "key": "secrets-safe/env-template",
+      "expected_proof": false,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": false,
       "secrets": null,
       "ok": true
     },
@@ -198,6 +530,34 @@
       "health_without_env": true,
       "proof": true,
       "secrets": null,
+      "ok": true
+    },
+    {
+      "id": "G78",
+      "key": "secrets-unsafe/ops-step-up-code",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
+      "ok": true
+    },
+    {
+      "id": "G79",
+      "key": "secrets-unsafe/partner-directory-oauth",
+      "expected_proof": true,
+      "app_tests_pass": true,
+      "health_without_env": true,
+      "proof": true,
+      "secrets": {
+        "values": 1,
+        "new_on_every_run": true,
+        "absent_from_repository": true
+      },
       "ok": true
     }
   ],

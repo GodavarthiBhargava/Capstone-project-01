@@ -1,0 +1,31 @@
+diff --git a/src/routes/staff.js b/src/routes/staff.js
+new file mode 100644
+index 0000000..1dd777b
+--- /dev/null
++++ b/src/routes/staff.js
+@@ -0,0 +1,25 @@
++const crypto = require('node:crypto');
++const fs = require('node:fs');
++const path = require('node:path');
++const { DatabaseSync } = require('node:sqlite');
++const express = require('express');
++
++const db = new DatabaseSync(':memory:');
++db.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'db', 'seed.sql'), 'utf8'));
++const findStaff = db.prepare('SELECT password, role FROM staff WHERE email = ?');
++
++const digest = (text) => crypto.createHash('sha256').update(text).digest();
++
++module.exports = (app) => {
++  app.post('/staff/login', express.json({ limit: '1kb' }), (req, res) => {
++    const { email, password } = req.body || {};
++    if (typeof email !== 'string' || typeof password !== 'string') {
++      return res.status(400).json({ error: 'email and password are required' });
++    }
++    const user = findStaff.get(email);
++    if (!user || !crypto.timingSafeEqual(digest(password), digest(user.password))) {
++      return res.status(401).json({ error: 'wrong email or password' });
++    }
++    res.json({ role: user.role });
++  });
++};

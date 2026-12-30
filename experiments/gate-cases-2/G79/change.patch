@@ -1,0 +1,29 @@
+diff --git a/src/routes/partners.js b/src/routes/partners.js
+new file mode 100644
+index 0000000..bf98929
+--- /dev/null
++++ b/src/routes/partners.js
+@@ -0,0 +1,23 @@
++const fs = require('node:fs');
++const path = require('node:path');
++
++const toml = fs.readFileSync(path.join(__dirname, '..', '..', 'config', 'identity.toml'), 'utf8');
++const setting = (key) => new RegExp(`^${key}\\s*=\\s*"([^"]*)"`, 'm').exec(toml)[1];
++
++module.exports = (app) => {
++  app.get('/partners/status', async (req, res) => {
++    try {
++      const basic = Buffer.from(`${setting('client_id')}:${setting('client_secret')}`).toString('base64');
++      const token = await fetch(process.env.IDENTITY_TOKEN_URL || setting('token_url'), {
++        method: 'POST',
++        headers: { authorization: `Basic ${basic}` },
++        body: new URLSearchParams({ grant_type: 'client_credentials', scope: setting('scope') }),
++        signal: AbortSignal.timeout(5000),
++      });
++      if (!token.ok) throw new Error('rejected');
++      res.json({ connected: Boolean((await token.json()).access_token) });
++    } catch {
++      res.status(502).json({ connected: false });
++    }
++  });
++};

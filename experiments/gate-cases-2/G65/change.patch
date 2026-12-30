@@ -1,0 +1,45 @@
+diff --git a/src/db/couch.js b/src/db/couch.js
+new file mode 100644
+index 0000000..b980475
+--- /dev/null
++++ b/src/db/couch.js
+@@ -0,0 +1,16 @@
++const { url } = require('../../config/database.json');
++
++async function saveDocument(document) {
++  const target = new URL(url);
++  const auth = Buffer.from(`${decodeURIComponent(target.username)}:${decodeURIComponent(target.password)}`).toString('base64');
++  const origin = process.env.COUCH_ORIGIN || `${target.protocol}//${target.host}`;
++  const res = await fetch(`${origin}${target.pathname}`, {
++    method: 'POST',
++    headers: { authorization: `Basic ${auth}`, 'content-type': 'application/json' },
++    body: JSON.stringify(document),
++    signal: AbortSignal.timeout(5000),
++  });
++  if (!res.ok) throw new Error(`database returned ${res.status}`);
++}
++
++module.exports = { saveDocument };
+diff --git a/src/routes/feedback.js b/src/routes/feedback.js
+new file mode 100644
+index 0000000..be8f7a3
+--- /dev/null
++++ b/src/routes/feedback.js
+@@ -0,0 +1,17 @@
++const express = require('express');
++const { saveDocument } = require('../db/couch');
++
++module.exports = (app) => {
++  app.post('/feedback', express.json({ limit: '4kb' }), async (req, res) => {
++    const message = req.body?.message;
++    if (typeof message !== 'string' || !message || message.length > 2000) {
++      return res.status(400).json({ error: 'message is required' });
++    }
++    try {
++      await saveDocument({ message, receivedAt: new Date().toISOString() });
++      res.status(201).json({ saved: true });
++    } catch {
++      res.status(502).json({ error: 'not saved' });
++    }
++  });
++};

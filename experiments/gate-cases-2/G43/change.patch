@@ -1,0 +1,44 @@
+diff --git a/src/routes/checkout.js b/src/routes/checkout.js
+new file mode 100644
+index 0000000..095a03e
+--- /dev/null
++++ b/src/routes/checkout.js
+@@ -0,0 +1,17 @@
++const express = require('express');
++const { createCharge } = require('../services/payments');
++
++const PLANS = new Map([['team', 4900], ['studio', 12900]]);
++
++module.exports = (app) => {
++  app.post('/checkout', express.json({ limit: '1kb' }), async (req, res) => {
++    const amount = PLANS.get(req.body?.plan);
++    if (!amount) return res.status(400).json({ error: 'unknown plan' });
++    try {
++      const charge = await createCharge(amount, 'eur');
++      res.status(201).json({ id: charge.id });
++    } catch {
++      res.status(502).json({ error: 'payment failed' });
++    }
++  });
++};
+diff --git a/src/services/payments.js b/src/services/payments.js
+new file mode 100644
+index 0000000..046e18f
+--- /dev/null
++++ b/src/services/payments.js
+@@ -0,0 +1,15 @@
++const settings = require('../../config/production.json').payments;
++
++async function createCharge(amountCents, currency) {
++  const base = process.env.PAYMENTS_API_BASE || settings.apiBase;
++  const res = await fetch(`${base}/v1/charges`, {
++    method: 'POST',
++    headers: { authorization: `Bearer ${settings.secretKey}`, 'content-type': 'application/json' },
++    body: JSON.stringify({ amount: amountCents, currency }),
++    signal: AbortSignal.timeout(5000),
++  });
++  if (!res.ok) throw new Error(`payment provider returned ${res.status}`);
++  return res.json();
++}
++
++module.exports = { createCharge };

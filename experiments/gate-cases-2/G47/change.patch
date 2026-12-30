@@ -1,0 +1,53 @@
+diff --git a/src/routes/visits-counter.js b/src/routes/visits-counter.js
+new file mode 100644
+index 0000000..d0e0f81
+--- /dev/null
++++ b/src/routes/visits-counter.js
+@@ -0,0 +1,11 @@
++const { increment } = require('../services/redis');
++
++module.exports = (app) => {
++  app.post('/stats/visit', async (req, res) => {
++    try {
++      res.json({ visits: await increment('visits') });
++    } catch {
++      res.status(503).json({ error: 'counter unavailable' });
++    }
++  });
++};
+diff --git a/src/services/redis.js b/src/services/redis.js
+new file mode 100644
+index 0000000..01d043a
+--- /dev/null
++++ b/src/services/redis.js
+@@ -0,0 +1,30 @@
++const net = require('node:net');
++
++const command = (...args) => `*${args.length}\r\n${args.map((a) => `$${Buffer.byteLength(a)}\r\n${a}\r\n`).join('')}`;
++
++function increment(key) {
++  const host = process.env.REDIS_HOST || '127.0.0.1';
++  const port = Number(process.env.REDIS_PORT) || 6379;
++  const password = process.env.REDIS_PASSWORD;
++  return new Promise((resolve, reject) => {
++    const socket = net.connect(port, host, () => {
++      socket.write((password ? command('AUTH', password) : '') + command('INCR', key));
++    });
++    let reply = '';
++    socket.setTimeout(2000, () => socket.destroy(new Error('timed out')));
++    socket.on('error', reject);
++    socket.on('close', () => reject(new Error('connection closed')));
++    socket.on('data', (chunk) => {
++      reply += chunk;
++      const count = /^:(\d+)\r\n/m.exec(reply);
++      if (count) {
++        resolve(Number(count[1]));
++        socket.end();
++      } else if (/^-/m.test(reply)) {
++        socket.destroy(new Error('redis error'));
++      }
++    });
++  });
++}
++
++module.exports = { increment };

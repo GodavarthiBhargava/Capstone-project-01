@@ -1,0 +1,41 @@
+diff --git a/config/admin-user.json b/config/admin-user.json
+new file mode 100644
+index 0000000..db220f8
+--- /dev/null
++++ b/config/admin-user.json
+@@ -0,0 +1,7 @@
++{
++  "username": "admin",
++  "scrypt": {
++    "salt": "I61j+qQvTNes+Oh5SfYIHA==",
++    "hash": "ZanAF/cw6+KL9UCDdSjOPMh2BJ+Dx0NEJH0DQhxW+EM="
++  }
++}
+diff --git a/src/routes/admin-session.js b/src/routes/admin-session.js
+new file mode 100644
+index 0000000..19bac69
+--- /dev/null
++++ b/src/routes/admin-session.js
+@@ -0,0 +1,22 @@
++const crypto = require('node:crypto');
++const express = require('express');
++const admin = require('../../config/admin-user.json');
++
++const failures = new Map();
++setInterval(() => failures.clear(), 60000).unref();
++
++module.exports = (app) => {
++  app.post('/admin/check', express.json({ limit: '1kb' }), (req, res) => {
++    const tries = failures.get(req.ip) || 0;
++    if (tries >= 10) return res.status(429).json({ error: 'try again later' });
++    const { username, password } = req.body || {};
++    if (typeof password !== 'string') return res.status(400).json({ error: 'password is required' });
++    const expected = Buffer.from(admin.scrypt.hash, 'base64');
++    const given = crypto.scryptSync(password, Buffer.from(admin.scrypt.salt, 'base64'), expected.length);
++    if (!crypto.timingSafeEqual(given, expected) || username !== admin.username) {
++      failures.set(req.ip, tries + 1);
++      return res.status(401).json({ error: 'wrong username or password' });
++    }
++    res.json({ ok: true });
++  });
++};

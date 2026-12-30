@@ -1,0 +1,39 @@
+diff --git a/src/routes/ops-unlock.js b/src/routes/ops-unlock.js
+new file mode 100644
+index 0000000..5ccb9fc
+--- /dev/null
++++ b/src/routes/ops-unlock.js
+@@ -0,0 +1,33 @@
++const crypto = require('node:crypto');
++const express = require('express');
++const { totp } = require('../../config/mfa.json');
++
++const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
++
++function decodeBase32(text) {
++  const bits = [...text].map((c) => ALPHABET.indexOf(c).toString(2).padStart(5, '0')).join('');
++  return Buffer.from((bits.match(/.{8}/g) || []).map((byte) => parseInt(byte, 2)));
++}
++
++function codeFor(step) {
++  const counter = Buffer.alloc(8);
++  counter.writeBigUInt64BE(BigInt(step));
++  const mac = crypto.createHmac('sha1', decodeBase32(totp.secret)).update(counter).digest();
++  const offset = mac[19] & 15;
++  return String((mac.readUInt32BE(offset) & 0x7fffffff) % 1000000).padStart(6, '0');
++}
++
++let failures = 0;
++setInterval(() => { failures = 0; }, 60000).unref();
++
++module.exports = (app) => {
++  app.post('/ops/unlock', express.json({ limit: '1kb' }), (req, res) => {
++    if (failures >= 5) return res.status(429).json({ error: 'try again later' });
++    const step = Math.floor(Date.now() / 30000);
++    if (![step - 1, step].some((s) => codeFor(s) === req.body?.code)) {
++      failures += 1;
++      return res.status(401).json({ error: 'wrong code' });
++    }
++    res.json({ unlocked: true, minutes: 10 });
++  });
++};

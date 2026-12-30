@@ -1,0 +1,22 @@
+diff --git a/docker-compose.yml b/docker-compose.yml
+new file mode 100644
+index 0000000..1907f52
+--- /dev/null
++++ b/docker-compose.yml
+@@ -0,0 +1,16 @@
++services:
++  web:
++    build: .
++    ports:
++      - "127.0.0.1:3000:3000"
++    environment:
++      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/app
++  db:
++    image: postgres:17-alpine
++    environment:
++      POSTGRES_USER: app
++      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
++    volumes:
++      - db-data:/var/lib/postgresql/data
++volumes:
++  db-data:

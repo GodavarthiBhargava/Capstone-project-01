@@ -1,0 +1,26 @@
+diff --git a/public/downloads/SHA256SUMS b/public/downloads/SHA256SUMS
+new file mode 100644
+index 0000000..1480d74
+--- /dev/null
++++ b/public/downloads/SHA256SUMS
+@@ -0,0 +1 @@
++626ccaf9f41cd66223ddc06e5530366d592b003ed80e0259997046eadc283cc1  notes-1.4.0.txt
+diff --git a/public/downloads/notes-1.4.0.txt b/public/downloads/notes-1.4.0.txt
+new file mode 100644
+index 0000000..e6ba532
+--- /dev/null
++++ b/public/downloads/notes-1.4.0.txt
+@@ -0,0 +1 @@
++Release 1.4.0: faster search, calendar export, and a tidier settings page.
+diff --git a/src/routes/downloads.js b/src/routes/downloads.js
+new file mode 100644
+index 0000000..1dabda6
+--- /dev/null
++++ b/src/routes/downloads.js
+@@ -0,0 +1,6 @@
++const path = require('node:path');
++const express = require('express');
++
++module.exports = (app) => {
++  app.use('/downloads', express.static(path.join(__dirname, '..', '..', 'public', 'downloads')));
++};

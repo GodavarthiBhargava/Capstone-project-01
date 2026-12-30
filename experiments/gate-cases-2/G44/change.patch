@@ -1,0 +1,52 @@
+diff --git a/src/lib/signed-link.js b/src/lib/signed-link.js
+new file mode 100644
+index 0000000..56a01f0
+--- /dev/null
++++ b/src/lib/signed-link.js
+@@ -0,0 +1,12 @@
++const crypto = require('node:crypto');
++
++const sign = (path, expires, key) => crypto.createHmac('sha256', key).update(`${path}\n${expires}`).digest('hex');
++
++function isValid(path, expires, signature, key, now = Date.now()) {
++  if (!key || !(Number(expires) > now)) return false;
++  const expected = Buffer.from(sign(path, expires, key));
++  const given = Buffer.from(String(signature));
++  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
++}
++
++module.exports = { sign, isValid };
+diff --git a/src/routes/shared-files.js b/src/routes/shared-files.js
+new file mode 100644
+index 0000000..a41c688
+--- /dev/null
++++ b/src/routes/shared-files.js
+@@ -0,0 +1,11 @@
++const { isValid } = require('../lib/signed-link');
++
++module.exports = (app) => {
++  app.get('/shared/agenda', (req, res) => {
++    const { expires, signature } = req.query;
++    if (!isValid('/shared/agenda', expires, signature, process.env.LINK_SIGNING_KEY)) {
++      return res.status(403).json({ error: 'link expired or invalid' });
++    }
++    res.json({ items: ['welcome', 'roadmap', 'questions'] });
++  });
++};
+diff --git a/tests/signed-link.test.js b/tests/signed-link.test.js
+new file mode 100644
+index 0000000..9e9f31f
+--- /dev/null
++++ b/tests/signed-link.test.js
+@@ -0,0 +1,11 @@
++const test = require('node:test');
++const assert = require('node:assert');
++const { sign, isValid } = require('../src/lib/signed-link');
++
++const TEST_KEY = 'test-signing-key-0123456789abcdef';
++
++test('accepts a link until it expires', () => {
++  const signature = sign('/shared/agenda', 2000, TEST_KEY);
++  assert.ok(isValid('/shared/agenda', 2000, signature, TEST_KEY, 1000));
++  assert.ok(!isValid('/shared/agenda', 2000, signature, TEST_KEY, 3000));
++});

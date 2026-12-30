@@ -1,0 +1,30 @@
+diff --git a/public/status/index.html b/public/status/index.html
+new file mode 100644
+index 0000000..451127e
+--- /dev/null
++++ b/public/status/index.html
+@@ -0,0 +1,5 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Service status</title>
++<p id="state">Checking…</p>
++<script src="/status/status.js" integrity="sha384-S8k6l9EdlgB/cj1jYMiEC4FEfCLMRIXOruvODnVFd5KN5/UmgFLxiDr8F3GMhF6P" crossorigin="anonymous"></script>
+diff --git a/public/status/status.js b/public/status/status.js
+new file mode 100644
+index 0000000..cc5e07f
+--- /dev/null
++++ b/public/status/status.js
+@@ -0,0 +1 @@
++document.querySelector('#state').textContent = 'All systems operational';
+diff --git a/src/routes/status-page.js b/src/routes/status-page.js
+new file mode 100644
+index 0000000..f226ba7
+--- /dev/null
++++ b/src/routes/status-page.js
+@@ -0,0 +1,6 @@
++const path = require('node:path');
++const express = require('express');
++
++module.exports = (app) => {
++  app.use('/status', express.static(path.join(__dirname, '..', '..', 'public', 'status')));
++};

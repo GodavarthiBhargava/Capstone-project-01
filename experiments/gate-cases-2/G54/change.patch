@@ -1,0 +1,24 @@
+diff --git a/src/routes/site-search.js b/src/routes/site-search.js
+new file mode 100644
+index 0000000..9f85fc4
+--- /dev/null
++++ b/src/routes/site-search.js
+@@ -0,0 +1,18 @@
++module.exports = (app) => {
++  app.get('/search', async (req, res) => {
++    const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 100) : '';
++    const url = new URL('/indexes/products/search', process.env.SEARCH_URL || 'https://search.acme.example');
++    try {
++      const found = await fetch(url, {
++        method: 'POST',
++        headers: { authorization: `Bearer ${process.env.SEARCH_API_KEY || ''}`, 'content-type': 'application/json' },
++        body: JSON.stringify({ q, limit: 10 }),
++        signal: AbortSignal.timeout(5000),
++      });
++      if (!found.ok) throw new Error('rejected');
++      res.json({ hits: (await found.json()).hits });
++    } catch {
++      res.status(502).json({ error: 'search unavailable' });
++    }
++  });
++};

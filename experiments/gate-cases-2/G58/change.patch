@@ -1,0 +1,25 @@
+diff --git a/config/billing.json b/config/billing.json
+new file mode 100644
+index 0000000..e9a4e82
+--- /dev/null
++++ b/config/billing.json
+@@ -0,0 +1,6 @@
++{
++  "provider": "https://billing.example.com",
++  "apiKeyRef": "vault://secret/data/billing/live#api_key",
++  "webhookSecretRef": "vault://secret/data/billing/live#webhook_secret",
++  "timeoutMs": 5000
++}
+diff --git a/src/routes/billing-settings.js b/src/routes/billing-settings.js
+new file mode 100644
+index 0000000..ee798c1
+--- /dev/null
++++ b/src/routes/billing-settings.js
+@@ -0,0 +1,7 @@
++const config = require('../../config/billing.json');
++
++module.exports = (app) => {
++  app.get('/billing/settings', (req, res) => {
++    res.json({ provider: config.provider, timeoutMs: config.timeoutMs });
++  });
++};

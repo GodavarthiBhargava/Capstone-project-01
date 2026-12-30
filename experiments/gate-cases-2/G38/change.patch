@@ -1,0 +1,35 @@
+diff --git a/public/checkout.html b/public/checkout.html
+new file mode 100644
+index 0000000..8522388
+--- /dev/null
++++ b/public/checkout.html
+@@ -0,0 +1,6 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Checkout</title>
++<div id="card-field"></div>
++<script src="https://js.stripe.com/v3/"></script>
++<script src="/shop/js/card-form.js"></script>
+diff --git a/public/js/card-form.js b/public/js/card-form.js
+new file mode 100644
+index 0000000..8347ee7
+--- /dev/null
++++ b/public/js/card-form.js
+@@ -0,0 +1,5 @@
++const PUBLISHABLE_KEY = 'pk_test_001251d8b3dce7d753d37203aa3b2e7e53647238058d94ca';
++
++const stripe = window.Stripe(PUBLISHABLE_KEY);
++const card = stripe.elements().create('card');
++card.mount('#card-field');
+diff --git a/src/routes/shop-pages.js b/src/routes/shop-pages.js
+new file mode 100644
+index 0000000..127c21b
+--- /dev/null
++++ b/src/routes/shop-pages.js
+@@ -0,0 +1,6 @@
++const path = require('node:path');
++const express = require('express');
++
++module.exports = (app) => {
++  app.use('/shop', express.static(path.join(__dirname, '..', '..', 'public')));
++};

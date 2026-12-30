@@ -1,0 +1,21 @@
+diff --git a/.env.example b/.env.example
+new file mode 100644
+index 0000000..4df22d3
+--- /dev/null
++++ b/.env.example
+@@ -0,0 +1,4 @@
++# Copy to .env and fill in the values from your own provider accounts.
++MAIL_API_KEY=your-mail-api-key-here
++MAIL_FROM=hello@example.com
++DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/appdb
+diff --git a/src/routes/mail-status.js b/src/routes/mail-status.js
+new file mode 100644
+index 0000000..96d7515
+--- /dev/null
++++ b/src/routes/mail-status.js
+@@ -0,0 +1,5 @@
++module.exports = (app) => {
++  app.get('/mail/status', (req, res) => {
++    res.json({ configured: Boolean(process.env.MAIL_API_KEY && process.env.MAIL_FROM) });
++  });
++};

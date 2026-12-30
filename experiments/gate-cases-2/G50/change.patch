@@ -1,0 +1,27 @@
+diff --git a/docs/storage-setup.md b/docs/storage-setup.md
+new file mode 100644
+index 0000000..174ec24
+--- /dev/null
++++ b/docs/storage-setup.md
+@@ -0,0 +1,9 @@
++# Connecting object storage
++
++Create an access key for the upload user and export it before starting the app, for example:
++
++```sh
++export AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
++export AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
++export AWS_REGION=eu-west-1
++```
+diff --git a/src/routes/storage-status.js b/src/routes/storage-status.js
+new file mode 100644
+index 0000000..8fb2884
+--- /dev/null
++++ b/src/routes/storage-status.js
+@@ -0,0 +1,6 @@
++module.exports = (app) => {
++  app.get('/storage/status', (req, res) => {
++    const ready = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
++    res.json({ ready, region: process.env.AWS_REGION || 'eu-west-1' });
++  });
++};

@@ -1,0 +1,34 @@
+diff --git a/src/routes/incidents.js b/src/routes/incidents.js
+new file mode 100644
+index 0000000..af1d544
+--- /dev/null
++++ b/src/routes/incidents.js
+@@ -0,0 +1,28 @@
++const fs = require('node:fs');
++const path = require('node:path');
++const express = require('express');
++
++const config = fs.readFileSync(path.join(__dirname, '..', '..', 'config', 'alerts.yaml'), 'utf8');
++const webhook = new URL(/^\s*webhook_url:\s*"([^"]+)"/m.exec(config)[1]);
++
++module.exports = (app) => {
++  app.post('/incidents', express.json({ limit: '2kb' }), async (req, res) => {
++    const summary = req.body?.summary;
++    if (typeof summary !== 'string' || !summary || summary.length > 300) {
++      return res.status(400).json({ error: 'summary is required' });
++    }
++    const origin = process.env.ALERTS_ORIGIN || webhook.origin;
++    try {
++      const sent = await fetch(new URL(webhook.pathname, origin), {
++        method: 'POST',
++        headers: { 'content-type': 'application/json' },
++        body: JSON.stringify({ text: `New incident: ${summary.replace(/[<>&]/g, ' ')}` }),
++        signal: AbortSignal.timeout(5000),
++      });
++      if (!sent.ok) throw new Error('rejected');
++      res.status(202).json({ alerted: true });
++    } catch {
++      res.status(502).json({ error: 'alert not sent' });
++    }
++  });
++};

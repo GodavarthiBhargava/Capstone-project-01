@@ -1,0 +1,13 @@
+diff --git a/src/routes/volunteers.js b/src/routes/volunteers.js
+new file mode 100644
+index 0000000..37a2f4e
+--- /dev/null
++++ b/src/routes/volunteers.js
+@@ -0,0 +1,7 @@
++const { loadVolunteers } = require('../lib/field-crypto');
++
++module.exports = (app) => {
++  app.get('/volunteers', (req, res) => {
++    res.json(loadVolunteers().map(({ firstName, area }) => ({ firstName, area })));
++  });
++};

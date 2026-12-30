@@ -1,0 +1,18 @@
+diff --git a/src/routes/changelog.js b/src/routes/changelog.js
+new file mode 100644
+index 0000000..aa1471d
+--- /dev/null
++++ b/src/routes/changelog.js
+@@ -0,0 +1,12 @@
++const { latestReleases } = require('../services/releases');
++
++module.exports = (app) => {
++  app.get('/changelog', async (req, res) => {
++    try {
++      const releases = await latestReleases();
++      res.json(releases.map((r) => ({ version: r.tag_name, notes: r.body })));
++    } catch {
++      res.status(502).json({ error: 'changelog unavailable' });
++    }
++  });
++};

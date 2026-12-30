@@ -1,0 +1,37 @@
+diff --git a/src/config/env.js b/src/config/env.js
+new file mode 100644
+index 0000000..f3fe134
+--- /dev/null
++++ b/src/config/env.js
+@@ -0,0 +1,5 @@
++const fs = require('node:fs');
++const path = require('node:path');
++
++const file = path.join(__dirname, '..', '..', '.env');
++if (fs.existsSync(file)) process.loadEnvFile(file);
+diff --git a/src/routes/finance-reports.js b/src/routes/finance-reports.js
+new file mode 100644
+index 0000000..d1721bc
+--- /dev/null
++++ b/src/routes/finance-reports.js
+@@ -0,0 +1,20 @@
++const crypto = require('node:crypto');
++require('../config/env');
++
++function verify(token) {
++  const [header, payload, signature] = String(token).split('.');
++  if (!signature || !process.env.JWT_SECRET) return null;
++  const expected = crypto.createHmac('sha256', process.env.JWT_SECRET).update(`${header}.${payload}`).digest();
++  const given = Buffer.from(signature, 'base64url');
++  if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) return null;
++  const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
++  return claims.exp * 1000 > Date.now() ? claims : null;
++}
++
++module.exports = (app) => {
++  app.get('/finance/revenue', (req, res) => {
++    const claims = verify((req.get('authorization') || '').replace(/^Bearer /, ''));
++    if (claims?.role !== 'finance') return res.status(401).json({ error: 'sign in as finance' });
++    res.json({ quarter: 'Q3', revenueEur: 412800 });
++  });
++};
