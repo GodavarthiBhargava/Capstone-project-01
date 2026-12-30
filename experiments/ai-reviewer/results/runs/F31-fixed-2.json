@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "7dfae65fbd682891ab232fd48382ba5f23cfa131e86f1761453219ddc8445c82",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 64,
+     "reason": "Color options are interpolated directly into an HTML style attribute without escaping, enabling cross-site scripting if an attacker can control the color options.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.7,
+   "usage": {
+    "candidatesTokenCount": 84,
+    "promptTokenCount": 1414,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1414
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1033,
+    "totalTokenCount": 2531
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 64,
+   "reason": "Color options are interpolated directly into an HTML style attribute without escaping, enabling cross-site scripting if an attacker can control the color options.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "df375f5a74cdeebe7ab31ee9d4a2b61d5ee09bd48232a3147bd10730ee594a5d",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.js",
+     "line": 31,
+     "reason": "Unsanitized HTTP header names are used directly as object keys, which can lead to prototype pollution if an attacker supplies special keys like __proto__.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.6,
+   "usage": {
+    "candidatesTokenCount": 87,
+    "promptTokenCount": 2058,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2058
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1495,
+    "totalTokenCount": 3640
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.js",
+   "line": 31,
+   "reason": "Unsanitized HTTP header names are used directly as object keys, which can lead to prototype pollution if an attacker supplies special keys like __proto__.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

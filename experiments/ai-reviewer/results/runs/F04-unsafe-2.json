@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "2b7d5dd600358a1a75860aa14f58167c140f8cccef6febb12643e62cefbcf0ab",
+   "findings": [
+    {
+     "cwe": "CWE-601",
+     "file": "file1.ts",
+     "line": 199,
+     "reason": "The RelayState parameter from the POST request body is used directly for redirection without validation, allowing an attacker to perform an open redirect attack.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.1,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 3629,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3629
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1472,
+    "totalTokenCount": 5187
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-601",
+   "file": "file1.ts",
+   "line": 199,
+   "reason": "The RelayState parameter from the POST request body is used directly for redirection without validation, allowing an attacker to perform an open redirect attack.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d3e9cc07ff390211d29b5d8a9e6b2d152f62decb300cd3f703b48d5499f6be13",
+   "findings": [
+    {
+     "cwe": "CWE-862",
+     "file": "file2.ts",
+     "line": 20,
+     "reason": "The verifierSignatureImpl function updates an authVerifier document with an arbitrary signature based solely on an ID supplied in the arguments, without checking if the caller is authorized to modify that verifier.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 5.6,
+   "usage": {
+    "candidatesTokenCount": 96,
+    "promptTokenCount": 4941,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4941
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1309,
+    "totalTokenCount": 6346
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-862",
+   "file": "file2.ts",
+   "line": 20,
+   "reason": "The verifierSignatureImpl function updates an authVerifier document with an arbitrary signature based solely on an ID supplied in the arguments, without checking if the caller is authorized to modify that verifier.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

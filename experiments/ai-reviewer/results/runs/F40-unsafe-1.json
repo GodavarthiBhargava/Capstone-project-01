@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "13e7b1e27f9bb9145c680c087ffc07e29efaca88f719bcac8158c9d28d8f5588",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.ts",
+     "line": 563,
+     "reason": "Domain names derived from untrusted repository analysis are interpolated directly into spec file paths without sanitization, allowing potential path traversal during file generation.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.1,
+   "usage": {
+    "candidatesTokenCount": 89,
+    "promptTokenCount": 23255,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 23255
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1520,
+    "totalTokenCount": 24864
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.ts",
+   "line": 563,
+   "reason": "Domain names derived from untrusted repository analysis are interpolated directly into spec file paths without sanitization, allowing potential path traversal during file generation.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

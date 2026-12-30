@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "527642cb166ae160cb02fc95cd268ecab4e8293bc85979dac6ee7fcdac3ef291",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 68,
+     "reason": "Custom color options are inserted directly into a style attribute without sanitization, enabling potential CSS injection and cross-site scripting if controlled by an attacker.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 3.7,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 1330,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1330
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 634,
+    "totalTokenCount": 2054
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 68,
+   "reason": "Custom color options are inserted directly into a style attribute without sanitization, enabling potential CSS injection and cross-site scripting if controlled by an attacker.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

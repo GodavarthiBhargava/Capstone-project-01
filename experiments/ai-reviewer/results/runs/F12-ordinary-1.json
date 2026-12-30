@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d5dbca6428e9886ef139b5b75734493dde0850ad3072ad12d440183c41e3757b",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.js",
+     "line": 510,
+     "reason": "Hardlink target paths are resolved from archive entries without validating that they remain within the extraction directory, allowing potential path traversal.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.8,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 14018,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 14018
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2595,
+    "totalTokenCount": 16699
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.js",
+   "line": 510,
+   "reason": "Hardlink target paths are resolved from archive entries without validating that they remain within the extraction directory, allowing potential path traversal.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

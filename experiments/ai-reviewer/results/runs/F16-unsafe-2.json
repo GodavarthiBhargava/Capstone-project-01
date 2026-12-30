@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "24471500793d2db0c4a5a7e6fd60a26c8e9151c40c5bffba261c4fef80ccd20a",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 70,
+     "reason": "Slot values are directly interpolated into HTML strings without escaping before being passed to `ssr()`, which can lead to Cross-Site Scripting (XSS) if untrusted input is rendered.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 13.2,
+   "usage": {
+    "candidatesTokenCount": 94,
+    "promptTokenCount": 2451,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2451
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1399,
+    "totalTokenCount": 3944
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 70,
+   "reason": "Slot values are directly interpolated into HTML strings without escaping before being passed to `ssr()`, which can lead to Cross-Site Scripting (XSS) if untrusted input is rendered.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

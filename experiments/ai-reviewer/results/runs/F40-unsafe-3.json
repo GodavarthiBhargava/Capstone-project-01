@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "816b43224331bf8b60adf8a6048db097d129ce56afe7d31a934490d71dd17ac8",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.ts",
+     "line": 563,
+     "reason": "Domain names derived from external survey data or LLM output are directly interpolated into spec file paths without validation or sanitization, enabling path traversal attacks.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.7,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 23255,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 23255
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1627,
+    "totalTokenCount": 24968
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.ts",
+   "line": 563,
+   "reason": "Domain names derived from external survey data or LLM output are directly interpolated into spec file paths without validation or sanitization, enabling path traversal attacks.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

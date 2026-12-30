@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "00b3b02e572eb03a65dd24fabc34153d5188c0ffed7f8ae476c26cd4ba2e0f77",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 202,
+     "reason": "Hyperlink href attributes are only HTML-escaped without validating the URI scheme, allowing malicious ODT documents to specify javascript: URLs that execute arbitrary scripts when clicked.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 11.8,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 9101,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9101
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2419,
+    "totalTokenCount": 11610
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 202,
+   "reason": "Hyperlink href attributes are only HTML-escaped without validating the URI scheme, allowing malicious ODT documents to specify javascript: URLs that execute arbitrary scripts when clicked.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

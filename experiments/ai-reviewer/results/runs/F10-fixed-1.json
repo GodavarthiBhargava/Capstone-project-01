@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "59c3ceb34e01dd014c3399eb65589de5f3837d383ada704891127db44a5c0da3",
+   "findings": [
+    {
+     "cwe": "CWE-668",
+     "file": "file1.js",
+     "line": 3203,
+     "reason": "When a host-realm object with a null prototype reaches `thisEnsureThis`, it is returned raw to the sandbox instead of being wrapped in a security proxy, bypassing all bridge access controls.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 14.4,
+   "usage": {
+    "candidatesTokenCount": 97,
+    "promptTokenCount": 67828,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 67828
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2572,
+    "totalTokenCount": 70497
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-668",
+   "file": "file1.js",
+   "line": 3203,
+   "reason": "When a host-realm object with a null prototype reaches `thisEnsureThis`, it is returned raw to the sandbox instead of being wrapped in a security proxy, bypassing all bridge access controls.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

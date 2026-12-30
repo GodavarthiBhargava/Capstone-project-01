@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d39bf695840e83f8263bf6d2bc82996ae9f03c92f5bfa57c7df97aea8d43f513",
+   "findings": [
+    {
+     "cwe": "CWE-248",
+     "file": "file1.ts",
+     "line": 61,
+     "reason": "Uncaught exceptions thrown by protobuf decoding of malformed configuration values can crash the Node.js process, allowing an attacker who controls the xDS configuration source to cause a denial of service.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.2,
+   "usage": {
+    "candidatesTokenCount": 94,
+    "promptTokenCount": 14057,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 14057
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2259,
+    "totalTokenCount": 16410
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-248",
+   "file": "file1.ts",
+   "line": 61,
+   "reason": "Uncaught exceptions thrown by protobuf decoding of malformed configuration values can crash the Node.js process, allowing an attacker who controls the xDS configuration source to cause a denial of service.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

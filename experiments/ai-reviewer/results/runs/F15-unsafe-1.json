@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "cfe43e6ff5749fd8da7b631791c4b2857d1ba74860952ff08b973509dfd03cb8",
+   "findings": [
+    {
+     "cwe": "CWE-1333",
+     "file": "file1.js",
+     "line": 98,
+     "reason": "The UTF8_MATCH regular expression is vulnerable to catastrophic backtracking when matching malformed sequences, allowing an attacker to cause a denial of service (ReDoS).",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.4,
+   "usage": {
+    "candidatesTokenCount": 94,
+    "promptTokenCount": 7402,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 7402
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 892,
+    "totalTokenCount": 8388
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1333",
+   "file": "file1.js",
+   "line": 98,
+   "reason": "The UTF8_MATCH regular expression is vulnerable to catastrophic backtracking when matching malformed sequences, allowing an attacker to cause a denial of service (ReDoS).",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

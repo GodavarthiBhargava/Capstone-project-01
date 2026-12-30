@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "c5d706b61532708663063bc0eacf129702bf14acf762fc35a01666597e1fb7fc",
+   "findings": [
+    {
+     "cwe": "CWE-94",
+     "file": "file5.ts",
+     "line": 188,
+     "reason": "The options.variable parameter is interpolated directly into the generated function string without sanitization, allowing arbitrary code injection if template options can be controlled by users.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.7,
+   "usage": {
+    "candidatesTokenCount": 87,
+    "promptTokenCount": 6239,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6239
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2888,
+    "totalTokenCount": 9214
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-94",
+   "file": "file5.ts",
+   "line": 188,
+   "reason": "The options.variable parameter is interpolated directly into the generated function string without sanitization, allowing arbitrary code injection if template options can be controlled by users.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

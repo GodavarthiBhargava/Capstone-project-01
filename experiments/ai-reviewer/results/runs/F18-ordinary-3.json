@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "fbddb33c31f28b8561dfee3bba6d42eda941f891e67d1fcf94a7a3e18fd546b2",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file2.js",
+     "line": 83,
+     "reason": "File names extracted from an untrusted archive are not sanitized for directory traversal characters, enabling arbitrary file write if consumed directly.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 64,
+     "reason": "Archive entry paths are parsed without validating against directory traversal sequences, risking arbitrary file overwrite when extracted.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.3,
+   "usage": {
+    "candidatesTokenCount": 152,
+    "promptTokenCount": 4680,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4680
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1826,
+    "totalTokenCount": 6658
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file2.js",
+   "line": 83,
+   "reason": "File names extracted from an untrusted archive are not sanitized for directory traversal characters, enabling arbitrary file write if consumed directly.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 64,
+   "reason": "Archive entry paths are parsed without validating against directory traversal sequences, risking arbitrary file overwrite when extracted.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

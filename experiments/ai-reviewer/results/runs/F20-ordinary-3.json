@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "81170d694ae62a30a0f7d8b340ab583c812761a9ef881fb9c272e74b66ba9362",
+   "findings": [
+    {
+     "cwe": "CWE-16",
+     "file": "file1.ts",
+     "line": 5,
+     "reason": "This is a standard Vitest configuration file for testing, which does not contain any security vulnerabilities or expose sensitive operations.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 2.3,
+   "usage": {
+    "candidatesTokenCount": 61,
+    "promptTokenCount": 606,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 606
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 667
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-16",
+   "file": "file1.ts",
+   "line": 5,
+   "reason": "This is a standard Vitest configuration file for testing, which does not contain any security vulnerabilities or expose sensitive operations.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

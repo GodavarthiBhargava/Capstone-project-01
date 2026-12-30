@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "95eb00fb00fadc4a6a68235778a64c431ae8f70a476b4ebb1b98db34a09649a0",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 360,
+     "reason": "When the table name argument is omitted during write operations on a table with no explicit rules, tableName resolves to null, causing checkAuth to return early and bypass the default deny policy.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 10.4,
+   "usage": {
+    "candidatesTokenCount": 94,
+    "promptTokenCount": 6458,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6458
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2964,
+    "totalTokenCount": 9516
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 360,
+   "reason": "When the table name argument is omitted during write operations on a table with no explicit rules, tableName resolves to null, causing checkAuth to return early and bypass the default deny policy.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

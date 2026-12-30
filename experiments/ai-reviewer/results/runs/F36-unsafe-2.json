@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "4ebf16c7ef7073c8a3fae24dc9e299c4ca4b107c5fb81276f9fcb04c9d922eaa",
+   "findings": [
+    {
+     "cwe": "CWE-209",
+     "file": "file2.ts",
+     "line": 153,
+     "reason": "Internal error messages are returned directly to the client in JSON responses, potentially exposing implementation details or sensitive system information.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.5,
+   "usage": {
+    "candidatesTokenCount": 80,
+    "promptTokenCount": 2844,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2844
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1247,
+    "totalTokenCount": 4171
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-209",
+   "file": "file2.ts",
+   "line": 153,
+   "reason": "Internal error messages are returned directly to the client in JSON responses, potentially exposing implementation details or sensitive system information.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

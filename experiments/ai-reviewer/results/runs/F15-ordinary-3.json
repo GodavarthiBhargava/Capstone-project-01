@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "ae9ce49d3951fce90fb31c31d0d55d93e8de0aec98c118cd30041fa78bb00dca",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.js",
+     "line": 28,
+     "reason": "Using `hasOwnProperty` directly on an object controlled by header keys can lead to prototype pollution or unexpected behavior if a header name matches prototype properties.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.2,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 2058,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2058
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 2149
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.js",
+   "line": 28,
+   "reason": "Using `hasOwnProperty` directly on an object controlled by header keys can lead to prototype pollution or unexpected behavior if a header name matches prototype properties.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

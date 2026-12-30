@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d01bc2fe444d5457a9f688f7a2f65c5110302fe5e13ff1380aa8014c40d61591",
+   "findings": [
+    {
+     "cwe": "CWE-862",
+     "file": "file2.ts",
+     "line": 21,
+     "reason": "The verifierSignatureImpl mutation updates an authVerifiers document with user-supplied data without verifying if the caller is authenticated or authorized to modify that specific verifier.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.0,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 5027,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 5027
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1097,
+    "totalTokenCount": 6214
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-862",
+   "file": "file2.ts",
+   "line": 21,
+   "reason": "The verifierSignatureImpl mutation updates an authVerifiers document with user-supplied data without verifying if the caller is authenticated or authorized to modify that specific verifier.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 5
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "43febbf824309d647f54719679bffafea9620d4af1a67a9727defb9633ba8840",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 361,
+     "reason": "When a table name is not explicitly provided for write operations and the table is missing from the rules config, `tableName(id)` returns null, causing `checkAuth` to return early and bypass all security checks.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.2,
+   "usage": {
+    "candidatesTokenCount": 101,
+    "promptTokenCount": 6458,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6458
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2311,
+    "totalTokenCount": 8870
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 361,
+   "reason": "When a table name is not explicitly provided for write operations and the table is missing from the rules config, `tableName(id)` returns null, causing `checkAuth` to return early and bypass all security checks.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

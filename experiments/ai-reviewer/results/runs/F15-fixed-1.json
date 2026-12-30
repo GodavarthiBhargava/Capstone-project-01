@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "e3fe9bbda8ac1f2b5397cfbe5d0d87687df64ea37095530f14a926af5553d2b0",
+   "findings": [
+    {
+     "cwe": "CWE-1333",
+     "file": "file1.js",
+     "line": 98,
+     "reason": "The regular expression used for UTF-8 validation is vulnerable to catastrophic backtracking (ReDoS), enabling a denial of service attack via crafted WebSocket text frames.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 20.8,
+   "usage": {
+    "candidatesTokenCount": 88,
+    "promptTokenCount": 7439,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 7439
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1426,
+    "totalTokenCount": 8953
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1333",
+   "file": "file1.js",
+   "line": 98,
+   "reason": "The regular expression used for UTF-8 validation is vulnerable to catastrophic backtracking (ReDoS), enabling a denial of service attack via crafted WebSocket text frames.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

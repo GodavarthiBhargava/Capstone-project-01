@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "b3b205b86ca0d380a7f68c875207138537212ca3a425244218dfb38633494982",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.ts",
+     "line": 443,
+     "reason": "Unsanitized request URL components are used directly in path concatenation to locate gzipped files, enabling path traversal attacks to read arbitrary files.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-346",
+     "file": "file8.ts",
+     "line": 58,
+     "reason": "Overriding the request origin with an untrusted client-supplied header allows external clients to spoof their origin and bypass connection validation checks.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 11.9,
+   "usage": {
+    "candidatesTokenCount": 164,
+    "promptTokenCount": 19045,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 19045
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2619,
+    "totalTokenCount": 21828
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.ts",
+   "line": 443,
+   "reason": "Unsanitized request URL components are used directly in path concatenation to locate gzipped files, enabling path traversal attacks to read arbitrary files.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-346",
+   "file": "file8.ts",
+   "line": 58,
+   "reason": "Overriding the request origin with an untrusted client-supplied header allows external clients to spoof their origin and bypass connection validation checks.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

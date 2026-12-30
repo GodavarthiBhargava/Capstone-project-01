@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "903ea2cd516cea35c311d5ed7b0397ae26ef2ee0616de0afe78b3d27df7d63cc",
+   "findings": [
+    {
+     "cwe": "CWE-601",
+     "file": "file1.ts",
+     "line": 36,
+     "reason": "Using the client-controlled Referrer header directly when the redirect target is set to 'back' can enable open redirect vulnerabilities.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.9,
+   "usage": {
+    "candidatesTokenCount": 82,
+    "promptTokenCount": 1639,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1639
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 922,
+    "totalTokenCount": 2643
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-601",
+   "file": "file1.ts",
+   "line": 36,
+   "reason": "Using the client-controlled Referrer header directly when the redirect target is set to 'back' can enable open redirect vulnerabilities.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

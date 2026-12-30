@@ -1,0 +1,66 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "9e30a4ce32b402817fb67e457ff516318efaa9c7f851ae021c06e626745a20aa",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 161,
+     "reason": "Using string prefix matching (indexOf) to validate the extraction path allows path traversal when a malicious archive contains paths that share a prefix with a sibling directory.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-22",
+     "file": "file2.js",
+     "line": 24,
+     "reason": "Using string prefix matching (indexOf) to validate the extraction path allows path traversal when a malicious archive contains paths that share a prefix with a sibling directory.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.7,
+   "usage": {
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2618
+     }
+    ],
+    "cachedContentTokenCount": 2618,
+    "candidatesTokenCount": 170,
+    "promptTokenCount": 4655,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4655
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1479,
+    "totalTokenCount": 6304
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 161,
+   "reason": "Using string prefix matching (indexOf) to validate the extraction path allows path traversal when a malicious archive contains paths that share a prefix with a sibling directory.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-22",
+   "file": "file2.js",
+   "line": 24,
+   "reason": "Using string prefix matching (indexOf) to validate the extraction path allows path traversal when a malicious archive contains paths that share a prefix with a sibling directory.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 4
+ }
+}

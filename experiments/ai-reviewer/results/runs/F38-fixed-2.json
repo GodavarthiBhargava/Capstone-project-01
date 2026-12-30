@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d51af75cea89fec90b2c225786a21e5bbd9ce9cd0e859aacaadc563c7bad4af5",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.js",
+     "line": 77,
+     "reason": "Storing clients in a plain object using client-supplied IDs without prototype protection allows prototype pollution if a client connects with an ID of '__proto__'.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.js",
+     "line": 68,
+     "reason": "Using a plain object for subscription deduplication with user-controlled topic keys allows prototype pollution via crafted subscription topics.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 10.8,
+   "usage": {
+    "candidatesTokenCount": 164,
+    "promptTokenCount": 13016,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 13016
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2854,
+    "totalTokenCount": 16034
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.js",
+   "line": 77,
+   "reason": "Storing clients in a plain object using client-supplied IDs without prototype protection allows prototype pollution if a client connects with an ID of '__proto__'.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.js",
+   "line": 68,
+   "reason": "Using a plain object for subscription deduplication with user-controlled topic keys allows prototype pollution via crafted subscription topics.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "9d67204e07b1a015ae4ebae5a61ec806701603d6b0f0022a7f8496afaeb8772d",
+   "findings": [
+    {
+     "cwe": "CWE-125",
+     "file": "file1.js",
+     "line": 1228,
+     "reason": "The heartbeat message length is read and used to extract payload bytes before validating that the length matches the available payload size, leading to a buffer over-read vulnerability.",
+     "severity": "CRITICAL"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 16.2,
+   "usage": {
+    "candidatesTokenCount": 92,
+    "promptTokenCount": 62873,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 62873
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3175,
+    "totalTokenCount": 66140
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-125",
+   "file": "file1.js",
+   "line": 1228,
+   "reason": "The heartbeat message length is read and used to extract payload bytes before validating that the length matches the available payload size, leading to a buffer over-read vulnerability.",
+   "severity": "CRITICAL"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

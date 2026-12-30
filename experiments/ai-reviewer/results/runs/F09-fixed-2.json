@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "f2ae4b2f4f2fff1211d0c3a2bc138ce2d730c5e4914748d1a7e94ff1fa45ac2c",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.ts",
+     "line": 294,
+     "reason": "An attacker controlling the options object can exploit prototype pollution through unfiltered for...in property iteration in copyOptions.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.6,
+   "usage": {
+    "candidatesTokenCount": 80,
+    "promptTokenCount": 32887,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32887
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2424,
+    "totalTokenCount": 35391
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.ts",
+   "line": 294,
+   "reason": "An attacker controlling the options object can exploit prototype pollution through unfiltered for...in property iteration in copyOptions.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

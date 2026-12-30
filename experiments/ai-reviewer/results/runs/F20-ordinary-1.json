@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d46b08abf551cc558b7ea6a54ad5192d3200d530da7c3cf7d307fe03fcd82b24",
+   "findings": [
+    {
+     "cwe": "CWE-1035",
+     "file": "file1.ts",
+     "line": 3,
+     "reason": "Configuration file for Vite/Vitest which does not contain direct security vulnerabilities or exposed secrets.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 1.3,
+   "usage": {
+    "candidatesTokenCount": 75,
+    "promptTokenCount": 606,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 606
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 681
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1035",
+   "file": "file1.ts",
+   "line": 3,
+   "reason": "Configuration file for Vite/Vitest which does not contain direct security vulnerabilities or exposed secrets.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "35aa3fa44686dc6f21171fdd7d589d729caff979775c1fa032eddaa0db5b61d4",
+   "findings": [
+    {
+     "cwe": "CWE-471",
+     "file": "file1.js",
+     "line": 12,
+     "reason": "Direct property access on an untrusted object can be problematic if object prototype or getters trigger unexpected behavior, though this is a standard helper utility.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 1.7,
+   "usage": {
+    "candidatesTokenCount": 85,
+    "promptTokenCount": 611,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 611
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 696
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-471",
+   "file": "file1.js",
+   "line": 12,
+   "reason": "Direct property access on an untrusted object can be problematic if object prototype or getters trigger unexpected behavior, though this is a standard helper utility.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

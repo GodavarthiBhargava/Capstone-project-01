@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "370427fbb985298e34b7b643bb01dd15c0cc77894e7d08a07207aa00fc8c8b8b",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.ts",
+     "line": 38,
+     "reason": "The defaultsDeep function iterates over source object properties without filtering out unsafe keys like '__proto__', enabling prototype pollution.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.6,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 6239,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6239
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2395,
+    "totalTokenCount": 8720
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.ts",
+   "line": 38,
+   "reason": "The defaultsDeep function iterates over source object properties without filtering out unsafe keys like '__proto__', enabling prototype pollution.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

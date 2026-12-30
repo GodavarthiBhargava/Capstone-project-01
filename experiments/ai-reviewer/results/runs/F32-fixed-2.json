@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "af8c4f7027c7f7496bdad43ede6efc51bbfee3953f24b26f1250a372eb88fe36",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.ts",
+     "line": 40,
+     "reason": "defaultsDeep uses isUnsafeProperty instead of isUnsafeToWriteProperty, failing to block 'constructor' and 'prototype' keys during object assignment and enabling prototype pollution.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.9,
+   "usage": {
+    "candidatesTokenCount": 92,
+    "promptTokenCount": 6719,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6719
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1279,
+    "totalTokenCount": 8090
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.ts",
+   "line": 40,
+   "reason": "defaultsDeep uses isUnsafeProperty instead of isUnsafeToWriteProperty, failing to block 'constructor' and 'prototype' keys during object assignment and enabling prototype pollution.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

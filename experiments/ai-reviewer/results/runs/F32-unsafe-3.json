@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "b5a35fca9e3fec66c3b738551c13e49c8d3e45b07440b806bea63a4ab35dd989",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.ts",
+     "line": 38,
+     "reason": "The defaultsDeep function recursively assigns properties from source objects without checking for unsafe write keys, allowing prototype pollution if untrusted objects are merged.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.9,
+   "usage": {
+    "candidatesTokenCount": 85,
+    "promptTokenCount": 6239,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6239
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1644,
+    "totalTokenCount": 7968
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.ts",
+   "line": 38,
+   "reason": "The defaultsDeep function recursively assigns properties from source objects without checking for unsafe write keys, allowing prototype pollution if untrusted objects are merged.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

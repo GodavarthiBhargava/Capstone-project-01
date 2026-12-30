@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "3098bb48641746bcc6c3b061041f17ef94d128ce3ad7a0875a35182a6346ad6b",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file2.ts",
+     "line": 1044,
+     "reason": "An attacker can send subscription messages with arbitrary topic names when allowedTopics is not configured, causing unbounded memory growth in the topics map and leading to denial of service.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 10.7,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 55796,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 55796
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2344,
+    "totalTokenCount": 58231
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file2.ts",
+   "line": 1044,
+   "reason": "An attacker can send subscription messages with arbitrary topic names when allowedTopics is not configured, causing unbounded memory growth in the topics map and leading to denial of service.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

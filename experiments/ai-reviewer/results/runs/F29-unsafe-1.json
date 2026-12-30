@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "01822edc47a70acac7ffecfc2c566412a1ce8d4d4c669c09479ae094ab00354e",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 96,
+     "reason": "Style property values from ODT styles are interpolated directly into inline CSS strings and HTML style attributes without escaping double quotes, allowing attribute breakout and cross-site scripting (XSS) when processing untrusted documents.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.2,
+   "usage": {
+    "candidatesTokenCount": 102,
+    "promptTokenCount": 9036,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9036
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1578,
+    "totalTokenCount": 10716
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 96,
+   "reason": "Style property values from ODT styles are interpolated directly into inline CSS strings and HTML style attributes without escaping double quotes, allowing attribute breakout and cross-site scripting (XSS) when processing untrusted documents.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

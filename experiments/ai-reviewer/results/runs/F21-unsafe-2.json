@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "f71613472ead2a7117f5ec46a3bea48cf2183399805cf0a6f594a6be0ec44ae5",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.js",
+     "line": 956,
+     "reason": "An untrusted options object containing a '__proto__' property will pollute the global object prototype when recursively cloned in snapshotValue.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.1,
+   "usage": {
+    "candidatesTokenCount": 83,
+    "promptTokenCount": 52961,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 52961
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1747,
+    "totalTokenCount": 54791
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.js",
+   "line": 956,
+   "reason": "An untrusted options object containing a '__proto__' property will pollute the global object prototype when recursively cloned in snapshotValue.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

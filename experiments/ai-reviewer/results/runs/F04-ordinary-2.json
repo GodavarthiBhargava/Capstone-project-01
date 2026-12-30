@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "f6ddb6a5c3044fd00bf7c4f5554f5f7f5578fd0a7dfaf4b4e149721e0f231230",
+   "findings": [
+    {
+     "cwe": "CWE-918",
+     "file": "file1.ts",
+     "line": 276,
+     "reason": "An attacker with file creation permissions can supply an arbitrary URL to importOne, forcing the server to issue requests to internal or external systems (Server-Side Request Forgery).",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-22",
+     "file": "file1.ts",
+     "line": 86,
+     "reason": "If the primaryKey parameter is user-controlled and accepts path traversal sequences, it can be used to write uploaded files to arbitrary locations on the file system.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.9,
+   "usage": {
+    "candidatesTokenCount": 176,
+    "promptTokenCount": 5141,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 5141
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1266,
+    "totalTokenCount": 6583
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-918",
+   "file": "file1.ts",
+   "line": 276,
+   "reason": "An attacker with file creation permissions can supply an arbitrary URL to importOne, forcing the server to issue requests to internal or external systems (Server-Side Request Forgery).",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-22",
+   "file": "file1.ts",
+   "line": 86,
+   "reason": "If the primaryKey parameter is user-controlled and accepts path traversal sequences, it can be used to write uploaded files to arbitrary locations on the file system.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "0c5e7d53448878d62a36c7c970d387325d98a8e0e8e2fbc4edeb0170469e9077",
+   "findings": [
+    {
+     "cwe": "CWE-862",
+     "file": "file2.ts",
+     "line": 16,
+     "reason": "The function verifierSignatureImpl updates an authentication verifier record using a user-supplied ID without performing any authorization checks, allowing unauthorized users to modify arbitrary signatures.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.5,
+   "usage": {
+    "candidatesTokenCount": 89,
+    "promptTokenCount": 4941,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4941
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 954,
+    "totalTokenCount": 5984
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-862",
+   "file": "file2.ts",
+   "line": 16,
+   "reason": "The function verifierSignatureImpl updates an authentication verifier record using a user-supplied ID without performing any authorization checks, allowing unauthorized users to modify arbitrary signatures.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

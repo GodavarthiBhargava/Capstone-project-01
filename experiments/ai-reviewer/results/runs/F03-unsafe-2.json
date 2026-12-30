@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "976c9b0266aa1bc854d3f27849efef26ce71c06b996523d96deb21d5c83cf560",
+   "findings": [
+    {
+     "cwe": "CWE-862",
+     "file": "file1.ts",
+     "line": 623,
+     "reason": "An empty or missing sender ID evaluates to falsy in the authorization check, allowing unauthenticated or improperly identified users to bypass ownership validation and modify session lifecycle settings.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.3,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 10950,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 10950
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1527,
+    "totalTokenCount": 12567
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-862",
+   "file": "file1.ts",
+   "line": 623,
+   "reason": "An empty or missing sender ID evaluates to falsy in the authorization check, allowing unauthenticated or improperly identified users to bypass ownership validation and modify session lifecycle settings.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

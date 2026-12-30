@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "419e96c6d33a25fdee5a8aaab4b583b64c5def24b05000dd75909b40f34ff042",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file3.ts",
+     "line": 147,
+     "reason": "An unvalidated client-supplied report interval in the streaming RPC request can be set to zero or a negative value, causing setInterval to repeatedly trigger and exhaust server resources.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.8,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 26799,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 26799
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1861,
+    "totalTokenCount": 28751
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file3.ts",
+   "line": 147,
+   "reason": "An unvalidated client-supplied report interval in the streaming RPC request can be set to zero or a negative value, causing setInterval to repeatedly trigger and exhaust server resources.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

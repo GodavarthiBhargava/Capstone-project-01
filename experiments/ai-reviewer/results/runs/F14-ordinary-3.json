@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "a9400bc9c29791ec1ffe7d7a9a68598fe494793e6131033dfb6eb16e8ed1e18c",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 168,
+     "reason": "Constructing file paths by concatenating an untrusted repository path (fullpath) directly with the working directory allows path traversal attacks if a malicious repository contains directory traversal sequences.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.6,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 9158,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9158
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 778,
+    "totalTokenCount": 10026
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 168,
+   "reason": "Constructing file paths by concatenating an untrusted repository path (fullpath) directly with the working directory allows path traversal attacks if a malicious repository contains directory traversal sequences.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

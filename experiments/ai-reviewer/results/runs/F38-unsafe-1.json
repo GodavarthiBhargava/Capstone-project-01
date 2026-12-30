@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "dbbe6b576b67096821197eb4d23ef41551893ec2eeb39e6cff22c1f6ceefd5ff",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.js",
+     "line": 71,
+     "reason": "An attacker can supply a subscription topic named '__proto__' in a SUBSCRIBE packet, leading to prototype pollution when deduplicating subscriptions on a plain object.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-862",
+     "file": "file1.js",
+     "line": 375,
+     "reason": "The default subscription authorization function allows any client to subscribe to reserved $SYS/ topics, exposing sensitive internal broker and client events.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 11.4,
+   "usage": {
+    "candidatesTokenCount": 168,
+    "promptTokenCount": 11988,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 11988
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2973,
+    "totalTokenCount": 15129
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.js",
+   "line": 71,
+   "reason": "An attacker can supply a subscription topic named '__proto__' in a SUBSCRIBE packet, leading to prototype pollution when deduplicating subscriptions on a plain object.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-862",
+   "file": "file1.js",
+   "line": 375,
+   "reason": "The default subscription authorization function allows any client to subscribe to reserved $SYS/ topics, exposing sensitive internal broker and client events.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

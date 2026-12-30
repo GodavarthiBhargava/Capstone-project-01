@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "4b07c1c99498d387e442528a8436ceb192abe0b54e1ae210176ca3f026beb92a",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 64,
+     "reason": "Color options are embedded directly into an HTML style attribute without sanitization, allowing attackers who control the color settings to perform cross-site scripting (XSS).",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 5.2,
+   "usage": {
+    "candidatesTokenCount": 92,
+    "promptTokenCount": 1414,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1414
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 688,
+    "totalTokenCount": 2194
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 64,
+   "reason": "Color options are embedded directly into an HTML style attribute without sanitization, allowing attackers who control the color settings to perform cross-site scripting (XSS).",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

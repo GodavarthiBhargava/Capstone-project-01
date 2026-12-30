@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "7e5eea246043479ccc57fa80305f5546ba007ea8563e60c12bdfbf84e693b8a5",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 202,
+     "reason": "Hyperlink href attributes are escaped for HTML entities but not validated against dangerous URI schemes like javascript:, enabling stored XSS if a malicious ODT document contains a crafted link.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 11.0,
+   "usage": {
+    "candidatesTokenCount": 96,
+    "promptTokenCount": 9101,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9101
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2287,
+    "totalTokenCount": 11484
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 202,
+   "reason": "Hyperlink href attributes are escaped for HTML entities but not validated against dangerous URI schemes like javascript:, enabling stored XSS if a malicious ODT document contains a crafted link.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

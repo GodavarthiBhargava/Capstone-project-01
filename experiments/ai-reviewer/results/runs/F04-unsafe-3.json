@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "b6cf9220fcd8456fa0dc17579136d62cabc9caf21c8ed82fbd2f369e69ddbc55",
+   "findings": [
+    {
+     "cwe": "CWE-601",
+     "file": "file1.ts",
+     "line": 199,
+     "reason": "The RelayState value from the ACS POST request body is used directly in a redirect without validation, enabling open redirection.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 5.6,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 3629,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3629
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1695,
+    "totalTokenCount": 5410
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-601",
+   "file": "file1.ts",
+   "line": 199,
+   "reason": "The RelayState value from the ACS POST request body is used directly in a redirect without validation, enabling open redirection.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

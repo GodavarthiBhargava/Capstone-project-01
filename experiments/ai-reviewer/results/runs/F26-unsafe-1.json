@@ -1,0 +1,52 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "750fe7905e3049cc8e3f7a417ded0b41825ade663a6c2007a888ab8a43c3c9e2",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 357,
+     "reason": "When an ID is passed without an explicit table name for a table with no defined rules, `tableName` resolves to null, causing `checkAuth` to return early and bypass authorization checks even if `defaultPolicy` is set to deny.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.7,
+   "usage": {
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4383
+     }
+    ],
+    "cachedContentTokenCount": 4383,
+    "candidatesTokenCount": 111,
+    "promptTokenCount": 6422,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6422
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2500,
+    "totalTokenCount": 9033
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 357,
+   "reason": "When an ID is passed without an explicit table name for a table with no defined rules, `tableName` resolves to null, causing `checkAuth` to return early and bypass authorization checks even if `defaultPolicy` is set to deny.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

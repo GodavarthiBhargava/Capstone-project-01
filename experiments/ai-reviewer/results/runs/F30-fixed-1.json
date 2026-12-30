@@ -1,0 +1,52 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "bd835dc249539cdc24303e0071ef8525fc9d83c028b78af2a625d459c138fbbd",
+   "findings": [
+    {
+     "cwe": "CWE-639",
+     "file": "file2.ts",
+     "line": 21,
+     "reason": "The verifier signature mutation updates an authVerifiers document based on a user-supplied ID without checking authorization, allowing arbitrary modification of verification signatures.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.0,
+   "usage": {
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2989
+     }
+    ],
+    "cachedContentTokenCount": 2989,
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 5027,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 5027
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1069,
+    "totalTokenCount": 6182
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-639",
+   "file": "file2.ts",
+   "line": 21,
+   "reason": "The verifier signature mutation updates an authVerifiers document based on a user-supplied ID without checking authorization, allowing arbitrary modification of verification signatures.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

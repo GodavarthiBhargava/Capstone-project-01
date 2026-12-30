@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "06136d4d8c7298fbbb20f772c591985b9578faf078c446927bee90fbfd05609e",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file3.js",
+     "line": 71,
+     "reason": "Unsanitized topic strings from untrusted MQTT subscription packets are used as keys in a plain object during deduplication, enabling prototype pollution.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-20",
+     "file": "file1.js",
+     "line": 148,
+     "reason": "Untrusted payload data is used as an object key without validation, which can cause runtime errors and denial of service if special property names like __proto__ are supplied.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 12.8,
+   "usage": {
+    "candidatesTokenCount": 172,
+    "promptTokenCount": 11988,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 11988
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3322,
+    "totalTokenCount": 15482
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file3.js",
+   "line": 71,
+   "reason": "Unsanitized topic strings from untrusted MQTT subscription packets are used as keys in a plain object during deduplication, enabling prototype pollution.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-20",
+   "file": "file1.js",
+   "line": 148,
+   "reason": "Untrusted payload data is used as an object key without validation, which can cause runtime errors and denial of service if special property names like __proto__ are supplied.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

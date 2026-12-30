@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "ef0e1e5bda3144c61175abfad3c0b6b085fcad5a25baed170e188e1e221b0c6e",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 31,
+     "reason": "An attacker providing a malicious git repository can include tree entries with directory traversal sequences, allowing arbitrary file creation or modification outside the working directory during checkout.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-22",
+     "file": "file3.js",
+     "line": 32,
+     "reason": "Filepaths derived from untrusted git trees are joined without validation, enabling path traversal attacks via '..' sequences to read or write arbitrary files outside the working directory.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 10.1,
+   "usage": {
+    "candidatesTokenCount": 170,
+    "promptTokenCount": 13627,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 13627
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2714,
+    "totalTokenCount": 16511
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 31,
+   "reason": "An attacker providing a malicious git repository can include tree entries with directory traversal sequences, allowing arbitrary file creation or modification outside the working directory during checkout.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-22",
+   "file": "file3.js",
+   "line": 32,
+   "reason": "Filepaths derived from untrusted git trees are joined without validation, enabling path traversal attacks via '..' sequences to read or write arbitrary files outside the working directory.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

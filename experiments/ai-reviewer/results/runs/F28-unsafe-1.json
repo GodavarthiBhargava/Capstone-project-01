@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "938ae4f1875a14f3c33dbe947d886966b32ebb484675d862a05d5344704e9d5e",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file2.js",
+     "line": 95,
+     "reason": "The untrusted request URL is reflected inside a hyperlink's href attribute without scheme validation, allowing potential JavaScript URI injection leading to cross-site scripting.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.4,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 8456,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 8456
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1569,
+    "totalTokenCount": 10111
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file2.js",
+   "line": 95,
+   "reason": "The untrusted request URL is reflected inside a hyperlink's href attribute without scheme validation, allowing potential JavaScript URI injection leading to cross-site scripting.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

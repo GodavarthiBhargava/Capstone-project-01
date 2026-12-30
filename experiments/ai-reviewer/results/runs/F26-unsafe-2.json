@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d3808dc31be8464cd9257dc9820f432af500bee27d0b88ee8a7a6432f73b2003",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 255,
+     "reason": "When a document is fetched using only an ID without an explicit table name and the table is not found in the rules, `tableName` evaluates to null, bypassing the RLS predicate and default policy check.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 357,
+     "reason": "In `checkAuth`, if the table name cannot be determined from the arguments or rules, the method returns early without enforcing the modification predicate or default policy, allowing unauthorized writes.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.6,
+   "usage": {
+    "candidatesTokenCount": 189,
+    "promptTokenCount": 6422,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6422
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2733,
+    "totalTokenCount": 9344
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 255,
+   "reason": "When a document is fetched using only an ID without an explicit table name and the table is not found in the rules, `tableName` evaluates to null, bypassing the RLS predicate and default policy check.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 357,
+   "reason": "In `checkAuth`, if the table name cannot be determined from the arguments or rules, the method returns early without enforcing the modification predicate or default policy, allowing unauthorized writes.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

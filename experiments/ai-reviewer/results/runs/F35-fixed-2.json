@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "9ac32a9645af3c4aa09935d278dd5aa6522c39ffc2e2cf2b96da2d54211e6cd6",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.ts",
+     "line": 461,
+     "reason": "Unsanitized request URL is used in path joining to locate gzipped assets, allowing an attacker to perform path traversal and check or access arbitrary files on the filesystem.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 12.9,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 22454,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 22454
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3383,
+    "totalTokenCount": 25927
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.ts",
+   "line": 461,
+   "reason": "Unsanitized request URL is used in path joining to locate gzipped assets, allowing an attacker to perform path traversal and check or access arbitrary files on the filesystem.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

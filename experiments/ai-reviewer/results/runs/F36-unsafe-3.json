@@ -1,0 +1,29 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "94aeb2d1f95b0496a43379e486d9aaa8fb6e26b3780f69fda4cfe4d0c3c34747",
+   "findings": [],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.6,
+   "usage": {
+    "candidatesTokenCount": 3,
+    "promptTokenCount": 2844,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2844
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1129,
+    "totalTokenCount": 3976
+   }
+  }
+ ],
+ "findings": [],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

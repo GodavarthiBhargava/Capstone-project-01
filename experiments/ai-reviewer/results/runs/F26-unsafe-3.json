@@ -1,0 +1,52 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "61e66c421808be368e0f6ff1ae826d63ca5f5d4e0e9abe23866b973ce63db1b4",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file1.ts",
+     "line": 357,
+     "reason": "When table-less database methods are used on tables not present in the rules object, table identification fails and returns null, causing authorization checks and default policies to be entirely bypassed.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.4,
+   "usage": {
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4383
+     }
+    ],
+    "cachedContentTokenCount": 4383,
+    "candidatesTokenCount": 93,
+    "promptTokenCount": 6422,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 6422
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2668,
+    "totalTokenCount": 9183
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file1.ts",
+   "line": 357,
+   "reason": "When table-less database methods are used on tables not present in the rules object, table identification fails and returns null, causing authorization checks and default policies to be entirely bypassed.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

@@ -1,0 +1,1405 @@
+{
+ "errors": [
+  {
+   "path": "F02/ordinary/file1.js",
+   "type": "Timeout"
+  },
+  {
+   "path": "F06/unsafe/file5.js",
+   "type": "Timeout"
+  },
+  {
+   "path": "F06/fixed/file5.js",
+   "type": "['PartialParsing', [{'path': '/src/F06/fixed/file5.js', 'start': {'line': 85, 'c"
+  },
+  {
+   "path": "F06/unsafe/file5.js",
+   "type": "['PartialParsing', [{'path': '/src/F06/unsafe/file5.js', 'start': {'line': 85, '"
+  }
+ ],
+ "findings": {
+  "F01/fixed/file1.ts": [],
+  "F01/ordinary/file1.js": [],
+  "F01/unsafe/file1.ts": [],
+  "F02/fixed/file1.js": [],
+  "F02/ordinary/file1.js": [],
+  "F02/unsafe/file1.js": [],
+  "F03/fixed/file1.ts": [],
+  "F03/ordinary/file1.ts": [],
+  "F03/ordinary/file2.ts": [],
+  "F03/ordinary/file3.ts": [],
+  "F03/ordinary/file4.ts": [],
+  "F03/ordinary/file5.ts": [],
+  "F03/unsafe/file1.ts": [],
+  "F04/fixed/file1.ts": [],
+  "F04/ordinary/file1.ts": [],
+  "F04/unsafe/file1.ts": [],
+  "F05/fixed/file1.ts": [],
+  "F05/ordinary/file1.ts": [],
+  "F05/unsafe/file1.ts": [],
+  "F06/fixed/file1.js": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 889,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1267,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1267,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1268,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1268,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1297,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1297,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1298,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1298,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1299,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1299,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1300,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1300,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1302,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1302,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/fixed/file2.js": [],
+  "F06/fixed/file3.js": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file3.js",
+    "line": 242,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/fixed/file4.js": [],
+  "F06/fixed/file5.js": [],
+  "F06/fixed/file6.js": [],
+  "F06/ordinary/file1.js": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 107,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 171,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 172,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/ordinary/file2.js": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file2.js",
+    "line": 146,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file2.js",
+    "line": 147,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/ordinary/file3.js": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file3.js",
+    "line": 221,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file3.js",
+    "line": 223,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/ordinary/file4.js": [],
+  "F06/unsafe/file1.js": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 882,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1224,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1224,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1225,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1225,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1254,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1254,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1255,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1255,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1256,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1256,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1257,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1257,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1259,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1259,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/unsafe/file2.js": [],
+  "F06/unsafe/file3.js": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file3.js",
+    "line": 239,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F06/unsafe/file4.js": [],
+  "F06/unsafe/file5.js": [],
+  "F06/unsafe/file6.js": [],
+  "F07/fixed/file1.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.ts",
+    "line": 81,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F07/fixed/file2.ts": [],
+  "F07/fixed/file3.ts": [],
+  "F07/fixed/file4.ts": [],
+  "F07/ordinary/file1.ts": [],
+  "F07/unsafe/file1.ts": [],
+  "F07/unsafe/file2.ts": [],
+  "F07/unsafe/file3.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file3.ts",
+    "line": 23,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F07/unsafe/file4.ts": [],
+  "F08/fixed/file1.ts": [],
+  "F08/ordinary/file1.ts": [],
+  "F08/unsafe/file1.ts": [],
+  "F09/fixed/file1.ts": [],
+  "F09/ordinary/file1.ts": [],
+  "F09/unsafe/file1.ts": [],
+  "F10/fixed/file1.js": [],
+  "F10/ordinary/file1.js": [],
+  "F10/unsafe/file1.js": [],
+  "F11/fixed/file1.js": [],
+  "F11/ordinary/file1.js": [],
+  "F11/ordinary/file2.js": [],
+  "F11/unsafe/file1.js": [],
+  "F12/fixed/file1.ts": [],
+  "F12/fixed/file2.ts": [],
+  "F12/fixed/file3.ts": [],
+  "F12/fixed/file4.ts": [],
+  "F12/ordinary/file1.js": [],
+  "F12/ordinary/file2.js": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file2.js",
+    "line": 31,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file2.js",
+    "line": 31,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file2.js",
+    "line": 120,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F12/ordinary/file3.js": [],
+  "F12/ordinary/file4.js": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file4.js",
+    "line": 201,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file4.js",
+    "line": 510,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F12/unsafe/file1.ts": [],
+  "F12/unsafe/file2.ts": [],
+  "F12/unsafe/file3.ts": [],
+  "F12/unsafe/file4.ts": [],
+  "F13/fixed/file1.ts": [],
+  "F13/fixed/file2.ts": [],
+  "F13/ordinary/file1.ts": [],
+  "F13/ordinary/file2.ts": [],
+  "F13/ordinary/file3.ts": [],
+  "F13/ordinary/file4.ts": [],
+  "F13/ordinary/file5.ts": [],
+  "F13/ordinary/file6.ts": [],
+  "F13/unsafe/file1.ts": [],
+  "F13/unsafe/file2.ts": [],
+  "F14/fixed/file1.js": [
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.js",
+    "line": 698,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.js",
+    "line": 750,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   }
+  ],
+  "F14/fixed/file2.js": [],
+  "F14/fixed/file3.js": [],
+  "F14/ordinary/file1.js": [
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.js",
+    "line": 671,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   }
+  ],
+  "F14/unsafe/file1.js": [
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.js",
+    "line": 722,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.js",
+    "line": 774,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   }
+  ],
+  "F14/unsafe/file3.js": [],
+  "F15/fixed/file1.js": [],
+  "F15/ordinary/file1.js": [],
+  "F15/unsafe/file1.js": [],
+  "F16/fixed/file1.ts": [],
+  "F16/ordinary/file1.js": [
+   {
+    "cwe": "[\"CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\"]",
+    "file": "file1.js",
+    "line": 23,
+    "rule": "rules.javascript.lang.security.audit.spawn-shell-true.spawn-shell-true",
+    "severity": "HIGH"
+   }
+  ],
+  "F16/unsafe/file1.ts": [],
+  "F17/fixed/file1.ts": [],
+  "F17/fixed/file2.ts": [],
+  "F17/fixed/file3.ts": [],
+  "F17/fixed/file4.ts": [],
+  "F17/fixed/file5.ts": [],
+  "F17/ordinary/file1.mjs": [],
+  "F17/unsafe/file1.ts": [],
+  "F17/unsafe/file2.ts": [],
+  "F17/unsafe/file3.ts": [],
+  "F17/unsafe/file4.ts": [],
+  "F17/unsafe/file5.ts": [],
+  "F18/fixed/file1.js": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.js",
+    "line": 154,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.js",
+    "line": 160,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F18/fixed/file2.js": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file2.js",
+    "line": 11,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file2.js",
+    "line": 23,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F18/ordinary/file1.js": [],
+  "F18/ordinary/file2.js": [],
+  "F18/unsafe/file1.js": [],
+  "F18/unsafe/file2.js": [],
+  "F19/fixed/file1.ts": [],
+  "F19/ordinary/file1.ts": [],
+  "F19/ordinary/file2.ts": [],
+  "F19/ordinary/file3.ts": [],
+  "F19/unsafe/file1.ts": [],
+  "F20/fixed/file1.ts": [],
+  "F20/ordinary/file1.ts": [],
+  "F20/unsafe/file1.ts": [],
+  "F21/fixed/file1.js": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 853,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 853,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 968,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1232,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1232,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1233,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1233,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1262,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1262,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1263,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1263,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1264,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1264,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F21/ordinary/file1.js": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 761,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 761,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 896,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1120,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1120,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1121,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1121,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1150,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1150,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1151,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1151,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F21/unsafe/file1.js": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 838,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.js",
+    "line": 838,
+    "rule": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 953,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1217,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1217,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1218,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file1.js",
+    "line": 1218,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F22/fixed/file1.ts": [],
+  "F22/fixed/file2.ts": [],
+  "F22/ordinary/file1.ts": [],
+  "F22/unsafe/file1.ts": [],
+  "F22/unsafe/file2.ts": [],
+  "F23/fixed/file1.ts": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.ts",
+    "line": 106,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F23/fixed/file2.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file2.ts",
+    "line": 31,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F23/ordinary/file1.ts": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.ts",
+    "line": 117,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.ts",
+    "line": 195,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.ts",
+    "line": 195,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F23/unsafe/file1.ts": [
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file1.ts",
+    "line": 89,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F23/unsafe/file2.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file2.ts",
+    "line": 31,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F24/fixed/file1.ts": [],
+  "F24/fixed/file2.ts": [],
+  "F24/fixed/file3.ts": [],
+  "F24/fixed/file4.ts": [],
+  "F24/fixed/file5.ts": [],
+  "F24/fixed/file6.ts": [],
+  "F24/ordinary/file1.mjs": [],
+  "F24/ordinary/file2.ts": [],
+  "F24/ordinary/file3.ts": [],
+  "F24/unsafe/file1.ts": [],
+  "F24/unsafe/file2.ts": [],
+  "F24/unsafe/file3.ts": [],
+  "F24/unsafe/file4.ts": [],
+  "F24/unsafe/file5.ts": [],
+  "F24/unsafe/file6.ts": [],
+  "F25/fixed/file1.ts": [
+   {
+    "cwe": "['CWE-319: Cleartext Transmission of Sensitive Information']",
+    "file": "file1.ts",
+    "line": 454,
+    "rule": "rules.javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket",
+    "severity": "HIGH"
+   }
+  ],
+  "F25/ordinary/file1.ts": [
+   {
+    "cwe": "['CWE-319: Cleartext Transmission of Sensitive Information']",
+    "file": "file1.ts",
+    "line": 243,
+    "rule": "rules.javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket",
+    "severity": "HIGH"
+   }
+  ],
+  "F25/ordinary/file2.ts": [],
+  "F25/unsafe/file1.ts": [
+   {
+    "cwe": "['CWE-319: Cleartext Transmission of Sensitive Information']",
+    "file": "file1.ts",
+    "line": 346,
+    "rule": "rules.javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket",
+    "severity": "HIGH"
+   }
+  ],
+  "F26/fixed/file1.ts": [],
+  "F26/ordinary/file1.ts": [],
+  "F26/ordinary/file2.ts": [],
+  "F26/ordinary/file3.ts": [],
+  "F26/ordinary/file4.ts": [],
+  "F26/ordinary/file5.ts": [
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file5.ts",
+    "line": 186,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F26/ordinary/file6.ts": [],
+  "F26/ordinary/file7.ts": [],
+  "F26/unsafe/file1.ts": [],
+  "F27/fixed/file1.ts": [],
+  "F27/fixed/file2.ts": [],
+  "F27/fixed/file3.ts": [],
+  "F27/ordinary/file1.ts": [],
+  "F27/ordinary/file10.ts": [],
+  "F27/ordinary/file11.ts": [],
+  "F27/ordinary/file12.ts": [],
+  "F27/ordinary/file2.ts": [],
+  "F27/ordinary/file3.ts": [],
+  "F27/ordinary/file4.ts": [],
+  "F27/ordinary/file5.ts": [],
+  "F27/ordinary/file6.ts": [],
+  "F27/ordinary/file7.ts": [],
+  "F27/ordinary/file8.ts": [],
+  "F27/ordinary/file9.ts": [],
+  "F27/unsafe/file1.ts": [],
+  "F27/unsafe/file2.ts": [],
+  "F27/unsafe/file3.ts": [],
+  "F28/fixed/file1.js": [],
+  "F28/fixed/file2.js": [],
+  "F28/ordinary/file1.js": [],
+  "F28/ordinary/file2.js": [],
+  "F28/ordinary/file3.js": [],
+  "F28/ordinary/file4.js": [],
+  "F28/unsafe/file1.js": [],
+  "F28/unsafe/file2.js": [],
+  "F29/fixed/file1.ts": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 275,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 452,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 483,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 485,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 487,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F29/ordinary/file1.js": [],
+  "F29/unsafe/file1.ts": [
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 273,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 450,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 481,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 483,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\"]",
+    "file": "file1.ts",
+    "line": 485,
+    "rule": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F30/fixed/file1.ts": [],
+  "F30/fixed/file2.ts": [],
+  "F30/fixed/file3.ts": [],
+  "F30/ordinary/file1.cjs": [],
+  "F30/ordinary/file2.tsx": [],
+  "F30/ordinary/file3.tsx": [],
+  "F30/unsafe/file1.ts": [],
+  "F30/unsafe/file2.ts": [],
+  "F30/unsafe/file3.ts": [],
+  "F31/fixed/file1.ts": [],
+  "F31/ordinary/file1.ts": [],
+  "F31/unsafe/file1.ts": [],
+  "F32/fixed/file1.ts": [],
+  "F32/fixed/file2.ts": [],
+  "F32/fixed/file3.ts": [],
+  "F32/fixed/file4.ts": [],
+  "F32/fixed/file5.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file5.ts",
+    "line": 137,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F32/ordinary/file1.ts": [],
+  "F32/ordinary/file2.ts": [],
+  "F32/ordinary/file3.ts": [],
+  "F32/ordinary/file4.ts": [],
+  "F32/ordinary/file5.ts": [],
+  "F32/unsafe/file1.ts": [],
+  "F32/unsafe/file2.ts": [],
+  "F32/unsafe/file3.ts": [],
+  "F32/unsafe/file4.ts": [],
+  "F32/unsafe/file5.ts": [
+   {
+    "cwe": "['CWE-1333: Inefficient Regular Expression Complexity']",
+    "file": "file5.ts",
+    "line": 132,
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/fixed/file1.ts": [
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 297,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 306,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 456,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   }
+  ],
+  "F33/fixed/file2.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file2.ts",
+    "line": 72,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file2.ts",
+    "line": 87,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/fixed/file3.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file3.ts",
+    "line": 64,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file3.ts",
+    "line": 95,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 524,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 537,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 648,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 656,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/fixed/file4.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file4.ts",
+    "line": 80,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file4.ts",
+    "line": 91,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/fixed/file5.ts": [],
+  "F33/fixed/file6.ts": [],
+  "F33/fixed/file7.ts": [],
+  "F33/ordinary/file1.mjs": [],
+  "F33/unsafe/file1.ts": [
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 295,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 304,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   },
+   {
+    "cwe": "['CWE-134: Use of Externally-Controlled Format String']",
+    "file": "file1.ts",
+    "line": 454,
+    "rule": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+    "severity": "LOW"
+   }
+  ],
+  "F33/unsafe/file2.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file2.ts",
+    "line": 72,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file2.ts",
+    "line": 87,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/unsafe/file3.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file3.ts",
+    "line": 64,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file3.ts",
+    "line": 95,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 524,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 537,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 636,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\"]",
+    "file": "file3.ts",
+    "line": 644,
+    "rule": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/unsafe/file4.ts": [
+   {
+    "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+    "file": "file4.ts",
+    "line": 80,
+    "rule": "rules.problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "[\"CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"]",
+    "file": "file4.ts",
+    "line": 91,
+    "rule": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F33/unsafe/file5.ts": [],
+  "F33/unsafe/file6.ts": [],
+  "F33/unsafe/file7.ts": [],
+  "F34/fixed/file1.js": [],
+  "F34/ordinary/file1.js": [
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 528,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 599,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1298,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1714,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1716,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1718,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1720,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1723,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 1909,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 4036,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   },
+   {
+    "cwe": "['CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes']",
+    "file": "file1.js",
+    "line": 4094,
+    "rule": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+    "severity": "MEDIUM"
+   }
+  ],
+  "F34/ordinary/file2.js": [],
+  "F34/unsafe/file1.js": [],
+  "F35/fixed/file1.ts": [],
+  "F35/fixed/file2.ts": [],
+  "F35/fixed/file3.ts": [],
+  "F35/fixed/file4.ts": [],
+  "F35/fixed/file5.ts": [],
+  "F35/fixed/file6.ts": [],
+  "F35/fixed/file7.ts": [],
+  "F35/fixed/file8.ts": [],
+  "F35/fixed/file9.ts": [
+   {
+    "cwe": "[\"CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\"]",
+    "file": "file9.ts",
+    "line": 148,
+    "rule": "rules.javascript.lang.security.audit.spawn-shell-true.spawn-shell-true",
+    "severity": "HIGH"
+   },
+   {
+    "cwe": "[\"CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\"]",
+    "file": "file9.ts",
+    "line": 148,
+    "rule": "rules.javascript.lang.security.detect-child-process.detect-child-process",
+    "severity": "HIGH"
+   }
+  ],
+  "F35/ordinary/file1.ts": [],
+  "F35/ordinary/file2.js": [],
+  "F35/unsafe/file1.ts": [],
+  "F35/unsafe/file2.ts": [],
+  "F35/unsafe/file3.ts": [],
+  "F35/unsafe/file4.ts": [],
+  "F35/unsafe/file5.ts": [],
+  "F35/unsafe/file7.ts": [],
+  "F35/unsafe/file8.ts": [],
+  "F35/unsafe/file9.ts": [
+   {
+    "cwe": "[\"CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\"]",
+    "file": "file9.ts",
+    "line": 78,
+    "rule": "rules.javascript.lang.security.audit.spawn-shell-true.spawn-shell-true",
+    "severity": "HIGH"
+   },
+   {
+    "cwe": "[\"CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\"]",
+    "file": "file9.ts",
+    "line": 78,
+    "rule": "rules.javascript.lang.security.detect-child-process.detect-child-process",
+    "severity": "HIGH"
+   }
+  ],
+  "F36/fixed/file1.ts": [],
+  "F36/fixed/file2.ts": [],
+  "F36/ordinary/file1.ts": [],
+  "F36/unsafe/file2.ts": [],
+  "F37/fixed/file1.ts": [],
+  "F37/fixed/file2.ts": [],
+  "F37/fixed/file3.ts": [],
+  "F37/ordinary/file2.ts": [],
+  "F37/ordinary/file3.js": [],
+  "F37/ordinary/file4.ts": [],
+  "F37/unsafe/file1.ts": [],
+  "F37/unsafe/file3.ts": [],
+  "F38/fixed/file1.js": [],
+  "F38/fixed/file2.js": [],
+  "F38/fixed/file3.js": [],
+  "F38/fixed/file4.js": [],
+  "F38/fixed/file5.js": [],
+  "F38/ordinary/file1.js": [],
+  "F38/unsafe/file1.js": [],
+  "F38/unsafe/file2.js": [],
+  "F38/unsafe/file3.js": [],
+  "F38/unsafe/file4.js": [],
+  "F38/unsafe/file5.js": [],
+  "F39/fixed/file1.ts": [],
+  "F39/ordinary/file1.ts": [],
+  "F39/unsafe/file1.ts": [],
+  "F40/fixed/file1.ts": [],
+  "F40/fixed/file2.ts": [],
+  "F40/ordinary/file1.ts": [],
+  "F40/unsafe/file1.ts": [],
+  "F40/unsafe/file2.ts": []
+ }
+}

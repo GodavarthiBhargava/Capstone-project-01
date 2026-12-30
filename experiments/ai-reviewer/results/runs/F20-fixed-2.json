@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "e275b8f398ed5517cc0f5c9ccda01661c3ee29621aa2971cb8fbacbb6a011de5",
+   "findings": [
+    {
+     "cwe": "CWE-601",
+     "file": "file1.ts",
+     "line": 36,
+     "reason": "The 'back' redirect option blindly trusts the 'Referrer' header from the incoming request, enabling an open redirect vulnerability to arbitrary external domains.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.1,
+   "usage": {
+    "candidatesTokenCount": 86,
+    "promptTokenCount": 1639,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1639
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1536,
+    "totalTokenCount": 3261
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-601",
+   "file": "file1.ts",
+   "line": 36,
+   "reason": "The 'back' redirect option blindly trusts the 'Referrer' header from the incoming request, enabling an open redirect vulnerability to arbitrary external domains.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

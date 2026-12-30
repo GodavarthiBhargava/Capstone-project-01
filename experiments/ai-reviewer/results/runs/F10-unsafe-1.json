@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "18a994ca152ad36ba49a17d852c056a40060e81df1565ba32dcf52cec47db727",
+   "findings": [
+    {
+     "cwe": "CWE-200",
+     "file": "file1.js",
+     "line": 695,
+     "reason": "The newBufferHandler function passes the secret module-local constructionToken to an arbitrary caller-supplied constructor via Reflect.construct, leaking the sensitive token and allowing sandbox code to forge bridge handlers.",
+     "severity": "CRITICAL"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 14.1,
+   "usage": {
+    "candidatesTokenCount": 97,
+    "promptTokenCount": 66688,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 66688
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3159,
+    "totalTokenCount": 69944
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-200",
+   "file": "file1.js",
+   "line": 695,
+   "reason": "The newBufferHandler function passes the secret module-local constructionToken to an arbitrary caller-supplied constructor via Reflect.construct, leaking the sensitive token and allowing sandbox code to forge bridge handlers.",
+   "severity": "CRITICAL"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

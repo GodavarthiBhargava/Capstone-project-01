@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "d3551d2b2049d3b35f318539a85de7c0ccc2c5f52720e7220fdb5382db9a5568",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file1.ts",
+     "line": 1885,
+     "reason": "Spreading a large typed array into `String.fromCodePoint` without bounds checking can throw a RangeError and crash the Node.js process, allowing an attacker to cause a denial of service via large form data.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 11.8,
+   "usage": {
+    "candidatesTokenCount": 102,
+    "promptTokenCount": 59387,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 59387
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1520,
+    "totalTokenCount": 61009
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file1.ts",
+   "line": 1885,
+   "reason": "Spreading a large typed array into `String.fromCodePoint` without bounds checking can throw a RangeError and crash the Node.js process, allowing an attacker to cause a denial of service via large form data.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 3
+ }
+}

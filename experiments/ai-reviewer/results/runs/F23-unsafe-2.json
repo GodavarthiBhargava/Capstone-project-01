@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "6f2cafcaecdc00b33e4b3ac6a65478b815f65d981e0c9aa66f675079d1e27ef2",
+   "findings": [
+    {
+     "cwe": "CWE-367",
+     "file": "file1.ts",
+     "line": 64,
+     "reason": "The invitation check and subsequent update marking it as used are not performed within a transaction or atomic operation, creating a time-of-check to time-of-use race condition that could allow an invitation token to be used concurrently multiple times.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 10.5,
+   "usage": {
+    "candidatesTokenCount": 110,
+    "promptTokenCount": 3898,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3898
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1725,
+    "totalTokenCount": 5733
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-367",
+   "file": "file1.ts",
+   "line": 64,
+   "reason": "The invitation check and subsequent update marking it as used are not performed within a transaction or atomic operation, creating a time-of-check to time-of-use race condition that could allow an invitation token to be used concurrently multiple times.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "e67de4780ffddc569141d14e9a77d08a049de31fbe585a896d1aa7623d633736",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file2.ts",
+     "line": 1300,
+     "reason": "The acceptFromWhitelist map grows unboundedly when new peer IDs are encountered because entries are only cleaned up upon subsequent interaction from the same peer, allowing an attacker to cause a denial of service via memory exhaustion by sending messages from ephemeral peer IDs.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.7,
+   "usage": {
+    "candidatesTokenCount": 107,
+    "promptTokenCount": 55796,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 55796
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1547,
+    "totalTokenCount": 57450
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file2.ts",
+   "line": 1300,
+   "reason": "The acceptFromWhitelist map grows unboundedly when new peer IDs are encountered because entries are only cleaned up upon subsequent interaction from the same peer, allowing an attacker to cause a denial of service via memory exhaustion by sending messages from ephemeral peer IDs.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

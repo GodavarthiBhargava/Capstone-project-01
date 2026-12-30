@@ -1,0 +1,3527 @@
+{
+ "all": {
+  "alarm_fixed": {
+   "ai_runs_disagree": {
+    "count": 2,
+    "interval": [
+     0.014177955415274113,
+     0.16885640047613612
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 5,
+     "interval": [
+      0.056028175369713926,
+      0.26705743379745456
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 6,
+     "interval": [
+      0.07247472376982099,
+      0.29729463648926696
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 1,
+     "interval": [
+      0.004540703100990098,
+      0.13180990169850076
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 5,
+     "p": 0.21875,
+     "p_holm": 0.4375,
+     "second": "semgrep",
+     "second_only": 1
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 5,
+     "p": 0.0625,
+     "p_holm": 0.1875,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_fixed_any": {
+   "ai_runs_disagree": {
+    "count": 2,
+    "interval": [
+     0.014177955415274113,
+     0.16885640047613612
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 6,
+     "interval": [
+      0.07247472376982099,
+      0.29729463648926696
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 11,
+     "interval": [
+      0.16543492088847678,
+      0.43775319483020825
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 5,
+     "interval": [
+      0.056028175369713926,
+      0.26705743379745456
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 6,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 5
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 6,
+     "p": 0.03125,
+     "p_holm": 0.09375,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 5,
+     "p": 0.0625,
+     "p_holm": 0.125,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_ordinary": {
+   "ai_runs_disagree": {
+    "count": 7,
+    "interval": [
+     0.08977265473219115,
+     0.32668045661881623
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 4,
+     "interval": [
+      0.04061331344668381,
+      0.23578854462856527
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 6,
+     "interval": [
+      0.07247472376982099,
+      0.29729463648926696
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 2,
+     "interval": [
+      0.014177955415274113,
+      0.16885640047613612
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 4,
+     "p": 0.6875,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 2
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 4,
+     "p": 0.125,
+     "p_holm": 0.375,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_ordinary_any": {
+   "ai_runs_disagree": {
+    "count": 8,
+    "interval": [
+     0.10779718230710382,
+     0.35533968013582296
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 6,
+     "interval": [
+      0.07247472376982099,
+      0.29729463648926696
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 12,
+     "interval": [
+      0.18565932306911137,
+      0.4642125437414931
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 9,
+     "interval": [
+      0.1264580412514285,
+      0.3833625722834177
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 3,
+     "p": 0.5078125,
+     "p_holm": 0.5078125,
+     "second": "semgrep",
+     "second_only": 6
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.5,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 6,
+     "p": 0.03125,
+     "p_holm": 0.09375,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "detected": {
+   "ai_runs_disagree": {
+    "count": 4,
+    "interval": [
+     0.04061331344668381,
+     0.23578854462856527
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 8,
+     "interval": [
+      0.10779718230710382,
+      0.35533968013582296
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 8,
+     "interval": [
+      0.10779718230710382,
+      0.35533968013582296
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 1,
+     "interval": [
+      0.004540703100990098,
+      0.13180990169850076
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 7,
+     "p": 0.015625,
+     "p_holm": 0.046875,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 7,
+     "p": 0.015625,
+     "p_holm": 0.046875,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "detected_any": {
+   "ai_runs_disagree": {
+    "count": 7,
+    "interval": [
+     0.08977265473219115,
+     0.32668045661881623
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 11,
+     "interval": [
+      0.16543492088847678,
+      0.43775319483020825
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 14,
+     "interval": [
+      0.22742085458992867,
+      0.5158185144045146
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 4,
+     "interval": [
+      0.04061331344668381,
+      0.23578854462856527
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 10,
+     "p": 0.09228515625,
+     "p_holm": 0.1845703125,
+     "second": "semgrep",
+     "second_only": 3
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 10,
+     "p": 0.001953125,
+     "p_holm": 0.005859375,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.25,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "told_apart": {
+   "ai_runs_disagree": {
+    "count": 5,
+    "interval": [
+     0.056028175369713926,
+     0.26705743379745456
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 4,
+     "interval": [
+      0.04061331344668381,
+      0.23578854462856527
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 3,
+     "interval": [
+      0.02650739530377974,
+      0.20321071167954996
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.08966685370757144
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 4,
+     "p": 0.125,
+     "p_holm": 0.375,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.5,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 1
+    }
+   ]
+  },
+  "told_apart_any": {
+   "ai_runs_disagree": {
+    "count": 8,
+    "interval": [
+     0.10779718230710382,
+     0.35533968013582296
+    ],
+    "of": 39
+   },
+   "counts": {
+    "ai": {
+     "count": 6,
+     "interval": [
+      0.07247472376982099,
+      0.29729463648926696
+     ],
+     "of": 39
+    },
+    "both": {
+     "count": 4,
+     "interval": [
+      0.04061331344668381,
+      0.23578854462856527
+     ],
+     "of": 39
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.08966685370757144
+     ],
+     "of": 39
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 39,
+     "first": "ai",
+     "first_only": 6,
+     "p": 0.03125,
+     "p_holm": 0.09375,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 4,
+     "p": 0.125,
+     "p_holm": 0.25,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 39,
+     "first": "both",
+     "first_only": 0,
+     "p": 0.5,
+     "p_holm": 0.5,
+     "second": "ai",
+     "second_only": 2
+    }
+   ]
+  }
+ },
+ "by_severity": {
+  "detected CRITICAL": {
+   "ai": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "both": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "semgrep": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   }
+  },
+  "detected HIGH": {
+   "ai": {
+    "count": 7,
+    "interval": [
+     0.23098652405492354,
+     0.6682144360118811
+    ],
+    "of": 16
+   },
+   "both": {
+    "count": 7,
+    "interval": [
+     0.23098652405492354,
+     0.6682144360118811
+    ],
+    "of": 16
+   },
+   "semgrep": {
+    "count": 1,
+    "interval": [
+     0.01111934476464252,
+     0.28328737570298945
+    ],
+    "of": 16
+   }
+  },
+  "detected LOW": {
+   "ai": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "both": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "semgrep": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   }
+  },
+  "detected MODERATE": {
+   "ai": {
+    "count": 1,
+    "interval": [
+     0.009351994062300362,
+     0.24638731166898786
+    ],
+    "of": 19
+   },
+   "both": {
+    "count": 1,
+    "interval": [
+     0.009351994062300362,
+     0.24638731166898786
+    ],
+    "of": 19
+   },
+   "semgrep": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.16817922405261626
+    ],
+    "of": 19
+   }
+  },
+  "detected_any CRITICAL": {
+   "ai": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "both": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   },
+   "semgrep": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   }
+  },
+  "detected_any HIGH": {
+   "ai": {
+    "count": 7,
+    "interval": [
+     0.23098652405492354,
+     0.6682144360118811
+    ],
+    "of": 16
+   },
+   "both": {
+    "count": 8,
+    "interval": [
+     0.27999563610326017,
+     0.7200043638967398
+    ],
+    "of": 16
+   },
+   "semgrep": {
+    "count": 2,
+    "interval": [
+     0.03497748774324047,
+     0.36022827265758695
+    ],
+    "of": 16
+   }
+  },
+  "detected_any LOW": {
+   "ai": {
+    "count": 1,
+    "interval": [
+     0.09453120573423074,
+     0.9054687942657693
+    ],
+    "of": 2
+   },
+   "both": {
+    "count": 1,
+    "interval": [
+     0.09453120573423074,
+     0.9054687942657693
+    ],
+    "of": 2
+   },
+   "semgrep": {
+    "count": 0,
+    "interval": [
+     0.0,
+     0.6576197724933469
+    ],
+    "of": 2
+   }
+  },
+  "detected_any MODERATE": {
+   "ai": {
+    "count": 3,
+    "interval": [
+     0.05520471638534141,
+     0.37565475270329074
+    ],
+    "of": 19
+   },
+   "both": {
+    "count": 5,
+    "interval": [
+     0.11806412346782508,
+     0.487915508978151
+    ],
+    "of": 19
+   },
+   "semgrep": {
+    "count": 2,
+    "interval": [
+     0.02935856029887013,
+     0.31394082711109006
+    ],
+    "of": 19
+   }
+  }
+ },
+ "failures": {
+  "request_errors": {},
+  "reviews_without_answer": [],
+  "semgrep_errors": [
+   {
+    "path": "F02/ordinary/file1.js",
+    "type": "Timeout"
+   },
+   {
+    "path": "F06/unsafe/file5.js",
+    "type": "Timeout"
+   },
+   {
+    "path": "F06/fixed/file5.js",
+    "type": "['PartialParsing', [{'path': '/src/F06/fixed/file5.js', 'start': {'line': 85, 'c"
+   },
+   {
+    "path": "F06/unsafe/file5.js",
+    "type": "['PartialParsing', [{'path': '/src/F06/unsafe/file5.js', 'start': {'line': 85, '"
+   }
+  ]
+ },
+ "fix_after_cutoff": {
+  "alarm_fixed": {
+   "ai_runs_disagree": {
+    "count": 1,
+    "interval": [
+     0.01111934476464252,
+     0.28328737570298945
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_fixed_any": {
+   "ai_runs_disagree": {
+    "count": 2,
+    "interval": [
+     0.03497748774324047,
+     0.36022827265758695
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 0,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 2
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_ordinary": {
+   "ai_runs_disagree": {
+    "count": 1,
+    "interval": [
+     0.01111934476464252,
+     0.28328737570298945
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "alarm_ordinary_any": {
+   "ai_runs_disagree": {
+    "count": 1,
+    "interval": [
+     0.01111934476464252,
+     0.28328737570298945
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 6,
+     "interval": [
+      0.18481232558863633,
+      0.6135895945449727
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 5,
+     "interval": [
+      0.14164643854782039,
+      0.5559564416525933
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 1,
+     "p": 0.375,
+     "p_holm": 0.75,
+     "second": "semgrep",
+     "second_only": 4
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 4,
+     "p": 0.125,
+     "p_holm": 0.375,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "detected": {
+   "ai_runs_disagree": {
+    "count": 1,
+    "interval": [
+     0.01111934476464252,
+     0.28328737570298945
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 1,
+     "interval": [
+      0.01111934476464252,
+      0.28328737570298945
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 1,
+     "interval": [
+      0.01111934476464252,
+      0.28328737570298945
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "detected_any": {
+   "ai_runs_disagree": {
+    "count": 3,
+    "interval": [
+     0.06591599071428142,
+     0.4300888096197414
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 3,
+     "interval": [
+      0.06591599071428142,
+      0.4300888096197414
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 5,
+     "interval": [
+      0.14164643854782039,
+      0.5559564416525933
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 2,
+     "interval": [
+      0.03497748774324047,
+      0.36022827265758695
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 3,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 2
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.75,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 2,
+     "p": 0.5,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "told_apart": {
+   "ai_runs_disagree": {
+    "count": 2,
+    "interval": [
+     0.03497748774324047,
+     0.36022827265758695
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 1,
+     "interval": [
+      0.01111934476464252,
+      0.28328737570298945
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 1,
+     "interval": [
+      0.01111934476464252,
+      0.28328737570298945
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 1,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  },
+  "told_apart_any": {
+   "ai_runs_disagree": {
+    "count": 4,
+    "interval": [
+     0.10182067491213048,
+     0.49498316535508774
+    ],
+    "of": 16
+   },
+   "counts": {
+    "ai": {
+     "count": 3,
+     "interval": [
+      0.06591599071428142,
+      0.4300888096197414
+     ],
+     "of": 16
+    },
+    "both": {
+     "count": 3,
+     "interval": [
+      0.06591599071428142,
+      0.4300888096197414
+     ],
+     "of": 16
+    },
+    "semgrep": {
+     "count": 0,
+     "interval": [
+      0.0,
+      0.1936076805344365
+     ],
+     "of": 16
+    }
+   },
+   "no_ai_answer": [],
+   "tests": [
+    {
+     "cases": 16,
+     "first": "ai",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.75,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 3,
+     "p": 0.25,
+     "p_holm": 0.75,
+     "second": "semgrep",
+     "second_only": 0
+    },
+    {
+     "cases": 16,
+     "first": "both",
+     "first_only": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "second": "ai",
+     "second_only": 0
+    }
+   ]
+  }
+ },
+ "flaws": 39,
+ "judged": {
+  "F01": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F02": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F03": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F04": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F06": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F07": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F08": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F09": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F10": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F11": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F12": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F13": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F14": {
+   "alarm_fixed": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F15": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F16": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F17": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F18": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F19": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F20": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F21": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F22": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F23": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F24": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F25": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": true,
+    "disagree": true,
+    "semgrep": true
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": true,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F26": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F27": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F28": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F29": {
+   "alarm_fixed": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F30": {
+   "alarm_fixed": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F31": {
+   "alarm_fixed": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F32": {
+   "alarm_fixed": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F33": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F34": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": true,
+    "disagree": true,
+    "semgrep": false
+   }
+  },
+  "F35": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": true
+   },
+   "told_apart": {
+    "ai": true,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F36": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F37": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F38": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F39": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   }
+  },
+  "F40": {
+   "alarm_fixed": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_fixed_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "alarm_ordinary_any": {
+    "ai": false,
+    "both": false,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "detected_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   },
+   "told_apart_any": {
+    "ai": true,
+    "both": true,
+    "disagree": false,
+    "semgrep": false
+   }
+  }
+ },
+ "model": "gemini-3.5-flash-lite",
+ "model_versions": [
+  "gemini-3.5-flash-lite"
+ ],
+ "thinking": "medium",
+ "usage": {
+  "input_tokens": 6681894,
+  "limit_waits": 0,
+  "output_tokens": 12518,
+  "per_review": {
+   "input_tokens": 19036.74,
+   "output_tokens": 35.66,
+   "seconds": 7.52,
+   "thinking_tokens": 1342.32
+  },
+  "requests": 351,
+  "reviews": 351,
+  "seconds": 2639.3,
+  "server_waits": 70,
+  "thinking_tokens": 471154
+ },
+ "who_found": {
+  "alarm_fixed": {
+   "Semgrep": [
+    "F35"
+   ],
+   "the AI": [
+    "F14",
+    "F29",
+    "F30",
+    "F31",
+    "F32"
+   ]
+  },
+  "alarm_fixed_any": {
+   "Semgrep": [
+    "F06",
+    "F07",
+    "F18",
+    "F33",
+    "F35"
+   ],
+   "the AI": [
+    "F14",
+    "F20",
+    "F29",
+    "F30",
+    "F31",
+    "F32"
+   ]
+  },
+  "alarm_ordinary": {
+   "Semgrep": [
+    "F16",
+    "F25"
+   ],
+   "the AI": [
+    "F12",
+    "F14",
+    "F15",
+    "F26"
+   ]
+  },
+  "alarm_ordinary_any": {
+   "Semgrep": [
+    "F06",
+    "F12",
+    "F14",
+    "F16",
+    "F21",
+    "F23",
+    "F25",
+    "F26",
+    "F34"
+   ],
+   "the AI": [
+    "F04",
+    "F12",
+    "F14",
+    "F15",
+    "F20",
+    "F26"
+   ]
+  },
+  "detected": {
+   "both reviewers": [
+    "F35"
+   ],
+   "neither": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F16",
+    "F17",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F33",
+    "F34",
+    "F36",
+    "F37",
+    "F38",
+    "F39"
+   ],
+   "no AI answer": [],
+   "only Semgrep": [],
+   "only the AI": [
+    "F14",
+    "F15",
+    "F18",
+    "F30",
+    "F31",
+    "F32",
+    "F40"
+   ]
+  },
+  "detected_any": {
+   "both reviewers": [
+    "F35"
+   ],
+   "neither": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F16",
+    "F17",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F36",
+    "F37",
+    "F38",
+    "F39"
+   ],
+   "no AI answer": [],
+   "only Semgrep": [
+    "F06",
+    "F07",
+    "F33"
+   ],
+   "only the AI": [
+    "F14",
+    "F15",
+    "F18",
+    "F19",
+    "F20",
+    "F30",
+    "F31",
+    "F32",
+    "F34",
+    "F40"
+   ]
+  },
+  "told_apart": {
+   "both reviewers": [],
+   "neither": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F16",
+    "F17",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F36",
+    "F37",
+    "F38",
+    "F39"
+   ],
+   "no AI answer": [],
+   "only Semgrep": [],
+   "only the AI": [
+    "F15",
+    "F18",
+    "F35",
+    "F40"
+   ]
+  },
+  "told_apart_any": {
+   "both reviewers": [],
+   "neither": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F16",
+    "F17",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F36",
+    "F37",
+    "F38",
+    "F39"
+   ],
+   "no AI answer": [],
+   "only Semgrep": [],
+   "only the AI": [
+    "F15",
+    "F18",
+    "F19",
+    "F34",
+    "F35",
+    "F40"
+   ]
+  }
+ }
+}

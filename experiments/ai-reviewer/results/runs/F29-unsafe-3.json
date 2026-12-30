@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "b25bdd37d02e7ca77de0fc0462f9616fdd68a76a71964e2164b518f4a88c8cbf",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 197,
+     "reason": "Style properties from the document model (such as font family, colors, and dimensions) are interpolated directly into HTML style attributes without escaping quotes, allowing an attacker who provides a crafted ODT file to achieve Cross-Site Scripting (XSS).",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 12.8,
+   "usage": {
+    "candidatesTokenCount": 106,
+    "promptTokenCount": 9036,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9036
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1913,
+    "totalTokenCount": 11055
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 197,
+   "reason": "Style properties from the document model (such as font family, colors, and dimensions) are interpolated directly into HTML style attributes without escaping quotes, allowing an attacker who provides a crafted ODT file to achieve Cross-Site Scripting (XSS).",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

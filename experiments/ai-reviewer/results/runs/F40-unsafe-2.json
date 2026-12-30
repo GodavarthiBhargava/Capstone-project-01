@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "7fb5ff73a666802995a3e083e22d123c4e27929d897150450c41808d34f3cfff",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file2.ts",
+     "line": 248,
+     "reason": "An attacker controlling domain names or spec paths can inject directory traversal sequences (../) into spec.path, allowing arbitrary file writes outside the intended project directory.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.0,
+   "usage": {
+    "candidatesTokenCount": 88,
+    "promptTokenCount": 23255,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 23255
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1666,
+    "totalTokenCount": 25009
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file2.ts",
+   "line": 248,
+   "reason": "An attacker controlling domain names or spec paths can inject directory traversal sequences (../) into spec.path, allowing arbitrary file writes outside the intended project directory.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "0e3f8616f4bbcb2ebf01ff1f679ddbf4d3048eab6b68d8d4b3ffc0038e17da7d",
+   "findings": [
+    {
+     "cwe": "CWE-352",
+     "file": "file1.ts",
+     "line": 181,
+     "reason": "The local HTTP bridge server lacks origin validation or CSRF protection, allowing malicious websites visited by the user to issue cross-origin requests and execute arbitrary browser automation tools.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.4,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 27112,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 27112
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1592,
+    "totalTokenCount": 28795
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-352",
+   "file": "file1.ts",
+   "line": 181,
+   "reason": "The local HTTP bridge server lacks origin validation or CSRF protection, allowing malicious websites visited by the user to issue cross-origin requests and execute arbitrary browser automation tools.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

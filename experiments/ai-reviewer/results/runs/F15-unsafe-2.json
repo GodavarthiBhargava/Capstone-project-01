@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "cd46a5a73282b0b19533d98090f81e9f11e17682bbf3ab4a34e3c90f347e24aa",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file1.js",
+     "line": 98,
+     "reason": "The regular expression used to validate UTF-8 encoding is vulnerable to catastrophic backtracking when processing specially crafted input, allowing an attacker to cause a denial of service.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.0,
+   "usage": {
+    "candidatesTokenCount": 88,
+    "promptTokenCount": 7402,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 7402
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1224,
+    "totalTokenCount": 8714
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file1.js",
+   "line": 98,
+   "reason": "The regular expression used to validate UTF-8 encoding is vulnerable to catastrophic backtracking when processing specially crafted input, allowing an attacker to cause a denial of service.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

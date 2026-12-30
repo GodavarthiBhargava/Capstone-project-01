@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "4850d69fce3924031f987a20b3aaa01eea9d436eed091439d95f78098401e98f",
+   "findings": [
+    {
+     "cwe": "CWE-209",
+     "file": "file2.ts",
+     "line": 153,
+     "reason": "Exposing internal error messages via the 'data' field in JSON-RPC error responses can leak sensitive implementation details to clients.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 9.1,
+   "usage": {
+    "candidatesTokenCount": 83,
+    "promptTokenCount": 2844,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2844
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1193,
+    "totalTokenCount": 4120
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-209",
+   "file": "file2.ts",
+   "line": 153,
+   "reason": "Exposing internal error messages via the 'data' field in JSON-RPC error responses can leak sensitive implementation details to clients.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 1
+ }
+}

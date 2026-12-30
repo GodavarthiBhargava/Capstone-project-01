@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "2f133bf2160de3ee13555210dec6ff923961ed42fe6c69ff0373999df479b900",
+   "findings": [
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.ts",
+     "line": 294,
+     "reason": "Copying properties from an untrusted options object via a for...in loop without sanitizing key names allows an attacker to inject '__proto__', leading to prototype pollution.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 12.1,
+   "usage": {
+    "candidatesTokenCount": 93,
+    "promptTokenCount": 32887,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32887
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2004,
+    "totalTokenCount": 34984
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.ts",
+   "line": 294,
+   "reason": "Copying properties from an untrusted options object via a for...in loop without sanitizing key names allows an attacker to inject '__proto__', leading to prototype pollution.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

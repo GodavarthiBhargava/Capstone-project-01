@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "b1f9edb0492301ff749fc37700783f62226b11bbce31ca8be20ded4f7d1e2774",
+   "findings": [
+    {
+     "cwe": "CWE-835",
+     "file": "file1.ts",
+     "line": 22,
+     "reason": "Traversing parent nodes without cycle detection can cause an infinite loop and denial of service if a malicious or malformed node structure contains circular references.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 5.3,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 2594,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2594
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1110,
+    "totalTokenCount": 3794
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-835",
+   "file": "file1.ts",
+   "line": 22,
+   "reason": "Traversing parent nodes without cycle detection can cause an infinite loop and denial of service if a malicious or malformed node structure contains circular references.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

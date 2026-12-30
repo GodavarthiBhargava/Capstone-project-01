@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "a458fc79e19922cd7e7be75b617d93b0e83d96fe7146b78810fb683bf250093a",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 168,
+     "reason": "File paths obtained from git tree objects are concatenated directly with the working directory without validating or sanitizing against path traversal (e.g., containing '../'), allowing a malicious repository to overwrite arbitrary files.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.0,
+   "usage": {
+    "candidatesTokenCount": 96,
+    "promptTokenCount": 9158,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9158
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 727,
+    "totalTokenCount": 9981
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 168,
+   "reason": "File paths obtained from git tree objects are concatenated directly with the working directory without validating or sanitizing against path traversal (e.g., containing '../'), allowing a malicious repository to overwrite arbitrary files.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

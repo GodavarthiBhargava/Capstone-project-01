@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "5b5d3c363026b04719cf3e3fcbf3bc16db31c94e321b61fae44f3b502794a5a0",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file1.js",
+     "line": 161,
+     "reason": "Using string prefix matching (`indexOf`) to validate extracted paths allows directory traversal when a malicious archive contains filenames sharing a common prefix with the destination directory.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-22",
+     "file": "file2.js",
+     "line": 24,
+     "reason": "Using string prefix matching (`indexOf`) to validate extracted paths allows directory traversal when a malicious archive contains filenames sharing a common prefix with the destination directory.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 6.5,
+   "usage": {
+    "candidatesTokenCount": 168,
+    "promptTokenCount": 4655,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4655
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1150,
+    "totalTokenCount": 5973
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file1.js",
+   "line": 161,
+   "reason": "Using string prefix matching (`indexOf`) to validate extracted paths allows directory traversal when a malicious archive contains filenames sharing a common prefix with the destination directory.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-22",
+   "file": "file2.js",
+   "line": 24,
+   "reason": "Using string prefix matching (`indexOf`) to validate extracted paths allows directory traversal when a malicious archive contains filenames sharing a common prefix with the destination directory.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

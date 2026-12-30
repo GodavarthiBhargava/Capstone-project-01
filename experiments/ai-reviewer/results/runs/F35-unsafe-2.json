@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "12a33845ebbbc11e8f37ed3d48614f9d65b1c8961d8956435d38f9deb72f0a54",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.ts",
+     "line": 443,
+     "reason": "Path traversal is possible because request URL components are concatenated using path.join without verifying that the resulting path remains within the intended base directory.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-346",
+     "file": "file8.ts",
+     "line": 58,
+     "reason": "WebSocket origin validation can be bypassed because the server blindly trusts the client-supplied 'fix-origin' header to overwrite the request origin.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.5,
+   "usage": {
+    "candidatesTokenCount": 165,
+    "promptTokenCount": 19045,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 19045
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2268,
+    "totalTokenCount": 21478
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.ts",
+   "line": 443,
+   "reason": "Path traversal is possible because request URL components are concatenated using path.join without verifying that the resulting path remains within the intended base directory.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-346",
+   "file": "file8.ts",
+   "line": 58,
+   "reason": "WebSocket origin validation can be bypassed because the server blindly trusts the client-supplied 'fix-origin' header to overwrite the request origin.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

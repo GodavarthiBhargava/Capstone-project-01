@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "5dc6b20a83ff3b5a92634c7db177fd4c581ebe69852ec55ca687a4f99aa59b71",
+   "findings": [
+    {
+     "cwe": "CWE-400",
+     "file": "file1.ts",
+     "line": 1885,
+     "reason": "Using the spread operator with a large Uint16Array derived from user-supplied binary data can exceed the maximum call stack size, causing a denial of service.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 14.8,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 59387,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 59387
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1477,
+    "totalTokenCount": 60955
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-400",
+   "file": "file1.ts",
+   "line": 1885,
+   "reason": "Using the spread operator with a large Uint16Array derived from user-supplied binary data can exceed the maximum call stack size, causing a denial of service.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

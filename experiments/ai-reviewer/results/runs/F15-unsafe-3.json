@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "2c19f8a449b5fc040fbf2a42ce8074b83348945a159b499c187c63d5aac9df48",
+   "findings": [
+    {
+     "cwe": "CWE-1333",
+     "file": "file1.js",
+     "line": 98,
+     "reason": "The regular expression used for UTF-8 validation is vulnerable to Regular Expression Denial of Service (ReDoS) when processing malformed input.",
+     "severity": "HIGH"
+    },
+    {
+     "cwe": "CWE-1321",
+     "file": "file1.js",
+     "line": 437,
+     "reason": "Unsanitized payload data from pong frames is used directly as an object key in `_pingCallbacks`, enabling prototype pollution or property injection.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.1,
+   "usage": {
+    "candidatesTokenCount": 169,
+    "promptTokenCount": 7402,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 7402
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1732,
+    "totalTokenCount": 9303
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-1333",
+   "file": "file1.js",
+   "line": 98,
+   "reason": "The regular expression used for UTF-8 validation is vulnerable to Regular Expression Denial of Service (ReDoS) when processing malformed input.",
+   "severity": "HIGH"
+  },
+  {
+   "cwe": "CWE-1321",
+   "file": "file1.js",
+   "line": 437,
+   "reason": "Unsanitized payload data from pong frames is used directly as an object key in `_pingCallbacks`, enabling prototype pollution or property injection.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

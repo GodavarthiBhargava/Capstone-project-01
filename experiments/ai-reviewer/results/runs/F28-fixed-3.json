@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "9dc539f15eafd0fae871ee17abcaf53f1142b12b05994e6cb8724476a7b7661d",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file2.js",
+     "line": 95,
+     "reason": "An attacker controlling the request URL can inject arbitrary URI schemes like 'javascript:' into an HTML anchor's href attribute, leading to reflected cross-site scripting when clicked.",
+     "severity": "MEDIUM"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.2,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 8706,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 8706
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1453,
+    "totalTokenCount": 10249
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file2.js",
+   "line": 95,
+   "reason": "An attacker controlling the request URL can inject arbitrary URI schemes like 'javascript:' into an HTML anchor's href attribute, leading to reflected cross-site scripting when clicked.",
+   "severity": "MEDIUM"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

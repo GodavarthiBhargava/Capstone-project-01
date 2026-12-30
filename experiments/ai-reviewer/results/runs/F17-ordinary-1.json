@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "5302f149c1d240ce4621864b8c367fde7475621388eb1a2383e3d7aa90a6644c",
+   "findings": [
+    {
+     "cwe": "CWE-94",
+     "file": "file1.mjs",
+     "line": 5,
+     "reason": "The file uses esbuild to bundle code, but since it has static input paths and no dynamic user configuration, there is no actionable code injection vulnerability.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 4.3,
+   "usage": {
+    "candidatesTokenCount": 73,
+    "promptTokenCount": 583,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 583
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 656
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-94",
+   "file": "file1.mjs",
+   "line": 5,
+   "reason": "The file uses esbuild to bundle code, but since it has static input paths and no dynamic user configuration, there is no actionable code injection vulnerability.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

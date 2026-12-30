@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "38e7bba541a1dadda4660e8fc4c43d7bf849d76582c466c03e300b7e6e5ef0de",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file4.ts",
+     "line": 353,
+     "reason": "When database write methods are called without an explicit table name, unlisted tables result in a null table lookup that causes checkAuth to return early and bypass security rules.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 14.3,
+   "usage": {
+    "candidatesTokenCount": 96,
+    "promptTokenCount": 82908,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 82908
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3642,
+    "totalTokenCount": 86646
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file4.ts",
+   "line": 353,
+   "reason": "When database write methods are called without an explicit table name, unlisted tables result in a null table lookup that causes checkAuth to return early and bypass security rules.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

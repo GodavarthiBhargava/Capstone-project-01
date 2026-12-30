@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "96e4a8620f861607717ca2b72cfff36973c63939588d436e0f704894f02e78da",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 68,
+     "reason": "Color options are inserted directly into HTML style attributes without escaping or validation, allowing potential Cross-Site Scripting (XSS) if controlled by an attacker.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.2,
+   "usage": {
+    "candidatesTokenCount": 87,
+    "promptTokenCount": 1330,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1330
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 850,
+    "totalTokenCount": 2267
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 68,
+   "reason": "Color options are inserted directly into HTML style attributes without escaping or validation, allowing potential Cross-Site Scripting (XSS) if controlled by an attacker.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "f7e8c3f5b6369b62a449b2f78fcf90fa00ffd988d97b79f9f5650c850c44fbaa",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.ts",
+     "line": 94,
+     "reason": "The sslrootcert DSN parameter allows reading arbitrary files from the filesystem via fs.promises.readFile without path validation when connection configurations are untrusted or user-supplied.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 14.6,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 45327,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 45327
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3567,
+    "totalTokenCount": 48984
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.ts",
+   "line": 94,
+   "reason": "The sslrootcert DSN parameter allows reading arbitrary files from the filesystem via fs.promises.readFile without path validation when connection configurations are untrusted or user-supplied.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

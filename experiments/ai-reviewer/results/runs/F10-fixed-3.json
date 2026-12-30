@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "c9c0c9ca6eda00f99db28a000996952c93c661492c3a3a069e674506a57a0355",
+   "findings": [
+    {
+     "cwe": "CWE-668",
+     "file": "file1.js",
+     "line": 3183,
+     "reason": "The function thisEnsureThis invokes WeakMap.prototype.set instead of WeakMap.prototype.get to check for a cached proxy, which leaks the internal mappingOtherToThis WeakMap instance to the sandbox and corrupts object mapping.",
+     "severity": "CRITICAL"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.2,
+   "usage": {
+    "candidatesTokenCount": 106,
+    "promptTokenCount": 67828,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 67828
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2152,
+    "totalTokenCount": 70086
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-668",
+   "file": "file1.js",
+   "line": 3183,
+   "reason": "The function thisEnsureThis invokes WeakMap.prototype.set instead of WeakMap.prototype.get to check for a cached proxy, which leaks the internal mappingOtherToThis WeakMap instance to the sandbox and corrupts object mapping.",
+   "severity": "CRITICAL"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

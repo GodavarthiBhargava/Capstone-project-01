@@ -1,0 +1,66 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "700ce4244e8576231299ac5ec5311cb31b13160eaf0043d348ff3dcd0f768e65",
+   "findings": [
+    {
+     "cwe": "CWE-22",
+     "file": "file4.ts",
+     "line": 442,
+     "reason": "Constructing file paths using unvalidated request URLs via path.join allows path traversal, enabling attackers to probe for the existence of arbitrary files on the server.",
+     "severity": "MEDIUM"
+    },
+    {
+     "cwe": "CWE-346",
+     "file": "file8.ts",
+     "line": 58,
+     "reason": "Trusting the client-supplied 'fix-origin' header for origin validation bypasses WebSocket security checks, allowing potential Cross-Site WebSocket Hijacking.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 12.4,
+   "usage": {
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 16993
+     }
+    ],
+    "cachedContentTokenCount": 16993,
+    "candidatesTokenCount": 172,
+    "promptTokenCount": 19045,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 19045
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 3455,
+    "totalTokenCount": 22672
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-22",
+   "file": "file4.ts",
+   "line": 442,
+   "reason": "Constructing file paths using unvalidated request URLs via path.join allows path traversal, enabling attackers to probe for the existence of arbitrary files on the server.",
+   "severity": "MEDIUM"
+  },
+  {
+   "cwe": "CWE-346",
+   "file": "file8.ts",
+   "line": 58,
+   "reason": "Trusting the client-supplied 'fix-origin' header for origin validation bypasses WebSocket security checks, allowing potential Cross-Site WebSocket Hijacking.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

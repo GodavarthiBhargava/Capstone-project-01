@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "07bf0fb22808651acfcea4f562768cc7a629cf7eea3e7528bee0e490151feb1c",
+   "findings": [
+    {
+     "cwe": "CWE-863",
+     "file": "file2.ts",
+     "line": 21,
+     "reason": "The verifierSignatureImpl function updates an authVerifiers document without verifying whether the caller is authenticated or authorized to modify that specific verifier.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 7.5,
+   "usage": {
+    "candidatesTokenCount": 85,
+    "promptTokenCount": 5027,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 5027
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 1018,
+    "totalTokenCount": 6130
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-863",
+   "file": "file2.ts",
+   "line": 21,
+   "reason": "The verifierSignatureImpl function updates an authVerifiers document without verifying whether the caller is authenticated or authorized to modify that specific verifier.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

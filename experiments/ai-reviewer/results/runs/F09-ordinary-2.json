@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "ab4d95f209ca76197a796b45f47e0d523f5dd8be34cdbfff66c529718b73b67f",
+   "findings": [
+    {
+     "cwe": "CWE-471",
+     "file": "file1.ts",
+     "line": 3,
+     "reason": "Object assignment on exported modules could potentially lead to prototype pollution or unintended property overwrites if untrusted properties are merged, though the risk here is minimal for a standard library export.",
+     "severity": "LOW"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 1.4,
+   "usage": {
+    "candidatesTokenCount": 91,
+    "promptTokenCount": 521,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 521
+     }
+    ],
+    "serviceTier": "standard",
+    "totalTokenCount": 612
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-471",
+   "file": "file1.ts",
+   "line": 3,
+   "reason": "Object assignment on exported modules could potentially lead to prototype pollution or unintended property overwrites if untrusted properties are merged, though the risk here is minimal for a standard library export.",
+   "severity": "LOW"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}

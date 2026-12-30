@@ -1,0 +1,45 @@
+{
+ "attempts": [
+  {
+   "answer_sha256": "210f699fba1aeaa9b18b71c0b8d01ef10457cce4a3e9ba3cd7eb311389ba59a6",
+   "findings": [
+    {
+     "cwe": "CWE-79",
+     "file": "file1.ts",
+     "line": 227,
+     "reason": "The image mediaType is interpolated directly into the src attribute without HTML escaping, allowing attribute injection and cross-site scripting (XSS) via crafted ODT files.",
+     "severity": "HIGH"
+    }
+   ],
+   "finish": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "seconds": 8.6,
+   "usage": {
+    "candidatesTokenCount": 90,
+    "promptTokenCount": 9036,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 9036
+     }
+    ],
+    "serviceTier": "standard",
+    "thoughtsTokenCount": 2445,
+    "totalTokenCount": 11571
+   }
+  }
+ ],
+ "findings": [
+  {
+   "cwe": "CWE-79",
+   "file": "file1.ts",
+   "line": 227,
+   "reason": "The image mediaType is interpolated directly into the src attribute without HTML escaping, allowing attribute injection and cross-site scripting (XSS) via crafted ODT files.",
+   "severity": "HIGH"
+  }
+ ],
+ "waits": {
+  "limit": 0,
+  "server": 0
+ }
+}
