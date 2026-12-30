@@ -133,31 +133,132 @@ def test_model_text_is_made_publishable():
     assert len(review.publishable("x" * 900, 500)) == 500
 
 
-def answer(text, model=review.MODEL, **extra):
-    return {"result": text, "is_error": False, "modelUsage": {model: {}},
-            "usage": {"input_tokens": 5, "output_tokens": 7}, "total_cost_usd": 0.5, **extra}
+def answer(text, model=review.MODEL, finish="STOP", status=200):
+    return status, {"modelVersion": model,
+                    "candidates": [{"finishReason": finish, "content": {"parts": [
+                        {"text": "thinking [", "thought": True}, {"text": text}]}}],
+                    "usageMetadata": {"promptTokenCount": 5, "candidatesTokenCount": 7,
+                                      "thoughtsTokenCount": 11}}
 
 
-def test_review_retries_then_gives_up():
-    files = [("file1.js", b"x\n")]
+def too_many(quota_id, delay="7s"):
+    return 429, {"error": {"status": "RESOURCE_EXHAUSTED", "details": [
+        {"violations": [{"quotaId": quota_id}]}, {"retryDelay": delay}]}}
+
+
+FILES = [("file1.js", b"x\n")]
+
+
+def test_review_retries_unreadable_answers_then_gives_up():
     replies = iter([answer("no list"), answer("[]", model="another"), answer("[]")])
-    record = review.review(files, lambda text: next(replies), wait=lambda s: None)
+    record = review.review(FILES, lambda text: next(replies))
     assert record["findings"] == [] and len(record["attempts"]) == 3
-    record = review.review(files, lambda text: answer("nothing"), wait=lambda s: None)
+    record = review.review(FILES, lambda text: answer("[]", finish="MAX_TOKENS"))
     assert record["findings"] is None
     totals = review.usage_totals([record])
-    assert totals["calls"] == 3 and totals["output_tokens"] == 21 and totals["cost_usd"] == 1.5
+    assert (totals["requests"], totals["output_tokens"], totals["thinking_tokens"]) == (3, 21, 33)
 
 
-def test_an_outage_records_nothing_but_one_bad_input_does():
-    files = [("file1.js", b"x\n")]
-    with pytest.raises(review.Unavailable):
-        review.review(files, lambda text: answer("limit", is_error=True), wait=lambda s: None)
+def test_a_minute_limit_is_waited_out_and_a_daily_limit_stops():
+    waited = []
+    replies = iter([too_many("RequestsPerMinute-FreeTier"), answer("[]")])
+    record = review.review(FILES, lambda text: next(replies), wait=waited.append)
+    assert waited == [9.0] and len(record["attempts"]) == 1 and record["waits"]["limit"] == 1
+    with pytest.raises(review.DailyLimit):
+        review.review(FILES, lambda text: too_many("RequestsPerDayPerProject-FreeTier"))
+
+
+def test_an_outage_scores_nothing_but_one_bad_input_does():
+    def down(text):
+        raise review.Transport("timeout")
+
+    for call in (down, lambda text: answer("", status=503), lambda text: answer("", status=403),
+                 lambda text: answer("", status=400)):
+        with pytest.raises(review.Unavailable):
+            review.review(FILES, call, wait=lambda s: None)
 
     def only_this_input_fails(text):
-        return answer("too long", is_error=True) if "1| x" in text else answer("[]")
+        return answer("", status=400) if "1| x" in text else answer("[]")
 
-    assert review.review(files, only_this_input_fails, wait=lambda s: None)["findings"] is None
+    assert review.review(FILES, only_this_input_fails)["findings"] is None
+
+
+def test_answered_requests_survive_a_restart_and_are_not_sent_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(review, "PENDING", tmp_path / "pending")
+    monkeypatch.setattr(review, "WORK", tmp_path)
+    replies = iter([answer("no list"), too_many("RequestsPerDay")])
+    with pytest.raises(review.DailyLimit):
+        review.resumable_review(FILES, "F01-unsafe-1", call=lambda text: next(replies))
+    record = review.resumable_review(FILES, "F01-unsafe-1", call=lambda text: answer("[]"))
+    assert record["findings"] == [] and len(record["attempts"]) == 2
+    again = review.resumable_review(FILES, "F01-unsafe-1",
+                                    call=lambda text: pytest.fail("sent again"))
+    assert again["findings"] == [] and "answer" not in again["attempts"][1]
+
+
+def test_the_key_goes_in_a_header_and_nowhere_else(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "made-up-key")
+    seen = {}
+
+    class Reply:
+        status = 200
+        __enter__ = lambda self: self
+        __exit__ = lambda self, *a: False
+        read = lambda self: b'{"echo": "made-up-key"}'
+
+    class Opener:
+        def open(self, request, timeout):
+            seen.update(url=request.full_url, headers=request.headers,
+                        body=json.loads(request.data))
+            return Reply()
+
+    monkeypatch.setattr(review.urllib.request, "build_opener", lambda *a: Opener())
+    status, body = review.gemini_call("text")
+    assert status == 200 and body == {"echo": "[key]"}
+    assert "made-up-key" not in seen["url"] + json.dumps(seen["body"])
+    assert seen["headers"]["X-goog-api-key"] == "made-up-key"
+    assert "tools" not in seen["body"]
+    assert seen["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "medium"}
+
+
+def test_pacer_holds_the_request_that_would_pass_a_limit():
+    now, slept = [0.0], []
+    pacer = review.Pacer(clock=lambda: now[0],
+                         sleep=lambda s: (slept.append(s), now.__setitem__(0, now[0] + s)))
+    for _ in range(review.REQUESTS_PER_MINUTE):
+        pacer.wait(30)
+    assert slept == []
+    pacer.wait(30)
+    assert slept == [60.5]
+    pacer.wait(10_000_000)          # larger than the budget: it waits for an empty minute
+    assert len(slept) == 2
+
+
+def test_told_apart_needs_detection_without_a_false_alarm():
+    flaw = {"unsafe": [{"name": "file1.js", "lines": [10]}],
+            "fixed": [{"name": "file1.js", "lines": [10]}], "id": "F01", "severity": "HIGH"}
+    semgrep = {"unsafe": [finding(10)], "fixed": [finding(10)], "ordinary": []}
+    ai = {"unsafe": [[finding(10)]] * 3, "fixed": [[]] * 3, "ordinary": [[]] * 3}
+    got = review.judge(flaw, semgrep, ai)
+    assert got["told_apart"] == {"semgrep": False, "ai": True, "both": False, "disagree": False}
+    ai["fixed"] = [None, None, []]
+    assert review.judge(flaw, semgrep, ai)["told_apart"]["ai"] is None
+    assert review.who_found({"F01": got})["told_apart"]["only the AI"] == ["F01"]
+    assert review.by_severity([flaw], {"F01": got})["detected HIGH"]["ai"]["count"] == 1
+
+
+def test_a_clear_mismatch_is_dropped(tmp_path, monkeypatch):
+    ids = [f"F{n:02d}" for n in range(1, 27)]
+    (tmp_path / "d.json").write_text(json.dumps({"flaws": [{"id": i} for i in ids]}))
+    check = [{"id": i, "verdict": "mismatch" if i == "F01" else "match"} for i in ids]
+    (tmp_path / "c.json").write_text(json.dumps({"flaws": check}))
+    monkeypatch.setattr(review, "DATASET", tmp_path / "d.json")
+    monkeypatch.setattr(review, "FIX_CHECK", tmp_path / "c.json")
+    assert len(review.study_flaws()) == 25
+    check[1]["verdict"] = "mismatch"
+    (tmp_path / "c.json").write_text(json.dumps({"flaws": check}))
+    with pytest.raises(SystemExit, match="only 24"):
+        review.study_flaws()
 
 
 def test_network_failures_stop_the_draw_only_when_github_is_down(monkeypatch):
@@ -205,7 +306,7 @@ def test_analysis_counts_and_tests():
     def row(semgrep, ai):
         return {m: {"semgrep": semgrep, "ai": ai,
                     "both": None if ai is None else semgrep or ai, "disagree": False}
-                for m in review.MEASURES}
+                for m in review.ALL_MEASURES}
     judged = {f"F{n:02d}": row(False, True) for n in range(10)}
     judged["F90"] = row(True, False)
     judged["F91"] = row(False, None)
@@ -244,19 +345,18 @@ def test_old_cases_are_limited_to_three(tmp_path, monkeypatch):
 
 
 def test_nothing_scored_is_run_twice(tmp_path, monkeypatch):
-    dataset = tmp_path / "dataset.json"
-    dataset.write_text(json.dumps({"flaws": [{"id": "F01"}]}))
     results = tmp_path / "results"
     (results / "runs").mkdir(parents=True)
     (results / "semgrep.json").write_text("{}")
     (results / "runs" / "F01-unsafe-1.json").write_text('"kept"')
     calls = []
-    monkeypatch.setattr(review, "DATASET", dataset)
     monkeypatch.setattr(review, "RESULTS", results)
     monkeypatch.setattr(review, "require_frozen", lambda: None)
+    monkeypatch.setattr(review, "api_key", lambda: "made-up")
+    monkeypatch.setattr(review, "study_flaws", lambda: [{"id": "F01"}])
     monkeypatch.setattr(review, "load_inputs", lambda f: {"unsafe": [("file1.js", b"x")]})
-    monkeypatch.setattr(review, "review",
-                        lambda files: calls.append(1) or {"findings": [], "attempts": []})
+    monkeypatch.setattr(review, "resumable_review",
+                        lambda files, name, **k: calls.append(name) or {"findings": []})
     review.run_all()
-    assert len(calls) == 2
+    assert sorted(calls) == ["F01-unsafe-2", "F01-unsafe-3"]
     assert (results / "runs" / "F01-unsafe-1.json").read_text() == '"kept"'

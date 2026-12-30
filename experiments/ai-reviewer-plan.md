@@ -18,13 +18,27 @@ data: real flaws written by people, not the 80 cases.
 
 The primary outcome is detection at HIGH or CRITICAL. Everything else is secondary.
 
+## Change of reviewer (2026-12-31, before any result)
+
+The first version of this plan used `claude-opus-5-6` through `claude -p`. The owner's Claude
+subscription is too small for that run, so the reviewer was changed. **No result on the new
+data had been seen**: neither Semgrep nor any model had been run on it. Claude had only been
+tried on the three old cases. The reviewer (Google) and the assistant that writes this
+experiment (Anthropic) now come from different companies.
+
+The prompt, dataset draw, three runs, two-of-three rule and scoring are unchanged. The fix
+check and the "told apart" and severity measures below were added at the same time.
+
 ## Model
 
-- Model id: `claude-opus-5-6`, run through `claude -p`, effort `medium`.
-- Training data cutoff: **October 2026**, from the official model page,
-  <https://platform.claude.com/docs/en/models/opus-5-6/overview>, read on 2026-12-30.
-  The models overview page gives the same date.
-- The page gives a month, so only advisories published on or after **2026-11-01** are used.
+- Model id: `gemini-3.5-flash-lite`, Gemini API, free tier, no billing, `generateContent`.
+- Thinking level: **`medium`**, fixed now. Other generation settings are the defaults, with at
+  most 65,536 output tokens.
+- Released as a stable model on **2026-07-21** (official changelog,
+  <https://ai.google.dev/gemini-api/docs/changelog>, read on 2026-12-31). Its training cutoff
+  is not published on the model page. The rule used instead: the stable model must have been
+  released before the earliest advisory of the dataset (2026-11-02). It was.
+- The model version named in each response is recorded.
 
 ## Dataset
 
@@ -79,26 +93,24 @@ advisory it fixes. Line numbers do not change. Nothing else in the files is alte
 
 ## AI reviewer
 
-- One call per input and run:
-  `claude -p --model claude-opus-5-6 --effort medium --safe-mode --tools ""
-  --strict-mcp-config --setting-sources "" --no-session-persistence
-  --system-prompt-file <frozen prompt> --output-format json`, with auto memory off, `CLAUDE*` variables removed from
-  the environment, from a new empty folder. The files go in on standard input, with line
-  numbers.
+- One fresh request per input and run: the frozen prompt as the system instruction and the
+  files, with line numbers, as the only message. No tools and no web search are offered.
+- The key is read from `GEMINI_API_KEY` and sent in a request header. It is never printed,
+  logged or stored.
+- At most 10 requests and about 200,000 input tokens a minute. A per-minute limit error or a
+  server error is waited out and does not count as a try. A daily limit stops the run, which
+  is continued later with the same command.
+- Every answered request is saved at once. A scored input is never sent again.
 - The AI never sees the advisory, the commit message, the repository name, or which version
   it has. Inputs are run in a random order.
-- A probe on 2026-12-30 showed that such a session gets no tools, no memory, no `CLAUDE.md`
-  and no git information. Claude Code still adds the account's email address, today's date,
-  the operating system and the temporary folder name.
-- `CLAUDE_CODE_DISABLE_ATTACHMENTS` is set, so an `@path` inside a file attaches nothing.
-  Email addresses, local paths and long tokens are removed from the model's text before it
+- Email addresses, local paths and long tokens are removed from the model's text before it
   is stored. Raw answers stay in the workspace; their hashes are recorded.
 - Output: a JSON list of findings with `file`, `line`, `cwe`, `severity`
   (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`) and `reason`.
-- Three runs per input. A call that errors or returns no readable list is repeated up to two
-  times. If it still fails, the run is logged as failed and the other runs must agree. If
-  the model service does not answer at all (outage, usage limit), nothing is recorded, the
-  run stops and is continued later. A readable list is the whole answer, or its one fenced
+- Three runs per input. An answer with no readable list, a blocked or cut-off answer,
+  or a refusal of that one request is repeated up to two times. If it still fails, the run is
+  logged as failed and the other runs must agree. If the service does not answer at all,
+  nothing is scored, the run stops and is continued later. A readable list is the whole answer, or its one fenced
   block, with every element valid.
 - **A finding counts if at least two runs report it.** Two runs report the same finding when
   the file is the same and the lines are at most 10 apart. The CWE does not have to match.
@@ -128,6 +140,17 @@ before it on the unsafe side, and a pure removal marks the line before it on the
 | detected, any severity | the same with any severity |
 | false alarm, fixed | a HIGH or CRITICAL finding within 10 lines of a changed line, fixed version |
 | false alarm, ordinary | any HIGH or CRITICAL finding on the ordinary commit |
+| told apart (secondary) | detected on the unsafe version **and** no false alarm on the fixed version; reported for HIGH or CRITICAL and for any severity |
+
+Detection is also reported by the advisory's own severity (secondary).
+
+## Fix check
+
+Before any result, each of the 40 linked commits was checked against its advisory, reading
+only the advisory and the diff, as data. Clear mismatches are dropped and logged in
+`experiments/ai-reviewer/fix-check.json`; if fewer than 25 flaws remain, the study stops.
+Result: 39 kept, 1 dropped (F05, a release commit that does not contain the fix). The check
+was made by the assistant, not by an independent person.
 
 Three reviewers are compared: Semgrep alone, AI alone, and **both** (detected, or a false
 alarm, if either one says so).
@@ -143,7 +166,7 @@ alarm, if either one says so).
   the yes or no of the measure above.
 - A flaw with fewer than two answered AI runs on an input is left out of the AI and "both"
   counts and of the tests, and is listed. The Semgrep count still covers every flaw.
-- Time, tokens and cost per review, as reported by `claude -p`.
+- Time and tokens per review, from the API's usage figures, and failed requests.
 - A secondary table repeats detection for the flaws whose fix commit is also dated on or
   after 2026-11-01.
 
@@ -163,9 +186,15 @@ result on the new data is seen. A scored input is not re-run.
 - A fixed file may contain other flaws, so a "false alarm" there may be a real one. The
   ordinary commits are not checked to be free of flaws either.
 - Results depend on one AI model, one prompt and one effort level.
-- The model comes from the same company as the assistant that writes this experiment.
-- The cutoff protects the advisory, not the code. The unsafe code usually existed before the
-  cutoff, and some fix commits may too, so the model may have seen them.
+- The model's training cutoff is not published. It was released before every advisory, but
+  the unsafe code usually existed earlier, and so did some fix commits, so it may have seen
+  them. Flaws fixed on or after 2026-11-01 were fixed after the model's release.
+- The advisories were first limited to 2026-11-01 for another model's cutoff; that filter
+  was kept.
+- The assistant that wrote the prompt, the scripts and the fix check is not the reviewer, but
+  it has seen the fixes. The prompt was written and frozen before the dataset existed.
+- The free tier lets Google use what is sent to improve its products. Only public code is
+  sent.
 - Both reviewers see only the changed files, not the rest of the project.
 - Lines changed by a fix are a stand-in for where the flaw is. A correct report elsewhere is
   counted as a miss.

@@ -1,0 +1,206 @@
+{
+ "checked_on": "2026-12-31",
+ "method": "advisory summary and details, and the diff of the changed source files (long text cut short), read as data by the assistant before any result of the study existed. Only clear mismatches are dropped.",
+ "flaws": [
+  {
+   "id": "F01",
+   "verdict": "match",
+   "note": "Rejects the setting combination that let tokens go to a host not on the allow list."
+  },
+  {
+   "id": "F02",
+   "verdict": "match",
+   "note": "Records whether a client certificate was checked and refuses to resume a session without it."
+  },
+  {
+   "id": "F03",
+   "verdict": "match",
+   "note": "Adds the missing owner check to the activation command."
+  },
+  {
+   "id": "F04",
+   "verdict": "match",
+   "note": "Checks the redirect target taken from RelayState."
+  },
+  {
+   "id": "F05",
+   "verdict": "mismatch",
+   "note": "Release commit only: version number, changelog and a deleted changeset. The proxy fix is not in it."
+  },
+  {
+   "id": "F06",
+   "verdict": "match",
+   "note": "Replaces slow regular expressions in the minifier."
+  },
+  {
+   "id": "F07",
+   "verdict": "match",
+   "note": "Changes the router patterns so wildcard middleware is no longer skipped."
+  },
+  {
+   "id": "F08",
+   "verdict": "match",
+   "note": "Stops the data attribute from setting the calendar options that are rendered as HTML."
+  },
+  {
+   "id": "F09",
+   "verdict": "match",
+   "note": "Bounds the pattern cache by size."
+  },
+  {
+   "id": "F10",
+   "verdict": "match",
+   "note": "Stops the other realm's global object from crossing the sandbox bridge."
+  },
+  {
+   "id": "F11",
+   "verdict": "match",
+   "note": "Stops the attribute scanner from rescanning the same whitespace."
+  },
+  {
+   "id": "F12",
+   "verdict": "match",
+   "note": "Tightens how extended header records and null bytes are read."
+  },
+  {
+   "id": "F13",
+   "verdict": "match",
+   "note": "Applies the per-route and per-host RBAC override filters."
+  },
+  {
+   "id": "F14",
+   "verdict": "match",
+   "note": "Checks for a symbolic link in the leading path before writing."
+  },
+  {
+   "id": "F15",
+   "verdict": "match",
+   "note": "Stops buffering data once the connection is shutting down."
+  },
+  {
+   "id": "F16",
+   "verdict": "match",
+   "note": "Escapes the slot name written into an HTML attribute."
+  },
+  {
+   "id": "F17",
+   "verdict": "match",
+   "note": "Adds a maximum nesting depth."
+  },
+  {
+   "id": "F18",
+   "verdict": "match",
+   "note": "Replaces a string prefix check of the extract path with a relative path check."
+  },
+  {
+   "id": "F19",
+   "verdict": "match",
+   "note": "Makes the cache key encoding of binary arguments unambiguous."
+  },
+  {
+   "id": "F20",
+   "verdict": "match",
+   "note": "Encodes backslashes that could change the redirect host."
+  },
+  {
+   "id": "F21",
+   "verdict": "match",
+   "note": "Replaces slow regular expressions in the minifier."
+  },
+  {
+   "id": "F22",
+   "verdict": "match",
+   "note": "Escapes braces in the root path of ignore patterns."
+  },
+  {
+   "id": "F23",
+   "verdict": "match",
+   "note": "Limits the size of request bodies."
+  },
+  {
+   "id": "F24",
+   "verdict": "match",
+   "note": "Stops unhandled error details from reaching the client."
+  },
+  {
+   "id": "F25",
+   "verdict": "match",
+   "note": "Adds Host and Origin checks to the local bridge."
+  },
+  {
+   "id": "F26",
+   "verdict": "match",
+   "note": "Applies the default deny policy when no table name is given."
+  },
+  {
+   "id": "F27",
+   "verdict": "match",
+   "note": "Caps the memory used for a peer's topic subscriptions."
+  },
+  {
+   "id": "F28",
+   "verdict": "match",
+   "note": "Closes a gap in the guard for server-only imports."
+  },
+  {
+   "id": "F29",
+   "verdict": "match",
+   "note": "Escapes style values written into HTML attributes."
+  },
+  {
+   "id": "F30",
+   "verdict": "match",
+   "note": "Checks that caller-supplied ids belong to the expected table."
+  },
+  {
+   "id": "F31",
+   "verdict": "match",
+   "note": "Rewrites the escaping of values shown as HTML."
+  },
+  {
+   "id": "F32",
+   "verdict": "match",
+   "note": "Validates the template options before they become source code."
+  },
+  {
+   "id": "F33",
+   "verdict": "match",
+   "note": "Parses MySQL comments correctly and adds read-only enforcement."
+  },
+  {
+   "id": "F34",
+   "verdict": "match",
+   "note": "Refuses a plain object that claims to be a database value."
+  },
+  {
+   "id": "F35",
+   "verdict": "match",
+   "note": "Makes the WebSocket origin check strict."
+  },
+  {
+   "id": "F36",
+   "verdict": "match",
+   "note": "Adds Host and Origin checks to the local server."
+  },
+  {
+   "id": "F37",
+   "verdict": "match",
+   "note": "Checks the login host before a credential is created."
+  },
+  {
+   "id": "F38",
+   "verdict": "match",
+   "note": "Limits the number of topic levels."
+  },
+  {
+   "id": "F39",
+   "verdict": "match",
+   "note": "Replaces the quadratic ancestor comparison."
+  },
+  {
+   "id": "F40",
+   "verdict": "match",
+   "note": "Normalises the domain name before it becomes a file path."
+  }
+ ]
+}

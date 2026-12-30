@@ -3,14 +3,15 @@ Run and score the reviewers of experiments/ai-reviewer-plan.md: Semgrep and an A
 
   python scripts/ai_review.py rules                    download p/default once, record its hash
   python scripts/ai_review.py try G29 G80 --confirm    old cases only, at most 3 ever
-  python scripts/ai_review.py estimate                 expected size of the full run
-  python scripts/ai_review.py run --confirm            the full run on the new dataset
+  python scripts/ai_review.py estimate                 size of the full run
+  python scripts/ai_review.py run --confirm            the full run; run again to continue
   python scripts/ai_review.py score                    counts, intervals and tests
 
 The reviewed files are data. Semgrep reads them with no network; the AI gets no tools.
+The key is read from GEMINI_API_KEY, sent in a header and never printed or stored.
 """
-import argparse, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time
-import urllib.request
+import argparse, hashlib, json, os, random, re, subprocess, sys, tempfile, time
+import urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,8 +20,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from ai_review_data import DATASET, OUT, SEED, WORK, path_kind, write_json  # noqa: E402
 from gate2_stats import holm, mcnemar, share  # noqa: E402
 
-MODEL = "claude-opus-5-6"
-EFFORT = "medium"
+MODEL = "gemini-3.5-flash-lite"
+THINKING = "medium"
+MAX_OUTPUT = 65536
+ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 RUNS = 3
 RETRIES = 2
 NEAR = 10
@@ -44,7 +47,18 @@ PAIRS = (("ai", "semgrep"), ("both", "semgrep"), ("both", "ai"))
 SEMGREP_LEVELS = {"CRITICAL": "HIGH", "ERROR": "HIGH", "HIGH": "HIGH", "WARNING": "MEDIUM",
                   "MEDIUM": "MEDIUM", "INFO": "LOW", "LOW": "LOW", "EXPERIMENT": "LOW",
                   "INVENTORY": "LOW"}
-BACKOFF = (60, 240)
+# Published free-tier limits for this model were not found, so the pace is cautious and a
+# limit error is waited out.
+REQUESTS_PER_MINUTE = 10
+TOKENS_PER_MINUTE = 200_000
+MAX_WAITS = 12
+FIX_CHECK = OUT / "fix-check.json"
+PENDING = WORK / "pending"
+TOLD_APART = {"told_apart": ("detected", "alarm_fixed"),
+              "told_apart_any": ("detected_any", "alarm_fixed_any")}
+ALL_MEASURES = (*MEASURES, *TOLD_APART)
+WHO = ("semgrep", "ai", "both")
+ADVISORY_LEVELS = ("CRITICAL", "HIGH", "MODERATE", "LOW")
 
 
 # ---------------------------------------------------------------- AI reviewer
@@ -62,7 +76,15 @@ def render(files):
 
 
 class Unavailable(Exception):
-    """The model service does not answer at all. Nothing is recorded; run again later."""
+    """The service does not answer. Nothing is scored; run the same command again later."""
+
+
+class DailyLimit(Unavailable):
+    """The free tier's requests for the day are used up."""
+
+
+class Transport(Exception):
+    """The network failed or timed out."""
 
 
 def publishable(value, limit):
@@ -99,78 +121,173 @@ def parse_findings(text, names):
     return out
 
 
-def claude_program():
-    """The executable itself: a Windows .cmd shim can drop the empty arguments."""
-    program = shutil.which("claude")
-    if not program:
-        raise RuntimeError("claude is not on PATH")
-    if program.lower().endswith((".cmd", ".bat")):
-        exe = Path(program).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
-        if not exe.exists():
-            raise RuntimeError(f"cannot find claude.exe next to {program}")
-        return str(exe)
-    return program
+def api_key():
+    """GEMINI_API_KEY from the environment or, on Windows, the user's saved variables."""
+    value = os.environ.get("GEMINI_API_KEY")
+    if not value and os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as saved:
+                value = winreg.QueryValueEx(saved, "GEMINI_API_KEY")[0]
+        except FileNotFoundError:
+            value = None
+    if not value:
+        raise SystemExit("GEMINI_API_KEY is not set")
+    return value.strip()
 
 
-def claude_call(user_text):
-    """One fresh, isolated session. Returns the JSON that `claude -p` prints."""
-    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("CLAUDE")}
-    env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
-    env["CLAUDE_CODE_DISABLE_ATTACHMENTS"] = "1"       # an @path in a file attaches nothing
-    program = claude_program()
-    with tempfile.TemporaryDirectory(prefix="review-") as empty:
-        proc = subprocess.run(
-            [program, "-p", "--model", MODEL, "--effort", EFFORT, "--safe-mode", "--tools", "",
-             "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
-             "--system-prompt-file", str(PROMPT), "--output-format", "json"],
-            input=user_text.encode("utf-8"), cwd=empty, env=env, capture_output=True, timeout=1800)
-    return json.loads(proc.stdout.decode("utf-8", "replace"))
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would carry the key header to another address."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def request_body(user_text):
+    """One fresh request: the frozen prompt and the files. No tools and no web search."""
+    return {"systemInstruction": {"parts": [{"text": PROMPT.read_text(encoding="utf-8")}]},
+            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+            "generationConfig": {"thinkingConfig": {"thinkingLevel": THINKING},
+                                 "maxOutputTokens": MAX_OUTPUT}}
+
+
+def gemini_call(user_text):
+    """(HTTP status, parsed body) of one request."""
+    key = api_key()
+    request = urllib.request.Request(
+        ENDPOINT, data=json.dumps(request_body(user_text)).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        try:
+            with urllib.request.build_opener(NoRedirect).open(request, timeout=900) as response:
+                status, raw = response.status, response.read()
+        except urllib.error.HTTPError as exc:
+            status, raw = exc.code, exc.read()
+    except OSError as exc:                       # URLError and timeouts
+        raise Transport(type(exc).__name__)
+    text = raw.decode("utf-8", "replace").replace(key, "[key]")
+    try:
+        body = json.loads(text)
+    except ValueError:
+        body = {"error": {"message": text[:300]}}
+    return status, body if isinstance(body, dict) else {}
+
+
+def quota(body):
+    """(is it the daily limit, seconds the service asks to wait) for a 429 answer."""
+    daily, delay = False, 60.0
+    for detail in (body.get("error") or {}).get("details") or []:
+        for violation in detail.get("violations") or []:
+            daily = daily or "perday" in str(violation.get("quotaId", "")).lower()
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)s", str(detail.get("retryDelay", "")))
+        if match:
+            delay = float(match.group(1)) + 2
+    return daily, delay
+
+
+class Pacer:
+    """Stay under a number of requests and of input tokens in any 60 seconds."""
+
+    def __init__(self, clock=time.monotonic, sleep=time.sleep):
+        self.clock, self.sleep, self.sent = clock, sleep, []
+
+    def wait(self, characters):
+        tokens = min(characters // 3 + 900, TOKENS_PER_MINUTE)
+        while True:
+            now = self.clock()
+            self.sent = [(at, n) for at, n in self.sent if now - at < 60]
+            if (len(self.sent) < REQUESTS_PER_MINUTE
+                    and sum(n for _, n in self.sent) + tokens <= TOKENS_PER_MINUTE):
+                break
+            self.sleep(60 - (now - self.sent[0][0]) + 0.5)
+        self.sent.append((now, tokens))
+
+
+def answer_text(body):
+    candidate = (body.get("candidates") or [{}])[0]
+    parts = (candidate.get("content") or {}).get("parts") or []
+    return "".join(str(x.get("text", "")) for x in parts if not x.get("thought"))
+
+
+def read_answer(status, body, names):
+    """The record of one answered request; it has `findings` only if it can be scored."""
+    if status != 200:
+        message = (body.get("error") or {}).get("message", "")
+        return {"error": f"HTTP {status}", "message": publishable(message, 200)}
+    candidate = (body.get("candidates") or [{}])[0]
+    record = {"model_version": str(body.get("modelVersion", "")),
+              "usage": body.get("usageMetadata") or {},
+              "finish": str(candidate.get("finishReason")
+                            or (body.get("promptFeedback") or {}).get("blockReason")),
+              "answer": answer_text(body)}
+    if not record["model_version"].startswith(MODEL):
+        record["error"] = "another model answered"
+        return record
+    findings = parse_findings(record["answer"], names) if record["finish"] == "STOP" else None
+    if findings is None:
+        record["error"] = "no readable list" if record["finish"] == "STOP" \
+            else f"stopped: {record['finish']}"
+    else:
+        record["findings"] = findings
+    return record
 
 
 def service_answers(call):
-    """A tiny request, to tell an outage or a usage limit from a problem with one input."""
+    """A tiny request, to tell an outage from a problem with one input."""
     try:
-        return not call("=== file1.js ===\n1| const a = 1;\n").get("is_error")
-    except (ValueError, subprocess.TimeoutExpired):
+        return call("=== file1.js ===\n1| const a = 1;\n")[0] == 200
+    except Transport:
         return False
 
 
-def review(files, call=claude_call, wait=time.sleep):
+def review(files, call=gemini_call, wait=time.sleep, pace=lambda characters: None,
+           prior=(), save=lambda attempts: None):
     """
-    One run on one input, with retries. findings is None only if the model answers in
-    general but gave nothing readable for this input. Raises Unavailable otherwise.
+    One run on one input. Every answered request is saved at once, and an input with a
+    scored answer is never sent again. Limit and server errors are waited out and do not
+    count. findings is None only after 1 + RETRIES answers that cannot be scored.
     """
     text, names = render(files), {name for name, _ in files}
-    attempts = []
-    failed_request = False
-    for number in range(1 + RETRIES):
-        if failed_request:
-            wait(BACKOFF[min(number - 1, len(BACKOFF) - 1)])
+    attempts, waits = list(prior), {"limit": 0, "server": 0}
+
+    def pause(kind, seconds, why):
+        waits[kind] += 1
+        if sum(waits.values()) > MAX_WAITS:
+            raise Unavailable(f"{why}, {MAX_WAITS} waits in a row")
+        wait(seconds)
+
+    while True:
+        for attempt in attempts:
+            if "findings" in attempt:
+                return {"findings": attempt["findings"], "attempts": attempts, "waits": waits}
+        if len(attempts) >= 1 + RETRIES:
+            break
+        pace(len(text))
         started = time.monotonic()
         try:
-            answer = call(text)
-        except (ValueError, subprocess.TimeoutExpired) as exc:
-            failed_request = True
-            attempts.append({"error": type(exc).__name__,
-                             "seconds": round(time.monotonic() - started, 1)})
+            status, body = call(text)
+        except Transport as exc:
+            pause("server", min(30 * 2 ** waits["server"], 600), str(exc))
             continue
-        used = sorted(answer.get("modelUsage") or {})
-        record = {"seconds": round(time.monotonic() - started, 1), "usage": answer.get("usage"),
-                  "cost_usd": answer.get("total_cost_usd"), "models": used,
-                  "answer": str(answer.get("result", ""))}
+        if status == 429:
+            daily, delay = quota(body)
+            if daily:
+                raise DailyLimit("the daily request limit is used up")
+            pause("limit", delay, "HTTP 429")
+            continue
+        if status == 408 or status >= 500:
+            pause("server", min(30 * 2 ** waits["server"], 600), f"HTTP {status}")
+            continue
+        if status in (401, 403, 404) or "API_KEY" in json.dumps(body.get("error") or {}):
+            raise Unavailable(f"HTTP {status}: the key or the model is refused")
+        record = read_answer(status, body, names)
+        record["seconds"] = round(time.monotonic() - started, 1)
         attempts.append(record)
-        failed_request = bool(answer.get("is_error"))
-        if failed_request or used != [MODEL]:
-            record["error"] = "request failed" if failed_request else "another model answered"
-            continue
-        findings = parse_findings(record["answer"], names)
-        if findings is None:
-            record["error"] = "no readable list"
-            continue
-        return {"findings": findings, "attempts": attempts}
-    if failed_request and not service_answers(call):
-        raise Unavailable(attempts[-1].get("answer", attempts[-1].get("error", ""))[:200])
-    return {"findings": None, "attempts": attempts}
+        save(attempts)
+    if all(str(a.get("error", "")).startswith("HTTP") for a in attempts) \
+            and not service_answers(call):
+        raise Unavailable("the service rejects every request")
+    return {"findings": None, "attempts": attempts, "waits": waits}
 
 
 def set_answers_aside(record, name):
@@ -185,6 +302,18 @@ def set_answers_aside(record, name):
         path.write_bytes(data)
         attempt["answer_sha256"] = hashlib.sha256(data).hexdigest()
     return record
+
+
+def resumable_review(files, name, **options):
+    """review() that survives a restart: answered requests are kept in the workspace."""
+    path = PENDING / f"{name}.json"
+    prior = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def save(attempts):
+        set_answers_aside({"attempts": attempts}, name)
+        write_json(path, attempts)
+
+    return set_answers_aside(review(files, prior=prior, save=save, **options), name)
 
 
 # ---------------------------------------------------------------- Semgrep
@@ -273,13 +402,17 @@ def judge(flaw, semgrep, ai):
         out[measure] = {"semgrep": static, "ai": model,
                         "both": None if model is None else static or model,
                         "disagree": len({bool(r) for r in runs}) > 1}
+    for measure, (found, alarm) in TOLD_APART.items():
+        out[measure] = {who: None if out[found][who] is None or out[alarm][who] is None
+                        else out[found][who] and not out[alarm][who] for who in WHO}
+        out[measure]["disagree"] = out[found]["disagree"] or out[alarm]["disagree"]
     return out
 
 
 def analyse(judged):
     """judged is {flaw id: judge(...)}. Counts, intervals, McNemar with Holm."""
     out = {}
-    for measure in MEASURES:
+    for measure in ALL_MEASURES:
         rows = {i: j[measure] for i, j in judged.items()}
         scored = {i: r for i, r in rows.items() if r["ai"] is not None}
         counts = {who: share(sum(bool(r[who]) for r in pool.values()), len(pool))
@@ -300,22 +433,55 @@ def analyse(judged):
 
 
 def usage_totals(records):
-    """Time, tokens and cost over every attempt, and per review."""
-    total = {"reviews": len(records), "calls": 0, "seconds": 0.0, "input_tokens": 0,
-             "output_tokens": 0, "cost_usd": 0.0}
+    """Time and tokens over every answered request, and per review."""
+    total = {"reviews": len(records), "requests": 0, "seconds": 0.0, "input_tokens": 0,
+             "output_tokens": 0, "thinking_tokens": 0, "limit_waits": 0, "server_waits": 0}
     for record in records:
+        total["limit_waits"] += (record.get("waits") or {}).get("limit", 0)
+        total["server_waits"] += (record.get("waits") or {}).get("server", 0)
         for attempt in record["attempts"]:
             usage = attempt.get("usage") or {}
-            total["calls"] += 1
+            total["requests"] += 1
             total["seconds"] += attempt.get("seconds") or 0
-            total["input_tokens"] += sum(usage.get(k) or 0 for k in (
-                "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-            total["output_tokens"] += usage.get("output_tokens") or 0
-            total["cost_usd"] += attempt.get("cost_usd") or 0
+            total["input_tokens"] += usage.get("promptTokenCount") or 0
+            total["output_tokens"] += usage.get("candidatesTokenCount") or 0
+            total["thinking_tokens"] += usage.get("thoughtsTokenCount") or 0
     n = max(total["reviews"], 1)
-    total["per_review"] = {k: round(total[k] / n, 4) for k in
-                           ("seconds", "input_tokens", "output_tokens", "cost_usd")}
+    total["seconds"] = round(total["seconds"], 1)
+    total["per_review"] = {k: round(total[k] / n, 2) for k in
+                           ("seconds", "input_tokens", "output_tokens", "thinking_tokens")}
     return total
+
+
+def by_severity(flaws, judged):
+    """Detection split by the advisory's own severity."""
+    out = {}
+    for measure in ("detected", "detected_any"):
+        for level in ADVISORY_LEVELS:
+            rows = [judged[f["id"]][measure] for f in flaws if f["severity"] == level]
+            scored = [r for r in rows if r["ai"] is not None]
+            out[f"{measure} {level}"] = {
+                who: share(sum(bool(r[who]) for r in pool), len(pool))
+                for who, pool in zip(WHO, (rows, scored, scored))}
+    return out
+
+
+def who_found(judged):
+    """Which flaws each reviewer alone found, both found or both missed."""
+    out = {}
+    for measure in ("detected", "detected_any", *TOLD_APART):
+        rows = {i: j[measure] for i, j in judged.items()}
+        answered = {i: r for i, r in rows.items() if r["ai"] is not None}
+        out[measure] = {
+            "only the AI": [i for i, r in answered.items() if r["ai"] and not r["semgrep"]],
+            "only Semgrep": [i for i, r in answered.items() if r["semgrep"] and not r["ai"]],
+            "both reviewers": [i for i, r in answered.items() if r["semgrep"] and r["ai"]],
+            "neither": [i for i, r in answered.items() if not r["semgrep"] and not r["ai"]],
+            "no AI answer": [i for i in rows if i not in answered]}
+    for measure in ("alarm_fixed", "alarm_fixed_any", "alarm_ordinary", "alarm_ordinary_any"):
+        out[measure] = {name: [i for i, j in judged.items() if j[measure][who]]
+                        for who, name in (("semgrep", "Semgrep"), ("ai", "the AI"))}
+    return out
 
 
 # ---------------------------------------------------------------- old cases
@@ -346,9 +512,12 @@ def try_old(case_ids):
         folder.mkdir(parents=True, exist_ok=True)
         for name, data in files:
             (folder / name).write_bytes(data)
-        result = {"case": case_id, "prompt_sha256": hashlib.sha256(PROMPT.read_bytes()).hexdigest(),
+        pacer = Pacer()
+        result = {"case": case_id, "model": MODEL, "thinking": THINKING,
+                  "prompt_sha256": hashlib.sha256(PROMPT.read_bytes()).hexdigest(),
                   "semgrep": semgrep_findings(semgrep_scan(folder)),
-                  "ai": [set_answers_aside(review(files), f"try-{case_id}-{n}")
+                  "ai": [set_answers_aside(review(files, pace=pacer.wait),
+                                           f"gemini-try-{case_id}-{n}")
                          for n in range(1, RUNS + 1)]}
         write_json(out / f"{case_id}.json", result)
         print(case_id, "semgrep", [(f["line"], f["severity"]) for v in result["semgrep"].values()
@@ -356,10 +525,25 @@ def try_old(case_ids):
         for r in result["ai"]:
             print(case_id, "ai", None if r["findings"] is None else
                   [(f["file"], f["line"], f["severity"], f["cwe"]) for f in r["findings"]],
-                  usage_totals([r])["per_review"])
+                  usage_totals([r])["per_review"],
+                  sorted({a.get("model_version") for a in r["attempts"]}),
+                  [a["error"] for a in r["attempts"] if "error" in a])
 
 
 # ---------------------------------------------------------------- the full run
+
+def study_flaws():
+    """The dataset without the flaws the fix check dropped."""
+    flaws = json.loads(DATASET.read_text(encoding="utf-8"))["flaws"]
+    checked = json.loads(FIX_CHECK.read_text(encoding="utf-8"))["flaws"]
+    verdicts = {row["id"]: row["verdict"] for row in checked}
+    if set(verdicts) != {f["id"] for f in flaws}:
+        raise SystemExit("the fix check does not cover exactly the dataset")
+    kept = [f for f in flaws if verdicts[f["id"]] != "mismatch"]
+    if len(kept) < 25:
+        raise SystemExit(f"only {len(kept)} flaws remain; the study needs 25")
+    return kept
+
 
 def load_inputs(flaw):
     """{version: [(name, bytes)]} from the workspace, checked against the recorded hashes."""
@@ -377,8 +561,8 @@ def load_inputs(flaw):
 
 
 def estimate():
-    """Size of the full run from the dataset and the old-case tries."""
-    flaws = json.loads(DATASET.read_text(encoding="utf-8"))["flaws"]
+    """Size of the full run."""
+    flaws = study_flaws()
     sizes = [len(render(files)) for flaw in flaws for files in load_inputs(flaw).values() if files]
     calls, chars = len(sizes) * RUNS, sum(sizes) * RUNS
     return {"inputs": len(sizes), "calls": calls, "characters": chars,
@@ -388,7 +572,7 @@ def estimate():
 
 def require_frozen():
     """The full run needs the dataset, prompt and code committed and unchanged."""
-    paths = [str(p.relative_to(ROOT)) for p in (DATASET, PROMPT, RULES_HASH)]
+    paths = [str(p.relative_to(ROOT)) for p in (DATASET, PROMPT, RULES_HASH, FIX_CHECK)]
     paths += ["scripts/ai_review.py", "scripts/ai_review_data.py",
               "experiments/ai-reviewer-plan.md"]
     status = subprocess.run(["git", "status", "--porcelain", "--", *paths], cwd=ROOT,
@@ -399,7 +583,8 @@ def require_frozen():
 
 def run_all():
     require_frozen()
-    flaws = json.loads(DATASET.read_text(encoding="utf-8"))["flaws"]
+    api_key()
+    flaws = study_flaws()
     inputs = {f["id"]: load_inputs(f) for f in flaws}
     static = RESULTS / "semgrep.json"
     if not static.exists():
@@ -411,19 +596,22 @@ def run_all():
     queue = [(i, v, n) for i, versions in inputs.items() for v, files in versions.items()
              if files for n in range(1, RUNS + 1)]
     random.Random(SEED).shuffle(queue)
-    for done, (flaw_id, version, n) in enumerate(queue, 1):
+    pacer = Pacer()
+    for flaw_id, version, n in queue:
         path = RESULTS / "runs" / f"{flaw_id}-{version}-{n}.json"
         if path.exists():
             continue             # a scored run is never repeated
-        record = review(inputs[flaw_id][version])      # Unavailable stops the run here
-        write_json(path, set_answers_aside(record, path.stem))
-        print(f"{done}/{len(queue)}", flush=True)
+        record = resumable_review(inputs[flaw_id][version], path.stem, pace=pacer.wait)
+        write_json(path, record)
+        done = sum((RESULTS / "runs" / f"{i}-{v}-{m}.json").exists() for i, v, m in queue)
+        print(f"{done}/{len(queue)} {path.stem}", flush=True)
+    print(f"complete: {len(queue)} reviews")
 
 
 def score():
-    flaws = json.loads(DATASET.read_text(encoding="utf-8"))["flaws"]
+    flaws = study_flaws()
     static = json.loads((RESULTS / "semgrep.json").read_text(encoding="utf-8"))
-    judged, records = {}, []
+    judged, records, failed = {}, [], []
     for flaw in flaws:
         semgrep, ai = {}, {}
         for version in VERSIONS:
@@ -436,19 +624,30 @@ def score():
                 semgrep[version] += static["findings"][key]
             ai[version] = []
             for n in range(1, RUNS + 1) if rows else ():
-                record = json.loads((RESULTS / "runs" / f"{flaw['id']}-{version}-{n}.json")
+                name = f"{flaw['id']}-{version}-{n}"
+                record = json.loads((RESULTS / "runs" / f"{name}.json")
                                     .read_text(encoding="utf-8"))
                 records.append(record)
                 ai[version].append(record["findings"])
+                if record["findings"] is None:
+                    failed.append(name)
             if not rows:
                 ai[version] = [[], []]       # no file: nothing to report
         judged[flaw["id"]] = judge(flaw, semgrep, ai)
     late = {f["id"] for f in flaws if f["fix_date"][:10] >= "2026-11-01"}
-    stats = {"all": analyse(judged),
+    errors = [a.get("error") for r in records for a in r["attempts"] if "error" in a]
+    stats = {"flaws": len(flaws), "model": MODEL, "thinking": THINKING,
+             "model_versions": sorted({a["model_version"] for r in records
+                                       for a in r["attempts"] if a.get("model_version")}),
+             "all": analyse(judged),
              "fix_after_cutoff": analyse({i: j for i, j in judged.items() if i in late}),
+             "by_severity": by_severity(flaws, judged), "who_found": who_found(judged),
+             "failures": {"reviews_without_answer": failed,
+                          "request_errors": {e: errors.count(e) for e in sorted(set(errors))},
+                          "semgrep_errors": static["errors"]},
              "usage": usage_totals(records), "judged": judged}
     write_json(RESULTS / "stats.json", stats)
-    (RESULTS / "summary.md").write_bytes(markdown(stats).encode("utf-8"))
+    (RESULTS / "tables.md").write_bytes(markdown(stats, flaws).encode("utf-8"))
 
 
 def cell(s):
@@ -458,10 +657,11 @@ def cell(s):
     return f"{s['count']}/{s['of']} ({low:.0%} to {high:.0%})"
 
 
-def markdown(stats):
-    lines = ["# AI reviewer study", "", "Intervals are 95% Wilson intervals.", ""]
-    for group in ("all", "fix_after_cutoff"):
-        lines += [f"## {group.replace('_', ' ')}", "",
+def markdown(stats, flaws):
+    lines = ["Intervals are 95% Wilson intervals.", ""]
+    for group, title in (("all", f"All {stats['flaws']} flaws"),
+                         ("fix_after_cutoff", "Flaws fixed on or after 2026-11-01")):
+        lines += [f"## {title}", "",
                   "| measure | Semgrep | AI | both | AI runs disagree |", "|---|---|---|---|---|"]
         for measure, r in stats[group].items():
             c = r["counts"]
@@ -473,7 +673,20 @@ def markdown(stats):
                   f"{t['second_only']} | {t['p']:.4g} | {t['p_holm']:.4g} |"
                   for m, r in stats[group].items() for t in r["tests"]]
         lines.append("")
-    lines += ["## Time and usage", "", "```json", json.dumps(stats["usage"], indent=1), "```", ""]
+    lines += ["## Detection by the advisory's severity", "",
+              "| measure and severity | Semgrep | AI | both |", "|---|---|---|---|"]
+    lines += [f"| {name} | {cell(c['semgrep'])} | {cell(c['ai'])} | {cell(c['both'])} |"
+              for name, c in stats["by_severity"].items()]
+    lines += ["", "## Which flaws", "", "| measure | group | count | flaws |", "|---|---|---|---|"]
+    lines += [f"| {measure} | {group} | {len(ids)} | {', '.join(ids) or '-'} |"
+              for measure, groups in stats["who_found"].items() for group, ids in groups.items()]
+    lines += ["", "| id | repository | CWE | advisory severity | fix commit |", "|---|---|---|---|---|"]
+    lines += [f"| {f['id']} | {f['repo']} | {', '.join(f['cwes']) or '-'} | {f['severity']} | "
+              f"{f['fix_date'][:10]} |" for f in flaws]
+    lines += ["", "## Failures", "", "```json", json.dumps(stats["failures"], indent=1), "```", "",
+              "## Time and tokens", "", "```json",
+              json.dumps({"model versions": stats["model_versions"], **stats["usage"]}, indent=1),
+              "```", ""]
     return "\n".join(lines)
 
 
@@ -492,7 +705,12 @@ def main():
     elif a.step == "estimate":
         print(json.dumps(estimate(), indent=1))
     elif a.step == "run":
-        run_all()
+        try:
+            run_all()
+        except Unavailable as exc:
+            print(f"stopped and saved: {exc}. To continue:\n"
+                  "  .venv\\Scripts\\python.exe scripts\\ai_review.py run --confirm")
+            sys.exit(3 if isinstance(exc, DailyLimit) else 4)
     else:
         score()
 
