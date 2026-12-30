@@ -11,17 +11,180 @@
 
 ---
 
-## 📌 Executive Summary
+## What the framework does
 
-Traditional DevSecOps pipelines overwhelm software engineering and security teams with hundreds of uncontextualized scanner alerts. Standard CVSS (Common Vulnerability Scoring System) scores evaluate theoretical severity in isolation, ignoring whether the vulnerable code is network-exposed, deployed on a critical asset, or actively weaponized.
+It scans a code repository with four free tools (Semgrep, npm audit, Trivy and
+TruffleHog), puts their findings into one format, merges duplicates, adds context
+(how important and how exposed the application is) and gives each finding a risk
+score from 0 to 10. The results are shown in a web dashboard.
 
-This repository implements a **production-grade, multi-target, AI-Driven DevSecOps Framework** that:
-1. **Aggregates Multi-Modal Scans:** Integrates SAST (Semgrep), SCA (npm audit), Secret Scanning (TruffleHog), and Container/Vulnerability Scanning (Trivy).
-2. **Normalizes & Deduplicates:** Ingests heterogeneous scan files into a unified Pydantic schema and deduplicates overlapping reports.
-3. **Contextual Operational Enrichment:** Enriches each finding with operational vectors: Scanner Confidence ($C$), Asset Criticality ($A$), Network Exposure ($E$), and Threat Intelligence ($T$).
-4. **Machine Learning Risk Engine:** Uses a **Random Forest Regressor** to predict a continuous AI Risk Score ($0.0 - 10.0$) and categorizes vulnerabilities into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` priority tiers. The model is trained on a documented rule-based score, so fit statistics show how closely it copies that rule. They are not a measure of real-world accuracy.
-5. **Zero-Command Automation:** Paste any Git repository URL into the dashboard — the platform clones it, runs every available scanner, normalizes, enriches, risk-scores and publishes the results with live progress, no terminal commands required. (A CLI pipeline remains available for CI.)
-6. **Persistence & Presentation:** Stores enriched findings in PostgreSQL 16 (relational schema with 11 B-tree indexes on the findings table, one of them unique), serves REST APIs via FastAPI, and visualizes security posture in a modern React + TypeScript + Tailwind CSS SOC Dashboard.
+A **release gate** (`scripts/release_gate.py`) then answers one question for a new
+change: **ADMIT** or **BLOCK**. The main policy, `combined`, blocks:
+
+- a secret, unless it is in a test, example or documentation file (those are only listed for review);
+- a code finding of `HIGH` or `CRITICAL` severity outside those files;
+- any other finding with a risk score of 6.0 or more.
+
+The risk score comes from a Random Forest model trained to copy a written scoring
+rule. It is not trained on real attacks, so it is not proof of real-world accuracy.
+
+> [!CAUTION]
+> **`experiments/gate-cases/` and `experiments/gate-cases-2/` contain vulnerable code on
+> purpose. Do not deploy it, and do not copy it into real software.** The same applies to
+> `target-app/juice-shop`.
+
+---
+
+## The four study apps
+
+Four open-source applications were scanned with the same settings. They were only
+scanned, never run.
+
+| app | version | findings after merging duplicates |
+|---|---|---|
+| [juice-shop](https://github.com/juice-shop/juice-shop) | v20.2.0 | 373 |
+| [uptime-kuma](https://github.com/louislam/uptime-kuma) | 2.5.13 | 3305 |
+| [parse-server](https://github.com/parse-community/parse-server) | 9.12.0 | 337 |
+| [nightscout](https://github.com/nightscout/cgm-remote-monitor) | v15.0.9 | 277 |
+
+The rules of the `combined` policy were written after seeing the results for these
+four apps, so their gate comparison is **not an independent test**.
+
+---
+
+## The two live gate tests
+
+In each test, small changes to a test application were scanned and gated in GitHub
+Actions. Each change is either safe (the right answer is ADMIT) or unsafe (the right
+answer is BLOCK). The answers were committed before the run.
+
+`combined-v2` is the main policy. The others are for comparison: `label` blocks on the
+scanner's own severity label, `cvss` on the CVSS score, `cve` on CVSS for CVEs only,
+and `risk` on the risk score. `v1` and `v2` are the two risk models.
+
+### Test 1: 15 cases
+
+`combined-v2` got **12 of 15** right.
+
+| policy | correct of 15 | safe changes blocked | unsafe changes admitted |
+|---|---|---|---|
+| combined-v2 | 12 | 0 | 3 |
+| label-v2 | 11 | 2 | 2 |
+| cvss-v2 | 9 | 0 | 6 |
+| cve-v2 | 9 | 0 | 6 |
+| risk-v1 | 10 | 2 | 3 |
+| risk-v2 | 11 | 2 | 2 |
+
+### Test 2: 80 new cases (40 safe, 40 unsafe)
+
+`combined-v2` got **59 of 80** right. **The plain severity label (`label-v2`) scored
+60 of 80**, and `risk-v2` scored 61 of 80.
+
+| policy | correct of 80 (95% interval) | safe changes blocked, of 40 | unsafe changes admitted, of 40 |
+|---|---|---|---|
+| combined-v2 | 59 (63% to 82%) | 1 | 20 |
+| label-v2 | 60 (65% to 83%) | 0 | 20 |
+| cvss-v2 | 50 (52% to 72%) | 0 | 30 |
+| cve-v2 | 49 (50% to 71%) | 0 | 31 |
+| risk-v1 | 56 (59% to 79%) | 0 | 24 |
+| risk-v2 | 61 (66% to 84%) | 2 | 17 |
+
+What this shows, and what it does not:
+
+- `combined-v2` did better than `cvss-v2` and `cve-v2` (exact McNemar test with Holm
+  correction: p = 0.047 and 0.032).
+- **No difference can be shown** between `combined-v2` and `label-v2`, `risk-v1` or
+  `risk-v2`.
+- Code changes are the weak point: `combined-v2` admitted all 15 unsafe code changes.
+  For 13 of them no scanner reported the problem.
+- Of its 20 unsafe changes admitted, 18 were cases where no scanner reported the problem.
+- Limits: AI agents wrote the cases, there is one small application, and the dependency
+  answers come from GitHub severity, which may favour the label policy.
+- Some cases were decided by warnings unrelated to the planted problem. They are listed
+  in the run log.
+
+---
+
+## The trained threat model
+
+A second model was trained on records of CVEs that were later exploited (CISA KEV) and
+tested once on CVEs from 2025. **It did not beat CVSS or EPSS.**
+
+| ranking of the same 39,674 CVEs | average precision (higher is better) |
+|---|---|
+| trained model | 0.027 |
+| CVSS | 0.027 |
+| EPSS | 0.160 |
+
+It was better than the old hand-written threat value, but it is not used by default.
+Much of EPSS's lead comes from CVEs already known to be exploited; see the
+[report](experiments/threat-model-report.md).
+
+---
+
+## Where the plans, results and run log are
+
+| what | where |
+|---|---|
+| Run log of both live tests | [experiments/RUNLOG.md](experiments/RUNLOG.md) |
+| Plan of test 2 | [experiments/gate-live-2-plan.md](experiments/gate-live-2-plan.md) |
+| Cases and answer keys | `experiments/gate-cases/`, `experiments/gate-cases-2/` |
+| Changes, skips and notes for test 2 cases | [experiments/gate-cases-2/CHANGES.md](experiments/gate-cases-2/CHANGES.md) |
+| Results of test 1 | [experiments/results/gate-live/](experiments/results/gate-live/summary.md) |
+| Results of test 2 | [experiments/results/gate-live-2/](experiments/results/gate-live-2/summary.md) |
+| Threat model plan and report | [plan](experiments/threat-model-plan.md), [report](experiments/threat-model-report.md) |
+| EPSS comparison plan | [experiments/epss-plan.md](experiments/epss-plan.md) |
+| Other results and figures | `experiments/results/` |
+| Scanner output for the four apps | `scans/study/`, `scans/study-merged/` |
+
+The branches are kept: the paper refers to `gate-live-2`.
+
+---
+
+## How to rerun the experiments
+
+Install first (`pip install -r requirements.txt`) and run from the repository root.
+The scripts overwrite the files in `experiments/results/`; use `git diff` to compare.
+
+**The tests**
+
+```bash
+python -m pytest -q
+```
+
+**The four apps** (from the committed scanner output)
+
+```bash
+python experiments/run_study_experiments.py
+python experiments/run_gate_comparison.py
+```
+
+`python scripts/scan_study_apps.py` scans the apps again. It needs Docker, and newer
+vulnerability data will give different numbers.
+
+**EPSS comparison and threat model** (both download public data)
+
+```bash
+python experiments/run_epss_check.py
+python -m ai_risk_engine.train_threat_model download
+python experiments/run_threat_model.py
+```
+
+**The live gate tests**
+
+On GitHub, open **Actions**, choose `gate-experiment` (15 cases) or `gate-experiment-2`
+(80 cases) and press **Run workflow**. You need write access, or your own fork. The
+results are an artifact of the run (`gate-live-results` or `gate-live-2-results`). A new
+run is a new measurement: advisories and Semgrep rules change over time, and the secrets
+in test 2 are generated again.
+
+To check the proofs of the 80 cases on your own machine (needs Docker):
+
+```bash
+python scripts/gate2_prove.py --work <a new empty folder outside the repository>
+```
+
+This rewrites `experiments/gate-cases-2/proofs.json`.
 
 ---
 
@@ -354,7 +517,7 @@ AI-DevSecOps/
 │   └── results/                       # JSON results and figures
 ├── docs/                              # Capstone reports and project explainer
 │
-└── tests/                             # 🧪 AUTOMATED TEST SUITE (116 TESTS)
+└── tests/                             # 🧪 AUTOMATED TEST SUITE
     ├── conftest.py                    # Isolated, seeded database for each test run
     ├── test_ai_risk_engine.py         # Feature extraction, validation, priority boundaries, model loading
     ├── test_backend_api.py            # FastAPI REST endpoints & query filters
@@ -606,6 +769,7 @@ python scripts/release_gate.py --policy label --baseline previous-scored.json
 | `cvss` | CVSS is 7.0 or higher |
 | `cve` | the scanner's ID is a CVE and CVSS is 7.0 or higher |
 | `risk` (default) | the AI Risk Score is 6.0 or higher |
+| `combined` | see [What the framework does](#what-the-framework-does); used in the live tests |
 
 | Exit code | Meaning |
 |:---|:---|
