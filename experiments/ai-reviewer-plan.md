@@ -82,7 +82,7 @@ advisory it fixes. Line numbers do not change. Nothing else in the files is alte
 - One call per input and run:
   `claude -p --model claude-opus-5-6 --effort medium --safe-mode --tools ""
   --strict-mcp-config --setting-sources "" --no-session-persistence
-  --system-prompt <frozen prompt>`, with auto memory off, `CLAUDE*` variables removed from
+  --system-prompt-file <frozen prompt> --output-format json`, with auto memory off, `CLAUDE*` variables removed from
   the environment, from a new empty folder. The files go in on standard input, with line
   numbers.
 - The AI never sees the advisory, the commit message, the repository name, or which version
@@ -90,22 +90,31 @@ advisory it fixes. Line numbers do not change. Nothing else in the files is alte
 - A probe on 2026-12-30 showed that such a session gets no tools, no memory, no `CLAUDE.md`
   and no git information. Claude Code still adds the account's email address, today's date,
   the operating system and the temporary folder name.
+- `CLAUDE_CODE_DISABLE_ATTACHMENTS` is set, so an `@path` inside a file attaches nothing.
+  Email addresses, local paths and long tokens are removed from the model's text before it
+  is stored. Raw answers stay in the workspace; their hashes are recorded.
 - Output: a JSON list of findings with `file`, `line`, `cwe`, `severity`
   (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`) and `reason`.
 - Three runs per input. A call that errors or returns no readable list is repeated up to two
-  times. If it still fails, the run is logged as failed and the other runs must agree.
+  times. If it still fails, the run is logged as failed and the other runs must agree. If
+  the model service does not answer at all (outage, usage limit), nothing is recorded, the
+  run stops and is continued later. A readable list is the whole answer, or its one fenced
+  block, with every element valid.
 - **A finding counts if at least two runs report it.** Two runs report the same finding when
   the file is the same and the lines are at most 10 apart. The CWE does not have to match.
-  For HIGH or CRITICAL, both of the matching runs must give HIGH or CRITICAL.
+  For HIGH or CRITICAL, both of the matching runs must give HIGH or CRITICAL, and for a
+  measure about changed lines, both of the matching lines must be near a changed line.
+  (The last condition was added while writing the scripts, before any dataset result.)
 - The prompt is written and adjusted only on cases from the 80 of the second gate test (at
   most 3 of them are ever run), then committed and pushed. It is not changed afterwards.
 
 ## Semgrep
 
 `semgrep/semgrep:1.177.0` with the `p/default` rules, downloaded once before the run and
-identified by SHA-256. Severity is mapped as in the gate
-(`normalizer/parsers/semgrep_parser.py`): `ERROR` and `CRITICAL` count as HIGH, `WARNING` as
-MEDIUM, `INFO` as LOW.
+identified by SHA-256. `ERROR`, `CRITICAL` and `HIGH` count as HIGH, `WARNING` and
+`MEDIUM` as MEDIUM, `INFO` and `LOW` as LOW. (The gate's parser does not know `MEDIUM`,
+which the rules use, so the study does not use it.) `nosemgrep` comments are ignored
+(`--disable-nosem`), because a comment in a file cannot silence the AI either.
 
 ## Scoring
 
@@ -132,9 +141,19 @@ alarm, if either one says so).
   part only asks whether the other part adds enough to notice.
 - How often the three AI runs disagree: the share of inputs where the runs do not agree on
   the yes or no of the measure above.
+- A flaw with fewer than two answered AI runs on an input is left out of the AI and "both"
+  counts and of the tests, and is listed. The Semgrep count still covers every flaw.
 - Time, tokens and cost per review, as reported by `claude -p`.
 - A secondary table repeats detection for the flaws whose fix commit is also dated on or
   after 2026-11-01.
+
+## Changes before any dataset result
+
+On 2026-12-30, after a code review and before the dataset existed: a first draw was stopped
+at about 8 flaws, because source files named like documentation (`history.ts`, `license.js`)
+were ignored, and a network failure could drop a candidate for good. Both were fixed and the
+draw was started again with the same seed and advisory snapshot. A network failure is now
+retried; a candidate is skipped for it only while GitHub itself answers.
 
 The dataset, prompt, model, matching rules and analysis are not changed after the first
 result on the new data is seen. A scored input is not re-run.

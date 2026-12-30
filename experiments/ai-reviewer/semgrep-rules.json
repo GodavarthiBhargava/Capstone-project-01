@@ -1,0 +1,5 @@
+{
+ "semgrep": "semgrep/semgrep:1.177.0",
+ "sha256": "cc8ced7631bc2386d210e78dd98c977c0e097c8a2a09cfdf999bc0ffc79e2d52",
+ "url": "https://semgrep.dev/c/p/default"
+}
