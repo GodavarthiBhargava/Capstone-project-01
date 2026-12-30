@@ -1,0 +1,780 @@
+{
+ "advisory_archive_sha256": "fc4b55c2e888243d0da1c5eacfab76b6b4c892dfcd087681f7dd20bc0bbab238",
+ "advisory_db_commit": "f19b1653376f63a8e529cff27f63e21a45a2fa11",
+ "drawn_and_skipped": [
+  {
+   "ghsa": "GHSA-5v8x-rm7w-m4c7",
+   "reason": "more than 300 changed lines",
+   "repo": "nodeca/probe-image-size"
+  },
+  {
+   "ghsa": "GHSA-x728-49rf-gm68",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-x786-6gw9-p85p",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "v8/v8"
+  },
+  {
+   "ghsa": "GHSA-hvvp-67p3-j379",
+   "reason": "more than 300 changed lines",
+   "repo": "agentfront/frontmcp"
+  },
+  {
+   "ghsa": "GHSA-wjh6-3hx9-jchm",
+   "reason": "more than 300 changed lines",
+   "repo": "voidzero-dev/vite-plus"
+  },
+  {
+   "ghsa": "GHSA-3749-gxg9-4qm7",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-46wx-v44x-9hh2",
+   "reason": "repository already used",
+   "repo": "honojs/hono"
+  },
+  {
+   "ghsa": "GHSA-4f2g-8g52-xpr2",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-hqgx-p3r3-2cfg",
+   "reason": "repository already used",
+   "repo": "isaacs/node-tar"
+  },
+  {
+   "ghsa": "GHSA-w4xr-hqv8-ch44",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-j3v4-xfqw-7r96",
+   "reason": "more than 300 changed lines",
+   "repo": "agentfront/enclave"
+  },
+  {
+   "ghsa": "GHSA-q6pp-gp3x-fc7h",
+   "reason": "repository already used",
+   "repo": "isaacs/node-tar"
+  },
+  {
+   "ghsa": "GHSA-r32g-3hfv-h4jj",
+   "reason": "more than 300 changed lines",
+   "repo": "pinepaper/mcp-server"
+  },
+  {
+   "ghsa": "GHSA-c2f4-jhh5-6jxf",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-cr65-7wx4-q5vw",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-mvv2-m5qf-cfcc",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-p9q2-3w37-w9wr",
+   "reason": "repository already used",
+   "repo": "isaacs/minimatch"
+  },
+  {
+   "ghsa": "GHSA-776f-wxg7-434f",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-4wvr-f35r-f8w4",
+   "reason": "repository already used",
+   "repo": "openclaw/openclaw"
+  },
+  {
+   "ghsa": "GHSA-9q2g-22gh-hmgg",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "coder/vscode-coder"
+  },
+  {
+   "ghsa": "GHSA-wpwg-r92p-fjjh",
+   "reason": "repository already used",
+   "repo": "isaacs/node-tar"
+  },
+  {
+   "ghsa": "GHSA-6qrw-m8cv-hcxf",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-8vcw-c7rf-mfwq",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-8xwq-xv2x-853r",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "DeusData/codebase-memory-mcp"
+  },
+  {
+   "ghsa": "GHSA-j8rw-jp99-435v",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-qmhq-mh7j-xr7c",
+   "reason": "repository already used",
+   "repo": "mongodb/node-mongodb-native"
+  },
+  {
+   "ghsa": "GHSA-vg83-hcp4-5qcc",
+   "reason": "the source files are built or minified",
+   "repo": "apireno/DOMShell"
+  },
+  {
+   "ghsa": "GHSA-3422-566c-6jgv",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-j7r2-xppq-m353",
+   "reason": "repository already used",
+   "repo": "faye/websocket-driver-node"
+  },
+  {
+   "ghsa": "GHSA-mfr8-8qww-v76h",
+   "reason": "repository already used",
+   "repo": "vercel/next.js"
+  },
+  {
+   "ghsa": "GHSA-474x-hrwr-fgx4",
+   "reason": "repository already used",
+   "repo": "NaturalIntelligence/fast-xml-parser"
+  },
+  {
+   "ghsa": "GHSA-hvfg-x766-5wj9",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-wh4r-fjr5-fj52",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-9qw7-j9xw-fv9c",
+   "reason": "repository already used",
+   "repo": "isomorphic-git/isomorphic-git"
+  },
+  {
+   "ghsa": "GHSA-x7w9-v9f4-288p",
+   "reason": "more than 300 changed lines",
+   "repo": "convex/convex-backend"
+  },
+  {
+   "ghsa": "GHSA-4m76-xfj5-7975",
+   "reason": "repository already used",
+   "repo": "honojs/hono"
+  },
+  {
+   "ghsa": "GHSA-5mrc-77hj-xjxv",
+   "reason": "repository already used",
+   "repo": "openclaw/openclaw"
+  },
+  {
+   "ghsa": "GHSA-4vv7-w5fq-6r65",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "browser-use/browser-use"
+  },
+  {
+   "ghsa": "GHSA-7748-3pxh-4r6r",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-7v6x-962f-pq9p",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-25qc-m4pw-2w8r",
+   "reason": "repository already used",
+   "repo": "Budibase/budibase"
+  },
+  {
+   "ghsa": "GHSA-r4h7-v3cc-86rw",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-xvm9-4w4p-2x45",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-gf9w-p28v-g2cc",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-cf2h-pxjq-68xw",
+   "reason": "repository already used",
+   "repo": "isaacs/minimatch"
+  },
+  {
+   "ghsa": "GHSA-3xcw-6mj4-4c25",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-g43v-85q5-vxpx",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-8qm5-hj8f-2jcg",
+   "reason": "repository already used",
+   "repo": "j9t/html-minifier"
+  },
+  {
+   "ghsa": "GHSA-mh32-jxcr-mh9f",
+   "reason": "repository already used",
+   "repo": "withastro/astro"
+  },
+  {
+   "ghsa": "GHSA-mf59-3w52-vvfv",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-8f7q-f7xm-6c38",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-m29p-c7xq-xwj3",
+   "reason": "repository already used",
+   "repo": "digitalbazaar/forge"
+  },
+  {
+   "ghsa": "GHSA-2mh4-2jfx-3h7r",
+   "reason": "repository already used",
+   "repo": "LaWebcapsule/d9"
+  },
+  {
+   "ghsa": "GHSA-6j45-w2wp-gg6g",
+   "reason": "repository already used",
+   "repo": "tinyhttp/tinyhttp"
+  }
+ ],
+ "not_candidates": [
+  {
+   "ghsa": "GHSA-2292-gf72-4xc6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-25pm-c39m-65gr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-25v4-hrwm-qj9f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-26pv-57r2-4g6r",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2882-6qf8-39v6",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-2m9m-6cr5-9x25",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2rq8-3rm6-2w8f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2ww3-39g3-hf3x",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-32c9-gh73-v4mq",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-33r5-xmm8-v6x5",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-37g9-w4hg-h9qr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-385w-h9pq-mg7q",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-42h4-gpjh-8xhf",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-446c-3835-9qww",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-447x-qqwf-m7xq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-4j9p-q6f9-vmwg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-4x64-245j-54h4",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5554-xpxf-j3jr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5cx5-32j5-vrmm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5pwf-qwq7-cwxj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5r4m-2pw8-7gvw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5wg4-q3ww-283h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5xjx-9qx6-jcrv",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-647v-fx48-f595",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-64vc-xmc6-68xc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-663w-cv8g-jj2p",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-667v-p4hv-c6vx",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-67xj-gfww-g738",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6972-9mcm-vhwj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6jp5-wpxx-g65c",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6jpm-p5cq-9q44",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7356-3q55-jvxm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-73q4-x9m2-5h2r",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-752m-7p75-49gf",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-77w5-j825-v4qm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-786j-gfwp-vhm5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7c32-79xj-j3jp",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7m2v-44vx-v55w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7qx7-33qx-rqx2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7qxh-jj2g-65rc",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-7w38-ggh5-v542",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7w94-hxwm-gg99",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-8294-qrgq-r2pw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8332-j7wj-wjw4",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-85hq-9rm8-3w8q",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8g6g-w2rq-xcmc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8vv3-6qpc-gpw6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8wpx-2pj4-ggvx",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9239-v992-p74f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9333-r9c6-36p6",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-94h2-9755-qfgp",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-9q7f-p82q-6r7x",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9qc3-h48f-7h96",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9v68-h8q2-7w96",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-9x82-4j54-863h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-c3rg-jwq9-3233",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-cfx6-c7xx-c77g",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-ch2x-r546-f75q",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-chp3-j5qr-2vfr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-cq98-hmj7-924x",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-crj3-q72p-ggqm",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-cv5q-7543-48q4",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-f35j-rhxv-rf2j",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-f37j-mqhm-fvh9",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-f3mh-rxg3-f5g2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-fc4x-77cm-c82f",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-fchq-xxfc-3c5m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-fx9j-5664-pqx4",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-fxr6-p9fv-8hh3",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-gg4r-jv3p-qx3c",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-ghv9-86vm-4v8m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-gvm7-35px-v4r9",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-gwfx-7pfc-xg68",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h42g-x9f9-rgvr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h89v-g948-47vp",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h8wf-g76c-wjwg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h8xp-g5cq-35xw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h939-v5pf-p5xq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hfjj-rfm5-6x53",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hmmp-q352-cg4j",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-hmvv-g278-4x95",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hvp5-3mrg-q5hg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jc59-wq3q-r794",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-jf9x-2fg2-hx4w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jj96-5xwq-j8mx",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jpvv-r467-5p4w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-m5ph-mmg5-6w5h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-m6qr-m48x-3xhh",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mgwr-4754-f2x8",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-mjj8-rxh9-q8f5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mp7h-j8pr-w35w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mw6w-2fmv-pvw3",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-p4f5-76q4-ffq7",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-p8mc-r577-q897",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-pc58-hwjq-p385",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-pcrw-h46h-c93h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-q3h3-j3ww-q67p",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-qhgm-jj2j-75wj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-qm7q-q8h9-jg8q",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-qppr-rxr4-jjq2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-r36q-8586-9vhq",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-r7hq-q2xm-6c5m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rfgr-cjwv-66j6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rhj3-8v7v-9x9v",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rhr8-3pm8-cq29",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rqp5-r3wg-vg35",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rqw3-x7hx-mm3p",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rxmq-gmrf-5fpx",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-v5f6-vr9p-5pr6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vp89-2qrg-8fwc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vr58-973w-rrxh",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vr8j-hjfq-3p96",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-w3gc-668g-rf8f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-wh4w-qw73-cw25",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-wppr-qmp4-w627",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-wr5m-5jph-8m96",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-wrr5-j383-f7h2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x2wv-5868-p7v2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x8j4-g9rr-8j87",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x9rp-7wh3-2rj5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xfcm-rmv3-crmq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xmcr-vgrj-vxj8",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xqc2-xf4c-x3h3",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xvh5-9754-xg8j",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-xwgp-w3pj-q5h3",
+   "reason": "several fix commits linked"
+  }
+ ],
+ "published_from": "2026-11-01",
+ "seed": 20261231
+}
