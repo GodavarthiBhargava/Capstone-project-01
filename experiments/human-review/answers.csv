@@ -1,0 +1,41 @@
+issue,app,type,shown_text,reviewer_1,reviewer_2,reviewer_3,policy_label,policy_cvss,policy_cve,policy_risk_v1,policy_risk,policy_combined
+L087,juice-shop,code,This page sends a log file to the visitor. The visitor chooses the file name. The only check is that the name has no “/”.,IGNORE,,BLOCK,0,0,0,0,1,0
+L115,juice-shop,code,"When a start-up task fails, the app prints the task name and the error to its log. The task name is joined directly into the log text.",IGNORE,LATER,IGNORE,0,0,0,0,0,0
+L088,juice-shop,code,"The project's npm settings file does not say “wait some days before using a newly published package”. A new, harmful package version could be installed on the day it is published.",LATER,LATER,IGNORE,0,0,0,0,0,0
+L103,juice-shop,code,This file describes cloud servers. Servers started in this network get a public internet address automatically.,LATER,LATER,BLOCK,0,0,0,0,1,0
+L009,juice-shop,secret,A private key is written in this file.,BLOCK,BLOCK,BLOCK,1,0,0,1,1,1
+L045,juice-shop,secret,A login token (JWT) is written in this file.,BLOCK,BLOCK,LATER,0,0,0,0,1,0
+L084,juice-shop,library,"This package builds messages in different languages. A specially made message name could change how other parts of the app behave, or crash it.",IGNORE,BLOCK,BLOCK,0,0,0,0,0,0
+L004,juice-shop,library,"This package sends web requests. If the app passes the same header twice with different capital letters, it sends a confusing request. Other servers may reject or misread it.",LATER,LATER,LATER,0,1,1,1,1,1
+L117,juice-shop,library,This package works with dates and times. A very long text given to its “duration” function can keep the computer busy and slow the app down.,BLOCK,LATER,LATER,0,0,0,0,1,1
+L062,juice-shop,os,"This is a basic system library. If writing to a file fails many times, it could write outside its memory area and crash the program.",IGNORE,BLOCK,LATER,0,0,0,0,1,1
+L064,uptime-kuma,code,"A small helper program checks whether the app is running. Its settings do not name a minimum version for encrypted (TLS) connections, so an old version might be accepted.",LATER,LATER,LATER,0,0,0,0,1,0
+L042,uptime-kuma,code,This is a translation file. It contains invisible characters that change the direction of text. Such characters can be used to make code look different from what it does.,IGNORE,LATER,IGNORE,0,0,0,0,1,0
+L001,uptime-kuma,code,The app builds a search pattern (regular expression) from a keyword saved with a monitor. A badly chosen pattern can take very long to run and slow the app down.,LATER,BLOCK,LATER,0,0,0,0,1,0
+L093,uptime-kuma,code,A small helper program checks whether the app is running. It is told to accept any security certificate without checking it.,LATER,BLOCK,LATER,0,0,0,0,1,0
+L030,uptime-kuma,secret,This file is a private key.,BLOCK,BLOCK,BLOCK,1,0,0,1,1,0
+L059,uptime-kuma,secret,A database address with a user name and password is written in this file.,BLOCK,BLOCK,IGNORE,1,0,0,1,1,1
+L119,uptime-kuma,library,"This package sends web requests. A harmful website could answer with data that has been compressed many times, and unpacking it could use up a lot of memory or CPU time.",LATER,LATER,BLOCK,0,0,0,0,1,1
+L065,uptime-kuma,library,"This is the standard library of the Go language, used by a helper program. A very long list of certificates can keep the computer busy when a connection is checked.",BLOCK,IGNORE,LATER,1,1,1,1,1,1
+L085,uptime-kuma,library,This package reads data descriptions called “schemas”. A specially made schema could damage basic functions of the whole program.,LATER,BLOCK,LATER,1,1,1,1,1,1
+L053,uptime-kuma,os,"This is a basic system library. If a program uses one rare function (“erase_if” on a priority queue), it may use memory that was already released and crash.",LATER,IGNORE,LATER,0,1,1,1,1,1
+L107,parse-server,code,"This code opens a plain HTTP connection, which is not encrypted.",BLOCK,LATER,IGNORE,0,0,0,0,1,0
+L033,parse-server,code,"The code walks through an object using names taken from a list. If a user could choose special names such as “__proto__”, they might change how other objects behave.",LATER,BLOCK,LATER,0,0,0,0,1,0
+L068,parse-server,code,An automatic GitHub job uses a ready-made step called “actions/setup-node@v2”. The label “v2” can be moved to different code later by its owner.,LATER,LATER,LATER,0,0,0,0,0,0
+L097,parse-server,code,"The code walks through an object using names taken from a list, and creates missing parts. If a user could choose special names such as “__proto__”, they might change how other objects behave.",LATER,BLOCK,LATER,0,0,0,0,1,0
+L005,parse-server,secret,"The tool says that this file contains a database address with a user name and password. It points to line 1, but the text may be further down. Search the file for “mongodb://”.",BLOCK,LATER,IGNORE,1,0,0,1,1,0
+L104,parse-server,secret,A private key for a Google Cloud account is written in this file.,BLOCK,BLOCK,LATER,1,0,0,1,1,0
+L036,parse-server,library,"This package sends web requests. If the app listens to a live event stream from a harmful server, that server could use up the app's memory.",BLOCK,IGNORE,LATER,0,1,1,1,1,1
+L090,parse-server,library,This package unpacks .tar archive files. A specially made archive could hide a file from a check that is done before unpacking. The hidden file would then still be unpacked.,BLOCK,LATER,LATER,0,0,0,0,1,1
+L060,parse-server,library,This package turns Markdown text into HTML. A specially made link in the text can keep the computer busy and slow the app down.,LATER,IGNORE,LATER,0,0,0,0,1,1
+L076,parse-server,os,"This is the system's encryption library (OpenSSL). With the QUIC network protocol and one automatic setting, it may send small pieces of leftover memory to the wrong address.",BLOCK,BLOCK,IGNORE,0,0,0,0,1,1
+L012,nightscout,code,"This page sends data to the visitor with “res.write”. If the data contained HTML, it would not be cleaned first. The data is sent as JSON.",IGNORE,LATER,IGNORE,0,0,0,0,1,0
+L089,nightscout,code,An automatic GitHub job uses a ready-made step called “docker/build-push-action@v7”. The label “v7” can be moved to different code later by its owner.,IGNORE,LATER,LATER,0,0,0,0,0,0
+L019,nightscout,code,"No protection was found against forged requests (CSRF). In that attack, another website makes a logged-in user's browser send a request without the user knowing.",BLOCK,LATER,LATER,0,0,0,0,0,0
+L091,nightscout,code,"The address of a script on this page is filled in from a variable. If someone could change that variable, the page could load their script.",BLOCK,BLOCK,IGNORE,0,0,0,0,1,0
+L095,nightscout,secret,A database address with a user name and password is written in this file.,BLOCK,BLOCK,BLOCK,1,0,0,1,1,0
+L101,nightscout,secret,This file is a private key.,BLOCK,BLOCK,BLOCK,1,0,0,1,1,0
+L031,nightscout,library,"This package works with IP addresses. It does not recognise all “local network” addresses. If the app uses it to block local addresses, some could get through.",BLOCK,LATER,BLOCK,0,0,0,0,1,1
+L008,nightscout,library,"This package handles certificates and encryption. Under certain conditions, someone with a specially made certificate could pretend to be another server or user.",BLOCK,LATER,BLOCK,1,1,1,1,1,1
+L028,nightscout,library,"This package unpacks .tar archive files. In one way of using it, an error during unpacking means that it never reports “finished”, so the program may keep waiting.",LATER,LATER,LATER,1,0,0,0,1,1
+L048,nightscout,os,"This is a set of small system tools. Its download tool (“wget”) accepts hidden line breaks in a web address, so someone who controls the address could add extra lines to the request.",BLOCK,BLOCK,LATER,0,0,0,0,1,1

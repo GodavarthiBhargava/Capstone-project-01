@@ -1,0 +1,111 @@
+{
+ "alpha_three_classes": [
+  0.07854232684472606,
+  [
+   -0.06343777581641663,
+   0.20975498053583697
+  ]
+ ],
+ "alpha_block_or_not": [
+  0.121500893388922,
+  [
+   -0.08589704538531828,
+   0.31594202898550716
+  ]
+ ],
+ "all_same_answer": 8,
+ "all_same_block_or_not": 15,
+ "majority_vs_policies": {
+  "issues": 39,
+  "ties_left_out": 1,
+  "human_BLOCK": 13,
+  "policies": {
+   "label": {
+    "match": 29,
+    "ci": [
+     0.589,
+     0.854
+    ],
+    "blocked_but_people_release": 4,
+    "released_but_people_block": 6
+   },
+   "cvss": {
+    "match": 22,
+    "ci": [
+     0.41,
+     0.707
+    ],
+    "blocked_but_people_release": 5,
+    "released_but_people_block": 12
+   },
+   "cve": {
+    "match": 22,
+    "ci": [
+     0.41,
+     0.707
+    ],
+    "blocked_but_people_release": 5,
+    "released_but_people_block": 12
+   },
+   "risk_v1": {
+    "match": 27,
+    "ci": [
+     0.536,
+     0.814
+    ],
+    "blocked_but_people_release": 6,
+    "released_but_people_block": 6
+   },
+   "risk": {
+    "match": 17,
+    "ci": [
+     0.293,
+     0.59
+    ],
+    "blocked_but_people_release": 21,
+    "released_but_people_block": 1
+   },
+   "combined": {
+    "match": 21,
+    "ci": [
+     0.386,
+     0.684
+    ],
+    "blocked_but_people_release": 11,
+    "released_but_people_block": 7
+   }
+  },
+  "combined_vs": {
+   "label": {
+    "only_combined": 4,
+    "only_other": 12,
+    "p": 0.0768,
+    "holm": 0.3841
+   },
+   "cvss": {
+    "only_combined": 5,
+    "only_other": 6,
+    "p": 1.0,
+    "holm": 1
+   },
+   "cve": {
+    "only_combined": 5,
+    "only_other": 6,
+    "p": 1.0,
+    "holm": 1
+   },
+   "risk_v1": {
+    "only_combined": 4,
+    "only_other": 10,
+    "p": 0.1796,
+    "holm": 0.7183
+   },
+   "risk": {
+    "only_combined": 10,
+    "only_other": 6,
+    "p": 0.4545,
+    "holm": 1
+   }
+  }
+ }
+}
