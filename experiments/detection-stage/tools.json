@@ -1,0 +1,17 @@
+{
+ "codeql": "2.27.7",
+ "codeql_bundle_sha256": "567208220678647fa65691b3b697beea6d942c3c751bb3719575a36222929c56",
+ "codeql_suite": "codeql/javascript-queries:codeql-suites/javascript-security-extended.qls",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_sha256": "c7321fb3a3f4f0170b9de73850c679d2cb9204d9a91206f665137c086e1f5f00",
+ "semgrep": "semgrep/semgrep:1.177.0",
+ "semgrep_packs_sha256": {
+  "default": "cc8ced7631bc2386d210e78dd98c977c0e097c8a2a09cfdf999bc0ffc79e2d52",
+  "javascript": "745b13761f38588a36695be1da76b251369d4f6f61c22122a21e4386eae46b90",
+  "nodejs": "2398ffdc5e63b6497ba262ac937cda7a49df930574ae35e3c8281ef540936c38",
+  "owasp-top-ten": "db84daca6b4e14aac73db192bed82a093026feafb7f7c8b25c92c1354aeb072a",
+  "security-audit": "ad8026f1e25f3150466cd2c1c0097dac8e0c099c5118d7dcd0eed28cbc0e4bcf",
+  "typescript": "745b13761f38588a36695be1da76b251369d4f6f61c22122a21e4386eae46b90"
+ },
+ "thinking": "medium"
+}

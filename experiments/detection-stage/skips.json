@@ -1,0 +1,1551 @@
+{
+ "advisory_archive_sha256": "fc4b55c2e888243d0da1c5eacfab76b6b4c892dfcd087681f7dd20bc0bbab238",
+ "advisory_db_commit": "f19b1653376f63a8e529cff27f63e21a45a2fa11",
+ "drawn_and_skipped": [
+  {
+   "ghsa": "GHSA-xvcc-vqjv-phqh",
+   "reason": "more than 300 changed lines",
+   "repo": "electrovir/augment-vir"
+  },
+  {
+   "ghsa": "GHSA-2cjj-h43h-m6xj",
+   "reason": "more than 300 changed lines",
+   "repo": "Phala-Network/dcap-qvl"
+  },
+  {
+   "ghsa": "GHSA-qfx6-q44v-9qqw",
+   "reason": "repository already used",
+   "repo": "Agamnentzar/ag-psd"
+  },
+  {
+   "ghsa": "GHSA-3mgh-93r5-r7jf",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "codewhale-hq/Codewhale"
+  },
+  {
+   "ghsa": "GHSA-hrxw-jjj6-2g2j",
+   "reason": "more than 300 changed lines",
+   "repo": "cure53/DOMPurify"
+  },
+  {
+   "ghsa": "GHSA-833v-v58w-294h",
+   "reason": "more than 300 changed lines",
+   "repo": "todoist/todoist-mcp"
+  },
+  {
+   "ghsa": "GHSA-q786-2x7v-hqmc",
+   "reason": "more than 300 changed lines",
+   "repo": "case-contract-testing/contract-case"
+  },
+  {
+   "ghsa": "GHSA-8hp3-xxrg-v9c8",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "codewhale-hq/Codewhale"
+  },
+  {
+   "ghsa": "GHSA-2xp8-p559-r942",
+   "reason": "repository already used",
+   "repo": "fb55/css-what"
+  },
+  {
+   "ghsa": "GHSA-m63f-xhvm-6mv5",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "microsoft/aspire"
+  },
+  {
+   "ghsa": "GHSA-4p8p-pjpq-2w7h",
+   "reason": "repository already used",
+   "repo": "tsparticles/tsparticles"
+  },
+  {
+   "ghsa": "GHSA-q747-mqgr-4gh7",
+   "reason": "more than 300 changed lines",
+   "repo": "better-auth/better-auth"
+  },
+  {
+   "ghsa": "GHSA-4jx9-2fwj-pg4j",
+   "reason": "repository already used",
+   "repo": "bvisible/mcp-ssh-manager"
+  },
+  {
+   "ghsa": "GHSA-jg5c-8mvg-5wph",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "pnpm/pnpm"
+  },
+  {
+   "ghsa": "GHSA-q6jf-24jf-m3cg",
+   "reason": "no JavaScript or TypeScript source file changed",
+   "repo": "microsoft/aspire"
+  },
+  {
+   "ghsa": "GHSA-c8pq-854x-25q2",
+   "reason": "repository already used",
+   "repo": "socketio/socket.io"
+  },
+  {
+   "ghsa": "GHSA-6746-99mh-37fc",
+   "reason": "more than 300 changed lines",
+   "repo": "axios/axios"
+  },
+  {
+   "ghsa": "GHSA-3jf7-33vc-hgf4",
+   "reason": "repository already used",
+   "repo": "Jovancoding/Network-AI"
+  },
+  {
+   "ghsa": "GHSA-5pm8-86m8-9m6r",
+   "reason": "repository already used",
+   "repo": "patrickjuchli/basic-ftp"
+  }
+ ],
+ "excluded_as_drawn_before": [
+  {
+   "ghsa": "GHSA-25mm-r35j-6hgm",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-25qc-m4pw-2w8r",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2756-j7rr-9464",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2c5r-wgj8-9fr5",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2g46-22mc-6gwp",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2h56-6pjq-xv8m",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2j99-9xr9-8qvj",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2m57-xxmh-v696",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2mh4-2jfx-3h7r",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2vgq-wchc-25w7",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-2vj2-hwgx-6f23",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3422-566c-6jgv",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-343g-5v7x-x325",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-34rq-ghfm-r98r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3749-gxg9-4qm7",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3924-r96c-gp9w",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3cgg-c5pp-57h6",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3g82-77xr-68x5",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3gg2-335m-rxc6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3hmc-phch-vq53",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3j9g-mpfq-47pc",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3r8g-jcqq-3p5j",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3rhv-q43w-vpjg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3wwj-8j6r-q339",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-3xcw-6mj4-4c25",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-46wx-v44x-9hh2",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-474x-hrwr-fgx4",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4f24-j528-49r3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4f2g-8g52-xpr2",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4fq2-59rh-c7cw",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4h7h-rv7c-7m2v",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4m76-xfj5-7975",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4pf9-5fpx-xmr6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4pqj-3c56-5fqq",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4pxc-9x5p-39fc",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4vv7-w5fq-6r65",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-4wvr-f35r-f8w4",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-54mv-5qqw-jjmg",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-579h-4cfp-fh53",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5hp9-7522-fv96",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5j8x-q7q6-58j5",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5mp5-f8vr-fwgg",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5mrc-77hj-xjxv",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5qr3-w62x-jmwx",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5qxq-cgm8-6j7r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5v8x-rm7w-m4c7",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-5vw7-xqq4-x9hg",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-636h-q6wh-5978",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6454-5x88-m6jw",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-67qx-9g9r-35qr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6889-vf6x-f3g5",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6cf5-gc4q-fm3x",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6cv4-p8m7-4r25",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6fxm-h49m-4fg3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6j45-w2wp-gg6g",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6mpw-63xj-mghh",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6pgf-8pq2-6hv6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6qrw-m8cv-hcxf",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-6wwr-g865-f46r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-72fp-85cc-g945",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-72p2-79fg-pvph",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7487-9gcw-9w8w",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7748-3pxh-4r6r",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-776f-wxg7-434f",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-783c-g97w-mq7q",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-78g8-vm3p-97c6",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7cfw-w2rf-f3jc",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7h2h-f5h3-mjg5",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7jvc-9xq8-frff",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7pqp-3q23-mwr8",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7v6x-962f-pq9p",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-7w35-v7pm-5hfg",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8282-h5g3-523j",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-82cr-xv6r-xmmx",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-844h-fxvq-x544",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8882-8vh7-g5jc",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8f7q-f7xm-6c38",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8fq9-3c25-x53p",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8hjf-fpv2-qp3w",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8q4p-mhxr-fq83",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8qm5-hj8f-2jcg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8vcw-c7rf-mfwq",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8xjg-jpfh-5257",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8xwq-xv2x-853r",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-8xxh-v4vc-qvm4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-96wc-2m84-2cj7",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-96x6-fvhx-49hg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-98v3-7xjr-fg83",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9g4r-f5gq-qjrr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9hmx-4f52-v64x",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9hp4-wvx6-pwcw",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9mw5-7p28-rvv4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9pfw-68pj-348w",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9q2g-22gh-hmgg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9qhm-wq3j-j774",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9qw7-j9xw-fv9c",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9v9p-pxh4-qxj9",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9wg5-mj3p-v49q",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-9wmg-23wv-h297",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c2f4-jhh5-6jxf",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c4gv-fww2-jp3r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c5cf-gf4q-92vj",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c6wh-w8c3-cv3g",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c859-jr93-m5j4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-c8g7-6j84-27x3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-cf2h-pxjq-68xw",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-cjhf-76h2-4hwg",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-cr65-7wx4-q5vw",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-crg9-c62w-j2p5",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-cw2g-2vwq-88w6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-f3vc-4w2g-4762",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-f3x9-2chm-73c8",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-f42p-ffpq-jh5c",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-f4j9-crrj-867q",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-ff83-cvp9-h5h3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-ffhw-4r4q-5cwv",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-fmgx-xj44-xhxr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-fqqw-8w82-9whr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-fv35-hr65-fh5c",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-fx9c-v7fv-x2gr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-g43v-85q5-vxpx",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-g5c8-w9fp-h5vm",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-gf9w-p28v-g2cc",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-gg5j-6742-v827",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-grmc-r8vw-226r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-gvrf-jx37-rjv5",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-gvwc-5hr5-44p8",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-h46v-rmh6-fq4f",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-h4px-73qx-fmc4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-h7mg-cq63-vhpq",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-h9gv-f842-2hfx",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hf4r-j8mx-g7pj",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hf59-9xwc-2g4p",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hhp5-vh47-5858",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hjrx-998g-jwmr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hqgx-p3r3-2cfg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hqmv-qgp3-jx75",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hvfg-x766-5wj9",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-hvvp-67p3-j379",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j3v4-xfqw-7r96",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j4r8-p2w5-vqg7",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j656-3hf2-fvjc",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j7r2-xppq-m353",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j89j-5m6r-cr2q",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j8rw-jp99-435v",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-j9p8-jr9h-jf4f",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-jmj2-9c5q-vw73",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-jmv2-qgxf-f995",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-jwj7-74jh-p5c4",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-m29p-c7xq-xwj3",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-m9j8-jcmv-hp69",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-m9x7-h9px-p447",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mc5p-3gj7-h877",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mf59-3w52-vvfv",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mfr8-8qww-v76h",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mh32-jxcr-mh9f",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mhqm-9wj8-w7r4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mjrq-cffv-q4qc",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mpg7-vg3p-wc3m",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mpqv-hhgh-5rvm",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mvv2-m5qf-cfcc",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-mxfr-rg9v-vp3c",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-p4w4-63wp-74wq",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-p79r-mf8q-r78h",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-p96f-8xj2-g85p",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-p9q2-3w37-w9wr",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-pgmr-8h6h-x8vv",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-ph3c-p786-j4rp",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-pj28-6c95-2682",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-pmhq-qp9h-4gr9",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-pvh8-4vwp-j58p",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-pvqx-4ghw-x6gp",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q27g-6v5j-m8v3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q375-c72j-q2hj",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q57w-g8rw-8595",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q5xr-2c22-5qfr",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q6pp-gp3x-fc7h",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-q9j5-4xr6-xqqw",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qchf-7rv9-8wmm",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qgpj-xrc4-vf62",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qm2x-gh7j-rqqf",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qmhq-mh7j-xr7c",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qmqf-6vxq-c7f4",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qv2w-fc3h-pm27",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qvr7-q37g-v896",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qw8j-4xj7-6f28",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qx47-vpjg-465w",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qxp6-2fh7-hvwj",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-qxr8-q827-836c",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r2q3-7m4h-63qg",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r2qv-x3rg-p49m",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r2vf-x7cg-3g52",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r32g-3hfv-h4jj",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r3h5-4585-7x3w",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r4h7-v3cc-86rw",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r99w-jh2x-3mg9",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-r9jc-w898-3fv6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-rgjp-p5j7-w36x",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-rhh4-g77r-r9qj",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-rvfr-cqwq-rc4j",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-rxm2-55pg-68q6",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-v27q-xm59-5w47",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-v36f-rjg3-3v46",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-v534-89xw-5wvm",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-v674-7268-hvqh",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-vc7v-qv4w-wrv8",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-vg83-hcp4-5qcc",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-vj8w-6ggc-jp53",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-vpgh-g3jg-ggx9",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-vvgp-ww4w-46vf",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-w3fr-4c3g-xhw3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-w4xr-hqv8-ch44",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-w73w-hhm4-q25p",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-w94h-pxwq-2r67",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-w9q8-q27m-pgqx",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-wc4h-jrwv-c2rx",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-wh4r-fjr5-fj52",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-wjh6-3hx9-jchm",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-wpwg-r92p-fjjh",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-wpxp-gqx6-4p5w",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x2vm-cf3p-m2w8",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x439-jhfh-v9x2",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x6rf-prwv-q8pp",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x728-49rf-gm68",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x786-6gw9-p85p",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x7w9-v9f4-288p",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-x9gr-mm2r-m58r",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xgcf-vwwf-555c",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xhgj-x4mj-6c93",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xj2w-hgmw-33h3",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xm6h-2993-3ch9",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xmvp-c3mm-c5m6",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xv5j-cwgj-22r4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xvm9-4w4p-2x45",
+   "reason": "drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xwg2-h89f-j6f4",
+   "reason": "repository drawn in the AI reviewer study"
+  },
+  {
+   "ghsa": "GHSA-xxqp-5qx8-gj5q",
+   "reason": "drawn in the AI reviewer study"
+  }
+ ],
+ "not_candidates": [
+  {
+   "ghsa": "GHSA-2292-gf72-4xc6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-25pm-c39m-65gr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-25v4-hrwm-qj9f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-26pv-57r2-4g6r",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2882-6qf8-39v6",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-2m9m-6cr5-9x25",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2rq8-3rm6-2w8f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-2ww3-39g3-hf3x",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-32c9-gh73-v4mq",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-33r5-xmm8-v6x5",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-37g9-w4hg-h9qr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-385w-h9pq-mg7q",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-42h4-gpjh-8xhf",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-446c-3835-9qww",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-447x-qqwf-m7xq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-4j9p-q6f9-vmwg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-4x64-245j-54h4",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5554-xpxf-j3jr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5cx5-32j5-vrmm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5pwf-qwq7-cwxj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5r4m-2pw8-7gvw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5wg4-q3ww-283h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-5xjx-9qx6-jcrv",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-647v-fx48-f595",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-64vc-xmc6-68xc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-663w-cv8g-jj2p",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-667v-p4hv-c6vx",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-67xj-gfww-g738",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6972-9mcm-vhwj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6jp5-wpxx-g65c",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-6jpm-p5cq-9q44",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7356-3q55-jvxm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-73q4-x9m2-5h2r",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-752m-7p75-49gf",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-77w5-j825-v4qm",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-786j-gfwp-vhm5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7c32-79xj-j3jp",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7m2v-44vx-v55w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7qx7-33qx-rqx2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7qxh-jj2g-65rc",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-7w38-ggh5-v542",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-7w94-hxwm-gg99",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-8294-qrgq-r2pw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8332-j7wj-wjw4",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-85hq-9rm8-3w8q",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8g6g-w2rq-xcmc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8vv3-6qpc-gpw6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-8wpx-2pj4-ggvx",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9239-v992-p74f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9333-r9c6-36p6",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-94h2-9755-qfgp",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-9q7f-p82q-6r7x",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9qc3-h48f-7h96",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-9v68-h8q2-7w96",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-9x82-4j54-863h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-c3rg-jwq9-3233",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-cfx6-c7xx-c77g",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-ch2x-r546-f75q",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-chp3-j5qr-2vfr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-cq98-hmj7-924x",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-crj3-q72p-ggqm",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-cv5q-7543-48q4",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-f35j-rhxv-rf2j",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-f37j-mqhm-fvh9",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-f3mh-rxg3-f5g2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-fc4x-77cm-c82f",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-fchq-xxfc-3c5m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-fx9j-5664-pqx4",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-fxr6-p9fv-8hh3",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-gg4r-jv3p-qx3c",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-ghv9-86vm-4v8m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-gvm7-35px-v4r9",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-gwfx-7pfc-xg68",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h42g-x9f9-rgvr",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h89v-g948-47vp",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h8wf-g76c-wjwg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h8xp-g5cq-35xw",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-h939-v5pf-p5xq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hfjj-rfm5-6x53",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hmmp-q352-cg4j",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-hmvv-g278-4x95",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-hvp5-3mrg-q5hg",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jc59-wq3q-r794",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-jf9x-2fg2-hx4w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jj96-5xwq-j8mx",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-jpvv-r467-5p4w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-m5ph-mmg5-6w5h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-m6qr-m48x-3xhh",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mgwr-4754-f2x8",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-mjj8-rxh9-q8f5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mp7h-j8pr-w35w",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-mw6w-2fmv-pvw3",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-p4f5-76q4-ffq7",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-p8mc-r577-q897",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-pc58-hwjq-p385",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-pcrw-h46h-c93h",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-q3h3-j3ww-q67p",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-qhgm-jj2j-75wj",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-qm7q-q8h9-jg8q",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-qppr-rxr4-jjq2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-r36q-8586-9vhq",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-r7hq-q2xm-6c5m",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rfgr-cjwv-66j6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rhj3-8v7v-9x9v",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rhr8-3pm8-cq29",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rqp5-r3wg-vg35",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rqw3-x7hx-mm3p",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-rxmq-gmrf-5fpx",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-v5f6-vr9p-5pr6",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vp89-2qrg-8fwc",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vr58-973w-rrxh",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-vr8j-hjfq-3p96",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-w3gc-668g-rf8f",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-wh4w-qw73-cw25",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-wppr-qmp4-w627",
+   "reason": "no fix commit linked"
+  },
+  {
+   "ghsa": "GHSA-wr5m-5jph-8m96",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-wrr5-j383-f7h2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x2wv-5868-p7v2",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x8j4-g9rr-8j87",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-x9rp-7wh3-2rj5",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xfcm-rmv3-crmq",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xmcr-vgrj-vxj8",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xqc2-xf4c-x3h3",
+   "reason": "several fix commits linked"
+  },
+  {
+   "ghsa": "GHSA-xvh5-9754-xg8j",
+   "reason": "withdrawn"
+  },
+  {
+   "ghsa": "GHSA-xwgp-w3pj-q5h3",
+   "reason": "several fix commits linked"
+  }
+ ],
+ "published_from": "2026-11-01",
+ "seed": 20270101
+}

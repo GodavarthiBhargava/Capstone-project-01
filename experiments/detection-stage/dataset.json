@@ -1,0 +1,8716 @@
+{
+ "advisory_archive_sha256": "fc4b55c2e888243d0da1c5eacfab76b6b4c892dfcd087681f7dd20bc0bbab238",
+ "advisory_db_commit": "f19b1653376f63a8e529cff27f63e21a45a2fa11",
+ "candidates": 66,
+ "flaws": [
+  {
+   "cve": [
+    "CVE-2026-76893"
+   ],
+   "cwes": [
+    "CWE-400"
+   ],
+   "fix": "d3b5672bd61bb847abfa21193c34eabf7aba6896",
+   "fix_date": "2026-07-10T08:35:12+02:00",
+   "fixed": [
+    {
+     "lines": [
+      14,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      512
+     ],
+     "name": "file1.ts",
+     "path": "integrations/mcp-server/src/index.ts",
+     "sha256": "9ca6370e5e0479549ae21f1580c187c2ef7507c157e4827e0f813ea8d6ed47e6"
+    }
+   ],
+   "ghsa": "GHSA-h7c4-q426-7jh9",
+   "id": "F01",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "e2720fcd20842aaaafd9849ae9ee8e9413409577",
+    "date": "2026-06-11T02:04:18+02:00",
+    "files": [
+     {
+      "lines": [
+       234,
+       255,
+       288,
+       317,
+       441,
+       442,
+       443,
+       444,
+       445,
+       446,
+       447,
+       448,
+       449,
+       450,
+       451,
+       452,
+       453,
+       454,
+       455,
+       456,
+       457,
+       458,
+       459,
+       460
+      ],
+      "name": "file1.ts",
+      "path": "engine/src/Core/CanvasManager.ts",
+      "sha256": "506f38868ebc072ab70d6540f815552bc5fb6db0afc3a095df2df9173acce834"
+     },
+     {
+      "lines": [
+       81
+      ],
+      "name": "file2.ts",
+      "path": "engine/src/Core/Utils/Constants.ts",
+      "sha256": "c267e82cbf826b33a870e3901ed4e93e81892207f3b4b3263340f1797f48706f"
+     },
+     {
+      "lines": [
+       27,
+       54,
+       56,
+       57,
+       71,
+       72,
+       283,
+       284,
+       285,
+       288,
+       289,
+       290,
+       291,
+       292,
+       293,
+       294,
+       295,
+       296,
+       297,
+       298,
+       299,
+       300,
+       301,
+       302,
+       303,
+       304,
+       305,
+       306,
+       307,
+       308,
+       309,
+       310,
+       311,
+       312,
+       313,
+       314,
+       315,
+       316,
+       317,
+       318,
+       319,
+       320,
+       338,
+       344,
+       345,
+       346,
+       402,
+       403,
+       406,
+       407,
+       408,
+       409,
+       433,
+       434,
+       435,
+       436,
+       437
+      ],
+      "name": "file3.ts",
+      "path": "engine/src/Utils/ColorUtils.ts",
+      "sha256": "20d6ff2cef182705cb112b968409c45b4f88eeb6464187e855e8133d11ae75c4"
+     }
+    ]
+   },
+   "parent": "fa9070eb1f1e542fa2b89cf6295b7cd312d37e2f",
+   "published": "2026-11-09",
+   "repo": "tsparticles/tsparticles",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      13,
+      387,
+      388,
+      389,
+      433,
+      445,
+      446
+     ],
+     "name": "file1.ts",
+     "path": "integrations/mcp-server/src/index.ts",
+     "sha256": "0b9c4ad717da44c90dec92220e37bfd3a950966325e30642347f2746b902d5d3"
+    }
+   ],
+   "url": "https://github.com/tsparticles/tsparticles/commit/d3b5672bd61bb847abfa21193c34eabf7aba6896"
+  },
+  {
+   "cve": [
+    "CVE-2026-63501"
+   ],
+   "cwes": [
+    "CWE-770"
+   ],
+   "fix": "57ea7d865238b6b7c8a2e976bcf2a77e03116e2f",
+   "fix_date": "2026-07-01T16:28:29+02:00",
+   "fixed": [
+    {
+     "lines": [
+      639,
+      642,
+      644,
+      647,
+      649,
+      653,
+      655
+     ],
+     "name": "file1.ts",
+     "path": "src/psdReader.ts",
+     "sha256": "76fac586939745674969253dd89c6d62814f2c6061de54262f636273e325bf6a"
+    }
+   ],
+   "ghsa": "GHSA-6w3r-6hpr-hp6p",
+   "id": "F02",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "34eeb4ffb6e2051ba472af551e1c7459a95b573c",
+    "date": "2023-11-17T21:06:12+01:00",
+    "files": [
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "file1.js",
+      "path": "accept.js",
+      "sha256": "659c29d0e371cff72f1137ffc2002a62a5f54e98c65b2813e3b5bf91f739db98"
+     },
+     {
+      "lines": [
+       119,
+       122,
+       123,
+       124,
+       138,
+       139,
+       140,
+       141,
+       145,
+       146,
+       147,
+       255,
+       258,
+       259,
+       260,
+       274,
+       275,
+       276,
+       277,
+       278,
+       284,
+       285,
+       290,
+       291,
+       292,
+       293,
+       294,
+       295,
+       296,
+       297,
+       395,
+       503,
+       521,
+       522,
+       523,
+       524,
+       525,
+       526,
+       527,
+       528,
+       529,
+       530,
+       531,
+       532,
+       533,
+       534,
+       535
+      ],
+      "name": "file2.ts",
+      "path": "src/abr.ts",
+      "sha256": "5e4713e5075e89da592c93287cde399f57972c24f757ca1d3106e144bd290a19"
+     },
+     {
+      "lines": [
+       353,
+       354,
+       355,
+       363,
+       464,
+       470,
+       478,
+       771,
+       774
+      ],
+      "name": "file3.ts",
+      "path": "src/descriptor.ts",
+      "sha256": "5b2bbcec19e2f6de6880808d7503ffff87cfee0d96f29d82ed18436a4418b097"
+     },
+     {
+      "lines": [
+       180,
+       359,
+       360,
+       361,
+       362,
+       363,
+       433,
+       438,
+       439,
+       442,
+       582
+      ],
+      "name": "file4.ts",
+      "path": "src/psdWriter.ts",
+      "sha256": "cd0dc8cc195bcf22f77b5b9963033e7d379efe79051237ac4d840d1a902f461e"
+     }
+    ]
+   },
+   "parent": "e64f0c96a5b8f9ea7c79599d08bbcfc57345b781",
+   "published": "2026-11-09",
+   "repo": "Agamnentzar/ag-psd",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      639,
+      642,
+      644,
+      647,
+      649,
+      653,
+      655
+     ],
+     "name": "file1.ts",
+     "path": "src/psdReader.ts",
+     "sha256": "8003186ae80ea6e7ae5ba98da3aaddc17e8020b3a841c4f861058b2d2d4b596b"
+    }
+   ],
+   "url": "https://github.com/Agamnentzar/ag-psd/commit/57ea7d865238b6b7c8a2e976bcf2a77e03116e2f"
+  },
+  {
+   "cve": [
+    "CVE-2026-141399"
+   ],
+   "cwes": [
+    "CWE-674"
+   ],
+   "fix": "f65a6cbdff1adecf999d808c1ce81d991f77d769",
+   "fix_date": "2026-10-10T08:03:03+01:00",
+   "fixed": [
+    {
+     "lines": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      138,
+      139,
+      140
+     ],
+     "name": "file1.ts",
+     "path": "src/stringify.ts",
+     "sha256": "1b908ee36061a3ef91e78653fd1db0ad784ac9644938bb271623c35e9a379bd5"
+    }
+   ],
+   "ghsa": "GHSA-9j36-46c5-8qff",
+   "id": "F03",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "BSD-2-Clause"
+   },
+   "ordinary": {
+    "commit": "0e4ceda98d1d28d4fa737ce22a899c8adb7e0d60",
+    "date": "2025-11-20T13:17:26Z",
+    "files": [
+     {
+      "lines": [
+       571
+      ],
+      "name": "file1.ts",
+      "path": "src/parse.ts",
+      "sha256": "325fdf6c3a2e0141e36d4b0887b6cd8352d7eb39f78b6d4bb8cb34286d1a909b"
+     }
+    ]
+   },
+   "parent": "ad0793041553df98bd1dea76cee8d0d7d3d043df",
+   "published": "2026-12-10",
+   "repo": "fb55/css-what",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+     ],
+     "name": "file1.ts",
+     "path": "src/stringify.ts",
+     "sha256": "b6e604b71a248c9a7dc4de198597fe3faadd506024df0a317df5b487c814163c"
+    }
+   ],
+   "url": "https://github.com/fb55/css-what/commit/f65a6cbdff1adecf999d808c1ce81d991f77d769"
+  },
+  {
+   "cve": [
+    "CVE-2026-124078"
+   ],
+   "cwes": [
+    "CWE-674"
+   ],
+   "fix": "ac871e67aa0b0440da50bf40d58c6deddce9d8c1",
+   "fix_date": "2026-11-06T09:52:11-08:00",
+   "fixed": [
+    {
+     "lines": [
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      176,
+      185,
+      186
+     ],
+     "name": "file1.ts",
+     "path": "src/parse-binary.ts",
+     "sha256": "615b6882ccc9dc0d8519f57688c7dce5c9c93be42b605c31c525cb0dd9144b3f"
+    }
+   ],
+   "ghsa": "GHSA-rwwr-mcmf-whxp",
+   "id": "F04",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "5fc2d1337e5a3e90c1a884949c4af49afc7ef7fa",
+    "date": "2014-05-02T12:02:53-07:00",
+    "files": [
+     {
+      "lines": [
+       105,
+       110
+      ],
+      "name": "file1.js",
+      "path": "lib/build.js",
+      "sha256": "03cf3b43ba2151add52cdfff48eddbd3cd814ef36fb266ff2257d526279d4640"
+     }
+    ]
+   },
+   "parent": "86c0c97ccf1f9a4e211600fbf7c83b9075f54912",
+   "published": "2026-11-06",
+   "repo": "TooTallNate/plist.js",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      33,
+      41,
+      45,
+      48,
+      122,
+      131,
+      132
+     ],
+     "name": "file1.ts",
+     "path": "src/parse-binary.ts",
+     "sha256": "3fcc9b903af02eec55ee959930cbd9b300d8bb066bb46712f3935cf8bf9303f1"
+    }
+   ],
+   "url": "https://github.com/TooTallNate/plist.js/commit/ac871e67aa0b0440da50bf40d58c6deddce9d8c1"
+  },
+  {
+   "cve": [],
+   "cwes": [
+    "CWE-352",
+    "CWE-862"
+   ],
+   "fix": "56791e2125423768b5948b4efe1f62b646820e11",
+   "fix_date": "2026-07-05T21:02:09+02:00",
+   "fixed": [
+    {
+     "lines": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      38,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      276,
+      277,
+      278,
+      279,
+      280,
+      285
+     ],
+     "name": "file1.ts",
+     "path": "adapters/aps-adapter.ts",
+     "sha256": "49fa4ff6eba6ea34bc79a9a80491412dc3a9fc615d1fbc7bb7af37306fb2c96c"
+    },
+    {
+     "lines": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      129,
+      143,
+      144,
+      145,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      289,
+      304,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      350,
+      351,
+      355,
+      356,
+      357,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      437,
+      443,
+      461,
+      493,
+      494,
+      495,
+      496,
+      497
+     ],
+     "name": "file2.ts",
+     "path": "lib/approval-inbox.ts",
+     "sha256": "c543cdead436aa742d18d22e50110af68b7cc63fbe1a5bc8bfd5d9985cabf986"
+    },
+    {
+     "lines": [
+      49
+     ],
+     "name": "file3.ts",
+     "path": "run-tests.ts",
+     "sha256": "e9d6b3ba86019fa49bb5f3222ad25ddbdf8c73c0f0cf82b6a1de1d30f8d5e5b3"
+    }
+   ],
+   "ghsa": "GHSA-m4jg-6w3q-gm86",
+   "id": "F05",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "08670ef237a6bd38a10aa6a8686c570dd3d6ce89",
+    "date": "2026-03-19T18:55:30+01:00",
+    "files": [
+     {
+      "lines": [
+       406,
+       407,
+       408,
+       410
+      ],
+      "name": "file1.ts",
+      "path": "lib/blackboard-validator.ts",
+      "sha256": "16d5cf243a66e6bd9a513dc92800706ac0e9e3f32c7587bfa60928d444f54a1c"
+     }
+    ]
+   },
+   "parent": "42edb6b8800c622647eecaa9a3bc478763622a54",
+   "published": "2026-12-15",
+   "repo": "Jovancoding/Network-AI",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      18,
+      34,
+      170,
+      262,
+      267,
+      268,
+      269
+     ],
+     "name": "file1.ts",
+     "path": "adapters/aps-adapter.ts",
+     "sha256": "f033838f64a110f374ac762288ac603a41b8f5097f6909709d0204e7767ed14f"
+    },
+    {
+     "lines": [
+      52,
+      53,
+      54,
+      55,
+      65,
+      116,
+      129,
+      264,
+      265,
+      267,
+      282,
+      285,
+      315,
+      316,
+      320,
+      321,
+      378,
+      394,
+      401,
+      420,
+      452
+     ],
+     "name": "file2.ts",
+     "path": "lib/approval-inbox.ts",
+     "sha256": "b4c00a936244d0495896661717836833ae67e943d3b4b58498788f1c993a452b"
+    },
+    {
+     "lines": [
+      48
+     ],
+     "name": "file3.ts",
+     "path": "run-tests.ts",
+     "sha256": "fed653ec460e0c8f91ff0c2faed1c206ae274b04f91226416c58e0b896d129ac"
+    }
+   ],
+   "url": "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+  },
+  {
+   "cve": [
+    "CVE-2026-58192"
+   ],
+   "cwes": [
+    "CWE-22",
+    "CWE-73"
+   ],
+   "fix": "5fee01752f2782e96fbe64fd13520b433d4a7535",
+   "fix_date": "2026-06-08T20:43:04-07:00",
+   "fixed": [
+    {
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+     ],
+     "name": "file1.ts",
+     "path": "packages/storage-plugin/lib/plugin.ts",
+     "sha256": "19d119a80d35ef077b9930fc95994d805ced666a78adb5afdde979dde486917e"
+    },
+    {
+     "lines": [
+      237,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266
+     ],
+     "name": "file2.ts",
+     "path": "packages/storage-plugin/lib/storage.ts",
+     "sha256": "5041a28617871dec9ab35d792efbca957d5fa5e80cfc9c129164144409358db4"
+    }
+   ],
+   "ghsa": "GHSA-jwgx-mp9m-jwcr",
+   "id": "F06",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "a7e19d1fc3fe161e6274eb63b81a70866834809c",
+    "date": "2026-06-02T06:43:02+02:00",
+    "files": [
+     {
+      "lines": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       79,
+       81,
+       82,
+       205,
+       234
+      ],
+      "name": "file1.ts",
+      "path": "packages/driver-test-support/lib/e2e-suite.ts",
+      "sha256": "5cc83c9faa124f4c5ad6b0fbf47dc600908b1f4269f150dbe41e74fcc10765ee"
+     },
+     {
+      "lines": [
+       116,
+       139
+      ],
+      "name": "file2.ts",
+      "path": "packages/driver-test-support/lib/unit-suite.ts",
+      "sha256": "dd1b0d936f168caf8ae425fad5ea3aaf8a36e61f453c52f8c617de7169cbf80b"
+     },
+     {
+      "lines": [
+       51,
+       53,
+       54,
+       55
+      ],
+      "name": "file3.ts",
+      "path": "packages/storage-plugin/lib/plugin.ts",
+      "sha256": "6905649cef30a6b5b634f25167f8bb33cfd2ef9db16166754d3dad59c0e5153e"
+     },
+     {
+      "lines": [
+       120,
+       122
+      ],
+      "name": "file4.ts",
+      "path": "packages/storage-plugin/lib/storage.ts",
+      "sha256": "398528675ad9814e876ed0a1b163d17b8b4b878644ffa15c8355580afee7ad66"
+     },
+     {
+      "lines": [
+       4,
+       38,
+       58,
+       75,
+       96
+      ],
+      "name": "file5.js",
+      "path": "packages/test-support/lib/mock-utils.js",
+      "sha256": "2051bea50684244d982c43f0be911ae310ea811ecf9f82880e02d17d54f29503"
+     },
+     {
+      "lines": [
+       6,
+       10,
+       54,
+       63,
+       80
+      ],
+      "name": "file6.js",
+      "path": "packages/test-support/lib/sandbox-utils.js",
+      "sha256": "a64dd670e084004d0413f02a1da68deb2bb81757bb5072d5bd91b753bfecac4e"
+     }
+    ]
+   },
+   "parent": "1445da48d8b619d5a7c8a996ae29a214d7d7716b",
+   "published": "2026-11-20",
+   "repo": "appium/appium",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      2,
+      80,
+      81,
+      82
+     ],
+     "name": "file1.ts",
+     "path": "packages/storage-plugin/lib/plugin.ts",
+     "sha256": "febc6d7eb770156a22a99173a667dc06c39c724a8bd9764c5db4c145c69ea9d2"
+    },
+    {
+     "lines": [
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      257
+     ],
+     "name": "file2.ts",
+     "path": "packages/storage-plugin/lib/storage.ts",
+     "sha256": "7cf569cc6d31231d53f0ad06d06427d2fb2a9b707db932f4f76575a7b24920ff"
+    }
+   ],
+   "url": "https://github.com/appium/appium/commit/5fee01752f2782e96fbe64fd13520b433d4a7535"
+  },
+  {
+   "cve": [
+    "CVE-2026-62678"
+   ],
+   "cwes": [
+    "CWE-306"
+   ],
+   "fix": "c54b7669eca9b74d28d44f79352b09de0939f31c",
+   "fix_date": "2026-04-28T00:19:26+02:00",
+   "fixed": [
+    {
+     "lines": [
+      93
+     ],
+     "name": "file1.mjs",
+     "path": "scripts/dev-full.mjs",
+     "sha256": "337789e0d03604367b15428ee871725b4c5088b21e298b7ebe1c321b56239365"
+    },
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166
+     ],
+     "name": "file2.ts",
+     "path": "src/server/middleware.ts",
+     "sha256": "2c3202a87c325c6b09e25318a3a6f83f767c52142019f6e01d3b7d7da810fef8"
+    },
+    {
+     "lines": [
+      43,
+      272,
+      273,
+      274,
+      275,
+      417,
+      418,
+      419,
+      420
+     ],
+     "name": "file3.ts",
+     "path": "src/server/runtime-server.ts",
+     "sha256": "3eea5c5ec6c44c8fb869c18b1dbb07d70012c2b596dfb37e1a188d70377cc744"
+    },
+    {
+     "lines": [
+      10,
+      389,
+      390,
+      391
+     ],
+     "name": "file4.ts",
+     "path": "src/terminal/ws-server.ts",
+     "sha256": "8c4f3bc3da97cc60fd350050b475771374d78d5f04f78248e12d706a3b066b8f"
+    }
+   ],
+   "ghsa": "GHSA-33x2-jv8j-4cxv",
+   "id": "F07",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "577009f43ca07690e4e733a0f6090a559ccaf62d",
+    "date": "2026-04-06T22:56:19-07:00",
+    "files": [
+     {
+      "lines": [
+       142,
+       143,
+       144,
+       145,
+       146,
+       147,
+       148,
+       149,
+       150,
+       151,
+       152,
+       153,
+       154,
+       155,
+       156,
+       157,
+       158,
+       159,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       167,
+       168,
+       169,
+       170,
+       171,
+       172,
+       173,
+       174,
+       175,
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       187,
+       188,
+       189,
+       190,
+       191,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       198,
+       199,
+       200,
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221,
+       222,
+       223,
+       224,
+       225,
+       226,
+       227,
+       228,
+       306,
+       307,
+       308,
+       309,
+       310,
+       311,
+       312,
+       313,
+       314,
+       315,
+       316,
+       317,
+       318,
+       319,
+       320,
+       321,
+       322,
+       323,
+       324,
+       325,
+       326,
+       331,
+       332,
+       333,
+       334,
+       335,
+       336,
+       337
+      ],
+      "name": "file1.ts",
+      "path": "src/cline-sdk/cline-tool-call-display.ts",
+      "sha256": "0ca10f2b3da869b05748a8c7a4f4139da4670074044c4ac4f4c6c02db101feb2"
+     },
+     {
+      "lines": [
+       6,
+       22,
+       51,
+       53,
+       60
+      ],
+      "name": "file2.tsx",
+      "path": "web-ui/src/components/detail-panels/cline-chat-message-item.tsx",
+      "sha256": "f185aed5b1c959226484119c1f18ee46f206fb3d949bd30f4c6137f7b50e3a0b"
+     },
+     {
+      "lines": [
+       1,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27
+      ],
+      "name": "file3.ts",
+      "path": "web-ui/src/components/detail-panels/cline-chat-message-utils.ts",
+      "sha256": "783d46cc1f06a5da3ad814ea9c6c5b4491125d515c7018f8cab85ff416eae41f"
+     }
+    ]
+   },
+   "parent": "09ebc20beaf25ad75664412c491c518a9ccb13d0",
+   "published": "2026-12-11",
+   "repo": "cline/kanban",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      92
+     ],
+     "name": "file1.mjs",
+     "path": "scripts/dev-full.mjs",
+     "sha256": "cc626cba355036aa87ea7c98e145ce6d93579ad089dfdce0de9b9cd97123ed7b"
+    },
+    {
+     "lines": [
+      42,
+      270,
+      411
+     ],
+     "name": "file3.ts",
+     "path": "src/server/runtime-server.ts",
+     "sha256": "34142202b8b87504fd0a9b667379cd3bef58c38804aa98f120c85cc31579c1b3"
+    },
+    {
+     "lines": [
+      9,
+      387
+     ],
+     "name": "file4.ts",
+     "path": "src/terminal/ws-server.ts",
+     "sha256": "1ee1957bed8ad64dee671624a294c4b2c8cfd46c15ff239eff2afa16d0e57e26"
+    }
+   ],
+   "url": "https://github.com/cline/kanban/commit/c54b7669eca9b74d28d44f79352b09de0939f31c"
+  },
+  {
+   "cve": [
+    "CVE-2026-63402"
+   ],
+   "cwes": [
+    "CWE-1321",
+    "CWE-471"
+   ],
+   "fix": "642137b7786d83661ec3ee53027798dc4b81d30a",
+   "fix_date": "2026-06-30T08:22:59+02:00",
+   "fixed": [
+    {
+     "lines": [
+      113
+     ],
+     "name": "file1.js",
+     "path": "src/utils.js",
+     "sha256": "8996b27980f27f185b7ec9f1bce0da3e08f8c83a83a8846a17dde5213e590fca"
+    }
+   ],
+   "ghsa": "GHSA-6jcc-5g8w-32mx",
+   "id": "F08",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "13c29c06410c6ac50413c7caf900482257193961",
+    "date": "2026-02-16T07:42:14+01:00",
+    "files": [
+     {
+      "lines": [
+       1218
+      ],
+      "name": "file1.js",
+      "path": "i18next.js",
+      "sha256": "6021cd69a7bb45d6879094e1e0499adc086ac5833aebd6584a817020ecd75994"
+     }
+    ]
+   },
+   "parent": "cf7080d363c0bc775681215bba6513a3610dee8b",
+   "published": "2026-11-23",
+   "repo": "i18next/i18next",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      113
+     ],
+     "name": "file1.js",
+     "path": "src/utils.js",
+     "sha256": "a50bcbe9a3b6ce6ad5d44048c6aad25f319e656e549a95fb8f43ad13c1429e76"
+    }
+   ],
+   "url": "https://github.com/i18next/i18next/commit/642137b7786d83661ec3ee53027798dc4b81d30a"
+  },
+  {
+   "cve": [
+    "CVE-2026-114516"
+   ],
+   "cwes": [
+    "CWE-200",
+    "CWE-22",
+    "CWE-306"
+   ],
+   "fix": "9c8d16d50e2fdfd9693ab35c43280410cb4db2fc",
+   "fix_date": "2026-07-29T12:30:43+01:00",
+   "fixed": [
+    {
+     "lines": [
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+     ],
+     "name": "file1.ts",
+     "path": "src/node/utils/Minify.ts",
+     "sha256": "e4e759ff7762ba6f9403ad066d024767d8c1ffab2928bf47d3de20f30701fa14"
+    }
+   ],
+   "ghsa": "GHSA-mc8w-wjhw-45x5",
+   "id": "F09",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "bfaf442935fae198eeb14de1f4a78309e358f6ab",
+    "date": "2026-05-25T16:10:12+02:00",
+    "files": [
+     {
+      "lines": [
+       723,
+       724,
+       725,
+       726,
+       727,
+       728,
+       729,
+       730,
+       735,
+       736,
+       737,
+       738,
+       739,
+       740,
+       741,
+       742,
+       743,
+       828
+      ],
+      "name": "file1.ts",
+      "path": "src/static/js/pad.ts",
+      "sha256": "6a5f2c510887e4522bc715cc84a4c42c665f71ac08c01d380942d1bdf901176a"
+     }
+    ]
+   },
+   "parent": "f8686dda1043b4003efe0d06afce2aea68d814aa",
+   "published": "2026-11-20",
+   "repo": "ether/etherpad",
+   "severity": "CRITICAL",
+   "unsafe": [
+    {
+     "lines": [
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+     ],
+     "name": "file1.ts",
+     "path": "src/node/utils/Minify.ts",
+     "sha256": "b5b806efccace8bcef9b3dae73c88e635cc350166387fe0ed9af5f2840faa780"
+    }
+   ],
+   "url": "https://github.com/ether/etherpad/commit/9c8d16d50e2fdfd9693ab35c43280410cb4db2fc"
+  },
+  {
+   "cve": [
+    "CVE-2026-127056"
+   ],
+   "cwes": [
+    "CWE-407"
+   ],
+   "fix": "a50fe19aae08b966de444119333fe4a8b7aa6b2f",
+   "fix_date": "2026-11-11T17:32:48+01:00",
+   "fixed": [
+    {
+     "lines": [
+      1536,
+      1537,
+      1538,
+      1539,
+      1550,
+      1551,
+      1552,
+      1593,
+      1594
+     ],
+     "name": "file1.js",
+     "path": "papaparse.js",
+     "sha256": "c835bcdd3ca641732d4829a6bb2d8ebcbbd59349dc67bb5710154d064dd275d0"
+    }
+   ],
+   "ghsa": "GHSA-2m3w-6mh6-8j3w",
+   "id": "F10",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "d0f58aa3c662b7460b2da093bae3f81ef2cb5e30",
+    "date": "2025-01-10T09:28:53+01:00",
+    "files": [
+     {
+      "lines": [
+       3
+      ],
+      "name": "file1.js",
+      "path": "papaparse.js",
+      "sha256": "80e6139e39b9dced0f1d24695543ea80bfcb098b8f7123e94fb8f5fb58024dd3"
+     }
+    ]
+   },
+   "parent": "d74b764a259739f7627573b87715d4582fc7e711",
+   "published": "2026-11-12",
+   "repo": "mholt/PapaParse",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      1536,
+      1537,
+      1548,
+      1589
+     ],
+     "name": "file1.js",
+     "path": "papaparse.js",
+     "sha256": "c37da0b60173ca69a2224472bab755416e80dd5b6bab8f07056ea9804f8360c2"
+    }
+   ],
+   "url": "https://github.com/mholt/PapaParse/commit/a50fe19aae08b966de444119333fe4a8b7aa6b2f"
+  },
+  {
+   "cve": [
+    "CVE-2026-77283"
+   ],
+   "cwes": [
+    "CWE-350"
+   ],
+   "fix": "d4d2cbbb02ffadaecf1d6252902b8d08610c7018",
+   "fix_date": "2026-07-10T10:45:10-04:00",
+   "fixed": [
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+     ],
+     "name": "file1.ts",
+     "path": "src/host-guard.ts",
+     "sha256": "4bd5a3e0ab2e1951744c67d4bbcdf9bbac5f53e5151908c6866d07dc1e4eacad"
+    },
+    {
+     "lines": [
+      10,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      267
+     ],
+     "name": "file2.ts",
+     "path": "src/main.ts",
+     "sha256": "f87102cacf5e29d33ee9cbcd588512c70c4f61eb31f4c015e97a3717f1bb9dce"
+    }
+   ],
+   "ghsa": "GHSA-mx6p-3fg7-v6pj",
+   "id": "F11",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "5b3684ef7b3fb090f5d6a69682f67561e21e6457",
+    "date": "2026-03-24T11:25:13-04:00",
+    "files": [
+     {
+      "lines": [
+       25,
+       26,
+       175,
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       187,
+       188,
+       189,
+       190,
+       191,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       198,
+       199,
+       200,
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221,
+       222,
+       223,
+       224,
+       225,
+       226,
+       227,
+       228
+      ],
+      "name": "file1.ts",
+      "path": "src/main.ts",
+      "sha256": "4166464e71fb26e700d7c9bf1b0bc810b5be90431c66729bb5493c54833b0a02"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54
+      ],
+      "name": "file2.ts",
+      "path": "src/parse.ts",
+      "sha256": "a2baadc013d108446107354c2d33d8764fcf5b9030dab878649ba7e8f9cc06b6"
+     },
+     {
+      "lines": [
+       1,
+       4,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81
+      ],
+      "name": "file3.ts",
+      "path": "src/vault-local.ts",
+      "sha256": "5fb145ffcfb0c1841b10c535e5fc4a0fe37c626d7d703d9a6240be6edd238b73"
+     },
+     {
+      "lines": [
+       10,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       66,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96
+      ],
+      "name": "file4.ts",
+      "path": "src/vault.ts",
+      "sha256": "1f4e91e0bb2a7839650ad8641bac440a08b7db18226f115efe2cd5e8d06c304c"
+     }
+    ]
+   },
+   "parent": "31fcf8143c8f2aeb9b2e38b39a18ae26b545b14e",
+   "published": "2026-11-19",
+   "repo": "es617/obsidian-sync-mcp",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      9,
+      245,
+      248,
+      249,
+      250
+     ],
+     "name": "file2.ts",
+     "path": "src/main.ts",
+     "sha256": "af4ce0db9ea749ecfac6cb83815490b2aae133227954af493af8e04305ccccda"
+    }
+   ],
+   "url": "https://github.com/es617/obsidian-sync-mcp/commit/d4d2cbbb02ffadaecf1d6252902b8d08610c7018"
+  },
+  {
+   "cve": [
+    "CVE-2026-34583"
+   ],
+   "cwes": [
+    "CWE-284",
+    "CWE-693",
+    "CWE-918"
+   ],
+   "fix": "6946025d5e0fde7b7babc4511e76e725a96230a1",
+   "fix_date": "2026-03-25T16:45:27+01:00",
+   "fixed": [
+    {
+     "lines": [
+      26,
+      27,
+      28,
+      30,
+      33,
+      36,
+      41,
+      43,
+      45,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94
+     ],
+     "name": "file1.js",
+     "path": "lib/controllers/proxy/constants.js",
+     "sha256": "9df50536a44c6378522a4b4460415524c799a88aff57ee0838fc725a021cea6a"
+    },
+    {
+     "lines": [
+      1,
+      24,
+      25,
+      26,
+      27,
+      30,
+      31,
+      34,
+      35,
+      36
+     ],
+     "name": "file2.js",
+     "path": "lib/controllers/proxy/proxy-allowed-host.js",
+     "sha256": "442558cad28b4496c6666d541d0c3d24590f022478a1bda9f3db46d880e5605f"
+    },
+    {
+     "lines": [
+      2,
+      55,
+      56,
+      57,
+      58
+     ],
+     "name": "file3.js",
+     "path": "lib/controllers/proxy/secure-agent.js",
+     "sha256": "3921d1815136f6f777a8e1cb43df955ca38f2a39ecff07eac01e5219b38fc0aa"
+    }
+   ],
+   "ghsa": "GHSA-r86g-382c-jjp2",
+   "id": "F12",
+   "licence": {
+    "file": "LICENSE.md",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "f4e893c48638fb27e5cef21919fc8b41f87ab57a",
+    "date": "2026-02-23T08:50:12+01:00",
+    "files": [
+     {
+      "lines": [
+       28,
+       29,
+       30,
+       31,
+       33,
+       34,
+       35,
+       36
+      ],
+      "name": "file1.mjs",
+      "path": "eslint.config.mjs",
+      "sha256": "495e9bf7e63894106f5191b5697e9c1111854cb49198a0d65c3206824f1cdccd"
+     },
+     {
+      "lines": [
+       8,
+       12,
+       16,
+       17,
+       18,
+       19,
+       21
+      ],
+      "name": "file2.js",
+      "path": "lib/app.js",
+      "sha256": "b1d592f1765f51339004ba848deba72ff62ec12330a14ea19ad9db9cfc0239ef"
+     },
+     {
+      "lines": [
+       20,
+       78,
+       106,
+       111
+      ],
+      "name": "file3.js",
+      "path": "lib/controllers/esri-token-auth.js",
+      "sha256": "9fa6be6042e2a613e7bb55cfef256120abe412092ac37bf99805e91866d2357b"
+     },
+     {
+      "lines": [
+       11,
+       47,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54
+      ],
+      "name": "file4.js",
+      "path": "lib/controllers/feedback.js",
+      "sha256": "0b24564cd8be35555b6e5ad09efe9ce95357c8b087a2e6492fff2917a82cb5f1"
+     },
+     {
+      "lines": [
+       12
+      ],
+      "name": "file5.js",
+      "path": "lib/controllers/initfile.js",
+      "sha256": "66130c36500bc2eb0360efa5090bde6d34fc5cf09337d41fdb45cbb1bd857989"
+     },
+     {
+      "lines": [
+       10
+      ],
+      "name": "file6.js",
+      "path": "lib/controllers/proj4lookup.js",
+      "sha256": "95356576c071ad34c9e315bc9f4d7f75430b92001187e13236856351f8df95d4"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9,
+       10,
+       11,
+       14,
+       15,
+       16,
+       18,
+       19,
+       21,
+       114,
+       115,
+       116,
+       117,
+       130,
+       249,
+       263
+      ],
+      "name": "file7.js",
+      "path": "lib/controllers/proxy.js",
+      "sha256": "f05d7c74760cd4f63185513afd13ae02c5fd2a6f60efb6c75dec4ae76b9c04b1"
+     },
+     {
+      "lines": [
+       18
+      ],
+      "name": "file8.js",
+      "path": "lib/controllers/proxy/filter-headers.js",
+      "sha256": "5bdc2ab8447d7aed36727063fd32bf8b6dadd46dc047993bfc987cda48a14d48"
+     },
+     {
+      "lines": [
+       24
+      ],
+      "name": "file9.js",
+      "path": "lib/controllers/proxy/process-duration.js",
+      "sha256": "a86c1f281f0c9256bb95aec84df6585e36170b64901e5aa8c204d8c5c74b0b2d"
+     },
+     {
+      "lines": [
+       33
+      ],
+      "name": "file10.js",
+      "path": "lib/controllers/proxy/process-target-url.js",
+      "sha256": "2fab06c7a7c6ad35684f0ebe9b585280b59c09f2d4bef6f770dac19d6a2a0167"
+     },
+     {
+      "lines": [
+       51
+      ],
+      "name": "file11.js",
+      "path": "lib/controllers/proxy/proxy-allowed-host.js",
+      "sha256": "b2e172db5b0e5cb4cd7180a812232f2ff60e7cf8fc6dfde51692dddb635c5a13"
+     },
+     {
+      "lines": [
+       54
+      ],
+      "name": "file12.js",
+      "path": "lib/controllers/proxy/secure-agent.js",
+      "sha256": "e48d559325b7e930f81158a1f2ba7ec5ca9a01769a859a4c535f22cd10a0e85d"
+     },
+     {
+      "lines": [
+       21,
+       37
+      ],
+      "name": "file13.js",
+      "path": "lib/controllers/serverconfig.js",
+      "sha256": "894d69da6797ff3e101cb1dbdaa27b29dc54b55f9deb852adbcdad865318f84a"
+     },
+     {
+      "lines": [
+       30,
+       35,
+       46,
+       63,
+       66,
+       68,
+       75,
+       141,
+       185,
+       194,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221,
+       222,
+       223,
+       224,
+       225,
+       226,
+       227,
+       228,
+       229,
+       230,
+       231,
+       232,
+       236,
+       243,
+       244,
+       251,
+       252,
+       253,
+       254,
+       255,
+       256,
+       257,
+       258,
+       259
+      ],
+      "name": "file14.js",
+      "path": "lib/controllers/share.js",
+      "sha256": "8e9c730ae7108205c011914e85174ed4ea51229db888e078ec2d3a060ac4b645"
+     },
+     {
+      "lines": [
+       19
+      ],
+      "name": "file15.js",
+      "path": "lib/controllers/single-page-routing.js",
+      "sha256": "d96bd1c8792202810f610462d6e00e8662f79fee0d8694e8c3e3786ef66499d8"
+     },
+     {
+      "lines": [
+       2,
+       15
+      ],
+      "name": "file16.js",
+      "path": "lib/errorpage.js",
+      "sha256": "faa6937d9241eeee8be579c55dcc23c4a3801f461f435ba228fc9ac706d1dde0"
+     },
+     {
+      "lines": [
+       26,
+       30,
+       51,
+       59,
+       60,
+       65,
+       98,
+       114,
+       121,
+       130,
+       145,
+       178,
+       180
+      ],
+      "name": "file17.js",
+      "path": "lib/makeserver.js",
+      "sha256": "cd52a81a583871875631cdb6bebd3d558a2110f0277d3ada7134c09b171626f4"
+     },
+     {
+      "lines": [
+       14,
+       43,
+       48,
+       51,
+       136
+      ],
+      "name": "file18.js",
+      "path": "lib/options.js",
+      "sha256": "5f0e2199d01d3b565a3d5b2e75f1d1b9697edcd743c9e66dfe65848580b7c113"
+     }
+    ]
+   },
+   "parent": "5d25eee6881ec529a23e28019126aae8a018366d",
+   "published": "2026-12-18",
+   "repo": "TerriaJS/terriajs-server",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      26,
+      28,
+      31,
+      34,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      47,
+      48,
+      49,
+      50,
+      51,
+      53
+     ],
+     "name": "file1.js",
+     "path": "lib/controllers/proxy/constants.js",
+     "sha256": "dd51bae7f6e77ae2fd0cf1cf4f274bcbc4db89e60d2442f4f15b5050c9818f63"
+    },
+    {
+     "lines": [
+      1,
+      23,
+      26,
+      27,
+      30,
+      31
+     ],
+     "name": "file2.js",
+     "path": "lib/controllers/proxy/proxy-allowed-host.js",
+     "sha256": "b2e172db5b0e5cb4cd7180a812232f2ff60e7cf8fc6dfde51692dddb635c5a13"
+    },
+    {
+     "lines": [
+      2,
+      55
+     ],
+     "name": "file3.js",
+     "path": "lib/controllers/proxy/secure-agent.js",
+     "sha256": "e48d559325b7e930f81158a1f2ba7ec5ca9a01769a859a4c535f22cd10a0e85d"
+    }
+   ],
+   "url": "https://github.com/TerriaJS/terriajs-server/commit/6946025d5e0fde7b7babc4511e76e725a96230a1"
+  },
+  {
+   "cve": [
+    "CVE-2026-75522"
+   ],
+   "cwes": [
+    "CWE-295",
+    "CWE-347"
+   ],
+   "fix": "a3ffd435aadd61aff1f75ec4b2e1a0f44ffabf16",
+   "fix_date": "2026-07-09T20:33:45+02:00",
+   "fixed": [
+    {
+     "lines": [
+      20,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+     ],
+     "name": "file1.ts",
+     "path": "src/trust/ChainBuilder.ts",
+     "sha256": "888feac5632b944198df14cd65496ca81fa73325d6a59de8ca35f262e809154b"
+    },
+    {
+     "lines": [
+      13,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113
+     ],
+     "name": "file2.ts",
+     "path": "src/trust/TrustEvaluator.ts",
+     "sha256": "fee732615790c27a1b6acc608a9ab49600231656cdda46f6f97d0c597490155d"
+    },
+    {
+     "lines": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ],
+     "name": "file3.ts",
+     "path": "src/trust/x509-utils.ts",
+     "sha256": "caf2aa88c1669996835cac977895fc5cb647efbc2fcc1045fe9ccef051c07ae4"
+    }
+   ],
+   "ghsa": "GHSA-4c2f-96cf-f5fc",
+   "id": "F13",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "6925fec9a891c621522c1c994679274f787cde24",
+    "date": "2026-07-09T20:19:21+02:00",
+    "files": [
+     {
+      "lines": [
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       97,
+       98,
+       99
+      ],
+      "name": "file1.ts",
+      "path": "src/trust/RevocationChecker.ts",
+      "sha256": "c0c96158a752e69055b0fcb88353d9d92ce33a3992c52049060939d773d14a8d"
+     }
+    ]
+   },
+   "parent": "095026ab8288e1355faded1b7be737667aa31d94",
+   "published": "2026-11-19",
+   "repo": "openeudi/openid4vp",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      19,
+      130
+     ],
+     "name": "file1.ts",
+     "path": "src/trust/ChainBuilder.ts",
+     "sha256": "55459af8e334768c888e97ef39f5431db338b2d9a8663ddbf82675fbe4134f05"
+    },
+    {
+     "lines": [
+      13,
+      101,
+      102,
+      103,
+      104
+     ],
+     "name": "file2.ts",
+     "path": "src/trust/TrustEvaluator.ts",
+     "sha256": "0683ab78af9cbb4038b46ffd40f02b4f95ada574cce308166f6ec0dd4e519dec"
+    },
+    {
+     "lines": [
+      14
+     ],
+     "name": "file3.ts",
+     "path": "src/trust/x509-utils.ts",
+     "sha256": "685da93a5293f2f0f24876e6e3198afbc2125e599b1fb3c3f65e81e78c0207d7"
+    }
+   ],
+   "url": "https://github.com/openeudi/openid4vp/commit/a3ffd435aadd61aff1f75ec4b2e1a0f44ffabf16"
+  },
+  {
+   "cve": [
+    "CVE-2026-129995"
+   ],
+   "cwes": [
+    "CWE-78"
+   ],
+   "fix": "d40daa8a43388dfaedf593bff18f0064d50f9633",
+   "fix_date": "2026-08-28T16:07:00+02:00",
+   "fixed": [
+    {
+     "lines": [
+      10,
+      65,
+      66,
+      67,
+      68,
+      75,
+      79,
+      81,
+      104,
+      110,
+      111,
+      112,
+      118,
+      122,
+      124,
+      147,
+      148,
+      149,
+      150,
+      153,
+      156,
+      161,
+      162,
+      163,
+      164,
+      195,
+      199,
+      203,
+      242,
+      244,
+      250,
+      251,
+      252,
+      253,
+      254,
+      273,
+      279,
+      280,
+      281,
+      282,
+      289,
+      291,
+      314,
+      318,
+      319,
+      320,
+      321,
+      323,
+      324,
+      328,
+      329,
+      330,
+      331,
+      332,
+      353,
+      354,
+      383,
+      384,
+      385,
+      386,
+      393,
+      396,
+      434,
+      441,
+      442,
+      443,
+      444,
+      446
+     ],
+     "name": "file1.js",
+     "path": "src/backup-manager.js",
+     "sha256": "540625035471c7b70bb2ea6cafc964db6aaacb13697854030d21f16ea708b794"
+    },
+    {
+     "lines": [
+      15,
+      16
+     ],
+     "name": "file2.js",
+     "path": "src/database-manager.js",
+     "sha256": "a6dfcfbe45a9a8e197b9f9a06b68ef818e62e40176553f572278785ec85896fc"
+    },
+    {
+     "lines": [
+      7,
+      173,
+      174,
+      175,
+      176,
+      180,
+      181,
+      182,
+      183,
+      185,
+      187,
+      226,
+      229,
+      278,
+      279,
+      280,
+      281,
+      282,
+      309,
+      316
+     ],
+     "name": "file3.js",
+     "path": "src/health-monitor.js",
+     "sha256": "2238e2e3859915f41a91d9e085c40793dfc8ae7c49d325dbcefac640f32533df"
+    },
+    {
+     "lines": [
+      146,
+      1261,
+      1262,
+      1263,
+      1264,
+      1265,
+      1266,
+      1267,
+      1271,
+      1272,
+      1273,
+      1274,
+      1278,
+      1282,
+      3554,
+      4062,
+      4063,
+      4064,
+      4065,
+      4066,
+      4545
+     ],
+     "name": "file4.js",
+     "path": "src/index.js",
+     "sha256": "42a5af8c55fb8c3e9f272b5f611548a7bb8ecd937fa7e87654782704360db5fe"
+    },
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+     ],
+     "name": "file5.js",
+     "path": "src/shell-quote.js",
+     "sha256": "2428d9cdf930e5482d3aa5ffafba51cbf6ae1b504d9a3cbde7c3ea795f2559a9"
+    }
+   ],
+   "ghsa": "GHSA-qwwm-vrm9-4mw8",
+   "id": "F14",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "f931b5d0b794502cf28b11bcdedc860670b0120c",
+    "date": "2026-06-25T17:19:47-05:00",
+    "files": [
+     {
+      "lines": [
+       342,
+       343,
+       344,
+       345,
+       346,
+       347,
+       348,
+       349,
+       350,
+       351,
+       352,
+       353,
+       354,
+       355,
+       356,
+       357,
+       358,
+       359,
+       360,
+       361,
+       362,
+       363,
+       364,
+       365,
+       366,
+       367,
+       368,
+       369,
+       370,
+       371,
+       372,
+       373,
+       374,
+       375,
+       376,
+       395,
+       396,
+       397,
+       399,
+       400,
+       401,
+       402,
+       404,
+       430,
+       431,
+       432,
+       449,
+       450,
+       451,
+       452,
+       453
+      ],
+      "name": "file1.js",
+      "path": "src/database-manager.js",
+      "sha256": "41970a2c0f98946f2b397c32d590f308384eb903de2522e88d1fd0fe638c96b8"
+     }
+    ]
+   },
+   "parent": "34f603b9d5316dd0eea2b6c4d0055423a2f7f458",
+   "published": "2026-11-30",
+   "repo": "bvisible/mcp-ssh-manager",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      9,
+      64,
+      65,
+      66,
+      67,
+      74,
+      78,
+      80,
+      103,
+      109,
+      110,
+      111,
+      117,
+      121,
+      123,
+      146,
+      147,
+      148,
+      149,
+      152,
+      155,
+      160,
+      161,
+      192,
+      196,
+      200,
+      239,
+      241,
+      247,
+      248,
+      249,
+      250,
+      251,
+      270,
+      276,
+      277,
+      278,
+      279,
+      286,
+      288,
+      311,
+      315,
+      316,
+      317,
+      318,
+      320,
+      321,
+      325,
+      326,
+      327,
+      328,
+      329,
+      350,
+      351,
+      380,
+      381,
+      382,
+      389,
+      392,
+      430,
+      437,
+      439
+     ],
+     "name": "file1.js",
+     "path": "src/backup-manager.js",
+     "sha256": "101c0a09abdac60069cc59d760401f95fcddd79f5fd89ee625350e392710d20f"
+    },
+    {
+     "lines": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ],
+     "name": "file2.js",
+     "path": "src/database-manager.js",
+     "sha256": "d9ae682bc03e25c40a541468fbe982cb939208ba31ff737d439baa593fae31a4"
+    },
+    {
+     "lines": [
+      6,
+      171,
+      175,
+      176,
+      177,
+      178,
+      180,
+      182,
+      221,
+      224,
+      272,
+      299,
+      300,
+      307
+     ],
+     "name": "file3.js",
+     "path": "src/health-monitor.js",
+     "sha256": "ff06ad17eae165679e31727f4553406cbc845a4369c219781becfdafa9e9ec11"
+    },
+    {
+     "lines": [
+      145,
+      1259,
+      1263,
+      1264,
+      1268,
+      1272,
+      3544,
+      4051,
+      4530
+     ],
+     "name": "file4.js",
+     "path": "src/index.js",
+     "sha256": "a25c4bcc48c55d385f5bcd8cb5908118cee6d405d3e63640bbb698c6f03bf81d"
+    }
+   ],
+   "url": "https://github.com/bvisible/mcp-ssh-manager/commit/d40daa8a43388dfaedf593bff18f0064d50f9633"
+  },
+  {
+   "cve": [
+    "CVE-2026-93363"
+   ],
+   "cwes": [
+    "CWE-862"
+   ],
+   "fix": "47abe9bb5c444330dbfaa9a5bc2033337932270b",
+   "fix_date": "2026-09-17T16:26:12-04:00",
+   "fixed": [
+    {
+     "lines": [
+      7
+     ],
+     "name": "file1.ts",
+     "path": "packages/payload/src/exports/internal.ts",
+     "sha256": "f94ea2bd28a20bdc8c9442f7f70f38637db0f3059b0faf6f7adbcaa31bbb6d86"
+    },
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+     ],
+     "name": "file2.ts",
+     "path": "packages/payload/src/uploads/assertClientUploadAccess.ts",
+     "sha256": "aeb551cc2fd5539bace29ffeca9a8ef99ae935a06d31d463ee20457a536acfaa"
+    },
+    {
+     "lines": [
+      5,
+      6,
+      45,
+      46,
+      47,
+      48,
+      79,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+     ],
+     "name": "file3.ts",
+     "path": "packages/payload/src/uploads/endpoints/uploadInstructions.ts",
+     "sha256": "852041788839cda4183914f407ba20e5725c503f284b53131f5ffe5bcd3f9ba8"
+    },
+    {
+     "lines": [
+      12,
+      28
+     ],
+     "name": "file4.ts",
+     "path": "packages/storage-r2/src/adapter.ts",
+     "sha256": "44c5c7bbf16bb2c1dfeb2445689bad643bda5ea214ea783f0ae18d2cc0a63c16"
+    },
+    {
+     "lines": [
+      5,
+      16,
+      19,
+      25,
+      26,
+      32
+     ],
+     "name": "file5.ts",
+     "path": "packages/storage-r2/src/handleMultiPartUpload.ts",
+     "sha256": "67cdf1cee6f999052bb0a61f26dece6065b372a8a1b8f71f3ef7609c992881c0"
+    }
+   ],
+   "ghsa": "GHSA-mc8m-rr6c-r5qr",
+   "id": "F15",
+   "licence": {
+    "file": "LICENSE.md",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "146e69f3de8f3c6af60ff50438919704b87439f7",
+    "date": "2026-09-17T16:26:11-04:00",
+    "files": [
+     {
+      "lines": [
+       92,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126,
+       127,
+       128,
+       129,
+       130,
+       131,
+       132,
+       133,
+       134
+      ],
+      "name": "file1.ts",
+      "path": "packages/payload/src/collections/operations/deleteByID.ts",
+      "sha256": "4636d67901746fe427ab17c00585d508cba1cc5bb20b4dbb50f4d5691e3e13cc"
+     }
+    ]
+   },
+   "parent": "c491d5fb4c1835e8e651836d82bfb962d8076b4c",
+   "published": "2026-11-04",
+   "repo": "payloadcms/payload",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      6
+     ],
+     "name": "file1.ts",
+     "path": "packages/payload/src/exports/internal.ts",
+     "sha256": "ee906126110cb208a7345ad28ccae610c3482d1d316aefdfd0a720f61c752675"
+    },
+    {
+     "lines": [
+      5,
+      6,
+      44,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      108
+     ],
+     "name": "file3.ts",
+     "path": "packages/payload/src/uploads/endpoints/uploadInstructions.ts",
+     "sha256": "28bab43d04ec03f27dce72f42c236ef2f1527175e7e4081bda7b227d273575cd"
+    },
+    {
+     "lines": [
+      12,
+      28,
+      29,
+      30,
+      31
+     ],
+     "name": "file4.ts",
+     "path": "packages/storage-r2/src/adapter.ts",
+     "sha256": "5834822183583e012eb7ea8bc0ab56ad2ead6943f8fc3b0e612febdd07356d5a"
+    },
+    {
+     "lines": [
+      5,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      44,
+      50
+     ],
+     "name": "file5.ts",
+     "path": "packages/storage-r2/src/handleMultiPartUpload.ts",
+     "sha256": "e815b0c61f85121a273ba0e4ef17186e1bba5ba5c1daf25c30daca0f71fe1655"
+    }
+   ],
+   "url": "https://github.com/payloadcms/payload/commit/47abe9bb5c444330dbfaa9a5bc2033337932270b"
+  },
+  {
+   "cve": [
+    "CVE-2026-107853"
+   ],
+   "cwes": [
+    "CWE-252"
+   ],
+   "fix": "ba1af1fceea95967a172c6438ed9302730bb7c01",
+   "fix_date": "2026-09-06T21:30:43+09:00",
+   "fixed": [
+    {
+     "lines": [
+      3,
+      66,
+      103,
+      123,
+      137,
+      152,
+      165,
+      177,
+      196,
+      214,
+      239,
+      253,
+      273,
+      274,
+      306,
+      308,
+      330,
+      356,
+      357,
+      358,
+      387,
+      410,
+      411,
+      412,
+      442,
+      464
+     ],
+     "name": "file1.ts",
+     "path": "src_ts/index.ts",
+     "sha256": "dabff3348ef85e0f6c964b0725b8b12cafd7cc95e2a6fe0a6eb84ba649ebf974"
+    },
+    {
+     "lines": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "name": "file2.ts",
+     "path": "src_ts/validate_error.ts",
+     "sha256": "c61e436878824d640f95638269a61f500e68efcccb138dc8d68f037fbeaf173a"
+    },
+    {
+     "lines": [
+      3,
+      7,
+      44,
+      49,
+      50,
+      52
+     ],
+     "name": "file3.ts",
+     "path": "src_ts/wasm_loader.ts",
+     "sha256": "7b0e3133a11aa2dc9e750c5746755ffb38ad91f19f45b9e4b5df2efe8f32d00f"
+    }
+   ],
+   "ghsa": "GHSA-hj9c-qx2w-g7mh",
+   "id": "F16",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "719c49b56917a6a8deccd250709eef1c1e18aca7",
+    "date": "2019-04-12T16:39:05+09:00",
+    "files": [
+     {
+      "lines": [
+       170,
+       171,
+       172,
+       173,
+       174,
+       175,
+       176,
+       177,
+       178,
+       274
+      ],
+      "name": "file1.js",
+      "path": "js.js",
+      "sha256": "bcf7672dddfb4c6f3612173a0ed61f879676a5951e786bd81d87b205b3c28f4e"
+     }
+    ]
+   },
+   "parent": "573fbc12beb6dd6fdc539f5b3faf726f60efd6a5",
+   "published": "2026-11-19",
+   "repo": "bitcoinjs/tiny-secp256k1",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      2,
+      65,
+      102,
+      122,
+      136,
+      151,
+      164,
+      176,
+      195,
+      213,
+      238,
+      252,
+      272,
+      273,
+      305,
+      307,
+      329,
+      355,
+      356,
+      357,
+      386,
+      409,
+      439,
+      461
+     ],
+     "name": "file1.ts",
+     "path": "src_ts/index.ts",
+     "sha256": "9ff0cd709e0e1c25fe1b4e541e918c0547cbe32f20c2601d466d02ca01ae7c2b"
+    },
+    {
+     "lines": [
+      25
+     ],
+     "name": "file2.ts",
+     "path": "src_ts/validate_error.ts",
+     "sha256": "881a2e211528d6455279f5bc1e374f0a8dc695c551dba9da1c375c7930222cad"
+    },
+    {
+     "lines": [
+      4,
+      9,
+      46,
+      51,
+      52,
+      54
+     ],
+     "name": "file3.ts",
+     "path": "src_ts/wasm_loader.ts",
+     "sha256": "d97d89ea6c8fa49c8a583584e6a9c1953ad4d249d92f2bf40bbf45e1cfeae0b5"
+    }
+   ],
+   "url": "https://github.com/bitcoinjs/tiny-secp256k1/commit/ba1af1fceea95967a172c6438ed9302730bb7c01"
+  },
+  {
+   "cve": [
+    "CVE-2026-161965"
+   ],
+   "cwes": [
+    "CWE-1327",
+    "CWE-829"
+   ],
+   "fix": "f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e",
+   "fix_date": "2026-09-01T12:11:50+05:30",
+   "fixed": [
+    {
+     "lines": [
+      505,
+      831,
+      1170,
+      1325,
+      1522,
+      1578,
+      2160,
+      2161,
+      2162,
+      2163,
+      2164,
+      2165,
+      2166,
+      2167
+     ],
+     "name": "file1.ts",
+     "path": "reactnative-esm/src/index.ts",
+     "sha256": "3633523a819421e53779e1fc31a8c657f477ac38e5c20d25b999d78535f34792"
+    }
+   ],
+   "ghsa": "GHSA-g8j9-wcpg-fwqf",
+   "id": "F17",
+   "licence": {
+    "file": null,
+    "open_source": false,
+    "spdx": null
+   },
+   "ordinary": {
+    "commit": "8c07d5f00f8b8726f1bf8bf793e0e695ee3f3590",
+    "date": "2026-08-19T17:23:54+05:30",
+    "files": [
+     {
+      "lines": [
+       78,
+       79,
+       80
+      ],
+      "name": "file1.ts",
+      "path": "cli/src/project/nativewind.ts",
+      "sha256": "02da4b3f6286c3d810641f7a1eae9ffe236161c87635d3030b96b239c437ac75"
+     },
+     {
+      "lines": [
+       1235
+      ],
+      "name": "file2.ts",
+      "path": "reactnative-esm/src/index.ts",
+      "sha256": "0bd16f96f398a6d10986bb9c5b74a012db1836dd615bd7d718a1cce174ac1c1e"
+     },
+     {
+      "lines": [
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       91,
+       94,
+       95,
+       96
+      ],
+      "name": "file3.ts",
+      "path": "reactnative-esm/src/output.ts",
+      "sha256": "58293873797675bd3660ba2ffdd50d42e818da65b066e9f42de9abf71d3935f1"
+     }
+    ]
+   },
+   "parent": "c1c767051e2c2ff5204fd66ec885e5f1a798c179",
+   "published": "2026-12-29",
+   "repo": "RapidNative/reactnative-run",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      505,
+      831,
+      1170,
+      1325,
+      1522,
+      1578,
+      2160,
+      2161
+     ],
+     "name": "file1.ts",
+     "path": "reactnative-esm/src/index.ts",
+     "sha256": "b62d9da66112b3fc60bf7af3f528f40a3b37bd8783fee2e27dbd558e9c6fa5b7"
+    }
+   ],
+   "url": "https://github.com/RapidNative/reactnative-run/commit/f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e"
+  },
+  {
+   "cve": [
+    "CVE-2026-133469"
+   ],
+   "cwes": [
+    "CWE-1287",
+    "CWE-287"
+   ],
+   "fix": "50166fe3a49c02069d35ba9046ca4a1f77f4e11d",
+   "fix_date": "2026-11-10T09:29:37+01:00",
+   "fixed": [
+    {
+     "lines": [
+      19,
+      20,
+      56,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      300,
+      302
+     ],
+     "name": "file1.mjs",
+     "path": "packages/xo-server/src/xo-mixins/authentication.mjs",
+     "sha256": "6e90692669bf7c10ac8dbe4bd24aef76951de8de57c18baa4f2260dc3e2be42d"
+    }
+   ],
+   "ghsa": "GHSA-2r3w-c2vx-fv5g",
+   "id": "F18",
+   "licence": {
+    "file": "LICENSE.md",
+    "open_source": false,
+    "spdx": null
+   },
+   "ordinary": {
+    "commit": "db5cb01fc9d91750eca812bd69b1f7cb19ed3ec8",
+    "date": "2026-10-15T16:15:00+02:00",
+    "files": [
+     {
+      "lines": [
+       634,
+       635,
+       636,
+       637,
+       638,
+       640,
+       656,
+       663
+      ],
+      "name": "file1.mjs",
+      "path": "packages/xo-server/src/xo-mixins/xen-servers.mjs",
+      "sha256": "d2df2d6b81d92d71a75ea71acf2439e23ca7a22d4f37ff4c9aee963db1b2e901"
+     }
+    ]
+   },
+   "parent": "724402733b2381d93372db0183e21df9d2c457f7",
+   "published": "2026-11-23",
+   "repo": "vatesfr/xen-orchestra",
+   "severity": "CRITICAL",
+   "unsafe": [
+    {
+     "lines": [
+      18,
+      54,
+      281,
+      282,
+      293,
+      295
+     ],
+     "name": "file1.mjs",
+     "path": "packages/xo-server/src/xo-mixins/authentication.mjs",
+     "sha256": "4cc50251475a005db27dbd8e9daebd06068c59ff9a3aa7c71e5bceacb83b162f"
+    }
+   ],
+   "url": "https://github.com/vatesfr/xen-orchestra/commit/50166fe3a49c02069d35ba9046ca4a1f77f4e11d"
+  },
+  {
+   "cve": [
+    "CVE-2026-137192"
+   ],
+   "cwes": [
+    "CWE-400"
+   ],
+   "fix": "9f0bc7424c6ba0d636130c95aeb94d3661f13991",
+   "fix_date": "2026-08-26T19:14:34+02:00",
+   "fixed": [
+    {
+     "lines": [
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      125,
+      141,
+      142,
+      144,
+      151
+     ],
+     "name": "file1.js",
+     "path": "ext/protojson.js",
+     "sha256": "27bd849ec6a8e8d23552712b0aff8946b9980e4c700880310bc1a0850e14ea82"
+    },
+    {
+     "lines": [
+      589,
+      592,
+      595,
+      596,
+      845,
+      846,
+      847,
+      848
+     ],
+     "name": "file2.js",
+     "path": "ext/textformat.js",
+     "sha256": "2c44e9d5217c4e898f8e40a4f1216e72832f540cc804062e318abdd28522cc61"
+    }
+   ],
+   "ghsa": "GHSA-v773-3wx6-qc35",
+   "id": "F19",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "BSD-3-Clause"
+   },
+   "ordinary": {
+    "commit": "aca5b83c60756ac5e7e6909326ae18a6155bf4f7",
+    "date": "2026-08-07T14:34:43+02:00",
+    "files": [
+     {
+      "lines": [
+       139,
+       140,
+       141,
+       142,
+       151,
+       152,
+       155,
+       156,
+       157,
+       158,
+       159,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       167,
+       241,
+       242,
+       243,
+       244,
+       245
+      ],
+      "name": "file1.js",
+      "path": "bench/report.js",
+      "sha256": "9e530fc847529fda0e1210ccb97f60ac365179be0616b8aab794ef221de6f17b"
+     }
+    ]
+   },
+   "parent": "3dd064e3e7ed0fad6e134947d0cd0287ac58ddbd",
+   "published": "2026-12-09",
+   "repo": "protobufjs/protobuf.js",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      93,
+      115,
+      130,
+      132,
+      133,
+      140,
+      141
+     ],
+     "name": "file1.js",
+     "path": "ext/protojson.js",
+     "sha256": "2c00bb00727f9f7ace4399294c2031d5a40f96c8c79340085c706b363ae4162b"
+    },
+    {
+     "lines": [
+      589,
+      590,
+      593,
+      596,
+      844
+     ],
+     "name": "file2.js",
+     "path": "ext/textformat.js",
+     "sha256": "fa7e99137819a1f73acb84760afe2933c058fc29c4f37c60c6a6768b86552f5f"
+    }
+   ],
+   "url": "https://github.com/protobufjs/protobuf.js/commit/9f0bc7424c6ba0d636130c95aeb94d3661f13991"
+  },
+  {
+   "cve": [
+    "CVE-2026-82400"
+   ],
+   "cwes": [
+    "CWE-613",
+    "CWE-672",
+    "CWE-863"
+   ],
+   "fix": "0a54fed47e3a8838650bd80da4204a5e0401389f",
+   "fix_date": "2026-07-15T20:11:26-06:00",
+   "fixed": [
+    {
+     "lines": [
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      248,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      356,
+      366,
+      378,
+      379,
+      380,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      407,
+      409,
+      410,
+      417,
+      434,
+      442,
+      443,
+      444,
+      448
+     ],
+     "name": "file1.ts",
+     "path": "sdk/typescript/src/crypto/delegation.ts",
+     "sha256": "1324ce58610b65ca823b4eae4b4afcd32e865327ad06355805a2f6439f92e5c6"
+    },
+    {
+     "lines": [
+      132,
+      136,
+      142,
+      143,
+      144,
+      145
+     ],
+     "name": "file2.ts",
+     "path": "sdk/typescript/src/index.ts",
+     "sha256": "142e351f3799adac68fc048ad8337b6ada658d29182856eaea76f2240f333d46"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "name": "file3.ts",
+     "path": "sdk/typescript/src/version.ts",
+     "sha256": "d3e741ff2b2ff85646399a0d87e532e601d2d0284cdf92b11b29fc7b76f4bc7e"
+    }
+   ],
+   "ghsa": "GHSA-m735-6r63-9h7q",
+   "id": "F20",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "fc9620024ea0d56f391bd36e1a5d50ce862a0e9d",
+    "date": "2026-05-24T01:48:50Z",
+    "files": [
+     {
+      "lines": [
+       321,
+       322,
+       323,
+       324,
+       325,
+       326,
+       327,
+       328,
+       329,
+       330,
+       331,
+       332,
+       333,
+       334,
+       335,
+       336,
+       337,
+       338,
+       484,
+       485,
+       486,
+       1123,
+       1124,
+       1125
+      ],
+      "name": "file1.tsx",
+      "path": "apps/web/app/dashboard/agents/[id]/page.tsx",
+      "sha256": "007719bab6f15447b23b8c7c574ad9927d75f7de2ae389859b2d738c06266934"
+     }
+    ]
+   },
+   "parent": "1e0d0b961feccc51569d61cffefd99b5384776a8",
+   "published": "2026-12-11",
+   "repo": "opena2a-org/agent-identity-management",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      239,
+      241,
+      251,
+      272,
+      281,
+      293,
+      303,
+      313,
+      314,
+      321,
+      337,
+      345,
+      349
+     ],
+     "name": "file1.ts",
+     "path": "sdk/typescript/src/crypto/delegation.ts",
+     "sha256": "ed3c037c97541ca026079db95600d627f1d022f7733348b2b25316a14cc4d467"
+    },
+    {
+     "lines": [
+      131,
+      134,
+      139
+     ],
+     "name": "file2.ts",
+     "path": "sdk/typescript/src/index.ts",
+     "sha256": "0cc1da016968012a45a7982637d633822e8d5f6b6d07fbc0a46483bca95022d4"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "name": "file3.ts",
+     "path": "sdk/typescript/src/version.ts",
+     "sha256": "b31d9ae6ce2c0da58c56bbe88ba751211a6755b28273cdf180db6e098f6f3b00"
+    }
+   ],
+   "url": "https://github.com/opena2a-org/agent-identity-management/commit/0a54fed47e3a8838650bd80da4204a5e0401389f"
+  },
+  {
+   "cve": [
+    "CVE-2026-129239"
+   ],
+   "cwes": [
+    "CWE-269",
+    "CWE-863"
+   ],
+   "fix": "5869c06f6997af0d2f13b39b3d19297dd2ed2f65",
+   "fix_date": "2026-08-24T20:17:11+02:00",
+   "fixed": [
+    {
+     "lines": [
+      2,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+     ],
+     "name": "file1.ts",
+     "path": "api/src/services/shares.ts",
+     "sha256": "e9593cf48232a65e5057647c2d156e131cde90e232025d56386e40914c94e3a1"
+    },
+    {
+     "lines": [
+      206
+     ],
+     "name": "file2.ts",
+     "path": "packages/system-data/src/app-access-permissions/index.ts",
+     "sha256": "0d8e11ae788cdfbf2d6711aa77a2121a690114eb965ace8d37292441c15f6d8a"
+    }
+   ],
+   "ghsa": "GHSA-7h45-q5jx-7r87",
+   "id": "F21",
+   "licence": {
+    "file": "license",
+    "open_source": true,
+    "spdx": "GPL-3.0"
+   },
+   "ordinary": {
+    "commit": "1626daf4e31ad470ea662cab8a09e8ddd06b5aac",
+    "date": "2026-07-10T11:13:46-04:00",
+    "files": [
+     {
+      "lines": [
+       446,
+       447,
+       448,
+       449,
+       450,
+       451,
+       452,
+       453
+      ],
+      "name": "file1.ts",
+      "path": "app/src/composables/use-item/index.ts",
+      "sha256": "dfff8ffc39a3c1fa224760b09dd69dcc8a648380c9418131ef150647e4946887"
+     }
+    ]
+   },
+   "parent": "2d9902964aacee0c7b352bf7104c3dca686c4d98",
+   "published": "2026-11-16",
+   "repo": "directus/directus",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      2,
+      48
+     ],
+     "name": "file1.ts",
+     "path": "api/src/services/shares.ts",
+     "sha256": "363788c57cac3557c7f023bad9fda398844cfeae1a5c3cb118c231d5203a48c0"
+    },
+    {
+     "lines": [
+      206
+     ],
+     "name": "file2.ts",
+     "path": "packages/system-data/src/app-access-permissions/index.ts",
+     "sha256": "55d59ad54eb9b769470bd16e1d3a54069023fbd7fb1ba925c920c90910c46659"
+    }
+   ],
+   "url": "https://github.com/directus/directus/commit/5869c06f6997af0d2f13b39b3d19297dd2ed2f65"
+  },
+  {
+   "cve": [
+    "CVE-2026-137200"
+   ],
+   "cwes": [
+    "CWE-248"
+   ],
+   "fix": "f8e8746492f4118c7ef6a40e51f9c26fdc3ecc31",
+   "fix_date": "2026-11-16T13:43:28+01:00",
+   "fixed": [
+    {
+     "lines": [
+      1014,
+      1015,
+      1016,
+      1017,
+      1020
+     ],
+     "name": "file1.ts",
+     "path": "packages/engine.io/lib/server.ts",
+     "sha256": "1c69789e0df13c01b1f502766b91b86bb3e792e38c8c18921b54fe7d59c45b5a"
+    }
+   ],
+   "ghsa": "GHSA-v775-f652-7rv6",
+   "id": "F22",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "74599a6b9e3dbeff1a9efe46c305d5d25d6e3dd8",
+    "date": "2026-01-23T14:55:39+01:00",
+    "files": [
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       66,
+       284,
+       285,
+       309,
+       501,
+       599,
+       646,
+       686,
+       687
+      ],
+      "name": "file1.ts",
+      "path": "packages/socket.io/lib/index.ts",
+      "sha256": "2dfaeb36e6a1adea2bc22fb108f32aad8d37eb08957187eaef0ab8959e549b74"
+     }
+    ]
+   },
+   "parent": "f97d51a810d4f266122eb99bb6c083cd383638f0",
+   "published": "2026-12-01",
+   "repo": "socketio/socket.io",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      1013,
+      1017,
+      1018,
+      1019
+     ],
+     "name": "file1.ts",
+     "path": "packages/engine.io/lib/server.ts",
+     "sha256": "29d5526b7679a851c21c2bf02b5d53311d2cce3e17f6a31a01a7f2505b70cf5e"
+    }
+   ],
+   "url": "https://github.com/socketio/socket.io/commit/f8e8746492f4118c7ef6a40e51f9c26fdc3ecc31"
+  },
+  {
+   "cve": [
+    "CVE-2026-59726"
+   ],
+   "cwes": [
+    "CWE-306",
+    "CWE-78",
+    "CWE-942"
+   ],
+   "fix": "d00a0a40cd8bdbca877ac7f675f416bdc69accd1",
+   "fix_date": "2026-07-01T10:31:21-04:00",
+   "fixed": [
+    {
+     "lines": [
+      3,
+      15,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      885,
+      886,
+      887,
+      888,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      1727,
+      1728,
+      1729,
+      1730,
+      1731,
+      1732,
+      1733,
+      1734,
+      1735,
+      1736,
+      1739,
+      1740,
+      1741,
+      1742,
+      1743,
+      1744,
+      1745,
+      1746,
+      1747,
+      1748,
+      1749,
+      1750
+     ],
+     "name": "file1.js",
+     "path": "ruflo/src/mcp-bridge/index.js",
+     "sha256": "0143783ebc89843843dc71d9358ad423b43ae93bcebd3d1b88097979612c2457"
+    },
+    {
+     "lines": [
+      3,
+      15,
+      946,
+      947,
+      948,
+      949,
+      950,
+      951,
+      952,
+      953,
+      954,
+      955,
+      956,
+      957,
+      958,
+      959,
+      961,
+      962,
+      963,
+      964,
+      965,
+      966,
+      967,
+      968,
+      969,
+      1060,
+      1061,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066,
+      1067,
+      1069,
+      1070,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075,
+      1076,
+      1083,
+      1084,
+      1085,
+      1086,
+      1087,
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1097,
+      1942,
+      1943,
+      1944,
+      1945,
+      1946,
+      1947,
+      1948,
+      1949,
+      1950,
+      1951,
+      1954,
+      1955,
+      1956,
+      1957,
+      1958,
+      1959,
+      1960,
+      1961,
+      1962,
+      1963,
+      1964,
+      1965
+     ],
+     "name": "file2.js",
+     "path": "ruflo/src/ruvocal/mcp-bridge/index.js",
+     "sha256": "ee3b3cec917de2afc76cd7dff76bff3bec02df447917007b4e5f112ed873aa31"
+    },
+    {
+     "lines": [
+      132
+     ],
+     "name": "file3.ts",
+     "path": "v3/@claude-flow/plugin-agent-federation/src/bin.ts",
+     "sha256": "3d96d89921f47de2ad3161737a949df2a8284a384ab465d059f4fac0a9353894"
+    }
+   ],
+   "ghsa": "GHSA-c4hm-4h84-2cf3",
+   "id": "F23",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "3f1747a5273622a35e61f85cde2674232d683af5",
+    "date": "2026-06-25T18:32:28-04:00",
+    "files": [
+     {
+      "lines": [
+       131,
+       132,
+       133,
+       134,
+       135,
+       136,
+       137,
+       183,
+       184,
+       185,
+       275,
+       276,
+       277,
+       278,
+       279,
+       280
+      ],
+      "name": "file1.mjs",
+      "path": "scripts/smoke-graph-schema-migration.mjs",
+      "sha256": "a0e7cd6c1d61effa8a9351b94e50fdb6e0002511a12db038dc9476bc81b97a6b"
+     }
+    ]
+   },
+   "parent": "4e18ad84c6c61be7ef43f62e371f8303a0f7517d",
+   "published": "2026-11-24",
+   "repo": "ruvnet/ruflo",
+   "severity": "CRITICAL",
+   "unsafe": [
+    {
+     "lines": [
+      3,
+      14,
+      773,
+      774,
+      861,
+      863,
+      869,
+      1679,
+      1680,
+      1682
+     ],
+     "name": "file1.js",
+     "path": "ruflo/src/mcp-bridge/index.js",
+     "sha256": "6e7bcd886e34cd5772ee6a5a2fba1af4f621a535d74f7c6c25a33c0d8b3c1dd3"
+    },
+    {
+     "lines": [
+      3,
+      14,
+      944,
+      945,
+      1036,
+      1038,
+      1044,
+      1889,
+      1890,
+      1892
+     ],
+     "name": "file2.js",
+     "path": "ruflo/src/ruvocal/mcp-bridge/index.js",
+     "sha256": "c240b7f7ac0ae3c55b9d84068b5fd20e5acd902b61a374dfcd54bf3410a20b75"
+    },
+    {
+     "lines": [
+      132
+     ],
+     "name": "file3.ts",
+     "path": "v3/@claude-flow/plugin-agent-federation/src/bin.ts",
+     "sha256": "29d57ec2ab4c45676d30a9bc03eabcdbb8ae07258e7720f8bbaba3c3d31e3690"
+    }
+   ],
+   "url": "https://github.com/ruvnet/ruflo/commit/d00a0a40cd8bdbca877ac7f675f416bdc69accd1"
+  },
+  {
+   "cve": [
+    "CVE-2026-126346"
+   ],
+   "cwes": [
+    "CWE-248",
+    "CWE-755"
+   ],
+   "fix": "0495b906bdf891e68806721b07b333dba65ec88e",
+   "fix_date": "2026-10-09T10:26:08+02:00",
+   "fixed": [
+    {
+     "lines": [
+      233,
+      234,
+      237,
+      239,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390
+     ],
+     "name": "file1.ts",
+     "path": "src/FtpContext.ts",
+     "sha256": "a358e9e0206f731ee8e0fd08fa9ab59d04a9dfc335240e723d686571c6721530"
+    }
+   ],
+   "ghsa": "GHSA-r4jh-29pc-gfqr",
+   "id": "F24",
+   "licence": {
+    "file": "LICENSE.txt",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "fd1ed6ce16d02e3848f432a857f936d63cff5319",
+    "date": "2022-07-21T11:23:24+02:00",
+    "files": [
+     {
+      "lines": [
+       74,
+       763,
+       766,
+       768,
+       769,
+       770,
+       771,
+       772,
+       773,
+       774,
+       775,
+       776,
+       777,
+       778,
+       779,
+       780,
+       781,
+       782,
+       783
+      ],
+      "name": "file1.ts",
+      "path": "src/Client.ts",
+      "sha256": "1adbfc82b7e88ee49f29f7546e49c47901debeccbc5b6e37044ad3786accd020"
+     },
+     {
+      "lines": [
+       276
+      ],
+      "name": "file2.ts",
+      "path": "src/FtpContext.ts",
+      "sha256": "06f1015463aef3eec70e621bb1c6a4b2ecfabacb5f3092915f167e5a8b6ae7ab"
+     }
+    ]
+   },
+   "parent": "4e0a098b516cd1872d0f2730acbb81fff5db27b6",
+   "published": "2026-11-12",
+   "repo": "patrickjuchli/basic-ftp",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      232,
+      235,
+      237,
+      238,
+      239,
+      310,
+      374,
+      375
+     ],
+     "name": "file1.ts",
+     "path": "src/FtpContext.ts",
+     "sha256": "4fe4a4b8b8f620eeea650cc6515608c8516e82b16f3e12b33a3f550c4c30cb06"
+    }
+   ],
+   "url": "https://github.com/patrickjuchli/basic-ftp/commit/0495b906bdf891e68806721b07b333dba65ec88e"
+  },
+  {
+   "cve": [],
+   "cwes": [
+    "CWE-116",
+    "CWE-94"
+   ],
+   "fix": "23f1319defefd2c5cbd06b23189ab01876a8c5d3",
+   "fix_date": "2026-10-10T22:10:18+03:00",
+   "fixed": [
+    {
+     "lines": [
+      1001,
+      3245,
+      3267,
+      3284,
+      3521,
+      3536,
+      3697,
+      5184,
+      5416,
+      5668,
+      5900,
+      6245,
+      6353,
+      6362,
+      6427,
+      6479,
+      6480
+     ],
+     "name": "file1.js",
+     "path": "safari.js",
+     "sha256": "ad983f957d79b0b621bec9f3ee3aa0c2ef09be6f3e6741fd910b0248d18b8bf6"
+    }
+   ],
+   "ghsa": "GHSA-4rj4-rcrq-gr92",
+   "id": "F25",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "e475e79fcf3af2f561ba7a611ef95639d41bc59e",
+    "date": "2026-09-30T12:57:10+03:00",
+    "files": [
+     {
+      "lines": [
+       3469,
+       3470,
+       3471,
+       3482,
+       3483,
+       3484,
+       3493,
+       3494
+      ],
+      "name": "file1.js",
+      "path": "index.js",
+      "sha256": "e05d511e11d953381359d5f1aeebb6f25dcfd3bc711605460872bc89842d530a"
+     }
+    ]
+   },
+   "parent": "7427c85f8c2ab7b58cec4133d43cdf8566c7ce8d",
+   "published": "2026-11-19",
+   "repo": "achiya-automation/safari-mcp",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      1001,
+      3245,
+      3267,
+      3284,
+      3521,
+      3536,
+      3697,
+      5184,
+      5416,
+      5668,
+      5900,
+      6245,
+      6353,
+      6362,
+      6427,
+      6479,
+      6480
+     ],
+     "name": "file1.js",
+     "path": "safari.js",
+     "sha256": "d462bfc069855d2541ecf3fa885554512411bfe4c746569754f59db961633ab5"
+    }
+   ],
+   "url": "https://github.com/achiya-automation/safari-mcp/commit/23f1319defefd2c5cbd06b23189ab01876a8c5d3"
+  },
+  {
+   "cve": [
+    "CVE-2026-108391"
+   ],
+   "cwes": [
+    "CWE-1327",
+    "CWE-306"
+   ],
+   "fix": "f223952d389910675a3db598cf5424520abbfc35",
+   "fix_date": "2026-04-03T22:05:32+02:00",
+   "fixed": [
+    {
+     "lines": [
+      9,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      42,
+      43,
+      65,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+     ],
+     "name": "file1.ts",
+     "path": "src/index.ts",
+     "sha256": "3a676c55b270c3d674415e263f7b8942a96812ba5d5b3508e4465a8776dccfba"
+    }
+   ],
+   "ghsa": "GHSA-7fcv-4hr6-54fw",
+   "id": "F26",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "4c026a6e4620cad42044aff01c4df6a7e0b63780",
+    "date": "2025-07-17T12:04:42+02:00",
+    "files": [
+     {
+      "lines": [
+       202
+      ],
+      "name": "file1.ts",
+      "path": "src/ios.ts",
+      "sha256": "20981bc6400a0a4978f9ee156da5e5bf2b6b4ee57f47e0e551bba1f39718e281"
+     }
+    ]
+   },
+   "parent": "11a1d089c3e3a3cd0e101e37b7685f42647cf273",
+   "published": "2026-12-08",
+   "repo": "mobile-next/mobile-mcp",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      9,
+      12,
+      30,
+      31,
+      53,
+      59,
+      60
+     ],
+     "name": "file1.ts",
+     "path": "src/index.ts",
+     "sha256": "1de14a3c0ef9d2bbbef2a012876a7a41d983c7788698669308b3675790fdd79f"
+    }
+   ],
+   "url": "https://github.com/mobile-next/mobile-mcp/commit/f223952d389910675a3db598cf5424520abbfc35"
+  },
+  {
+   "cve": [
+    "CVE-2026-95860"
+   ],
+   "cwes": [
+    "CWE-1188",
+    "CWE-285",
+    "CWE-636",
+    "CWE-863"
+   ],
+   "fix": "0261e873900800983c622e01120f484dc6063698",
+   "fix_date": "2026-08-28T19:55:08+02:00",
+   "fixed": [
+    {
+     "lines": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277
+     ],
+     "name": "file1.ts",
+     "path": "packages/node-opcua-address-space/source/session_context.ts",
+     "sha256": "454ef05d06ff10de782e735ddb7207636b2218143e153f25cb056c13c996ea47"
+    },
+    {
+     "lines": [
+      973,
+      974,
+      975,
+      976,
+      977,
+      981,
+      982,
+      983,
+      985,
+      986,
+      987,
+      988,
+      989,
+      991,
+      992,
+      993,
+      994
+     ],
+     "name": "file2.ts",
+     "path": "packages/node-opcua-server/source/server_engine.ts",
+     "sha256": "c1daf3f794ddab1e2566824977b6cb55d584251d1dae783c32d7818b096dbe0d"
+    }
+   ],
+   "ghsa": "GHSA-xggf-m53x-jc3f",
+   "id": "F27",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "d9ac21e8cb8d2da3378dbfc771ccb45ee007fbe8",
+    "date": "2026-08-25T11:49:47+02:00",
+    "files": [
+     {
+      "lines": [
+       22,
+       80,
+       81,
+       85,
+       86,
+       125,
+       126,
+       137,
+       138,
+       139,
+       140,
+       141,
+       142,
+       143,
+       144,
+       150,
+       151,
+       155,
+       156,
+       159,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       219,
+       220,
+       221,
+       222,
+       223,
+       269,
+       270
+      ],
+      "name": "file1.ts",
+      "path": "packages/node-opcua-client/source/client_session_keepalive_manager.ts",
+      "sha256": "492216688e98b799e67c9955fe80966aca6281f9848d3248979f805d4e52aa40"
+     },
+     {
+      "lines": [
+       1300,
+       1301,
+       1527,
+       1528,
+       1576,
+       1577,
+       1578,
+       1579,
+       1580,
+       1581,
+       1582,
+       1583,
+       1612,
+       1613,
+       1652,
+       1653,
+       1684,
+       1685,
+       1793,
+       1794,
+       1801,
+       1802,
+       2253,
+       2254,
+       2263,
+       2264,
+       2265,
+       2266,
+       2267,
+       2268,
+       2269,
+       2273,
+       2274
+      ],
+      "name": "file2.ts",
+      "path": "packages/node-opcua-client/source/private/client_session_impl.ts",
+      "sha256": "d3e7e6b88908c451f20f291fe072986dfb3e7f5887af8673d3ebb61c7ed6aade"
+     }
+    ]
+   },
+   "parent": "c2e0dfe852d0a75eb69494ce59df942dc82514d4",
+   "published": "2026-11-10",
+   "repo": "node-opcua/node-opcua",
+   "severity": "CRITICAL",
+   "unsafe": [
+    {
+     "lines": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      269
+     ],
+     "name": "file1.ts",
+     "path": "packages/node-opcua-address-space/source/session_context.ts",
+     "sha256": "de0924d8d5eb9ea3efb8fd327133cdbf4daa69cc9337f930d1d7581fd0139774"
+    },
+    {
+     "lines": [
+      973,
+      974,
+      978,
+      979,
+      980,
+      981,
+      983,
+      984,
+      985,
+      986
+     ],
+     "name": "file2.ts",
+     "path": "packages/node-opcua-server/source/server_engine.ts",
+     "sha256": "6c25b323b65aadffafe6b7414fd5c1224e642e738430c1d41cd263f3e6e2504c"
+    }
+   ],
+   "url": "https://github.com/node-opcua/node-opcua/commit/0261e873900800983c622e01120f484dc6063698"
+  },
+  {
+   "cve": [
+    "CVE-2026-137184"
+   ],
+   "cwes": [
+    "CWE-214"
+   ],
+   "fix": "8ca5bb2d4cbd7acbb94da2a7a46cfb4078c938ff",
+   "fix_date": "2026-09-02T17:04:26Z",
+   "fixed": [
+    {
+     "lines": [
+      27,
+      28,
+      105,
+      125,
+      126,
+      127,
+      128,
+      129
+     ],
+     "name": "file1.ts",
+     "path": "src/powershell.ts",
+     "sha256": "ecb8f88f5ef55070a31308cf57c8b357e7970e36393e2af97429086299f5c340"
+    },
+    {
+     "lines": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      74,
+      75,
+      76,
+      77
+     ],
+     "name": "file2.ts",
+     "path": "src/winrm.ts",
+     "sha256": "901b58d2d7b40adc493ae45aa6342ffb4fda48990f47d52316ff4aee40a48a3b"
+    }
+   ],
+   "ghsa": "GHSA-mf4q-589h-8gwx",
+   "id": "F28",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "2b52a9496f60ca1c66212bf1fbd9a218e23397f8",
+    "date": "2026-06-08T11:31:21+02:00",
+    "files": [
+     {
+      "lines": [
+       7,
+       173,
+       174,
+       175,
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       198
+      ],
+      "name": "file1.ts",
+      "path": "src/index.ts",
+      "sha256": "40b2634c6621d9cd97862fcb369973e316b4b34e8f452c0e5d7d5bceaf31d178"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104
+      ],
+      "name": "file2.ts",
+      "path": "src/program.ts",
+      "sha256": "4692cca41e80d385b0aae29021316ba9b8674c664390e1367cfe9f3b73735501"
+     }
+    ]
+   },
+   "parent": "ea8528c7711633a2014d1bc9a3d0375299ab157a",
+   "published": "2026-11-30",
+   "repo": "IMRRD/powershell-mcp",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      26,
+      103,
+      122
+     ],
+     "name": "file1.ts",
+     "path": "src/powershell.ts",
+     "sha256": "83a1bfc83ddc81a5dcdadbc01a0570ec925458fc76b03da10843fa599761b686"
+    },
+    {
+     "lines": [
+      14,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ],
+     "name": "file2.ts",
+     "path": "src/winrm.ts",
+     "sha256": "32cadbf6f976d056b737953432f5dd616cc400546723b19d210997ec2e8dbbdd"
+    }
+   ],
+   "url": "https://github.com/IMRRD/powershell-mcp/commit/8ca5bb2d4cbd7acbb94da2a7a46cfb4078c938ff"
+  },
+  {
+   "cve": [],
+   "cwes": [
+    "CWE-787"
+   ],
+   "fix": "37ff31936d5430b15c0eefd03ac66092181ffa92",
+   "fix_date": "2026-10-23T17:31:28+02:00",
+   "fixed": [
+    {
+     "lines": [
+      65
+     ],
+     "name": "file1.ts",
+     "path": "packages/scout-agent/lib/compute/docker.ts",
+     "sha256": "71c9f8c2923be109cd15a4d57fffa847001825dfe1232bd4ae266ca043e0ebb6"
+    }
+   ],
+   "ghsa": "GHSA-fqv4-87wh-p5jg",
+   "id": "F29",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "AGPL-3.0"
+   },
+   "ordinary": {
+    "commit": "cc74f0d85ed13270ceb7589056cac3b9899d168c",
+    "date": "2026-09-09T14:47:28+02:00",
+    "files": [
+     {
+      "lines": [
+       1,
+       11,
+       12,
+       13,
+       16
+      ],
+      "name": "file1.ts",
+      "path": "internal/worker/src/chat/generate-title-from-messages.ts",
+      "sha256": "ded82064bca32b6501f87a549f13bf0f7fe280e65e8c94d3bade55eeec2d8b9b"
+     },
+     {
+      "lines": [
+       161
+      ],
+      "name": "file2.ts",
+      "path": "internal/worker/src/new-api.ts",
+      "sha256": "5dbb7b3563a11a7fe83aba007512bedeff3bcead361d71153477e9c22f7bf393"
+     }
+    ]
+   },
+   "parent": "6a95dd473b6ce05068b87f6fef9b9da2e4441062",
+   "published": "2026-12-29",
+   "repo": "coder/blink",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      65
+     ],
+     "name": "file1.ts",
+     "path": "packages/scout-agent/lib/compute/docker.ts",
+     "sha256": "042ab6ab2bf33c144ce90663eb7010c04fe524c13e938354ff675185a145c055"
+    }
+   ],
+   "url": "https://github.com/coder/blink/commit/37ff31936d5430b15c0eefd03ac66092181ffa92"
+  },
+  {
+   "cve": [
+    "CVE-2026-73864"
+   ],
+   "cwes": [
+    "CWE-494"
+   ],
+   "fix": "1d2d8637556a03f6235e50fe0c238c6dce291633",
+   "fix_date": "2026-07-07T20:47:35-05:00",
+   "fixed": [
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196
+     ],
+     "name": "file1.js",
+     "path": "bin/hash-github-cache.js",
+     "sha256": "f3b4d50570327e5e51953cea0bf1f39c03305939df46ec69d6de58e5cce69d5a"
+    },
+    {
+     "lines": [
+      11,
+      54,
+      55,
+      56,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      90,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      226,
+      236,
+      237,
+      238,
+      239,
+      249,
+      250,
+      251,
+      252,
+      254,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      270,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      286,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296
+     ],
+     "name": "file2.js",
+     "path": "bin/install-from-cache.js",
+     "sha256": "a6d42044eaa52f11e948489faffa55c7e8c1ea0ec7e621a67aa8de894cea06ab"
+    }
+   ],
+   "ghsa": "GHSA-88q3-gch3-5396",
+   "id": "F30",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "BSD-3-Clause"
+   },
+   "ordinary": {
+    "commit": "c4de67e4b4217199e12bdce701fc639d12ce4a6e",
+    "date": "2022-06-12T11:05:46-05:00",
+    "files": [
+     {
+      "lines": [
+       31,
+       80,
+       113,
+       114
+      ],
+      "name": "file1.js",
+      "path": "bin/install-from-cache.js",
+      "sha256": "e48b846770ca6e8fdb453c97007066f1415276b39d0afd360aa7e8c918f78988"
+     }
+    ]
+   },
+   "parent": "55a274cf2d6b03adf371049fd60262926e7bd9d8",
+   "published": "2026-11-18",
+   "repo": "uhop/install-artifact-from-github",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      10,
+      53,
+      57,
+      80,
+      189,
+      203,
+      212,
+      222,
+      224,
+      227,
+      228,
+      229,
+      230,
+      236,
+      239,
+      240,
+      241,
+      242,
+      248,
+      252,
+      253,
+      254
+     ],
+     "name": "file2.js",
+     "path": "bin/install-from-cache.js",
+     "sha256": "fb8751696a726e49d1d7e23dbdc7687194fd7de0c4054bf814b97bc03b573049"
+    }
+   ],
+   "url": "https://github.com/uhop/install-artifact-from-github/commit/1d2d8637556a03f6235e50fe0c238c6dce291633"
+  },
+  {
+   "cve": [
+    "CVE-2026-150442"
+   ],
+   "cwes": [
+    "CWE-1284"
+   ],
+   "fix": "4bbdac8934156cc974d7685609b499ef0e5676a5",
+   "fix_date": "2026-11-21T17:11:10+04:00",
+   "fixed": [
+    {
+     "lines": [
+      21,
+      22,
+      23,
+      24,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+     ],
+     "name": "file1.ts",
+     "path": "src/token/env-change-token-parser.ts",
+     "sha256": "f79297e4908614d4ad50ce958f4d51f15b6098f721681deb655b24b1971901a3"
+    }
+   ],
+   "ghsa": "GHSA-2mw9-3rwf-qwcg",
+   "id": "F31",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "0d5722b8f321c54467a65c6d70e7eac0ea713971",
+    "date": "2026-07-17T20:56:42+02:00",
+    "files": [
+     {
+      "lines": [
+       841
+      ],
+      "name": "file1.ts",
+      "path": "src/connection.ts",
+      "sha256": "76623257ac8325a07a74bbae00ca18e7be5449dd3a7e719eea8420498915a856"
+     }
+    ]
+   },
+   "parent": "21bd19c85c1f50bacd9e4e8c7a8e0ba439bd26e5",
+   "published": "2026-12-14",
+   "repo": "tediousjs/tedious",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      20,
+      85,
+      86
+     ],
+     "name": "file1.ts",
+     "path": "src/token/env-change-token-parser.ts",
+     "sha256": "89ba161e602322681bad3935d68b7f45bf5bfdd3351d47390e4250f64e2fbeaa"
+    }
+   ],
+   "url": "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
+  },
+  {
+   "cve": [],
+   "cwes": [
+    "CWE-787"
+   ],
+   "fix": "777c493a9b3230a31f6a6cac5fe8ae510ace4fe7",
+   "fix_date": "2026-10-23T15:06:41Z",
+   "fixed": [
+    {
+     "lines": [
+      135,
+      136,
+      137,
+      138
+     ],
+     "name": "file1.ts",
+     "path": "src/node/routes/index.ts",
+     "sha256": "1bcc86a230b2d50133f70bffe3bee59eb058c2654a4c77894b7679001ff89995"
+    },
+    {
+     "lines": [
+      41
+     ],
+     "name": "file2.ts",
+     "path": "src/node/vscodeSocket.ts",
+     "sha256": "8fd2fef1e52f5c373a1eddccdf53d86888593917e107bfa427ca48c8e17641f0"
+    }
+   ],
+   "ghsa": "GHSA-gcvg-jpfh-4xm8",
+   "id": "F32",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "364cf99338d5f2f1574057b132fc00bf163b2653",
+    "date": "2026-06-15T16:42:17-08:00",
+    "files": [
+     {
+      "lines": [
+       1,
+       2,
+       4,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "file1.ts",
+      "path": "src/node/proxy.ts",
+      "sha256": "f56dd7e47e0557b4b254fd70edf903a12c43f628213b9313c99a6d42e4840b79"
+     }
+    ]
+   },
+   "parent": "f07405cba33179e6d2058af07ca2be290f19b262",
+   "published": "2026-12-29",
+   "repo": "coder/code-server",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      135,
+      136
+     ],
+     "name": "file1.ts",
+     "path": "src/node/routes/index.ts",
+     "sha256": "401b42f4e735dca67ccb7d1adb7d5026de61d757b2d2f615dc8e2810d1b08e3f"
+    },
+    {
+     "lines": [
+      41
+     ],
+     "name": "file2.ts",
+     "path": "src/node/vscodeSocket.ts",
+     "sha256": "2d83b82a9326e9975489f15cab0608ef40fb9408160ddd03b56c91822aa6de23"
+    }
+   ],
+   "url": "https://github.com/coder/code-server/commit/777c493a9b3230a31f6a6cac5fe8ae510ace4fe7"
+  },
+  {
+   "cve": [
+    "CVE-2026-121707"
+   ],
+   "cwes": [
+    "CWE-1333"
+   ],
+   "fix": "3cc3c6e1a64cbdc360e9d28e44f3ec3ce0ece6e3",
+   "fix_date": "2026-07-29T23:34:54Z",
+   "fixed": [
+    {
+     "lines": [
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896
+     ],
+     "name": "file1.ts",
+     "path": "packages/effect/src/ParseResult.ts",
+     "sha256": "ba379b2d5ecfdb133677987654a403838b09d953870767338d8ff0a4147bb9a1"
+    }
+   ],
+   "ghsa": "GHSA-7589-6fvf-x4pw",
+   "id": "F33",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "811852a61868136bb7b3367450f02e5a8fb8a3f9",
+    "date": "2025-12-01T14:09:08+13:00",
+    "files": [
+     {
+      "lines": [
+       34,
+       35,
+       36,
+       38,
+       39,
+       40,
+       48,
+       106,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       190,
+       191,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       226,
+       244,
+       246,
+       247,
+       248,
+       249
+      ],
+      "name": "file1.ts",
+      "path": "packages/experimental/src/PersistedQueue.ts",
+      "sha256": "ec32bb75770a703a100902610bab5c9d4cef3806c62b30073c2b00590e912d48"
+     },
+     {
+      "lines": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       298,
+       300,
+       301,
+       302,
+       303,
+       304,
+       305,
+       306,
+       307,
+       308
+      ],
+      "name": "file2.ts",
+      "path": "packages/experimental/src/PersistedQueue/Redis.ts",
+      "sha256": "e9e3e8f39b71db4ef2c586f6f4627e0afbba72569e4274990df7238635bd36e2"
+     },
+     {
+      "lines": [
+       82,
+       97,
+       125,
+       126,
+       127,
+       128,
+       129,
+       130,
+       131,
+       132,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       167,
+       168,
+       169,
+       170,
+       171,
+       172,
+       173,
+       174,
+       175,
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       187,
+       197,
+       396,
+       397,
+       398,
+       399,
+       400,
+       401,
+       402,
+       403
+      ],
+      "name": "file3.ts",
+      "path": "packages/sql/src/SqlPersistedQueue.ts",
+      "sha256": "08966e21398ab688d982c8231259beae95f63d7ba6d2bbd6217b7783ea22e0b5"
+     },
+     {
+      "lines": [
+       181,
+       183,
+       184,
+       185,
+       186,
+       187,
+       188,
+       189,
+       190,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       198
+      ],
+      "name": "file4.ts",
+      "path": "packages/workflow/src/Activity.ts",
+      "sha256": "47259f46773493b4cf3aeb47a57c08406b1d2d11c3d9c4e7c754368bdf1e39e3"
+     },
+     {
+      "lines": [
+       11,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       188,
+       192,
+       194,
+       195,
+       196,
+       197,
+       198,
+       199,
+       200,
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       215
+      ],
+      "name": "file5.ts",
+      "path": "packages/workflow/src/DurableQueue.ts",
+      "sha256": "6e0ea8289a1b44ad122747fbb64c0f3fb50d11da39d7f0c5d3c0539941378cd2"
+     }
+    ]
+   },
+   "parent": "ff54da3cb7272f3224f28308021e9e125df0b7ec",
+   "published": "2026-11-19",
+   "repo": "Effect-TS/effect",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      878
+     ],
+     "name": "file1.ts",
+     "path": "packages/effect/src/ParseResult.ts",
+     "sha256": "60e371b76050ae8065e702a8fc3ca8b75b7c6b6a76e843af3d3ff52325c3257a"
+    }
+   ],
+   "url": "https://github.com/Effect-TS/effect/commit/3cc3c6e1a64cbdc360e9d28e44f3ec3ce0ece6e3"
+  },
+  {
+   "cve": [
+    "CVE-2026-137058"
+   ],
+   "cwes": [
+    "CWE-1284",
+    "CWE-400",
+    "CWE-789"
+   ],
+   "fix": "95bac55c58b88d1b40b25ce637d983fb59645a14",
+   "fix_date": "2026-09-12T21:51:13+03:00",
+   "fixed": [
+    {
+     "lines": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      427,
+      428,
+      429,
+      430,
+      435
+     ],
+     "name": "file1.ts",
+     "path": "src/CronExpressionParser.ts",
+     "sha256": "3d047e32d55f644809f06488bdf388152493a563fe3b36b74cb9703ae94f82bd"
+    }
+   ],
+   "ghsa": "GHSA-r9w7-75q6-r884",
+   "id": "F34",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "b6c2215b867cfc35998750d4db89c9dd2861da1e",
+    "date": "2022-08-02T18:43:51+03:00",
+    "files": [
+     {
+      "lines": [
+       809,
+       810,
+       811
+      ],
+      "name": "file1.js",
+      "path": "lib/expression.js",
+      "sha256": "624d14c7ef80518cf052c5e38f0b6dcec05da42756f5538b0602803f55430ef9"
+     }
+    ]
+   },
+   "parent": "7b3a0ad748bffd6eaf6af4caac4d83b1fc392378",
+   "published": "2026-12-21",
+   "repo": "harrisiirak/cron-parser",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      82,
+      421,
+      426
+     ],
+     "name": "file1.ts",
+     "path": "src/CronExpressionParser.ts",
+     "sha256": "7d4d02a9777b4ac15be132fe2bca44366d84f96745abb58e037b3e86ae1a876d"
+    }
+   ],
+   "url": "https://github.com/harrisiirak/cron-parser/commit/95bac55c58b88d1b40b25ce637d983fb59645a14"
+  },
+  {
+   "cve": [
+    "CVE-2026-128080"
+   ],
+   "cwes": [
+    "CWE-200",
+    "CWE-532"
+   ],
+   "fix": "e086dec7f9304107ef6d50b5877be88895c06aa7",
+   "fix_date": "2026-08-27T08:39:00-04:00",
+   "fixed": [
+    {
+     "lines": [
+      72,
+      553,
+      554,
+      555
+     ],
+     "name": "file1.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/http.ts",
+     "sha256": "1ecf0c618945c84cd994a221c8a5bf278706c9153a4caa8172604599cee5db0d"
+    },
+    {
+     "lines": [
+      63,
+      64,
+      65
+     ],
+     "name": "file2.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/internal-types.ts",
+     "sha256": "c1c59a1435d11333699335893f80c5ba9c1d3580a132f0db0562243d2c2ea217"
+    },
+    {
+     "lines": [
+      111,
+      114,
+      115,
+      116,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127
+     ],
+     "name": "file3.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/types.ts",
+     "sha256": "994c7904cd328896b44f4448fc027398bfab12f24b95f773d08780fa377326d1"
+    },
+    {
+     "lines": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      101,
+      105,
+      106,
+      107,
+      108,
+      109,
+      717,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      752,
+      753,
+      754,
+      755,
+      756
+     ],
+     "name": "file4.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/utils.ts",
+     "sha256": "6db1079cf7eeb8b17042a2280e272cac6dbf9e4808dcc22a8999b8dbc7fab2d0"
+    }
+   ],
+   "ghsa": "GHSA-3v2p-hm54-8qcq",
+   "id": "F35",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "640e11b5efb254f08a366cd620217f9a8c34e69a",
+    "date": "2026-08-19T20:48:32Z",
+    "files": [
+     {
+      "lines": [
+       16,
+       17,
+       18
+      ],
+      "name": "file1.ts",
+      "path": "experimental/packages/otlp-transformer/src/logs/index.ts",
+      "sha256": "7006c95d6f43c203f3d126c93fb5f485d2c53d425439badc054fe1fa502b2dbe"
+     },
+     {
+      "lines": [
+       12
+      ],
+      "name": "file2.ts",
+      "path": "experimental/packages/otlp-transformer/src/logs/json/logs.ts",
+      "sha256": "39e4853eb51412a83de4e0e4e6d42e734f921dbfe5994220b3a1d6897ca349b2"
+     },
+     {
+      "lines": [
+       12
+      ],
+      "name": "file3.ts",
+      "path": "experimental/packages/otlp-transformer/src/logs/protobuf/logs.ts",
+      "sha256": "ba2fb68e65d7ecc5e98a9b5fa0ded25614b500442138c411194ccdbc7e02c97b"
+     }
+    ]
+   },
+   "parent": "59dac70d00d46fa56b2b921cf721fd922730f23d",
+   "published": "2026-11-13",
+   "repo": "open-telemetry/opentelemetry-js",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      71,
+      551
+     ],
+     "name": "file1.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/http.ts",
+     "sha256": "d7dd45e2f0687b7549fd7838141750db11a19e349d704a7bd7039a80a47007a8"
+    },
+    {
+     "lines": [
+      62
+     ],
+     "name": "file2.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/internal-types.ts",
+     "sha256": "e7249006231414568315e744d0ed5298666f4594ccb40db9acaae3bb12880471"
+    },
+    {
+     "lines": [
+      111,
+      114,
+      117
+     ],
+     "name": "file3.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/types.ts",
+     "sha256": "faa373201c94440f1d4b6152b183e062a79a42f537b9b89d8468e194b6180c61"
+    },
+    {
+     "lines": [
+      57,
+      83,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      702,
+      706,
+      732
+     ],
+     "name": "file4.ts",
+     "path": "experimental/packages/opentelemetry-instrumentation-http/src/utils.ts",
+     "sha256": "03a56cee2c77846a7cd5989f4a942155b43a9f53cff1aa52ef54a5b596dad436"
+    }
+   ],
+   "url": "https://github.com/open-telemetry/opentelemetry-js/commit/e086dec7f9304107ef6d50b5877be88895c06aa7"
+  },
+  {
+   "cve": [
+    "CVE-2026-137187"
+   ],
+   "cwes": [
+    "CWE-862"
+   ],
+   "fix": "9faa3beab973cae147d57f125b79e2b25d30520e",
+   "fix_date": "2026-10-23T10:07:16+09:00",
+   "fixed": [
+    {
+     "lines": [
+      364
+     ],
+     "name": "file1.ts",
+     "path": "scripts/generate-tool-docs.ts",
+     "sha256": "a8aa16d2103081151485de91cb98488f17bcf69ea440a6c73dec7a29a35898d2"
+    },
+    {
+     "lines": [
+      171,
+      172,
+      175,
+      176,
+      177,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      212
+     ],
+     "name": "file2.ts",
+     "path": "tools/gitlab-api-request.ts",
+     "sha256": "a3a4c3f4d648495fac48fe28f9dc8b6b908ddd4f73e8263546bc705ae32df215"
+    },
+    {
+     "lines": [
+      81
+     ],
+     "name": "file3.ts",
+     "path": "tools/tool-descriptions.ts",
+     "sha256": "75ac0705637cae956e526e37fe7236ea912c406c28816b8b142ea8a508f50cee"
+    }
+   ],
+   "ghsa": "GHSA-5xhm-p3jx-2fmc",
+   "id": "F36",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "54efa169f385767d452c4d544eaca1fb339848bb",
+    "date": "2026-10-20T13:43:03+09:00",
+    "files": [
+     {
+      "lines": [
+       165,
+       167,
+       189,
+       190,
+       193,
+       194,
+       196,
+       197,
+       198,
+       199,
+       200,
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221,
+       222,
+       223,
+       224,
+       225,
+       226,
+       227,
+       228,
+       229,
+       230,
+       231,
+       232,
+       233,
+       234,
+       235,
+       236,
+       237,
+       238,
+       239,
+       240,
+       241,
+       242,
+       243,
+       244,
+       245,
+       246,
+       247,
+       248,
+       249,
+       250,
+       251,
+       252,
+       253,
+       254,
+       255,
+       256,
+       257,
+       258,
+       259,
+       260,
+       261,
+       262,
+       263,
+       264,
+       265,
+       266,
+       267,
+       268,
+       269,
+       270,
+       422,
+       423,
+       424,
+       425,
+       426,
+       427,
+       431,
+       432,
+       433,
+       434,
+       435,
+       436,
+       437,
+       438,
+       439,
+       441,
+       442,
+       443,
+       444,
+       445,
+       446,
+       447,
+       448,
+       449,
+       450,
+       451,
+       452,
+       453,
+       454,
+       455,
+       457,
+       458,
+       459,
+       460,
+       466,
+       467,
+       468,
+       469,
+       470,
+       472,
+       475,
+       476,
+       477,
+       478,
+       479,
+       480,
+       482,
+       483,
+       484,
+       485,
+       486
+      ],
+      "name": "file1.ts",
+      "path": "utils/redact-url.ts",
+      "sha256": "5861608689fedeb6fd0e72ceff42758033a35adad1ee09915b64a86aa4a9c7d2"
+     }
+    ]
+   },
+   "parent": "d2fed8b9db8514388fea766632f4dd33b7f03d04",
+   "published": "2026-12-01",
+   "repo": "zereight/gitlab-mcp",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      364
+     ],
+     "name": "file1.ts",
+     "path": "scripts/generate-tool-docs.ts",
+     "sha256": "47f88ed5aa92e87dd269ecd72cfc1ee37be3bf9742d77cd2bfbda0a395e78b96"
+    },
+    {
+     "lines": [
+      171,
+      173,
+      183,
+      196
+     ],
+     "name": "file2.ts",
+     "path": "tools/gitlab-api-request.ts",
+     "sha256": "420ca01ccef07b282c17d0f0a5ff3a17e2c6be7cebe19a12e56aa9cc20ba23d4"
+    },
+    {
+     "lines": [
+      81
+     ],
+     "name": "file3.ts",
+     "path": "tools/tool-descriptions.ts",
+     "sha256": "67e7cbae6400407ee3866690bf2c111aa19d1c394abace2e959f9ba42a0bd4af"
+    }
+   ],
+   "url": "https://github.com/zereight/gitlab-mcp/commit/9faa3beab973cae147d57f125b79e2b25d30520e"
+  },
+  {
+   "cve": [
+    "CVE-2026-81874"
+   ],
+   "cwes": [
+    "CWE-863"
+   ],
+   "fix": "52c3835c42c4e3885dfbab19d8e9af1965c6e10b",
+   "fix_date": "2026-07-15T21:11:58+03:00",
+   "fixed": [
+    {
+     "lines": [
+      178,
+      179,
+      202,
+      203,
+      215,
+      216,
+      224,
+      225
+     ],
+     "name": "file1.ts",
+     "path": "src/api/admin.router.ts",
+     "sha256": "25873751628b8d8774fa041926e3452f30295827c798829a10f9709ef8addbdb"
+    },
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      80,
+      91,
+      186,
+      187,
+      188,
+      189,
+      259,
+      260,
+      261,
+      262
+     ],
+     "name": "file2.ts",
+     "path": "src/db/models.ts",
+     "sha256": "12f46a6021fae3b8ecd285e7c0d3b5008bfd6be2a628c11e7fc2a9f6b45ac270"
+    },
+    {
+     "lines": [
+      71,
+      72,
+      73,
+      74,
+      168,
+      169,
+      173,
+      175
+     ],
+     "name": "file3.ts",
+     "path": "src/db/postgres.ts",
+     "sha256": "6d398ba4a2154cb7df4ee3034ba6176f2b06a16db68c8ba4b415c5dd78083a94"
+    },
+    {
+     "lines": [
+      22,
+      43,
+      44
+     ],
+     "name": "file4.ts",
+     "path": "src/db/types.ts",
+     "sha256": "fac5a8cd334216403a46fb48c396d4e6c93b0cbaab31b00b0341651e9c24c6b4"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "name": "file5.ts",
+     "path": "src/guards/cors.ts",
+     "sha256": "43e57203fda8a50eef65b171f04f95d6736ffbb41f9f94dc902d92df8ea6a4c9"
+    },
+    {
+     "lines": [
+      89,
+      94,
+      117,
+      118,
+      122,
+      123,
+      124
+     ],
+     "name": "file6.ts",
+     "path": "src/middleware.ts",
+     "sha256": "374e821e14c574533881e19fd9dbe7df0b2ed8961130ba1baedae308fdfaf737"
+    },
+    {
+     "lines": [
+      1,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+     ],
+     "name": "file7.ts",
+     "path": "src/services/hybrid-rate-limit.service.ts",
+     "sha256": "1192ea006b0976a3930f60abd006e62789c91347b6a229595919628395333140"
+    },
+    {
+     "lines": [
+      2,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      38
+     ],
+     "name": "file8.ts",
+     "path": "src/utils.ts",
+     "sha256": "2fdff8844522245f3c94c83d8f65200d85da3c9c31da8c0321c754e55735aa36"
+    }
+   ],
+   "ghsa": "GHSA-f3h5-h6ch-chp2",
+   "id": "F37",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "31d92c8e9ecb62238a74904d663fb05816976af3",
+    "date": "2026-07-14T14:06:58+03:00",
+    "files": [
+     {
+      "lines": [
+       3,
+       87,
+       161,
+       162,
+       163
+      ],
+      "name": "file1.ts",
+      "path": "src/db/models.ts",
+      "sha256": "1fb6bfff58ac05211898740fbcb1076312b7210982e8977228e719d6df7f89ce"
+     },
+     {
+      "lines": [
+       14
+      ],
+      "name": "file2.ts",
+      "path": "src/index.ts",
+      "sha256": "39923b7cf6002384b8b02e32980873c17830cfded94eb32c09d8ea4fba1f26e8"
+     },
+     {
+      "lines": [
+       1,
+       23,
+       24
+      ],
+      "name": "file3.ts",
+      "path": "src/services/rate-limit.service.ts",
+      "sha256": "5951d0105849e073370ca743f55d16266dfcb1fad03e6198b539f1b41825b133"
+     },
+     {
+      "lines": [
+       25,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37
+      ],
+      "name": "file4.ts",
+      "path": "src/types.ts",
+      "sha256": "18371212909368f4582356c4d46e1683dcb38ab566dc3099546fba365e1abe9d"
+     }
+    ]
+   },
+   "parent": "f30651938ae1bfaa114c13b637918685fc4827f5",
+   "published": "2026-12-22",
+   "repo": "tyrmoga/keyguard_express",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      177,
+      199,
+      210,
+      217
+     ],
+     "name": "file1.ts",
+     "path": "src/api/admin.router.ts",
+     "sha256": "bf5ed5d1e942df25b1f6c3f7471245bdb447920e01ea114aa68fde7746cbacb7"
+    },
+    {
+     "lines": [
+      1,
+      76,
+      87,
+      182,
+      183,
+      252
+     ],
+     "name": "file2.ts",
+     "path": "src/db/models.ts",
+     "sha256": "415b81757a019984145a812dccc2898275932650d2e2db0c8fff353ac41db5b2"
+    },
+    {
+     "lines": [
+      70,
+      164,
+      168,
+      169
+     ],
+     "name": "file3.ts",
+     "path": "src/db/postgres.ts",
+     "sha256": "829b19ada7ed4bbff3c3eb57e4d9ab889159eaf4ae34a41de479f1fda55e2d94"
+    },
+    {
+     "lines": [
+      22,
+      42
+     ],
+     "name": "file4.ts",
+     "path": "src/db/types.ts",
+     "sha256": "16eae7848a8db519d60e728644b82a05c90827c1436dd02e0d8c976be2c30593"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "name": "file5.ts",
+     "path": "src/guards/cors.ts",
+     "sha256": "d99d2cce7ce2ec268a4190403ced86148e00e0a8dd0d458918c672f583e2d80c"
+    },
+    {
+     "lines": [
+      89,
+      94,
+      117,
+      118,
+      122
+     ],
+     "name": "file6.ts",
+     "path": "src/middleware.ts",
+     "sha256": "626960e6fb3984dcdb31f11e3590c65963806423b4be572eeed384b031f2b176"
+    },
+    {
+     "lines": [
+      1,
+      18
+     ],
+     "name": "file7.ts",
+     "path": "src/services/hybrid-rate-limit.service.ts",
+     "sha256": "0293d362eb72d85c4369ce48550d1d9d523ec2f93b7be7ed3d210e301d04416c"
+    },
+    {
+     "lines": [
+      1,
+      13,
+      31
+     ],
+     "name": "file8.ts",
+     "path": "src/utils.ts",
+     "sha256": "ebd0a468eff541a6eb75f1d9c9bab9517229288ebe6edca4201b9f9ae0fb3458"
+    }
+   ],
+   "url": "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b"
+  },
+  {
+   "cve": [
+    "CVE-2026-115565"
+   ],
+   "cwes": [
+    "CWE-22"
+   ],
+   "fix": "f4e4bb1979832abd7e4eb1666e2b3cfc767f587a",
+   "fix_date": "2026-09-17T10:09:33+02:00",
+   "fixed": [
+    {
+     "lines": [
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+     ],
+     "name": "file1.mjs",
+     "path": "bin/storyblok-backup.mjs",
+     "sha256": "c4820d5df3deef57e986103ff8ad25404b74366b6e8c5dfd27a57c57499de493"
+    }
+   ],
+   "ghsa": "GHSA-vcx7-pfrh-mcfg",
+   "id": "F38",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "a79864b1fb91b9eee56a77559a2a1ad8504e0ee2",
+    "date": "2024-07-14T00:03:31+02:00",
+    "files": [
+     {
+      "lines": [
+       140,
+       145,
+       152,
+       157,
+       158,
+       235,
+       236,
+       237,
+       238,
+       268,
+       269,
+       270,
+       271,
+       313,
+       314,
+       315,
+       316,
+       333,
+       334,
+       335,
+       336,
+       337,
+       338,
+       339,
+       340
+      ],
+      "name": "file1.mjs",
+      "path": "bin/storyblok-backup.mjs",
+      "sha256": "857fe5f4e7f9e2b4734d6d73416c3372dd831d8ee2ef8d2baf56ffc24f404628"
+     }
+    ]
+   },
+   "parent": "3ad6ecca6dd7c240ac9119c3805c50913d9a4e4d",
+   "published": "2026-11-20",
+   "repo": "webflorist/storyblok-backup",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      240
+     ],
+     "name": "file1.mjs",
+     "path": "bin/storyblok-backup.mjs",
+     "sha256": "adc107a20bd2b4711df325bfdc8727aac1e1aa4263de51e5fa658a08515889bc"
+    }
+   ],
+   "url": "https://github.com/webflorist/storyblok-backup/commit/f4e4bb1979832abd7e4eb1666e2b3cfc767f587a"
+  },
+  {
+   "cve": [
+    "CVE-2026-139877"
+   ],
+   "cwes": [
+    "CWE-89"
+   ],
+   "fix": "ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea",
+   "fix_date": "2026-11-17T10:30:55-03:00",
+   "fixed": [
+    {
+     "lines": [
+      32,
+      47,
+      48,
+      49,
+      138,
+      139,
+      675,
+      676,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      688,
+      689,
+      690,
+      691,
+      692,
+      693,
+      694,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      785,
+      799
+     ],
+     "name": "file1.js",
+     "path": "lib/base/connection.js",
+     "sha256": "376c0d5d143c41e6c9d7cba28152f9834f6f101b009755ee101162583bbdacc6"
+    },
+    {
+     "lines": [
+      419,
+      420,
+      421,
+      422
+     ],
+     "name": "file2.js",
+     "path": "lib/commands/client_handshake.js",
+     "sha256": "a067126a768b60626b1b239e3740e0ed354c0ac219c541b3ad5a516c541c6c14"
+    },
+    {
+     "lines": [
+      48,
+      49,
+      50,
+      51,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      312,
+      315
+     ],
+     "name": "file3.js",
+     "path": "lib/commands/query.js",
+     "sha256": "9fef449c0144c2505e9dae361e3a08a992e1feda9073637b7196ebe45578265e"
+    },
+    {
+     "lines": [
+      19,
+      20,
+      21,
+      22
+     ],
+     "name": "file4.js",
+     "path": "lib/commands/reset_connection.js",
+     "sha256": "efe416ee0e66d004ed8f6e9e5af3943d293ede4f0e1421fc269e8db711ff7ea5"
+    },
+    {
+     "lines": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+     ],
+     "name": "file5.js",
+     "path": "lib/packets/packet.js",
+     "sha256": "3f9ca7458a23d430c5a0bf95eb60e971bccea95f29693233561b5026a4541aed"
+    },
+    {
+     "lines": [
+      38,
+      39,
+      40
+     ],
+     "name": "file6.js",
+     "path": "lib/packets/resultset_header.js",
+     "sha256": "3c60f1aead85a23490094cd1d31efdbdd6e5bc630ca68a983953e071d3fc82dd"
+    }
+   ],
+   "ghsa": "GHSA-f763-mv98-7rv9",
+   "id": "F39",
+   "licence": {
+    "file": "License",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "3df8fc44ffb2e0377b28534999c963cd543c56f1",
+    "date": "2026-11-17T09:48:23+11:00",
+    "files": [
+     {
+      "lines": [
+       8,
+       72,
+       77,
+       95
+      ],
+      "name": "file1.js",
+      "path": "lib/packets/encode_parameter.js",
+      "sha256": "7f80c3f0bd8ce86964ca44ae01f29235a53f422c20d5f38f0d96afc44e5c57cf"
+     },
+     {
+      "lines": [
+       239,
+       240,
+       241,
+       242,
+       243,
+       244,
+       247,
+       248,
+       249,
+       277,
+       396
+      ],
+      "name": "file2.js",
+      "path": "lib/packets/typed_parameter.js",
+      "sha256": "a376be840a0537dee085d0ecb959daccb057e47c5f4e7db837dda1eb7c2e01fd"
+     }
+    ]
+   },
+   "parent": "a7839ffdebb4efee1219969049f34cfe677b8f51",
+   "published": "2026-12-21",
+   "repo": "sidorares/node-mysql2",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      31,
+      45,
+      133,
+      669,
+      674,
+      713,
+      714,
+      715,
+      718,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761
+     ],
+     "name": "file1.js",
+     "path": "lib/base/connection.js",
+     "sha256": "b22610ef653a8c2e4e6395aa5fdfa78bd150a631fc8029e49e2d165f83d0ccb7"
+    },
+    {
+     "lines": [
+      418
+     ],
+     "name": "file2.js",
+     "path": "lib/commands/client_handshake.js",
+     "sha256": "686d0648c448b382f76bbfa1279e4cc3c0cadd4b214e1fb8655746f81be1c014"
+    },
+    {
+     "lines": [
+      47,
+      58,
+      80,
+      293,
+      295
+     ],
+     "name": "file3.js",
+     "path": "lib/commands/query.js",
+     "sha256": "bc595db6d852dd8fe0e7f43625bfcc74e281a0c03531839ca1867a369a2fb34c"
+    },
+    {
+     "lines": [
+      18
+     ],
+     "name": "file4.js",
+     "path": "lib/commands/reset_connection.js",
+     "sha256": "8a72d74a9296019e2c5a7389e5e3a71fc5047780d40241d9467fceac75e994d6"
+    },
+    {
+     "lines": [
+      17,
+      242
+     ],
+     "name": "file5.js",
+     "path": "lib/packets/packet.js",
+     "sha256": "b9ce1e44a577908cd2689239aeecf6abf4598273328bcc6ef5838e3120327772"
+    },
+    {
+     "lines": [
+      37
+     ],
+     "name": "file6.js",
+     "path": "lib/packets/resultset_header.js",
+     "sha256": "278ea46f6ac5e2d4c233e634bc58787da7ccfc4c7f80bf49f63ccc5d53add118"
+    }
+   ],
+   "url": "https://github.com/sidorares/node-mysql2/commit/ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea"
+  },
+  {
+   "cve": [
+    "CVE-2026-102650"
+   ],
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "fix": "847d523a48e76d861175b325abf0de40dc5864ed",
+   "fix_date": "2026-07-23T13:56:46+02:00",
+   "fixed": [
+    {
+     "lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      98,
+      99,
+      100,
+      101,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      115,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      141,
+      142,
+      143,
+      144,
+      147,
+      148,
+      149,
+      151,
+      154,
+      155,
+      156,
+      157,
+      159,
+      160,
+      162,
+      163,
+      164,
+      165,
+      166,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      176,
+      177
+     ],
+     "name": "file1.ts",
+     "path": "src/runtime/internal/security.ts",
+     "sha256": "8b1ca76b3db31f2bdaf0e6d0eba17d0c07b38f1ce5a057a0644b184c11407da1"
+    }
+   ],
+   "ghsa": "GHSA-xxrh-5hgg-gj4h",
+   "id": "F40",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "793d59aba93224e39afb6e41a5dfdfd9284b5484",
+    "date": "2026-07-01T16:17:07+02:00",
+    "files": [
+     {
+      "lines": [
+       335,
+       336
+      ],
+      "name": "file1.ts",
+      "path": "src/module.ts",
+      "sha256": "6695262c2a93f3b009bcc03bba848c97f268963d322ca0ec46e848ff6ee1478a"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53
+      ],
+      "name": "file2.ts",
+      "path": "src/presets/nuxthub.ts",
+      "sha256": "df00345f90251ee1af1b979364215209f5ded127cfc86015d1494c8acca4fb5a"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       19,
+       20,
+       21,
+       22,
+       23
+      ],
+      "name": "file3.ts",
+      "path": "src/presets/vercel.ts",
+      "sha256": "884ca470af0d9d8ee072655197aee73dfdc3e18e2bb0817752cf56eda90fd63d"
+     }
+    ]
+   },
+   "parent": "d8fed0c3ddbcad5805772e1ef8da9fbe841e772e",
+   "published": "2026-11-10",
+   "repo": "nuxt/content",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      3,
+      62,
+      84,
+      85,
+      86,
+      87,
+      88,
+      91,
+      94,
+      95,
+      96,
+      100,
+      101,
+      102,
+      105,
+      106,
+      107,
+      110,
+      111,
+      112,
+      113,
+      114,
+      117,
+      118,
+      119,
+      120,
+      121,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      132,
+      133
+     ],
+     "name": "file1.ts",
+     "path": "src/runtime/internal/security.ts",
+     "sha256": "a214f1b0b8b7f3bb3286d8b629567c8cf39edc8d7df457bc7bfc34bfcb1ec5ca"
+    }
+   ],
+   "url": "https://github.com/nuxt/content/commit/847d523a48e76d861175b325abf0de40dc5864ed"
+  },
+  {
+   "cve": [
+    "CVE-2026-68934"
+   ],
+   "cwes": [
+    "CWE-78"
+   ],
+   "fix": "d11642322b607556affaaa3fd631d4f8942c05d8",
+   "fix_date": "2026-07-06T10:36:05+08:00",
+   "fixed": [
+    {
+     "lines": [
+      3
+     ],
+     "name": "file1.ts",
+     "path": "src/utils/formatComment.ts",
+     "sha256": "f064fd1463544e6ce5fb50832cf4202d8d647eeceed3c1c1d29c8b89977b4abb"
+    },
+    {
+     "lines": [
+      1,
+      17,
+      18,
+      19,
+      39,
+      51,
+      59,
+      77,
+      92,
+      93,
+      94,
+      314,
+      330,
+      331,
+      332,
+      343,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      366
+     ],
+     "name": "file2.ts",
+     "path": "src/utils/getGitHandler.ts",
+     "sha256": "64f4bc6bb22e5837bd2abdeb608d2b51db4733c9bb8dec206f88d2dacc270f86"
+    },
+    {
+     "lines": [
+      1,
+      5,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      79,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      127,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      195,
+      199,
+      202
+     ],
+     "name": "file3.ts",
+     "path": "src/utils/githubProvider/cliProvider.ts",
+     "sha256": "7360a396e08f977738e45fc4bfc9e43fb0082d73e6ee1071606cf49417bc0620"
+    }
+   ],
+   "ghsa": "GHSA-jq3q-62jc-fqq9",
+   "id": "F41",
+   "licence": {
+    "file": null,
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "33c370a6b892e2fb7d83feddfb5529ea91f9814f",
+    "date": "2025-05-09T09:09:46+08:00",
+    "files": [
+     {
+      "lines": [
+       2
+      ],
+      "name": "file1.ts",
+      "path": "src/tools/codeReviewWithGithubUrl.ts",
+      "sha256": "dc0cc0681bf6ba460ef598a8cfb012b842ddd1e6f3022adec79e02b1ccfcf9df"
+     },
+     {
+      "lines": [
+       3,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221,
+       222,
+       223,
+       224,
+       225,
+       226,
+       227,
+       228,
+       229,
+       230,
+       231,
+       232,
+       233,
+       234,
+       235,
+       236,
+       237,
+       238,
+       239,
+       240,
+       241,
+       242,
+       243,
+       244,
+       245,
+       246,
+       247,
+       248,
+       249,
+       250,
+       251,
+       252,
+       253,
+       254,
+       255,
+       256,
+       257,
+       258,
+       259,
+       260,
+       261,
+       262,
+       263,
+       269,
+       270,
+       271,
+       272,
+       273,
+       274,
+       275,
+       276,
+       277,
+       278,
+       279,
+       285
+      ],
+      "name": "file2.ts",
+      "path": "src/utils/getGitHandler.ts",
+      "sha256": "5b477aec5065bfcc04e4e1f87a5a2bc487a2cef69b6938dc03b02689d0faa67f"
+     }
+    ]
+   },
+   "parent": "8141a8f11dbfc5e7bc5bebe7f8290c70c341ad81",
+   "published": "2026-11-16",
+   "repo": "Orcus2021/code-review-mcp-server",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "name": "file1.ts",
+     "path": "src/utils/formatComment.ts",
+     "sha256": "c6fd2f0ee3074385e87183bc623ce9f9a704656e307372003fddb082034cec46"
+    },
+    {
+     "lines": [
+      1,
+      17,
+      18,
+      38,
+      50,
+      58,
+      76,
+      91,
+      92,
+      312,
+      328,
+      329,
+      340,
+      344,
+      345,
+      346,
+      359
+     ],
+     "name": "file2.ts",
+     "path": "src/utils/getGitHandler.ts",
+     "sha256": "c964b9a819c54460f4b9e2d9f18e818e5e1f9fa1965ab42078383b3208daef63"
+    },
+    {
+     "lines": [
+      1,
+      5,
+      18,
+      19,
+      20,
+      39,
+      40,
+      41,
+      68,
+      71,
+      72,
+      73,
+      102,
+      106,
+      109,
+      110,
+      111,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      155,
+      159,
+      162
+     ],
+     "name": "file3.ts",
+     "path": "src/utils/githubProvider/cliProvider.ts",
+     "sha256": "f7b2aa64ffdea7eb5b1aaa3c61c14aa059443b1ea1b2adea387935d525da4eab"
+    }
+   ],
+   "url": "https://github.com/Orcus2021/code-review-mcp-server/commit/d11642322b607556affaaa3fd631d4f8942c05d8"
+  },
+  {
+   "cve": [
+    "CVE-2026-126343"
+   ],
+   "cwes": [
+    "CWE-248"
+   ],
+   "fix": "61cc0267e613e684401f17c27538ba3bf97339a4",
+   "fix_date": "2026-11-02T18:59:25+09:00",
+   "fixed": [
+    {
+     "lines": [
+      141,
+      142,
+      143,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      248,
+      249,
+      250,
+      251,
+      252,
+      266,
+      271
+     ],
+     "name": "file1.ts",
+     "path": "src/websocket.ts",
+     "sha256": "abeb82ce11250d6dd7d1d94cdfde65b422a5e43fd784c8367cef9b06a2daec75"
+    }
+   ],
+   "ghsa": "GHSA-qv5m-9pm6-hqp3",
+   "id": "F42",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "814720fc36debc336d09300581df614fb31dfdce",
+    "date": "2026-06-22T20:50:18+09:00",
+    "files": [
+     {
+      "lines": [
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42
+      ],
+      "name": "file1.ts",
+      "path": "src/response.ts",
+      "sha256": "2336f17d04bf9bf02298c511236e38c0fde093f9513a5e30278fd18567069933"
+     }
+    ]
+   },
+   "parent": "a152a45b4941f5100c43ca662e0d6db0e60d851e",
+   "published": "2026-11-12",
+   "repo": "honojs/node-server",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      140,
+      211,
+      236,
+      251,
+      252,
+      253,
+      257
+     ],
+     "name": "file1.ts",
+     "path": "src/websocket.ts",
+     "sha256": "d25e2979f3c6dcd87fb2c3208d863e514e2130bdee52da6d8d51dafcfc867238"
+    }
+   ],
+   "url": "https://github.com/honojs/node-server/commit/61cc0267e613e684401f17c27538ba3bf97339a4"
+  },
+  {
+   "cve": [],
+   "cwes": [
+    "CWE-306"
+   ],
+   "fix": "1bee85114a4cb7403aba71632d9902792d6b4f0c",
+   "fix_date": "2026-08-10T18:38:59+03:00",
+   "fixed": [
+    {
+     "lines": [
+      200,
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1144,
+      1145,
+      1146
+     ],
+     "name": "file1.ts",
+     "path": "src/interfaces/ws.ts",
+     "sha256": "428c8ec59851f0d799afeaf16eea6ec1e630467c3a5d143d3db9b787bd220a3b"
+    }
+   ],
+   "ghsa": "GHSA-7m8x-x364-m26j",
+   "id": "F43",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "55ce92cb28a924d33a9c4f491459105d067260d5",
+    "date": "2026-08-09T08:41:34+03:00",
+    "files": [
+     {
+      "lines": [
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       395,
+       396,
+       946,
+       947,
+       948,
+       949,
+       950,
+       951,
+       953,
+       954,
+       955,
+       956,
+       959,
+       960,
+       961,
+       962,
+       963,
+       964,
+       965,
+       966,
+       967,
+       968,
+       969,
+       970,
+       971,
+       972,
+       973,
+       974,
+       975,
+       976,
+       977,
+       978,
+       979,
+       980,
+       981
+      ],
+      "name": "file1.js",
+      "path": "src/interfaces/appstore.js",
+      "sha256": "4ded04d14d9575bda92c8da87407a032c945a0727761c0055a86cc53f86aa44c"
+     }
+    ]
+   },
+   "parent": "925a73a6198c93cec3d54069542ba5224102b9b1",
+   "published": "2026-11-12",
+   "repo": "SignalK/signalk-server",
+   "severity": "MODERATE",
+   "unsafe": [
+    {
+     "lines": [
+      199,
+      1135
+     ],
+     "name": "file1.ts",
+     "path": "src/interfaces/ws.ts",
+     "sha256": "21b127f4dcd927212bf85c4b640755c009f26349984cc00ebc3e4ba71a6ad5b8"
+    }
+   ],
+   "url": "https://github.com/SignalK/signalk-server/commit/1bee85114a4cb7403aba71632d9902792d6b4f0c"
+  },
+  {
+   "cve": [
+    "CVE-2026-85710"
+   ],
+   "cwes": [
+    "CWE-288"
+   ],
+   "fix": "a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c",
+   "fix_date": "2026-07-18T10:34:12+02:00",
+   "fixed": [
+    {
+     "lines": [
+      16,
+      64,
+      71,
+      72,
+      73
+     ],
+     "name": "file1.js",
+     "path": "index.js",
+     "sha256": "d574b8a4c32727ef595903ec6c37d986b959dc72a31c04774ca4a9357704cdb7"
+    }
+   ],
+   "ghsa": "GHSA-qh3v-q696-68m4",
+   "id": "F44",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "de418645f3bd244dff2a1af9bf18d483356b975b",
+    "date": "2019-01-06T22:41:44+01:00",
+    "files": [
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68
+      ],
+      "name": "file1.js",
+      "path": "index.js",
+      "sha256": "97407ea6954a701159dd33b2bcf10c3534b7e87b13175d6bef4afe5513093837"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "file2.js",
+      "path": "performance/express-unless.js",
+      "sha256": "895025d4d948503e42a9425323d6393a8c1c355f41c1c4b8cf37d702837f3bbf"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "file3.js",
+      "path": "performance/if-unless.js",
+      "sha256": "703579d346161cd7043cd9f0490341ceb3a04d0fb935e86c08292f40f8e5fa20"
+     },
+     {
+      "lines": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86
+      ],
+      "name": "file4.js",
+      "path": "tests.js",
+      "sha256": "08765b51e9982efe0174b6c9a89d3677958678d5b10b11e4f13efef0d515b756"
+     }
+    ]
+   },
+   "parent": "0128342572e20260a089322257792e3ff5d67da2",
+   "published": "2026-12-11",
+   "repo": "BackendStack21/middleware-if-unless",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      83,
+      90,
+      91
+     ],
+     "name": "file1.js",
+     "path": "index.js",
+     "sha256": "854e112c93febf9741abdca2e8054f5741f1cad3a2a57fe35b9d4af5577f8536"
+    }
+   ],
+   "url": "https://github.com/BackendStack21/middleware-if-unless/commit/a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c"
+  },
+  {
+   "cve": [
+    "CVE-2026-150447"
+   ],
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "fix": "cd88e9e2f8ff087b6aff85904a581363fcc08834",
+   "fix_date": "2026-11-09T12:33:22+01:00",
+   "fixed": [
+    {
+     "lines": [
+      24
+     ],
+     "name": "file1.mjs",
+     "path": "scripts/smoke-dist.mjs",
+     "sha256": "17d9fdffc315379bb41475db1f67ee1da2608dd64a91be9697c20292e3887587"
+    },
+    {
+     "lines": [
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
+     ],
+     "name": "file2.ts",
+     "path": "src/errors.ts",
+     "sha256": "a8a72d456afd05d17cf711c2e0701246eaf8046a4342e11089a5146c10f85b1b"
+    },
+    {
+     "lines": [
+      5,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      24,
+      25,
+      26,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      193,
+      326,
+      327,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431
+     ],
+     "name": "file3.ts",
+     "path": "src/index.ts",
+     "sha256": "7b15b063ffaf038d4807d02be8bb9198914f97353b05cb36fe0345475fc42b11"
+    }
+   ],
+   "ghsa": "GHSA-27g4-8gfp-mm2j",
+   "id": "F45",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "d2244c00e744071baa5ae188bffaa85436eb1643",
+    "date": "2026-11-07T16:40:01+01:00",
+    "files": [
+     {
+      "lines": [
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       106,
+       107,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       387,
+       389,
+       390,
+       391,
+       509,
+       510,
+       511,
+       512
+      ],
+      "name": "file1.ts",
+      "path": "src/index.ts",
+      "sha256": "7ee2048a7c2d63364f51dd0cd34b445e9aa98c2e36a6091cfbe0ba5ea11622fa"
+     }
+    ]
+   },
+   "parent": "f491c8924a0bc2af3c459faefe482b05489958ee",
+   "published": "2026-12-14",
+   "repo": "milamer/parse-nested-form-data",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      23
+     ],
+     "name": "file1.mjs",
+     "path": "scripts/smoke-dist.mjs",
+     "sha256": "e4081f94d2751520f46c2e6aa6c6167f410d35728f4d86c96f763ce80680925c"
+    },
+    {
+     "lines": [
+      131
+     ],
+     "name": "file2.ts",
+     "path": "src/errors.ts",
+     "sha256": "8b22c216f3d4cfa1c04ac3f06e874db4c3c1d441ba6205a20e030bb3f5b734d6"
+    },
+    {
+     "lines": [
+      4,
+      11,
+      16,
+      173,
+      178,
+      310,
+      409,
+      410,
+      411
+     ],
+     "name": "file3.ts",
+     "path": "src/index.ts",
+     "sha256": "d5b6e931b5dbe9551ac09d63257ca773445741f729464b9915e95bc4afb66703"
+    }
+   ],
+   "url": "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834"
+  },
+  {
+   "cve": [
+    "CVE-2026-133245"
+   ],
+   "cwes": [
+    "CWE-248"
+   ],
+   "fix": "9b57bf87db292b54337554d2fd21b2a54f0f1a36",
+   "fix_date": "2026-11-07T15:21:15Z",
+   "fixed": [
+    {
+     "lines": [
+      85
+     ],
+     "name": "file1.ts",
+     "path": "packages/parse5/lib/tokenizer/preprocessor.ts",
+     "sha256": "77a20df4c9e195ad59d09dbc72baba8c8f31a6041faec9a61aac98c680473ed6"
+    }
+   ],
+   "ghsa": "GHSA-wp8c-jm64-5g84",
+   "id": "F46",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "MIT"
+   },
+   "ordinary": {
+    "commit": "7bf0fc954e6720aee2bb77b9087446bcccdf61d4",
+    "date": "2026-11-06T17:18:59Z",
+    "files": [
+     {
+      "lines": [
+       26,
+       27,
+       28,
+       29,
+       231,
+       570,
+       571,
+       572,
+       573,
+       574,
+       575,
+       576,
+       577,
+       578,
+       579,
+       580,
+       581,
+       582,
+       583,
+       584,
+       586,
+       587,
+       588,
+       597,
+       693,
+       694
+      ],
+      "name": "file1.ts",
+      "path": "packages/parse5/lib/tokenizer/index.ts",
+      "sha256": "b47ff02f6bd0f1c81931dd7675a1c77368f51295f02f5e9f23b3b39f0c0e7a36"
+     }
+    ]
+   },
+   "parent": "7bf0fc954e6720aee2bb77b9087446bcccdf61d4",
+   "published": "2026-11-19",
+   "repo": "inikulin/parse5",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      85
+     ],
+     "name": "file1.ts",
+     "path": "packages/parse5/lib/tokenizer/preprocessor.ts",
+     "sha256": "eb0ba6477816fa3a7c049f4b90aea40d9f0e86cb8bbdd921d86d0250181d9453"
+    }
+   ],
+   "url": "https://github.com/inikulin/parse5/commit/9b57bf87db292b54337554d2fd21b2a54f0f1a36"
+  },
+  {
+   "cve": [
+    "CVE-2026-62374"
+   ],
+   "cwes": [
+    "CWE-176"
+   ],
+   "fix": "3d8a72a0a279d67439db038c9c2b52621568b866",
+   "fix_date": "2026-06-29T11:41:45+02:00",
+   "fixed": [
+    {
+     "lines": [
+      1,
+      4,
+      5,
+      6,
+      11,
+      12,
+      26,
+      27,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331
+     ],
+     "name": "file1.ts",
+     "path": "packages/core/src/decode/decode.ts",
+     "sha256": "d7c1877ba719fc033d4e6324d063efc33d8a22005395429a9c834fad8ac6f4e7"
+    },
+    {
+     "lines": [
+      15,
+      16,
+      23,
+      29,
+      125,
+      126,
+      161,
+      162,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      656,
+      657,
+      668,
+      674,
+      675,
+      676,
+      677,
+      688,
+      704,
+      705,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      887
+     ],
+     "name": "file2.ts",
+     "path": "packages/core/src/index.ts",
+     "sha256": "4c83dcc589edb4db80013cfda28c2016fe1c639b2ed5741db2ef26cef40d3daf"
+    },
+    {
+     "lines": [
+      2,
+      4,
+      42,
+      43,
+      44,
+      45,
+      53,
+      54,
+      55,
+      56
+     ],
+     "name": "file3.ts",
+     "path": "packages/core/src/utils/disclosure.ts",
+     "sha256": "fe0039d286d2f900f4e4379ca27d9df7ff2c66989970b3b4be84425ba43d8f15"
+    },
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "name": "file4.ts",
+     "path": "packages/core/src/utils/strict-json.ts",
+     "sha256": "5b18b8227a97dc89d97c9172a1e0e90befac368e329d619f59627f326899f4d3"
+    },
+    {
+     "lines": [
+      51,
+      54,
+      55,
+      56,
+      62
+     ],
+     "name": "file5.ts",
+     "path": "packages/sd-jwt-vc/src/sd-jwt-vc-instance.ts",
+     "sha256": "dd21f8630eb5f85125f7b0c2a2096053d43d5cff775c2a571a91e3e1a8415304"
+    }
+   ],
+   "ghsa": "GHSA-f9j6-8p6x-r9j6",
+   "id": "F47",
+   "licence": {
+    "file": "LICENSE",
+    "open_source": true,
+    "spdx": "Apache-2.0"
+   },
+   "ordinary": {
+    "commit": "1aa3aea86213e75328975e34d9bf71410fc7a12a",
+    "date": "2024-11-15T23:57:58+09:00",
+    "files": [
+     {
+      "lines": [
+       25
+      ],
+      "name": "file1.ts",
+      "path": "packages/sd-jwt-vc/src/sd-jwt-vc-instance.ts",
+      "sha256": "e199cf0b1dc1bc5ef21096c8444d0062f713680ae767fe6b0863212005f939c9"
+     }
+    ]
+   },
+   "parent": "c9d73e4db2a925e5096988fffe7eded62db1b6a7",
+   "published": "2026-11-02",
+   "repo": "openwallet-foundation/sd-jwt-js",
+   "severity": "HIGH",
+   "unsafe": [
+    {
+     "lines": [
+      1,
+      4,
+      9,
+      23,
+      24,
+      321
+     ],
+     "name": "file1.ts",
+     "path": "packages/core/src/decode/decode.ts",
+     "sha256": "bd466a20f00bc85df36c58c7000a45e70827044adfbe87196d782590dd8be926"
+    },
+    {
+     "lines": [
+      14,
+      22,
+      27,
+      123,
+      124,
+      125,
+      160,
+      161,
+      164,
+      165,
+      632,
+      633,
+      634,
+      646,
+      651,
+      663,
+      679,
+      680,
+      683,
+      684,
+      839
+     ],
+     "name": "file2.ts",
+     "path": "packages/core/src/index.ts",
+     "sha256": "5c83855d953dcaae5166dc2cf271967263e1c077bfa2b9f876ba41b5b799122b"
+    },
+    {
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      45,
+      53
+     ],
+     "name": "file3.ts",
+     "path": "packages/core/src/utils/disclosure.ts",
+     "sha256": "b0563789e0f9c6aa482c926a27a063fbca6f475f50e31dcadf15852a86b2d417"
+    },
+    {
+     "lines": [
+      51,
+      54,
+      55,
+      57,
+      64
+     ],
+     "name": "file5.ts",
+     "path": "packages/sd-jwt-vc/src/sd-jwt-vc-instance.ts",
+     "sha256": "3f94427700785242ef3ece1bbc2e5f6b3c38b065a2cf2609c84e9bddfdbd3390"
+    }
+   ],
+   "url": "https://github.com/openwallet-foundation/sd-jwt-js/commit/3d8a72a0a279d67439db038c9c2b52621568b866"
+  }
+ ],
+ "published_from": "2026-11-01",
+ "seed": 20270101
+}

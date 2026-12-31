@@ -1,0 +1,245 @@
+{
+ "checked_on": "2026-12-31",
+ "flaws": [
+  {
+   "id": "F01",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F02",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F03",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F04",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F05",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F06",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F07",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F08",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F09",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F10",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F11",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F12",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F13",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F14",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F15",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F16",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F17",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F18",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F19",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F20",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F21",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F22",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F23",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F24",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F25",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F26",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F27",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F28",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F29",
+   "note": "Match, but weak for detection: the flaw is in the Node.js runtime. The only changed source file raises a Node version in a Dockerfile string; the rest of the fix is in Dockerfiles and package.json.",
+   "verdict": "match"
+  },
+  {
+   "id": "F30",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F31",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F32",
+   "note": "The flaw is in the Node.js runtime; the source change turns off request inflating.",
+   "verdict": "match"
+  },
+  {
+   "id": "F33",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F34",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F35",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F36",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F37",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F38",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F39",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F40",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F41",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F42",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F43",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F44",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F45",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F46",
+   "note": "",
+   "verdict": "match"
+  },
+  {
+   "id": "F47",
+   "note": "The visible diff did not show the rejection clearly; the changed files were searched and the commit subject was also read, which the method does not include.",
+   "verdict": "match"
+  }
+ ],
+ "licence_checked_by_hand": {
+  "F17": "No licence file; the README says MIT.",
+  "F18": "LICENSE.md: AGPL-3.0 and ISC by component."
+ },
+ "method": "By the assistant, before any result: advisory summary and start of its details, and the diff of the changed source files, read as data. Long diffs were cut (about 1,100 to 2,600 characters per flaw), so not every changed line was read."
+}

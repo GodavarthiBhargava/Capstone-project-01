@@ -105,6 +105,24 @@ For **e**, a flaw is detected, or an alarm raised, if b, c or d says so.
 The scripts are tried only on the old cases G29, G71 and G80. No detector is run on the new
 flaws until the owner has seen the prepared study and agreed.
 
+## Prepared, before any result
+
+Added on 2026-12-31. No detector had been run on the new flaws. Nothing above was changed.
+
+- **47 flaws** qualify, from 66 candidates left after the exclusion. All 66 were tried, so
+  the limit of 55 was not reached. 30 were fixed on or after 2026-07-21.
+- **Fix check:** 47 match, none dropped ([fix-check.json](detection-stage/fix-check.json)).
+  In F29 the flaw is in the Node.js runtime and the only changed source file raises a
+  version number, so a detector can hardly find it. It is kept, as its commit does fix the
+  advisory.
+- **Licences:** the script could not classify F17 and F18. Read by hand, both state an
+  open-source licence.
+- **Tried on G29, G71 and G80:** neither Semgrep setting nor CodeQL reported anything. All
+  three do report on a small file with planted flaws. The AI, tried on G29, found it in all
+  three runs, as before.
+- CodeQL's suite rates "missing rate limiting" as HIGH, which may raise its false alarms.
+  The rule stays as written.
+
 ## Limits
 
 - **e contains b, and so nearly everything a reports.** It can hardly find fewer flaws than
