@@ -176,6 +176,7 @@ of them were blind to the gate. See [experiments/human-review/](experiments/huma
 | EPSS comparison plan | [experiments/epss-plan.md](experiments/epss-plan.md) |
 | AI reviewer study | [plan](experiments/ai-reviewer-plan.md), [report](experiments/ai-reviewer/report.md), [results](experiments/ai-reviewer/results/) |
 | Human review | [experiments/human-review/](experiments/human-review/README.md) |
+| Post-hoc checks, made after the results and not in the analysis plan | [experiments/posthoc-checks/](experiments/posthoc-checks/README.md) |
 | Other results and figures | `experiments/results/` |
 | Scanner output for the four apps | `scans/study/`, `scans/study-merged/` |
 

@@ -1,0 +1,144 @@
+{
+ "note": "made after the results were known; not in the analysis plan",
+ "live_experiment_2": {
+  "risk": {
+   "model_v2_correct": 61,
+   "rule_correct": 61,
+   "decisions_that_differ_model_vs_rule": 0,
+   "decisions_that_differ_exact_cwe": 0,
+   "one_weight_half_or_1.5x": [
+    59,
+    61
+   ],
+   "all_weights_random_300": [
+    49,
+    61.0,
+    61
+   ],
+   "threshold_4_to_8": {
+    "4.0": 61,
+    "4.5": 61,
+    "5.0": 61,
+    "5.5": 61,
+    "6.0": 61,
+    "6.5": 61,
+    "7.0": 60,
+    "7.5": 59,
+    "8.0": 56
+   }
+  },
+  "combined": {
+   "model_v2_correct": 59,
+   "rule_correct": 59,
+   "decisions_that_differ_model_vs_rule": 0,
+   "decisions_that_differ_exact_cwe": 0,
+   "one_weight_half_or_1.5x": [
+    59,
+    59
+   ],
+   "all_weights_random_300": [
+    55,
+    59.0,
+    59
+   ],
+   "threshold_4_to_8": {
+    "4.0": 59,
+    "4.5": 59,
+    "5.0": 59,
+    "5.5": 59,
+    "6.0": 59,
+    "6.5": 59,
+    "7.0": 59,
+    "7.5": 59,
+    "8.0": 59
+   }
+  },
+  "cvss": {
+   "as_run": 50,
+   "with_v4": 50,
+   "decisions_that_differ": 0
+  }
+ },
+ "applications": {
+  "juice-shop": {
+   "trivy_entries": 264,
+   "cvss_source": {
+    "redhat": 178,
+    "none": 8,
+    "other": 1,
+    "nvd": 58,
+    "ghsa": 11,
+    "v4 only": 8
+   },
+   "red_hat_percent": 67.4,
+   "merged_findings": 373,
+   "cvss_ge_7_percent": 28.4,
+   "cvss_ge_7_percent_with_v4": 30.3
+  },
+  "uptime-kuma": {
+   "trivy_entries": 3168,
+   "cvss_source": {
+    "redhat": 2515,
+    "nvd": 310,
+    "none": 212,
+    "other": 34,
+    "v4 only": 58,
+    "ghsa": 39
+   },
+   "red_hat_percent": 79.4,
+   "merged_findings": 3305,
+   "cvss_ge_7_percent": 42.6,
+   "cvss_ge_7_percent_with_v4": 43.1
+  },
+  "parse-server": {
+   "trivy_entries": 108,
+   "cvss_source": {
+    "redhat": 73,
+    "v4 only": 18,
+    "ghsa": 10,
+    "nvd": 7
+   },
+   "red_hat_percent": 67.6,
+   "merged_findings": 337,
+   "cvss_ge_7_percent": 12.5,
+   "cvss_ge_7_percent_with_v4": 17.2
+  },
+  "nightscout": {
+   "trivy_entries": 168,
+   "cvss_source": {
+    "redhat": 115,
+    "v4 only": 18,
+    "ghsa": 26,
+    "nvd": 9
+   },
+   "red_hat_percent": 68.5,
+   "merged_findings": 277,
+   "cvss_ge_7_percent": 19.9,
+   "cvss_ge_7_percent_with_v4": 26.0
+  }
+ },
+ "cwe_text_match": {
+  "juice-shop": {
+   "findings": 373,
+   "threat_signal_changes": 21
+  },
+  "uptime-kuma": {
+   "findings": 3305,
+   "threat_signal_changes": 112
+  },
+  "parse-server": {
+   "findings": 337,
+   "threat_signal_changes": 5
+  },
+  "nightscout": {
+   "findings": 277,
+   "threat_signal_changes": 5
+  }
+ },
+ "seconds_for_four_scans_per_change": {
+  "changes": 80,
+  "median": 8.8,
+  "min": 6.2,
+  "max": 24.1
+ }
+}
