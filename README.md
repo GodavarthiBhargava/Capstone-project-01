@@ -122,6 +122,46 @@ Much of EPSS's lead comes from CVEs already known to be exploited; see the
 
 ---
 
+## The AI reviewer study
+
+Can an AI code reviewer find real flaws that Semgrep misses? Both got the changed files of
+39 real flaws in npm packages. The AI was `gemini-3.5-flash-lite`, run three times per
+input; a finding counted if two runs reported it.
+
+| HIGH or CRITICAL, of 39 flaws | Semgrep | AI |
+|---|---|---|
+| detected on the unsafe version | 1 | 8 |
+| false alarm on the fixed version | 1 | 5 |
+| false alarm on an ordinary commit | 2 | 4 |
+| detected, and no alarm on the fix | 0 | 4 |
+
+- **The AI missed 31 of the 39 flaws.**
+- It found 7 flaws that Semgrep missed (exact McNemar test with Holm correction: p = 0.047).
+- It often reported the fixed code too.
+- On the 16 flaws fixed on or after 2026-11-01, it detected only 1.
+- One model and one prompt, and a finding is matched by its place, not by its meaning.
+
+See the [report](experiments/ai-reviewer/report.md) and the
+[plan](experiments/ai-reviewer-plan.md).
+
+---
+
+## The human review
+
+Three student authors each decided, on their own, whether findings from the four study apps
+should be BLOCK, LATER or IGNORE. **Their agreement was close to chance.**
+
+| agreement (Krippendorff's alpha; 1 is full agreement, 0 is chance) | alpha (95% interval) |
+|---|---|
+| BLOCK / LATER / IGNORE | 0.08 (-0.06 to 0.21) |
+| BLOCK / not BLOCK | 0.12 (-0.09 to 0.32) |
+
+All three gave the same answer on 8 of 40 findings. Their answers are therefore **not used
+as a reference** for judging the gate policies. They are students, not experts, and not all
+of them were blind to the gate. See [experiments/human-review/](experiments/human-review/README.md).
+
+---
+
 ## Where the plans, results and run log are
 
 | what | where |
@@ -134,6 +174,8 @@ Much of EPSS's lead comes from CVEs already known to be exploited; see the
 | Results of test 2 | [experiments/results/gate-live-2/](experiments/results/gate-live-2/summary.md) |
 | Threat model plan and report | [plan](experiments/threat-model-plan.md), [report](experiments/threat-model-report.md) |
 | EPSS comparison plan | [experiments/epss-plan.md](experiments/epss-plan.md) |
+| AI reviewer study | [plan](experiments/ai-reviewer-plan.md), [report](experiments/ai-reviewer/report.md), [results](experiments/ai-reviewer/results/) |
+| Human review | [experiments/human-review/](experiments/human-review/README.md) |
 | Other results and figures | `experiments/results/` |
 | Scanner output for the four apps | `scans/study/`, `scans/study-merged/` |
 
